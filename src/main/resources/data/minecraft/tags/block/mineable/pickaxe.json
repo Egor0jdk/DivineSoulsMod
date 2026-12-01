@@ -15,6 +15,11 @@
     "divinesouls:raw_abyssal_block",
     "divinesouls:abyssal_block",
     "divinesouls:abyssal_stalagmite",
-    "divinesouls:mecha_wither_core_block"
+    "divinesouls:mecha_wither_core_block",
+    "divinesouls:viridite_ore",
+    "divinesouls:deepslate_viridite_ore",
+    "divinesouls:viridite_block",
+    "divinesouls:florabyss_block",
+    "divinesouls:raw_viridite_block"
   ]
 }

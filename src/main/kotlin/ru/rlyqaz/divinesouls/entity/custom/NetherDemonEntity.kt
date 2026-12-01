@@ -1,0 +1,206 @@
+package ru.rlyqaz.divinesouls.entity.custom
+
+import net.minecraft.core.BlockPos
+import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvent
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
+import net.minecraft.util.RandomSource
+import net.minecraft.world.Difficulty
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.ai.control.FlyingMoveControl
+import net.minecraft.world.entity.ai.goal.FloatGoal
+import net.minecraft.world.entity.ai.goal.Goal
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation
+import net.minecraft.world.entity.ai.navigation.PathNavigation
+import net.minecraft.world.entity.monster.Monster
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.projectile.SmallFireball
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.ServerLevelAccessor
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
+import java.util.EnumSet
+
+class NetherDemonEntity(
+    entityType: EntityType<NetherDemonEntity>,
+    level: Level
+) : Monster(entityType, level) {
+
+    init {
+        this.moveControl = FlyingMoveControl(this, 45, true)
+        this.isNoGravity = true
+        this.xpReward = 26
+    }
+
+    companion object {
+        fun createAttributes(): AttributeSupplier.Builder {
+            return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 76.0)
+                .add(Attributes.FLYING_SPEED, 0.72)
+                .add(Attributes.MOVEMENT_SPEED, 0.34)
+                .add(Attributes.ATTACK_DAMAGE, 15.0)
+                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.55)
+                .add(Attributes.FOLLOW_RANGE, 36.0)
+        }
+
+        fun checkNetherDemonSpawnRules(
+            type: EntityType<NetherDemonEntity>,
+            level: ServerLevelAccessor,
+            spawnType: MobSpawnType,
+            pos: BlockPos,
+            random: RandomSource
+        ): Boolean {
+            if (level.difficulty == Difficulty.PEACEFUL) return false
+            val serverLevel = level.level
+            if (serverLevel.dimension() != Level.NETHER) return false
+            if (!level.getBlockState(pos).isAir || !level.getBlockState(pos.above()).isAir) return false
+
+            val nearby = level.getEntitiesOfClass(
+                NetherDemonEntity::class.java,
+                AABB(pos).inflate(48.0)
+            )
+            return nearby.size < 2
+        }
+    }
+
+    override fun createNavigation(level: Level): PathNavigation {
+        val nav = FlyingPathNavigation(this, level)
+        nav.setCanOpenDoors(false)
+        nav.setCanFloat(true)
+        nav.setCanPassDoors(true)
+        return nav
+    }
+
+    override fun registerGoals() {
+        this.goalSelector.addGoal(0, FloatGoal(this))
+        this.goalSelector.addGoal(1, DemonCombatGoal(this))
+        this.goalSelector.addGoal(2, WaterAvoidingRandomFlyingGoal(this, 1.0))
+        this.goalSelector.addGoal(3, LookAtPlayerGoal(this, Player::class.java, 14.0f))
+        this.goalSelector.addGoal(4, RandomLookAroundGoal(this))
+
+        this.targetSelector.addGoal(1, HurtByTargetGoal(this))
+        this.targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Player::class.java, true))
+    }
+
+    override fun fireImmune(): Boolean = true
+
+    override fun isSensitiveToWater(): Boolean = true
+
+    override fun aiStep() {
+        super.aiStep()
+        if (level().isClientSide && random.nextInt(2) == 0) {
+            level().addParticle(
+                ParticleTypes.FLAME,
+                x + (random.nextDouble() - 0.5) * 0.7,
+                y + 0.3 + random.nextDouble() * 1.4,
+                z + (random.nextDouble() - 0.5) * 0.7,
+                0.0, -0.015, 0.0
+            )
+        }
+    }
+
+    override fun doHurtTarget(entity: Entity): Boolean {
+        if (super.doHurtTarget(entity)) {
+            entity.igniteForSeconds(4.0f)
+            if (entity is LivingEntity) {
+                entity.addEffect(MobEffectInstance(MobEffects.WITHER, 60, 0), this)
+            }
+            return true
+        }
+        return false
+    }
+
+    override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
+
+    override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
+
+    override fun getAmbientSound(): SoundEvent = SoundEvents.BLAZE_AMBIENT
+
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.WITHER_SKELETON_HURT
+
+    override fun getDeathSound(): SoundEvent = SoundEvents.BLAZE_DEATH
+
+    override fun getVoicePitch(): Float = 0.65f
+
+    private class DemonCombatGoal(private val demon: NetherDemonEntity) : Goal() {
+        private var fireballCooldown = 35
+        private var meleeCooldown = 0
+
+        init {
+            flags = EnumSet.of(Flag.MOVE, Flag.LOOK)
+        }
+
+        override fun canUse(): Boolean {
+            val t = demon.target
+            return t != null && t.isAlive
+        }
+
+        override fun tick() {
+            val target = demon.target ?: return
+            val serverLevel = demon.level() as? ServerLevel ?: return
+
+            if (meleeCooldown > 0) meleeCooldown--
+            if (fireballCooldown > 0) fireballCooldown--
+
+            demon.lookControl.setLookAt(target, 35.0f, 35.0f)
+            val distSq = demon.distanceToSqr(target)
+
+            if (distSq > 121.0) {
+                demon.moveControl.setWantedPosition(target.x, target.y + 2.2, target.z, 1.35)
+            } else if (distSq < 25.0) {
+                val away = demon.position().subtract(target.position()).normalize()
+                demon.moveControl.setWantedPosition(
+                    demon.x + away.x * 5.0,
+                    target.y + 2.5,
+                    demon.z + away.z * 5.0,
+                    1.25
+                )
+            }
+
+            if (meleeCooldown == 0 && demon.boundingBox.inflate(0.45).intersects(target.boundingBox)) {
+                meleeCooldown = 18
+                demon.swing(InteractionHand.MAIN_HAND, true)
+                demon.doHurtTarget(target)
+            }
+
+            if (fireballCooldown == 0 && distSq <= 484.0 && demon.sensing.hasLineOfSight(target)) {
+                fireballCooldown = 55
+                castDemonVolley(serverLevel, target)
+            }
+        }
+
+        private fun castDemonVolley(level: ServerLevel, target: LivingEntity) {
+            val start = Vec3(demon.x, demon.eyeY - 0.15, demon.z)
+            val toTarget = Vec3(target.x - start.x, target.getY(0.5) - start.y, target.z - start.z).normalize()
+            val side = toTarget.cross(Vec3(0.0, 1.0, 0.0)).normalize()
+
+            val spreads = listOf(-0.16, 0.0, 0.16)
+            for (s in spreads) {
+                val dir = toTarget.add(side.scale(s)).normalize()
+                val fireball = SmallFireball(level, demon, dir.scale(0.85))
+                fireball.setPos(start.x + dir.x * 0.7, start.y, start.z + dir.z * 0.7)
+                level.addFreshEntity(fireball)
+            }
+
+            level.playSound(null, demon.x, demon.y, demon.z, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.2f, 0.75f)
+        }
+    }
+}

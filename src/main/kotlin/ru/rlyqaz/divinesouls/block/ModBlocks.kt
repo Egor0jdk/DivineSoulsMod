@@ -601,6 +601,154 @@ object ModBlocks {
         )
     }
 
+    // Виридитовая руда (появляется в недрах джунглей после победы над Мех-Визером)
+    val VIRIDITE_ORE: Supplier<Block> = registerBlock("viridite_ore") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.EMERALD)
+                .strength(8.0f, 12.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+                .lightLevel { 4 }
+        )
+    }
+
+    // Глубинносланцевая виридитовая руда
+    val DEEPSLATE_VIRIDITE_ORE: Supplier<Block> = registerBlock("deepslate_viridite_ore") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.EMERALD)
+                .strength(9.5f, 12.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.DEEPSLATE)
+                .lightLevel { 4 }
+        )
+    }
+
+    // Блок виридита (9 слитков виридита)
+    val VIRIDITE_BLOCK: Supplier<Block> = registerBlock("viridite_block") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.EMERALD)
+                .strength(8.0f, 14.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.METAL)
+                .lightLevel { 6 }
+        )
+    }
+
+    // Блок сплава Флорабис (9 слитков сплава Флорабис)
+    val FLORABYSS_BLOCK: Supplier<Block> = registerBlock("florabyss_block") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_CYAN)
+                .strength(10.0f, 18.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.NETHERITE_BLOCK)
+                .lightLevel { 8 }
+        )
+    }
+
+    // Блок рудного виридита (9 единиц рудного виридита)
+    val RAW_VIRIDITE_BLOCK: Supplier<Block> = registerBlock("raw_viridite_block") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.EMERALD)
+                .strength(7.0f, 10.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+                .lightLevel { 5 }
+        )
+    }
+
+    // ====================================================================
+    // БЛОКИ БИОМА «УСОПШИЕ ЗЕМЛИ» (ASHEN LANDS В БЕЗДНЕ)
+    // ====================================================================
+
+    // Пепельный дёрн (поверхность Усопших земель в 1 блок поверх Камня Бездны; поддерживает Розы иссушения!)
+    val ASHEN_TURF: Supplier<Block> = registerBlock("ashen_turf") {
+        object : Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_GRAY)
+                .strength(1.6f, 4.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.SAND)
+        ) {
+            override fun stepOn(
+                level: net.minecraft.world.level.Level,
+                pos: BlockPos,
+                state: BlockState,
+                entity: net.minecraft.world.entity.Entity
+            ) {
+                if (level.isClientSide && level.random.nextInt(3) == 0) {
+                    level.addParticle(
+                        net.minecraft.core.particles.ParticleTypes.WHITE_ASH,
+                        entity.x + (level.random.nextDouble() - 0.5) * 0.5,
+                        pos.y + 1.05,
+                        entity.z + (level.random.nextDouble() - 0.5) * 0.5,
+                        0.0, 0.02, 0.0
+                    )
+                }
+                super.stepOn(level, pos, state, entity)
+            }
+        }
+    }
+
+    // Обугленное бревно (декоративное мёртвое дерево: без Шёлкового касания крошится в пыль)
+    val CHARRED_LOG: Supplier<Block> = registerBlock("charred_log") {
+        object : RotatedPillarBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .strength(1.2f, 2.0f)
+                .sound(SoundType.WOOD)
+        ) {
+            override fun animateTick(state: BlockState, level: net.minecraft.world.level.Level, pos: BlockPos, random: RandomSource) {
+                if (random.nextInt(14) == 0) {
+                    level.addParticle(
+                        net.minecraft.core.particles.ParticleTypes.ASH,
+                        pos.x + random.nextDouble(),
+                        pos.y + random.nextDouble(),
+                        pos.z + random.nextDouble(),
+                        0.0, -0.01, 0.0
+                    )
+                }
+            }
+        }
+    }
+
+    // Обугленный сухой куст (растёт на Пепельном дёрне, собирается ножницами как мёртвый куст)
+    val CHARRED_BUSH: Supplier<Block> = registerBlock("charred_bush") {
+        object : Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .instabreak()
+                .noCollission()
+                .sound(SoundType.GRASS)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+        ) {
+            override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SAPLING_SHAPE
+
+            override fun canSurvive(state: BlockState, level: net.minecraft.world.level.LevelReader, pos: BlockPos): Boolean {
+                val below = level.getBlockState(pos.below())
+                return below.`is`(ASHEN_TURF.get()) || below.`is`(Blocks.SAND) || below.`is`(Blocks.RED_SAND) || below.`is`(Blocks.DIRT)
+            }
+
+            override fun updateShape(
+                state: BlockState,
+                direction: net.minecraft.core.Direction,
+                neighborState: BlockState,
+                level: net.minecraft.world.level.LevelAccessor,
+                pos: BlockPos,
+                neighborPos: BlockPos
+            ): BlockState {
+                if (direction == net.minecraft.core.Direction.DOWN && !state.canSurvive(level, pos)) {
+                    return Blocks.AIR.defaultBlockState()
+                }
+                return super.updateShape(state, direction, neighborState, level, pos, neighborPos)
+            }
+        }
+    }
+
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================

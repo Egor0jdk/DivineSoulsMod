@@ -7,8 +7,12 @@
     "###"
   ],
   "key": {
-    "#": { "item": "minecraft:sculk" },
-    "C": { "item": "divinesouls:locator_core" }
+    "#": {
+      "item": "minecraft:sculk"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    }
   },
   "result": {
     "count": 1,

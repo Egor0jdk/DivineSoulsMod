@@ -53,6 +53,10 @@ import ru.rlyqaz.divinesouls.entity.client.MechaWitherRenderer
 import ru.rlyqaz.divinesouls.entity.client.MechaLaserBoltRenderer
 import ru.rlyqaz.divinesouls.entity.client.MechaRocketModel
 import ru.rlyqaz.divinesouls.entity.client.MechaRocketRenderer
+import ru.rlyqaz.divinesouls.entity.client.JungleBasiliskModel
+import ru.rlyqaz.divinesouls.entity.client.JungleBasiliskRenderer
+import ru.rlyqaz.divinesouls.entity.client.NetherDemonModel
+import ru.rlyqaz.divinesouls.entity.client.NetherDemonRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -75,6 +79,8 @@ import ru.rlyqaz.divinesouls.entity.custom.AbyssalSporelingEntity
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalWalkerEntity
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalRayEntity
 import ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity
+import ru.rlyqaz.divinesouls.entity.custom.JungleBasiliskEntity
+import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
 
 object ModEntityEvents {
 
@@ -103,7 +109,8 @@ object ModEntityEvents {
             event.put(ModEntities.ABYSSAL_WALKER.get(), AbyssalWalkerEntity.createAttributes().build())
             event.put(ModEntities.ABYSSAL_RAY.get(), AbyssalRayEntity.createAttributes().build())
             event.put(ModEntities.MECHA_WITHER.get(), MechaWitherEntity.createAttributes().build())
-
+            event.put(ModEntities.JUNGLE_BASILISK.get(), JungleBasiliskEntity.createAttributes().build())
+            event.put(ModEntities.NETHER_DEMON.get(), NetherDemonEntity.createAttributes().build())
         }
 
         // 2. Рендереры мобов
@@ -137,6 +144,8 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.MECHA_WITHER.get(), ::MechaWitherRenderer)
             event.registerEntityRenderer(ModEntities.MECHA_LASER_BOLT.get(), ::MechaLaserBoltRenderer)
             event.registerEntityRenderer(ModEntities.MECHA_ROCKET.get(), ::MechaRocketRenderer)
+            event.registerEntityRenderer(ModEntities.JUNGLE_BASILISK.get(), ::JungleBasiliskRenderer)
+            event.registerEntityRenderer(ModEntities.NETHER_DEMON.get(), ::NetherDemonRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -200,6 +209,12 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(MechaRocketModel.LAYER_LOCATION) {
                 MechaRocketModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(JungleBasiliskModel.LAYER_LOCATION) {
+                JungleBasiliskModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(NetherDemonModel.LAYER_LOCATION) {
+                NetherDemonModel.createBodyLayer()
             }
         }
 
@@ -336,6 +351,13 @@ object ModEntityEvents {
                 SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 AbyssalRayEntity::checkAbyssalRaySpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.JUNGLE_BASILISK.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                JungleBasiliskEntity::checkJungleBasiliskSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
         }

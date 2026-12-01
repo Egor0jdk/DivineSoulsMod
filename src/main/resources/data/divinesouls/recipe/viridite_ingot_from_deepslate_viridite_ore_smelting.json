@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.5,
+  "ingredient": {
+    "item": "divinesouls:deepslate_viridite_ore"
+  },
+  "result": {
+    "id": "divinesouls:viridite_ingot"
+  }
+}

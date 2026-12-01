@@ -66,6 +66,10 @@ object DivineSoulsMod {
         ru.rlyqaz.divinesouls.worldgen.AbyssDecorationFeature(NoneFeatureConfiguration.CODEC)
     }) as Supplier<Feature<NoneFeatureConfiguration>>
 
+    val ASHEN_LANDS_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("ashen_lands", Supplier<Feature<*>> {
+        ru.rlyqaz.divinesouls.worldgen.AshenLandsFeature(NoneFeatureConfiguration.CODEC)
+    }) as Supplier<Feature<NoneFeatureConfiguration>>
+
     init {
         val modEventBus: IEventBus = MOD_BUS
 
@@ -179,6 +183,51 @@ object DivineSoulsMod {
                         vanillaCompassProp?.call(stack, clientLevel, entity, seed) ?: 0.0f
                     }
                 }
+
+                // Пепельный компас: в Бездне указывает на ближайший Алтарь Дьявола в Усопших землях
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    ModItems.ASHEN_COMPASS.get(),
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("angle")
+                ) { stack, clientLevel, entity, _ ->
+                    val holder = entity ?: stack.entityRepresentation
+                    val level = clientLevel ?: holder?.level()
+                    val targetAltar = ru.rlyqaz.divinesouls.client.AshenAltarClientCache.nearestAltar
+                    if (holder != null && level != null &&
+                        level.dimension() == ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock.THE_ABYSS_KEY &&
+                        targetAltar != null
+                    ) {
+                        val dx = (targetAltar.x + 0.5) - holder.x
+                        val dz = (targetAltar.z + 0.5) - holder.z
+                        val targetAngle = kotlin.math.atan2(dz, dx) / (Math.PI * 2.0)
+                        val entityYaw = net.minecraft.util.Mth.positiveModulo((holder.visualRotationYInDegrees / 360.0).toDouble(), 1.0)
+                        val rawAngle = entityYaw - 0.25 - targetAngle
+                        net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
+                    } else {
+                        val time = (level?.gameTime ?: 0L).toDouble() * 0.35
+                        net.minecraft.util.Mth.positiveModulo((kotlin.math.sin(time) * 0.5 + 0.5).toFloat(), 1.0f)
+                    }
+                }
+
+                // Компас Древнего города: автоматически указывает на ближайший Древний город
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    ModItems.ANCIENT_CITY_LOCATOR.get(),
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("angle")
+                ) { stack, clientLevel, entity, _ ->
+                    val holder = entity ?: stack.entityRepresentation
+                    val level = clientLevel ?: holder?.level()
+                    val targetCity = ru.rlyqaz.divinesouls.client.AshenAltarClientCache.nearestAncientCity
+                    if (holder != null && level != null && level.dimension() == net.minecraft.world.level.Level.OVERWORLD && targetCity != null) {
+                        val dx = (targetCity.x + 0.5) - holder.x
+                        val dz = (targetCity.z + 0.5) - holder.z
+                        val targetAngle = kotlin.math.atan2(dz, dx) / (Math.PI * 2.0)
+                        val entityYaw = net.minecraft.util.Mth.positiveModulo((holder.visualRotationYInDegrees / 360.0).toDouble(), 1.0)
+                        val rawAngle = entityYaw - 0.25 - targetAngle
+                        net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
+                    } else {
+                        val time = (level?.gameTime ?: 0L).toDouble() * 0.35
+                        net.minecraft.util.Mth.positiveModulo((kotlin.math.sin(time) * 0.5 + 0.5).toFloat(), 1.0f)
+                    }
+                }
             }
         }
 
@@ -249,6 +298,11 @@ object DivineSoulsMod {
                 ru.rlyqaz.divinesouls.network.HardmodeSyncPayload.STREAM_CODEC,
                 ru.rlyqaz.divinesouls.network.HardmodeSyncPayload::handleClient
             )
+            registrar.playToClient(
+                ru.rlyqaz.divinesouls.network.CompassSyncPayload.TYPE,
+                ru.rlyqaz.divinesouls.network.CompassSyncPayload.STREAM_CODEC,
+                ru.rlyqaz.divinesouls.network.CompassSyncPayload::handleClient
+            )
         }
 
         // Регистрируем наш кастомный строитель обсидианового пьедестала в Энде
@@ -263,6 +317,7 @@ object DivineSoulsMod {
         NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.worldgen.FortressTwinsInjector)
         NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.worldgen.PillagerOutpostIllusionerInjector)
         NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.worldgen.SculkInfectionManager)
+        NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.worldgen.DevilAltarManager)
 
         LOGGER.info("Divine Souls: The main class has been successfully initialized under the name DivineSoulsMod!")
     }

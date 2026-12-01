@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "AHA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "divinesouls:florabyss_alloy"
+    },
+    "H": {
+      "item": "divinesouls:molten_heart"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:ashen_compass"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AHA",
+    "HSH",
+    "AHA"
+  ],
+  "key": {
+    "A": {
+      "item": "divinesouls:florabyss_alloy"
+    },
+    "H": {
+      "item": "divinesouls:molten_heart"
+    },
+    "S": {
+      "item": "divinesouls:mecha_soul"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:profaned_cross"
+  }
+}

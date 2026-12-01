@@ -33,6 +33,8 @@ import ru.rlyqaz.divinesouls.entity.custom.AbyssalRayEntity
 import ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity
 import ru.rlyqaz.divinesouls.entity.custom.MechaLaserBoltEntity
 import ru.rlyqaz.divinesouls.entity.custom.MechaRocketEntity
+import ru.rlyqaz.divinesouls.entity.custom.JungleBasiliskEntity
+import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
 import java.util.function.Supplier
 
 /**
@@ -243,6 +245,21 @@ object ModEntities {
             .clientTrackingRange(12)
             .updateInterval(4)
             .build("mecha_rocket")
+    })
+
+    val JUNGLE_BASILISK: Supplier<EntityType<JungleBasiliskEntity>> = REGISTRY.register("jungle_basilisk", Supplier {
+        EntityType.Builder.of(::JungleBasiliskEntity, MobCategory.MONSTER)
+            .sized(1.25f, 1.1f)
+            .clientTrackingRange(12)
+            .build("jungle_basilisk")
+    })
+
+    val NETHER_DEMON: Supplier<EntityType<NetherDemonEntity>> = REGISTRY.register("nether_demon", Supplier {
+        EntityType.Builder.of(::NetherDemonEntity, MobCategory.MONSTER)
+            .sized(0.85f, 2.1f)
+            .fireImmune()
+            .clientTrackingRange(14)
+            .build("nether_demon")
     })
 
     fun register(eventBus: IEventBus) {

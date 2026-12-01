@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BGB",
-    "GCG",
-    "BGB"
+    "BTB",
+    "TCT",
+    "BTB"
   ],
   "key": {
     "B": {
       "item": "minecraft:copper_bulb"
     },
-    "G": {
-      "item": "minecraft:glowstone"
+    "T": {
+      "item": "minecraft:tuff"
     },
     "C": {
       "item": "divinesouls:locator_core"

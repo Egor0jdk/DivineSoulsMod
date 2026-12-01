@@ -430,15 +430,10 @@ object ModItems {
         Item(Item.Properties().rarity(Rarity.COMMON))
     }
 
-    // 2. Искатель Древнего города (Скалк вокруг ядра) — стак до 16
+    // 2. Компас Древнего города (многоразовый, настраивается ПКМ на ближайший Древний город)
     val ANCIENT_CITY_LOCATOR: Supplier<Item> = registerItem("ancient_city_locator") {
-        ru.rlyqaz.divinesouls.item.custom.SingleUseLocatorItem(
-            properties = Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
-            tooltipKey = "tooltip.divinesouls.ancient_city_locator",
-            structureTag = net.minecraft.tags.TagKey.create(
-                net.minecraft.core.registries.Registries.STRUCTURE,
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "ancient_city_locator")
-            )
+        ru.rlyqaz.divinesouls.item.custom.AncientCityCompassItem(
+            Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
         )
     }
 
@@ -633,6 +628,63 @@ object ModItems {
                 net.minecraft.core.registries.Registries.BIOME,
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jungle_locator")
             )
+        )
+    }
+
+    // Рудный виридит (добывается из Виридитовой руды)
+    val RAW_VIRIDITE: Supplier<Item> = registerItem("raw_viridite") {
+        Item(Item.Properties().rarity(Rarity.RARE))
+    }
+
+    // Слиток виридита (переплавка Рудного виридита)
+    val VIRIDITE_INGOT: Supplier<Item> = registerItem("viridite_ingot") {
+        Item(Item.Properties().rarity(Rarity.RARE))
+    }
+
+    // Сплав Флорабис (ковка на наковальне: Слиток абиссалита + Слиток виридита)
+    val FLORABYSS_ALLOY: Supplier<Item> = registerItem("florabyss_alloy") {
+        Item(Item.Properties().rarity(Rarity.EPIC))
+    }
+
+    // Чешуя василиска (дроп с Древнего василиска в пробуждённых джунглях)
+    val BASILISK_SCALE: Supplier<Item> = registerItem("basilisk_scale") {
+        Item(Item.Properties().rarity(Rarity.RARE))
+    }
+
+    // Яйцо призыва Древнего василиска
+    val JUNGLE_BASILISK_SPAWN_EGG: Supplier<Item> = registerItem("jungle_basilisk_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.JUNGLE_BASILISK,
+            0x14532D,
+            0x4ADE80,
+            Item.Properties()
+        )
+    }
+
+    // Эгида василиска (9 чешуй василиска -> иммунитет к яду/иссушению + барьер маны до 25%)
+    val BASILISK_AEGIS: Supplier<Item> = registerItem("basilisk_aegis") {
+        ru.rlyqaz.divinesouls.item.custom.BasiliskAegisItem(
+            Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
+        )
+    }
+
+    // Осквернённый крест (вставляется в рамку Алтаря Дьявола в Усопших землях и переворачивается)
+    val PROFANED_CROSS: Supplier<Item> = registerItem("profaned_cross") {
+        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+    }
+
+    // Пепельный компас (указывает в Бездне направление к ближайшему Алтарю Дьявола в Усопших землях)
+    val ASHEN_COMPASS: Supplier<Item> = registerItem("ashen_compass") {
+        Item(Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant())
+    }
+
+    // Яйцо призыва Демона Незера
+    val NETHER_DEMON_SPAWN_EGG: Supplier<Item> = registerItem("nether_demon_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.NETHER_DEMON,
+            0x450A0A,
+            0xF97316,
+            Item.Properties()
         )
     }
 

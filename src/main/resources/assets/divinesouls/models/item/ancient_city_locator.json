@@ -1,1 +1,200 @@
-{"parent": "minecraft:item/generated", "textures": {"layer0": "divinesouls:item/ancient_city_locator"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "divinesouls:item/ancient_city_locator_16"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "angle": 0.0
+      },
+      "model": "divinesouls:item/ancient_city_locator_00"
+    },
+    {
+      "predicate": {
+        "angle": 0.03125
+      },
+      "model": "divinesouls:item/ancient_city_locator_01"
+    },
+    {
+      "predicate": {
+        "angle": 0.0625
+      },
+      "model": "divinesouls:item/ancient_city_locator_02"
+    },
+    {
+      "predicate": {
+        "angle": 0.09375
+      },
+      "model": "divinesouls:item/ancient_city_locator_03"
+    },
+    {
+      "predicate": {
+        "angle": 0.125
+      },
+      "model": "divinesouls:item/ancient_city_locator_04"
+    },
+    {
+      "predicate": {
+        "angle": 0.15625
+      },
+      "model": "divinesouls:item/ancient_city_locator_05"
+    },
+    {
+      "predicate": {
+        "angle": 0.1875
+      },
+      "model": "divinesouls:item/ancient_city_locator_06"
+    },
+    {
+      "predicate": {
+        "angle": 0.21875
+      },
+      "model": "divinesouls:item/ancient_city_locator_07"
+    },
+    {
+      "predicate": {
+        "angle": 0.25
+      },
+      "model": "divinesouls:item/ancient_city_locator_08"
+    },
+    {
+      "predicate": {
+        "angle": 0.28125
+      },
+      "model": "divinesouls:item/ancient_city_locator_09"
+    },
+    {
+      "predicate": {
+        "angle": 0.3125
+      },
+      "model": "divinesouls:item/ancient_city_locator_10"
+    },
+    {
+      "predicate": {
+        "angle": 0.34375
+      },
+      "model": "divinesouls:item/ancient_city_locator_11"
+    },
+    {
+      "predicate": {
+        "angle": 0.375
+      },
+      "model": "divinesouls:item/ancient_city_locator_12"
+    },
+    {
+      "predicate": {
+        "angle": 0.40625
+      },
+      "model": "divinesouls:item/ancient_city_locator_13"
+    },
+    {
+      "predicate": {
+        "angle": 0.4375
+      },
+      "model": "divinesouls:item/ancient_city_locator_14"
+    },
+    {
+      "predicate": {
+        "angle": 0.46875
+      },
+      "model": "divinesouls:item/ancient_city_locator_15"
+    },
+    {
+      "predicate": {
+        "angle": 0.5
+      },
+      "model": "divinesouls:item/ancient_city_locator_16"
+    },
+    {
+      "predicate": {
+        "angle": 0.53125
+      },
+      "model": "divinesouls:item/ancient_city_locator_17"
+    },
+    {
+      "predicate": {
+        "angle": 0.5625
+      },
+      "model": "divinesouls:item/ancient_city_locator_18"
+    },
+    {
+      "predicate": {
+        "angle": 0.59375
+      },
+      "model": "divinesouls:item/ancient_city_locator_19"
+    },
+    {
+      "predicate": {
+        "angle": 0.625
+      },
+      "model": "divinesouls:item/ancient_city_locator_20"
+    },
+    {
+      "predicate": {
+        "angle": 0.65625
+      },
+      "model": "divinesouls:item/ancient_city_locator_21"
+    },
+    {
+      "predicate": {
+        "angle": 0.6875
+      },
+      "model": "divinesouls:item/ancient_city_locator_22"
+    },
+    {
+      "predicate": {
+        "angle": 0.71875
+      },
+      "model": "divinesouls:item/ancient_city_locator_23"
+    },
+    {
+      "predicate": {
+        "angle": 0.75
+      },
+      "model": "divinesouls:item/ancient_city_locator_24"
+    },
+    {
+      "predicate": {
+        "angle": 0.78125
+      },
+      "model": "divinesouls:item/ancient_city_locator_25"
+    },
+    {
+      "predicate": {
+        "angle": 0.8125
+      },
+      "model": "divinesouls:item/ancient_city_locator_26"
+    },
+    {
+      "predicate": {
+        "angle": 0.84375
+      },
+      "model": "divinesouls:item/ancient_city_locator_27"
+    },
+    {
+      "predicate": {
+        "angle": 0.875
+      },
+      "model": "divinesouls:item/ancient_city_locator_28"
+    },
+    {
+      "predicate": {
+        "angle": 0.90625
+      },
+      "model": "divinesouls:item/ancient_city_locator_29"
+    },
+    {
+      "predicate": {
+        "angle": 0.9375
+      },
+      "model": "divinesouls:item/ancient_city_locator_30"
+    },
+    {
+      "predicate": {
+        "angle": 0.96875
+      },
+      "model": "divinesouls:item/ancient_city_locator_31"
+    }
+  ]
+}

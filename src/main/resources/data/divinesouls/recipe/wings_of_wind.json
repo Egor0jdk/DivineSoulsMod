@@ -1,6 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
+  "pattern": [
+    "RRR",
+    "FSF",
+    "FMF"
+  ],
   "key": {
     "R": {
       "item": "minecraft:breeze_rod"
@@ -10,13 +15,11 @@
     },
     "S": {
       "item": "divinesouls:soul_of_flight"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
     }
   },
-  "pattern": [
-    "RRR",
-    "FSF",
-    "F F"
-  ],
   "result": {
     "count": 1,
     "id": "divinesouls:wings_of_wind"

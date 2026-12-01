@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "divinesouls:end_crystal_block",
-    "divinesouls:abyssal_block"
+    "divinesouls:abyssal_block",
+    "divinesouls:viridite_block",
+    "divinesouls:florabyss_block"
   ]
 }

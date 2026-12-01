@@ -57,6 +57,13 @@ object AbyssClientEffects {
         private var abyssTransitionActive = false
 
         @SubscribeEvent
+        fun onClientLogout(@Suppress("UNUSED_PARAMETER") event: net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut) {
+            abyssTransitionActive = false
+            AshenAltarClientCache.nearestAltar = null
+            AshenAltarClientCache.nearestAncientCity = null
+        }
+
+        @SubscribeEvent
         fun onClientTick(event: net.neoforged.neoforge.client.event.ClientTickEvent.Post) {
             val mc = Minecraft.getInstance()
             val player = mc.player
