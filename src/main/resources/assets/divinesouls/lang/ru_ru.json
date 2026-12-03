@@ -6,7 +6,7 @@
   "item.divinesouls.end_wood_stick": "Стержень из древесины Энда",
   "block.divinesouls.end_grass_block": "Дёрн Энда",
   "block.divinesouls.end_bush_grass": "Трава Энда",
-  "block.divinesouls.wither_end_bush": "Иссушенный куст Энда",
+  "block.divinesouls.wither_end_bush": "Иссушенный куст Края",
   "block.divinesouls.end_wood_log": "Бревно Энда",
   "block.divinesouls.end_wood_planks": "Доски Энда",
   "block.divinesouls.end_wood_leaves": "Листва Энда",
@@ -83,7 +83,7 @@
   "item.divinesouls.abyssal_membrane": "Мембрана Бездны",
   "block.divinesouls.abyssal_stalagmite": "Сталагмит Бездны",
   "block.divinesouls.mecha_wither_core_block": "Механическое ядро Иссушения",
-  "item.divinesouls.mecha_soul": "Механическая душа",
+  "item.divinesouls.mecha_soul": "Энергетическое ядро",
   "item.divinesouls.molten_heart": "Расплавленное сердце",
   "item.divinesouls.jungle_locator": "Искатель джунглей",
   "block.divinesouls.viridite_ore": "Виридитовая руда",
@@ -101,7 +101,9 @@
   "block.divinesouls.ashen_turf": "Пепельный дёрн",
   "block.divinesouls.charred_log": "Обугленное бревно",
   "block.divinesouls.charred_bush": "Обугленный куст",
-
+  "item.divinesouls.viridite_arrow": "Виридитовая стрела",
+  "item.divinesouls.florabyss_crossbow": "Арбалет Флорабис",
+  "item.divinesouls.florabyss_magazine": "Обойма Флорабис",
   "item.divinesouls.raw_crab_meat": "Сырое крабовое мясо",
   "item.divinesouls.cooked_crab_meat": "Жареное крабовое мясо",
   "effect.divinesouls.instant_mana": "Мгновенная мана",
@@ -110,7 +112,6 @@
   "item.minecraft.lingering_potion.effect.mana_potion": "Туманное зелье маны",
   "item.divinesouls.raw_ray_meat": "Сырое мясо ската",
   "item.divinesouls.cooked_ray_meat": "Жареное мясо ската",
-
   "item.divinesouls.end_crystal_sword": "Меч из самоцвета Энда",
   "item.divinesouls.end_crystal_pickaxe": "Кирка из самоцвета Энда",
   "item.divinesouls.end_crystal_axe": "Топор из самоцвета Энда",
@@ -125,12 +126,10 @@
   "item.divinesouls.end_staff": "Посох Энда",
   "item.minecraft.tipped_arrow.effect.mana_potion": "Стрела маны",
   "item.divinesouls.light_spear": "Световое копьё",
-
   "item.divinesouls.end_crystal_helmet": "Шлем из самоцвета Энда",
   "item.divinesouls.end_crystal_chestplate": "Нагрудник из самоцвета Энда",
   "item.divinesouls.end_crystal_leggings": "Поножи из самоцвета Энда",
   "item.divinesouls.end_crystal_boots": "Ботинки из самоцвета Энда",
-
   "itemGroup.divinesouls.items": "Divine Souls: Предметы",
   "itemGroup.divinesouls.weapons": "Divine Souls: Оружие и инструменты",
   "itemGroup.divinesouls.armor": "Divine Souls: Броня и снаряжение",
@@ -138,7 +137,6 @@
   "itemGroup.divinesouls.blocks": "Divine Souls: Блоки",
   "itemGroup.divinesouls.summons": "Divine Souls: Призывы и улучшения",
   "itemGroup.divinesouls.food": "Divine Souls: Еда и напитки",
-
   "entity.divinesouls.void_dragon": "Дракон Пустоты",
   "entity.divinesouls.sorrow_wraith": "Дух Скорби",
   "entity.divinesouls.twin_wither_skeleton": "Близнецы Иссушения",
@@ -165,7 +163,7 @@
   "entity.divinesouls.mecha_wither": "Мех-Визер",
   "entity.divinesouls.jungle_basilisk": "Древний василиск",
   "entity.divinesouls.nether_demon": "Демон Незера",
-
+  "entity.divinesouls.viridite_arrow": "Виридитовая стрела",
   "item.divinesouls.sorrow_wraith_spawn_egg": "Яйцо призыва Духа Скорби",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "Яйцо призыва Близнецов Иссушения",
   "item.divinesouls.meadow_slime_spawn_egg": "Яйцо призыва лугового слизня",
@@ -191,11 +189,10 @@
   "item.divinesouls.mecha_wither_spawn_egg": "Яйцо призыва Мех-Визера",
   "item.divinesouls.jungle_basilisk_spawn_egg": "Яйцо призыва древнего василиска",
   "item.divinesouls.nether_demon_spawn_egg": "Яйцо призыва демона Незера",
-
   "advancements.divinesouls.kill_warden.title": "Свержение Привратника",
   "advancements.divinesouls.kill_warden.description": "Одолейте Хранителя глубин и соберите его душу для создания Древней Руны",
-  "advancements.divinesouls.kill_wither.title": "Падение Иссушителя",
-  "advancements.divinesouls.kill_wither.description": "Победите Иссушителя и откройте путь в Энд",
+  "advancements.divinesouls.kill_wither.title": "Разрушитель Иссушения",
+  "advancements.divinesouls.kill_wither.description": "Победите Иссушителя и заберите его звезду",
   "message.divinesouls.hardmode_unlocked": "Древние души света и бездны были выпущены на свободу!",
   "tooltip.divinesouls.mana_cost": "Расход маны: %s",
   "tooltip.divinesouls.health_upgrade": "Навсегда увеличивает макс. здоровье на +%s сер. (до %s)",
@@ -223,5 +220,13 @@
   "tooltip.divinesouls.basilisk_aegis_2": "Поглощает до 25% урона в зависимости от запаса маны",
   "tooltip.divinesouls.basilisk_aegis_3": "Расходует ману при поглощении урона",
   "biome.divinesouls.the_abyss_depths": "Глубины Бездны",
-  "biome.divinesouls.ashen_lands": "Усопшие земли"
+  "biome.divinesouls.ashen_lands": "Усопшие земли",
+  "tooltip.divinesouls.viridite_arrow": "Мягко доворачивает в сторону ближайших врагов в полёте",
+  "tooltip.divinesouls.florabyss_crossbow": "Быстро перезаряжается и выпускает скоростные болты",
+  "tooltip.divinesouls.magazine_empty": "Пуста (0/8)",
+  "tooltip.divinesouls.magazine_loaded": "Заряжено: %s (%s/%s)",
+  "tooltip.divinesouls.florabyss_crossbow_1": "Быстро досылает стрелы из заряженной Обоймы Флорабис",
+  "tooltip.divinesouls.florabyss_crossbow_2": "Без обоймы заряжает одиночные стрелы медленнее из-за тугой тетивы",
+  "item.divinesouls.viridite_battleaxe": "Виридитовый боевой топор",
+  "tooltip.divinesouls.viridite_battleaxe": "Тяжёлый двуручный клинок из виридита, отравляющий врагов при ударе"
 }

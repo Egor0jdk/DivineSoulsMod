@@ -131,7 +131,7 @@ object DivineSoulsMod {
         modEventBus.addListener { event: net.neoforged.fml.event.lifecycle.FMLClientSetupEvent ->
             event.enqueueWork {
                 net.minecraft.client.renderer.item.ItemProperties.register(
-                    ModItems.FIRE_BOW.get(),
+                    ModWeapons.FIRE_BOW.get(),
                     net.minecraft.resources.ResourceLocation.withDefaultNamespace("pull")
                 ) { stack, _, entity, _ ->
                     if (entity == null) 0.0f
@@ -141,7 +141,7 @@ object DivineSoulsMod {
                 }
 
                 net.minecraft.client.renderer.item.ItemProperties.register(
-                    ModItems.FIRE_BOW.get(),
+                    ModWeapons.FIRE_BOW.get(),
                     net.minecraft.resources.ResourceLocation.withDefaultNamespace("pulling")
                 ) { stack, _, entity, _ ->
                     if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
@@ -228,6 +228,60 @@ object DivineSoulsMod {
                         net.minecraft.util.Mth.positiveModulo((kotlin.math.sin(time) * 0.5 + 0.5).toFloat(), 1.0f)
                     }
                 }
+
+                // Анимация натяжения и заряда Арбалета Флорабис (чистая кастомная логика)
+                val florabyssCrossbow = ModWeapons.FLORABYSS_CROSSBOW.get()
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    florabyssCrossbow,
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("pull")
+                ) { stack, _, entity, _ ->
+                    val player = entity as? net.minecraft.world.entity.player.Player
+                    val magMode = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(stack) ||
+                            (player != null && !ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.findPreferredLoadedMagazine(player).isEmpty)
+                    if (entity == null || (!magMode && ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(stack))) {
+                        0.0f
+                    } else if (magMode) {
+                        val usedTicks = stack.getUseDuration(entity) - entity.useItemRemainingTicks
+                        val phase = usedTicks % 14
+                        if (phase in 0..3) 0.0f else ((phase - 4).toFloat() / 9.0f).coerceIn(0.0f, 1.0f)
+                    } else {
+                        ((stack.getUseDuration(entity) - entity.useItemRemainingTicks).toFloat() / 28.0f).coerceIn(0.0f, 1.0f)
+                    }
+                }
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    florabyssCrossbow,
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("pulling")
+                ) { stack, _, entity, _ ->
+                    val player = entity as? net.minecraft.world.entity.player.Player
+                    val magMode = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(stack) ||
+                            (player != null && !ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.findPreferredLoadedMagazine(player).isEmpty)
+                    if (entity == null || !entity.isUsingItem || !entity.useItem.`is`(florabyssCrossbow)) {
+                        0.0f
+                    } else if (magMode) {
+                        val usedTicks = stack.getUseDuration(entity) - entity.useItemRemainingTicks
+                        if (usedTicks % 14 >= 4) 1.0f else 0.0f
+                    } else if (!ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(stack)) {
+                        val usedTicks = stack.getUseDuration(entity) - entity.useItemRemainingTicks
+                        if (usedTicks >= 1) 1.0f else 0.0f
+                    } else {
+                        0.0f
+                    }
+                }
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    florabyssCrossbow,
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("charged")
+                ) { stack, _, _, _ ->
+                    if (!ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(stack) &&
+                        ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(stack)
+                    ) 1.0f else 0.0f
+                }
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    florabyssCrossbow,
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("firework")
+                ) { stack, _, _, _ ->
+                    val charged = stack.get(net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES)
+                    if (charged != null && charged.contains(net.minecraft.world.item.Items.FIREWORK_ROCKET)) 1.0f else 0.0f
+                }
             }
         }
 
@@ -277,6 +331,82 @@ object DivineSoulsMod {
                     }
                 },
                 ModWeapons.LIGHT_SPEAR.get()
+            )
+            event.registerItem(
+                object : net.neoforged.neoforge.client.extensions.common.IClientItemExtensions {
+                    override fun getArmPose(
+                        entityLiving: net.minecraft.world.entity.LivingEntity,
+                        hand: net.minecraft.world.InteractionHand,
+                        itemStack: net.minecraft.world.item.ItemStack
+                    ): net.minecraft.client.model.HumanoidModel.ArmPose? {
+                        val magMode = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(itemStack)
+                        val charged = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(itemStack)
+                        if (charged || (entityLiving.isUsingItem && entityLiving.usedItemHand == hand && magMode)) {
+                            return net.minecraft.client.model.HumanoidModel.ArmPose.CROSSBOW_HOLD
+                        }
+                        if (entityLiving.isUsingItem && entityLiving.usedItemHand == hand) {
+                            return net.minecraft.client.model.HumanoidModel.ArmPose.CROSSBOW_CHARGE
+                        }
+                        return null
+                    }
+
+                    override fun applyForgeHandTransform(
+                        poseStack: com.mojang.blaze3d.vertex.PoseStack,
+                        player: net.minecraft.client.player.LocalPlayer,
+                        arm: net.minecraft.world.entity.HumanoidArm,
+                        itemInHand: net.minecraft.world.item.ItemStack,
+                        partialTick: Float,
+                        equipProcess: Float,
+                        swingProcess: Float
+                    ): Boolean {
+                        val side = if (arm == net.minecraft.world.entity.HumanoidArm.RIGHT) 1 else -1
+                        val hand = if (arm == player.mainArm) net.minecraft.world.InteractionHand.MAIN_HAND else net.minecraft.world.InteractionHand.OFF_HAND
+                        val isUsingThisHand = player.isUsingItem && player.usedItemHand == hand
+                        val magMode = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(itemInHand) ||
+                                !ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.findPreferredLoadedMagazine(player).isEmpty
+                        val charged = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(itemInHand)
+
+                        // 1. В режиме ОБОЙМЫ: точная центральная поза заряженного ванильного арбалета (X = 0.0 — ровно по центру!)
+                        if (isUsingThisHand && magMode && !charged) {
+                            poseStack.translate(side * 0.56f, -0.52f + equipProcess * -0.6f, -0.72f)
+                            poseStack.translate(side * -0.61f, -0.05f, -0.06f)
+                            poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(2.0f))
+                            poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(side * 12.0f))
+                            poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(0.0f))
+                            return true
+                        }
+
+                        // 2. Одиночная стрела: пока тянем (до окончания заряда) — держим позу натяжения;
+                        // как только зарядился (charged == true), пока кнопка ещё зажата — return false (встаёт в обычную стойку в руке!)
+                        if (isUsingThisHand && !charged) {
+                            poseStack.translate(side * 0.56f, -0.52f + equipProcess * -0.6f, -0.72f)
+                            poseStack.translate(side * -0.478565f, -0.094387f, 0.05731531f)
+                            poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-11.935f))
+                            poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(side * 65.3f))
+                            poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(side * -9.785f))
+
+                            val usedTicks = (itemInHand.getUseDuration(player) - player.useItemRemainingTicks + partialTick).coerceAtMost(28.0f)
+                            val pullProgress = (usedTicks / 28.0f).coerceIn(0.0f, 1.0f)
+                            poseStack.translate(0.0f, 0.0f, pullProgress * 0.04f)
+                            poseStack.scale(1.0f, 1.0f, 1.0f + pullProgress * 0.2f)
+                            poseStack.mulPose(com.mojang.math.Axis.YN.rotationDegrees(side * 45.0f))
+                            return true
+                        }
+
+                        // 3. Когда отпустил кнопку с заряженной одиночной стрелой — ставит ровно по центру!
+                        if (!isUsingThisHand && charged) {
+                            poseStack.translate(side * 0.56f, -0.52f + equipProcess * -0.6f, -0.72f)
+                            poseStack.translate(side * -0.61f, -0.05f, -0.06f)
+                            poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(2.0f))
+                            poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(side * 12.0f))
+                            poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(0.0f))
+                            return true
+                        }
+
+                        return false
+                    }
+                },
+                ModWeapons.FLORABYSS_CROSSBOW.get()
             )
         }
 

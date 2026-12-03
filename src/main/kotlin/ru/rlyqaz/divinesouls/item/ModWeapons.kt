@@ -61,6 +61,11 @@ object ModWeapons {
         }
     }
 
+    // Огненный Лук из DivineRPG
+    val FIRE_BOW: Supplier<Item> = registerWeapon("fire_bow") {
+        ru.rlyqaz.divinesouls.item.custom.FireBowItem(Item.Properties().durability(584).rarity(net.minecraft.world.item.Rarity.RARE))
+    }
+
     // --- ОРУЖИЕ БОССОВ И МИНИ-БОССОВ ---
 
     // Булава Скорби: 10 (бонус) + 4 (базовый урон незерита) + 1 (рука) = 15 общего урона, перезарядка ~2.2 сек (-3.55f)
@@ -149,6 +154,24 @@ object ModWeapons {
             Item.Properties()
                 .durability(650)
                 .rarity(Rarity.RARE)
+        )
+    }
+
+    // Арбалет Флорабис (скорострельный арбалет с поддержкой Обоймы Флорабис)
+    val FLORABYSS_CROSSBOW: Supplier<Item> = registerWeapon("florabyss_crossbow") {
+        ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem(
+            Item.Properties().stacksTo(1).durability(980).rarity(Rarity.EPIC).fireResistant()
+        )
+    }
+
+    // Огромный Виридитовый боевой топор (текстура 32x32, +0.75 дальности удара, накладывает Яд II)
+    val VIRIDITE_BATTLEAXE: Supplier<Item> = registerWeapon("viridite_battleaxe") {
+        ru.rlyqaz.divinesouls.item.custom.ViriditeBattleaxeItem(
+            Item.Properties()
+                .stacksTo(1)
+                .durability(1280)
+                .rarity(Rarity.RARE)
+                .attributes(ru.rlyqaz.divinesouls.item.custom.ViriditeBattleaxeItem.createAttributes())
         )
     }
 

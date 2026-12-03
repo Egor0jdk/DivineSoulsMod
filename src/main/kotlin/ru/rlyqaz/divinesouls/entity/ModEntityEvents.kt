@@ -57,6 +57,7 @@ import ru.rlyqaz.divinesouls.entity.client.JungleBasiliskModel
 import ru.rlyqaz.divinesouls.entity.client.JungleBasiliskRenderer
 import ru.rlyqaz.divinesouls.entity.client.NetherDemonModel
 import ru.rlyqaz.divinesouls.entity.client.NetherDemonRenderer
+import ru.rlyqaz.divinesouls.entity.client.ViriditeArrowRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -146,6 +147,7 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.MECHA_ROCKET.get(), ::MechaRocketRenderer)
             event.registerEntityRenderer(ModEntities.JUNGLE_BASILISK.get(), ::JungleBasiliskRenderer)
             event.registerEntityRenderer(ModEntities.NETHER_DEMON.get(), ::NetherDemonRenderer)
+            event.registerEntityRenderer(ModEntities.VIRIDITE_ARROW.get(), ::ViriditeArrowRenderer)
         }
 
         // 3. 3D-слои моделей

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "divinesouls:item/florabyss_crossbow_pulling_0"
+  }
+}

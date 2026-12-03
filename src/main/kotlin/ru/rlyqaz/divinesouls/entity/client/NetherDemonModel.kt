@@ -26,98 +26,88 @@ class NetherDemonModel(root: ModelPart) :
         )
 
         fun createBodyLayer(): LayerDefinition {
-            val mesh = MeshDefinition()
-            val root = mesh.root
+            val meshdefinition = MeshDefinition()
+            val partdefinition = meshdefinition.root
 
-            // Голова демона (8 x 8 x 8) + два изогнутых рога (2 x 6 x 2)
-            root.addOrReplaceChild(
+            // Выдвинутая вперёд сгорбленная голова (8 x 8 x 8) + плоские изогнутые рога (14 x 7 x 0)
+            partdefinition.addOrReplaceChild(
                 "head",
                 CubeListBuilder.create()
-                    .texOffs(0, 0)
-                    .addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f, CubeDeformation(0.0f))
-                    .texOffs(32, 0)
-                    .addBox(3.0f, -13.0f, -2.0f, 2.0f, 6.0f, 2.0f, CubeDeformation(0.0f))
-                    .texOffs(32, 0).mirror()
-                    .addBox(-5.0f, -13.0f, -2.0f, 2.0f, 6.0f, 2.0f, CubeDeformation(0.0f)),
-                PartPose.offset(0.0f, 0.0f, 0.0f)
+                    .texOffs(0, 0).addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f, CubeDeformation(0.0f))
+                    .texOffs(32, 0).addBox(-7.0f, -13.0f, 0.0f, 14.0f, 7.0f, 0.0f, CubeDeformation(0.0f)),
+                PartPose.offset(0.0f, 0.5f, -1.0f)
             )
 
-            // Мускулистый торс (8 x 12 x 4)
-            val body = root.addOrReplaceChild(
+            // Торс (8 x 12 x 4)
+            val body = partdefinition.addOrReplaceChild(
                 "body",
                 CubeListBuilder.create()
-                    .texOffs(0, 16)
-                    .addBox(-4.0f, 0.0f, -2.0f, 8.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
+                    .texOffs(0, 16).addBox(-4.0f, 0.0f, -2.0f, 8.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, 0.0f, 0.0f)
             )
 
-            // Левое крыло демона (14 x 12 x 0)
+            // Левое крыло (UV 24, 16)
             body.addOrReplaceChild(
                 "left_wing",
                 CubeListBuilder.create()
-                    .texOffs(24, 16)
-                    .addBox(0.0f, -4.0f, 0.0f, 14.0f, 12.0f, 0.0f, CubeDeformation(0.0f)),
-                PartPose.offset(2.0f, 3.0f, 2.0f)
-            )
-
-            // Правое крыло демона (зеркальное)
-            body.addOrReplaceChild(
-                "right_wing",
-                CubeListBuilder.create()
-                    .texOffs(24, 16).mirror()
-                    .addBox(-14.0f, -4.0f, 0.0f, 14.0f, 12.0f, 0.0f, CubeDeformation(0.0f)),
+                    .texOffs(24, 16).addBox(-14.0f, -4.0f, 0.0f, 14.0f, 12.0f, 0.0f, CubeDeformation(0.0f)),
                 PartPose.offset(-2.0f, 3.0f, 2.0f)
             )
 
-            // Демонический хвост-пика
+            // Правое крыло — зеркально берёт ту же текстуру UV (24, 16)!
+            body.addOrReplaceChild(
+                "right_wing",
+                CubeListBuilder.create()
+                    .texOffs(24, 16).mirror().addBox(0.0f, -4.0f, 0.0f, 14.0f, 12.0f, 0.0f, CubeDeformation(0.0f)),
+                PartPose.offset(2.0f, 3.0f, 2.0f)
+            )
+
+            // Хвост (основание UV 0, 32 + наконечник-пика UV 32, 7)
             val tailBase = body.addOrReplaceChild(
                 "tail_base",
                 CubeListBuilder.create()
-                    .texOffs(40, 0)
-                    .addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 9.0f, CubeDeformation(0.0f)),
+                    .texOffs(0, 32).addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 9.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, 10.0f, 2.0f)
             )
+
             tailBase.addOrReplaceChild(
                 "tail_tip",
                 CubeListBuilder.create()
-                    .texOffs(40, 11)
-                    .addBox(-2.0f, 0.0f, 0.0f, 4.0f, 0.0f, 4.0f, CubeDeformation(0.0f)),
+                    .texOffs(32, 7).addBox(-2.0f, 0.0f, 0.0f, 4.0f, 0.0f, 4.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, 0.0f, 9.0f)
             )
 
-            // Руки (3 x 12 x 4)
-            root.addOrReplaceChild(
+            // Левая рука (UV 0, 43) и правая рука — зеркально с того же UV (0, 43)!
+            partdefinition.addOrReplaceChild(
                 "left_arm",
                 CubeListBuilder.create()
-                    .texOffs(0, 32)
-                    .addBox(0.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
-                PartPose.offset(4.0f, 2.0f, 0.0f)
-            )
-            root.addOrReplaceChild(
-                "right_arm",
-                CubeListBuilder.create()
-                    .texOffs(0, 32).mirror()
-                    .addBox(-3.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
+                    .texOffs(0, 43).addBox(-3.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
                 PartPose.offset(-4.0f, 2.0f, 0.0f)
             )
 
-            // Ноги (4 x 12 x 4)
-            root.addOrReplaceChild(
+            partdefinition.addOrReplaceChild(
+                "right_arm",
+                CubeListBuilder.create()
+                    .texOffs(0, 43).mirror().addBox(0.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
+                PartPose.offset(4.0f, 2.0f, 0.0f)
+            )
+
+            // Левая нога (UV 22, 40) и правая нога — зеркально с того же UV (22, 40)!
+            partdefinition.addOrReplaceChild(
                 "left_leg",
                 CubeListBuilder.create()
-                    .texOffs(16, 32)
-                    .addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
-                PartPose.offset(2.0f, 12.0f, 0.0f)
-            )
-            root.addOrReplaceChild(
-                "right_leg",
-                CubeListBuilder.create()
-                    .texOffs(16, 32).mirror()
-                    .addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
+                    .texOffs(22, 40).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
                 PartPose.offset(-2.0f, 12.0f, 0.0f)
             )
 
-            return LayerDefinition.create(mesh, 64, 64)
+            partdefinition.addOrReplaceChild(
+                "right_leg",
+                CubeListBuilder.create()
+                    .texOffs(22, 40).mirror().addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
+                PartPose.offset(2.0f, 12.0f, 0.0f)
+            )
+
+            return LayerDefinition.create(meshdefinition, 64, 64)
         }
     }
 
@@ -143,8 +133,8 @@ class NetherDemonModel(root: ModelPart) :
         head.xRot = headPitch * (Math.PI.toFloat() / 180.0f)
 
         val flap = Mth.sin(ageInTicks * 0.45f) * 0.55f
-        leftWing.yRot = -0.35f + flap
-        rightWing.yRot = 0.35f - flap
+        leftWing.yRot = 0.35f - flap
+        rightWing.yRot = -0.35f + flap
 
         body.xRot = 0.14f
         leftLeg.xRot = 0.25f + Mth.sin(ageInTicks * 0.15f) * 0.1f

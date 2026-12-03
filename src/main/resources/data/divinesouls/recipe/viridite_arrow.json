@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "V",
+    "#",
+    "F"
+  ],
+  "key": {
+    "V": {
+      "item": "divinesouls:viridite_ingot"
+    },
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "divinesouls:viridite_arrow"
+  }
+}

@@ -66,11 +66,6 @@ object ModItems {
         Item(Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE))
     }
 
-    // Огненный Лук из DivineRPG
-    val FIRE_BOW: Supplier<Item> = registerItem("fire_bow") {
-        ru.rlyqaz.divinesouls.item.custom.FireBowItem(Item.Properties().durability(584).rarity(net.minecraft.world.item.Rarity.RARE))
-    }
-
     // Артефакт-батарейка (Ядро Адского Пламени)
     val INFERNAL_CORE: Supplier<Item> = registerItem("infernal_core") {
         Item(Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC))
@@ -688,7 +683,30 @@ object ModItems {
         )
     }
 
+    // Виридитовая стрела (мягкая самонаводка на ближайшего врага в конусе полёта)
+    val VIRIDITE_ARROW: Supplier<Item> = registerItem("viridite_arrow") {
+        ru.rlyqaz.divinesouls.item.custom.ViriditeArrowItem(Item.Properties().rarity(Rarity.RARE))
+    }
+
+    // Обойма Флорабис (вмещает до 8 стрел одного типа, набивается на верстаке когда пуста)
+    val FLORABYSS_MAGAZINE: Supplier<Item> = registerItem("florabyss_magazine") {
+        ru.rlyqaz.divinesouls.item.custom.FlorabyssMagazineItem(
+            Item.Properties()
+                .stacksTo(1)
+                .component(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 16)
+                .rarity(Rarity.RARE)
+                .fireResistant()
+        )
+    }
+
+    // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
+    val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
+        DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)
+
+    val MAGAZINE_RELOAD_SERIALIZER: Supplier<net.minecraft.world.item.crafting.RecipeSerializer<ru.rlyqaz.divinesouls.item.custom.MagazineReloadRecipe>> =
+        RECIPE_SERIALIZERS.register("magazine_reload", ru.rlyqaz.divinesouls.item.custom.MagazineReloadRecipe.SERIALIZER)
+
     fun register(eventBus: IEventBus) {
-        // Оставляем пустым, вызов просто триггерит загрузку статических полей
+        RECIPE_SERIALIZERS.register(eventBus)
     }
 }

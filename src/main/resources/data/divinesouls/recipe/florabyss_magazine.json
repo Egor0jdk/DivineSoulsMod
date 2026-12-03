@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "FVF"
+  ],
+  "key": {
+    "F": {
+      "item": "divinesouls:florabyss_alloy"
+    },
+    "V": {
+      "item": "divinesouls:viridite_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:florabyss_magazine"
+  }
+}

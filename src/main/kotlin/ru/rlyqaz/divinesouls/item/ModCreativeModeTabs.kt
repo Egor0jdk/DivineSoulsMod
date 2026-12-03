@@ -52,8 +52,8 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.LIVING_BARK.get())
                 output.accept(ModItems.MYCELIAL_BARK.get())
                 output.accept(ModItems.BASILISK_AEGIS.get())
-                output.accept(ModItems.ASHEN_COMPASS.get())
                 output.accept(ModItems.ANCIENT_CITY_LOCATOR.get())
+                output.accept(ModItems.ASHEN_COMPASS.get())
                 output.accept(ModItems.TRIAL_CHAMBERS_LOCATOR.get())
                 output.accept(ModItems.FORTRESS_LOCATOR.get())
                 output.accept(ModItems.BASTION_LOCATOR.get())
@@ -79,6 +79,7 @@ object ModCreativeModeTabs {
                 output.accept(ModWeapons.WITHER_MACE.get())
                 output.accept(ModWeapons.LIGHT_SPEAR.get())
                 output.accept(ModWeapons.END_CRYSTAL_SWORD.get())
+                output.accept(ModWeapons.VIRIDITE_BATTLEAXE.get())
                 output.accept(ModWeapons.END_CRYSTAL_PICKAXE.get())
                 output.accept(ModWeapons.END_CRYSTAL_AXE.get())
                 output.accept(ModWeapons.END_CRYSTAL_SHOVEL.get())
@@ -87,8 +88,10 @@ object ModCreativeModeTabs {
                 output.accept(ModWeapons.FROST_STAFF.get())
                 output.accept(ModWeapons.END_STAFF.get())
                 output.accept(ModWeapons.POISON_THROWING_DAGGER.get())
-                output.accept(ModItems.FIRE_BOW.get())
+                output.accept(ModWeapons.FIRE_BOW.get())
+                output.accept(ModWeapons.FLORABYSS_CROSSBOW.get())
                 output.accept(ModItems.INFERNAL_CORE.get())
+                output.accept(ModItems.FLORABYSS_MAGAZINE.get())
 
                 // Стрелы маны (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
@@ -99,6 +102,7 @@ object ModCreativeModeTabs {
                     net.minecraft.world.item.Items.TIPPED_ARROW,
                     ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
                 ))
+                output.accept(ModItems.VIRIDITE_ARROW.get())
             }
             .build()
     })

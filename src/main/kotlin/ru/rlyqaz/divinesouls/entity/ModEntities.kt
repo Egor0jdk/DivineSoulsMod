@@ -35,6 +35,7 @@ import ru.rlyqaz.divinesouls.entity.custom.MechaLaserBoltEntity
 import ru.rlyqaz.divinesouls.entity.custom.MechaRocketEntity
 import ru.rlyqaz.divinesouls.entity.custom.JungleBasiliskEntity
 import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
+import ru.rlyqaz.divinesouls.entity.custom.ViriditeArrowEntity
 import java.util.function.Supplier
 
 /**
@@ -260,6 +261,14 @@ object ModEntities {
             .fireImmune()
             .clientTrackingRange(14)
             .build("nether_demon")
+    })
+
+    val VIRIDITE_ARROW: Supplier<EntityType<ViriditeArrowEntity>> = REGISTRY.register("viridite_arrow", Supplier {
+        EntityType.Builder.of(::ViriditeArrowEntity, MobCategory.MISC)
+            .sized(0.5f, 0.5f)
+            .clientTrackingRange(4)
+            .updateInterval(20)
+            .build("viridite_arrow")
     })
 
     fun register(eventBus: IEventBus) {

@@ -1,0 +1,112 @@
+package ru.rlyqaz.divinesouls.entity.custom
+
+import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.util.Mth
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.monster.Enemy
+import net.minecraft.world.entity.projectile.AbstractArrow
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import net.minecraft.world.phys.Vec3
+import ru.rlyqaz.divinesouls.entity.ModEntities
+import ru.rlyqaz.divinesouls.item.ModItems
+import kotlin.math.atan2
+
+class ViriditeArrowEntity : AbstractArrow {
+
+    constructor(entityType: EntityType<out ViriditeArrowEntity>, level: Level) : super(entityType, level) {
+        this.baseDamage = 3.2
+    }
+
+    constructor(level: Level, shooter: LivingEntity, pickupItemStack: ItemStack, firedFromWeapon: ItemStack?) : super(
+        ModEntities.VIRIDITE_ARROW.get(),
+        shooter,
+        level,
+        pickupItemStack,
+        firedFromWeapon
+    ) {
+        this.baseDamage = 3.2
+    }
+
+    constructor(level: Level, x: Double, y: Double, z: Double, pickupItemStack: ItemStack, firedFromWeapon: ItemStack?) : super(
+        ModEntities.VIRIDITE_ARROW.get(),
+        x, y, z,
+        level,
+        pickupItemStack,
+        firedFromWeapon
+    ) {
+        this.baseDamage = 3.2
+    }
+
+    override fun getDefaultPickupItem(): ItemStack = ItemStack(ModItems.VIRIDITE_ARROW.get())
+
+    override fun tick() {
+        super.tick()
+
+        if (!inGround && deltaMovement.lengthSqr() > 0.08) {
+            if (level().isClientSide) {
+                level().addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0.0, 0.0, 0.0)
+            } else {
+                applyGentleHoming()
+            }
+        }
+    }
+
+    private fun applyGentleHoming() {
+        val currentVel = deltaMovement
+        val speed = currentVel.length()
+        if (speed < 0.25) return
+
+        val forward = currentVel.normalize()
+        val searchRadius = 13.5
+        val candidates = level().getEntitiesOfClass(
+            LivingEntity::class.java,
+            boundingBox.inflate(searchRadius)
+        ) { target ->
+            target != this.owner &&
+                    target.isAlive &&
+                    !target.isSpectator &&
+                    target is Enemy
+        }
+
+        var bestTarget: LivingEntity? = null
+        var bestScore = -1.0
+
+        for (candidate in candidates) {
+            val targetCenter = Vec3(candidate.x, candidate.getY(0.5), candidate.z)
+            val toTarget = targetCenter.subtract(position())
+            val dist = toTarget.length()
+            if (dist !in 0.3..searchRadius) continue
+
+            val dirToTarget = toTarget.normalize()
+            val alignment = forward.dot(dirToTarget)
+
+            // Конус захвата ~70° (alignment > 0.35): уверенно ловит цели рядом с траекторией
+            if (alignment > 0.35) {
+                val score = alignment * 2.0 - (dist / searchRadius) * 0.4
+                if (score > bestScore) {
+                    bestScore = score
+                    bestTarget = candidate
+                }
+            }
+        }
+
+        if (bestTarget != null) {
+            val targetCenter = Vec3(bestTarget.x, bestTarget.getY(0.55), bestTarget.z)
+            val desiredDir = targetCenter.subtract(position()).normalize()
+            // Ощутимый, но плавный доворот (30% за тик)
+            val steeredDir = forward.lerp(desiredDir, 0.30).normalize()
+            val newVel = steeredDir.scale(speed)
+            deltaMovement = newVel
+
+            // Принудительно поворачиваем 3D-модель стрелы строго носом по новому вектору полёта!
+            val horizDist = newVel.horizontalDistance()
+            yRot = (atan2(newVel.x, newVel.z) * (180.0 / Math.PI)).toFloat()
+            xRot = (atan2(newVel.y, horizDist) * (180.0 / Math.PI)).toFloat()
+            yRotO = yRot
+            xRotO = xRot
+            hasImpulse = true
+        }
+    }
+}

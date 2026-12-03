@@ -25,6 +25,10 @@ repositories {
         name = "Illusive C4 Maven"
         setUrl("https://maven.theillusivec4.top/")
     }
+    maven {
+        name = "Jared's maven"
+        url = "https://maven.blamejared.com/"
+    }
 }
 
 // Имя выходного .jar файла мода
@@ -97,6 +101,9 @@ dependencies {
     // ПРАВИЛЬНОЕ ПОДКЛЮЧЕНИЕ ДЛЯ СРЕДЫ РАЗРАБОТКИ:
     compileOnly "top.theillusivec4.curios:curios-neoforge:9.4.2+1.21.1:api"
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:9.4.2+1.21.1"
+    // JEI API (опциональная интеграция: показывает зарядку обоймы и ковку сплава на наковальне)
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.21.0.247"
+    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.21.0.247"
 }
 
 // Автоматическая подстановка метаданных из gradle.properties в шаблоны ресурсов мода

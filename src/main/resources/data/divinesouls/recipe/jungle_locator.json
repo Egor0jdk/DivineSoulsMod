@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "category": "tools",
   "pattern": [
-    "AVA",
+    "EVE",
     "VCV",
-    "AVA"
+    "EVE"
   ],
   "key": {
-    "A": {
-      "item": "divinesouls:abyssal_ingot"
-    },
     "V": {
-      "item": "minecraft:vine"
+      "item": "divinesouls:abyssal_vine"
+    },
+    "E": {
+      "item": "minecraft:emerald"
     },
     "C": {
       "item": "divinesouls:locator_core"
