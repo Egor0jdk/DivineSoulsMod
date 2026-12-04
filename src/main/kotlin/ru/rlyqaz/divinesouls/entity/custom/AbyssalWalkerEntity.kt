@@ -154,11 +154,15 @@ class AbyssalWalkerEntity(
 
     override fun getWalkTargetValue(pos: BlockPos, level: LevelReader): Float = 1.0f
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.NYLIUM_STEP
+    override fun getAmbientSound(): SoundEvent =
+        if (random.nextBoolean()) ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_AMBIENT_1.get()
+        else ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_AMBIENT_2.get()
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.SHROOMLIGHT_HIT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_HURT.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.NYLIUM_BREAK
+    override fun getDeathSound(): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_DEATH.get()
 
-    override fun getVoicePitch(): Float = 0.55f
+    override fun getVoicePitch(): Float = 0.78f + random.nextFloat() * 0.08f
 }

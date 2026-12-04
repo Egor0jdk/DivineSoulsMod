@@ -134,13 +134,18 @@ class NetherDemonEntity(
 
     override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.BLAZE_AMBIENT
+    override fun getAmbientSound(): SoundEvent =
+        if (random.nextBoolean()) ru.rlyqaz.divinesouls.sound.ModSounds.NETHER_DEMON_AMBIENT_1.get()
+        else ru.rlyqaz.divinesouls.sound.ModSounds.NETHER_DEMON_AMBIENT_2.get()
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.WITHER_SKELETON_HURT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent =
+        if (random.nextBoolean()) ru.rlyqaz.divinesouls.sound.ModSounds.NETHER_DEMON_HURT_1.get()
+        else ru.rlyqaz.divinesouls.sound.ModSounds.NETHER_DEMON_HURT_2.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.BLAZE_DEATH
+    override fun getDeathSound(): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.NETHER_DEMON_DEATH.get()
 
-    override fun getVoicePitch(): Float = 0.65f
+    override fun getVoicePitch(): Float = 0.95f + random.nextFloat() * 0.1f
 
     private class DemonCombatGoal(private val demon: NetherDemonEntity) : Goal() {
         private var fireballCooldown = 35

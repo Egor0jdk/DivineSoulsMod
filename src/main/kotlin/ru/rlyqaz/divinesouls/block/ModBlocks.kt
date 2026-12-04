@@ -532,6 +532,15 @@ object ModBlocks {
 
             override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
 
+            // Мобы видят сталагмит как опасный шип (как кактус/ягоды) и обходят его стороной!
+            override fun getBlockPathType(
+                state: BlockState,
+                level: BlockGetter,
+                pos: BlockPos,
+                mob: net.minecraft.world.entity.Mob?
+            ): net.minecraft.world.level.pathfinder.PathType =
+                net.minecraft.world.level.pathfinder.PathType.DAMAGE_OTHER
+
             override fun canSurvive(state: BlockState, level: net.minecraft.world.level.LevelReader, pos: BlockPos): Boolean {
                 return level.getBlockState(pos.below()).`is`(ABYSSAL_STONE.get())
             }
@@ -570,7 +579,11 @@ object ModBlocks {
                 state: BlockState,
                 entity: net.minecraft.world.entity.Entity
             ) {
-                if (!level.isClientSide && entity is net.minecraft.world.entity.LivingEntity && entity.tickCount % 12 == 0) {
+                if (!level.isClientSide && entity is net.minecraft.world.entity.LivingEntity &&
+                    entity !is ru.rlyqaz.divinesouls.entity.custom.AbyssalSporelingEntity &&
+                    entity !is ru.rlyqaz.divinesouls.entity.custom.AbyssalWalkerEntity &&
+                    entity.tickCount % 12 == 0
+                ) {
                     entity.hurt(level.damageSources().stalagmite(), 2.5f)
                 }
                 super.stepOn(level, pos, state, entity)
@@ -582,7 +595,11 @@ object ModBlocks {
                 pos: BlockPos,
                 entity: net.minecraft.world.entity.Entity
             ) {
-                if (!level.isClientSide && entity is net.minecraft.world.entity.LivingEntity && entity.tickCount % 12 == 0) {
+                if (!level.isClientSide && entity is net.minecraft.world.entity.LivingEntity &&
+                    entity !is ru.rlyqaz.divinesouls.entity.custom.AbyssalSporelingEntity &&
+                    entity !is ru.rlyqaz.divinesouls.entity.custom.AbyssalWalkerEntity &&
+                    entity.tickCount % 12 == 0
+                ) {
                     entity.hurt(level.damageSources().stalagmite(), 2.5f)
                 }
             }

@@ -83,11 +83,14 @@ class PurpurGuardianEntity(
 
     override fun getWalkTargetValue(pos: BlockPos, level: LevelReader): Float = 1.0f
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.SHULKER_AMBIENT
+    override fun getAmbientSound(): SoundEvent? = null
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.SHULKER_HURT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent =
+        if (random.nextBoolean()) ru.rlyqaz.divinesouls.sound.ModSounds.PURPUR_GUARDIAN_HURT_1.get()
+        else ru.rlyqaz.divinesouls.sound.ModSounds.PURPUR_GUARDIAN_HURT_2.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.SHULKER_DEATH
+    override fun getDeathSound(): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.PURPUR_GUARDIAN_DEATH.get()
 
-    override fun getVoicePitch(): Float = 0.75f
+    override fun getVoicePitch(): Float = 0.95f + random.nextFloat() * 0.1f
 }

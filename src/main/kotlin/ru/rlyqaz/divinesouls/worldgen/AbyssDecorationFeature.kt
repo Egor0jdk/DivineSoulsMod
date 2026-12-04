@@ -193,27 +193,31 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
             }
         }
 
-        // 6. Редкая гигантская рудная жила в стиле пещер 1.18+ (Туф Бездны + Руда + целые блоки рудного абиссалита!)
-        if (random.nextInt(18) == 0) {
+        // 6. Редкая гигантская рудная жила в стиле ванильных пещер 1.18+ (длинная вена из Туфа и Руды + строго 1-2 целых блока рудного абиссалита!)
+        if (random.nextInt(28) == 0) {
             var vx = chunkStartX + 4 + random.nextInt(8)
             var vy = 45 + random.nextInt(175)
             var vz = chunkStartZ + 4 + random.nextInt(8)
-            val steps = 16 + random.nextInt(10)
+            val steps = 22 + random.nextInt(12)
+            val maxRawBlocks = if (random.nextInt(4) == 0) 2 else 1
+            var rawBlocksPlaced = 0
 
             repeat(steps) {
-                val r = 2 + random.nextInt(2)
-                for (dx in -r..r) {
-                    for (dy in -r..r) {
-                        for (dz in -r..r) {
-                            if (dx * dx + dy * dy + dz * dz > r * r + 1) continue
+                for (dx in -1..1) {
+                    for (dy in -1..1) {
+                        for (dz in -1..1) {
+                            if (dx * dx + dy * dy + dz * dz > 2) continue
                             val p = BlockPos(vx + dx, vy + dy, vz + dz)
                             val st = level.getBlockState(p)
                             if (st.`is`(ModBlocks.ABYSSAL_STONE.get()) || st.`is`(ModBlocks.ABYSSAL_TUFF.get())) {
                                 val roll = random.nextFloat()
                                 val blockToSet = when {
-                                    roll < 0.08f -> rawBlockState // 8% — целый блок рудного абиссалита!
-                                    roll < 0.42f -> oreState      // 34% — руда абиссалита
-                                    else -> tuffState             // 58% — матрица из туфа Бездны
+                                    roll < 0.02f && rawBlocksPlaced < maxRawBlocks -> {
+                                        rawBlocksPlaced++
+                                        rawBlockState // Строго 1 (редко 2) целый блок рудного абиссалита на всю жилу!
+                                    }
+                                    roll < 0.36f -> oreState // ~34% — руда абиссалита
+                                    else -> tuffState        // ~64% — жила из туфа Бездны
                                 }
                                 level.setBlock(p, blockToSet, 2)
                             }
@@ -249,6 +253,56 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
                             ) {
                                 level.setBlock(checkGround.above(), stalagmiteState, 2)
                                 break
+                            }
+                        }
+                    }
+                    break
+                }
+            }
+        }
+
+        // 8. Редкие кластеры Светящегося лишайника (minecraft:glow_lichen) на полу и стенах Бездны
+        val glowLichenBlock = net.minecraft.world.level.block.Blocks.GLOW_LICHEN as net.minecraft.world.level.block.MultifaceBlock
+        repeat(3) {
+            val lx = chunkStartX + 2 + random.nextInt(12)
+            val lz = chunkStartZ + 2 + random.nextInt(12)
+            val scanStart = 30 + random.nextInt(200)
+
+            for (y in scanStart downTo 20) {
+                val airPos = BlockPos(lx, y, lz)
+                if (!level.isEmptyBlock(airPos)) continue
+
+                // Ищем прилегающую стену или пол из Камня/Туфа Бездны
+                val attachDirs = listOf(
+                    net.minecraft.core.Direction.DOWN,
+                    net.minecraft.core.Direction.NORTH,
+                    net.minecraft.core.Direction.SOUTH,
+                    net.minecraft.core.Direction.EAST,
+                    net.minecraft.core.Direction.WEST
+                ).filter { dir ->
+                    val neighbor = level.getBlockState(airPos.relative(dir))
+                    neighbor.`is`(ModBlocks.ABYSSAL_STONE.get()) || neighbor.`is`(ModBlocks.ABYSSAL_TUFF.get())
+                }
+
+                if (attachDirs.isNotEmpty()) {
+                    val patchCount = 2 + random.nextInt(4)
+                    repeat(patchCount) {
+                        val p = airPos.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1)
+                        if (level.isEmptyBlock(p)) {
+                            var lichenState = glowLichenBlock.defaultBlockState()
+                            var attachedAny = false
+                            for (dir in net.minecraft.core.Direction.entries) {
+                                val support = level.getBlockState(p.relative(dir))
+                                if (support.`is`(ModBlocks.ABYSSAL_STONE.get()) || support.`is`(ModBlocks.ABYSSAL_TUFF.get())) {
+                                    lichenState = lichenState.setValue(
+                                        net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(dir),
+                                        true
+                                    )
+                                    attachedAny = true
+                                }
+                            }
+                            if (attachedAny) {
+                                level.setBlock(p, lichenState, 2)
                             }
                         }
                     }

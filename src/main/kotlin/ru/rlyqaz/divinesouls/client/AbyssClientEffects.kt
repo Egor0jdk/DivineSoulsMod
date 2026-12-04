@@ -140,5 +140,14 @@ object AbyssClientEffects {
                 0xFFFFFF
             )
         }
+
+        @SubscribeEvent
+        fun onSelectMusic(event: net.neoforged.neoforge.client.event.SelectMusicEvent) {
+            val level = Minecraft.getInstance().level ?: return
+            if (level.dimension() == AbyssPortalBlock.THE_ABYSS_KEY) {
+                // Глушим любую весёлую музыку Верхнего мира и креатива в Бездне!
+                event.setMusic(null)
+            }
+        }
     }
 }

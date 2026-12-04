@@ -97,14 +97,14 @@ class NetherDemonModel(root: ModelPart) :
                 "left_leg",
                 CubeListBuilder.create()
                     .texOffs(22, 40).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
-                PartPose.offset(-2.0f, 12.0f, 0.0f)
+                PartPose.offset(-2.0f, 12.0f, 1.6f)
             )
 
             partdefinition.addOrReplaceChild(
                 "right_leg",
                 CubeListBuilder.create()
                     .texOffs(22, 40).mirror().addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, CubeDeformation(0.0f)),
-                PartPose.offset(2.0f, 12.0f, 0.0f)
+                PartPose.offset(2.0f, 12.0f, 1.6f)
             )
 
             return LayerDefinition.create(meshdefinition, 64, 64)

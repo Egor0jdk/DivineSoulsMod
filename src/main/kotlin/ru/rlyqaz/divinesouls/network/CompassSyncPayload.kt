@@ -74,15 +74,26 @@ data class CompassSyncPayload(
 
         private val cachedCity = ConcurrentHashMap<UUID, BlockPos>()
         private val cachedAltar = ConcurrentHashMap<UUID, BlockPos>()
+        private val lastSearchPos = ConcurrentHashMap<UUID, BlockPos>()
         private val nextSearchTick = ConcurrentHashMap<UUID, Int>()
 
         var altarFinder: ((net.minecraft.server.level.ServerLevel, BlockPos) -> BlockPos?)? = null
+
+        fun invalidateAndSyncAll(level: net.minecraft.server.level.ServerLevel) {
+            for (player in level.players()) {
+                cachedAltar.remove(player.uuid)
+                lastSearchPos.remove(player.uuid)
+                nextSearchTick.remove(player.uuid)
+                updateAndSend(player, forceSearch = true)
+            }
+        }
 
         @SubscribeEvent
         fun onPlayerLogout(event: PlayerEvent.PlayerLoggedOutEvent) {
             val uuid = event.entity.uuid
             cachedCity.remove(uuid)
             cachedAltar.remove(uuid)
+            lastSearchPos.remove(uuid)
             nextSearchTick.remove(uuid)
         }
 
@@ -91,25 +102,33 @@ data class CompassSyncPayload(
             val uuid = event.entity.uuid
             cachedCity.remove(uuid)
             cachedAltar.remove(uuid)
+            lastSearchPos.remove(uuid)
             nextSearchTick.remove(uuid)
+            val player = event.entity as? ServerPlayer ?: return
+            updateAndSend(player, forceSearch = true)
         }
 
         @SubscribeEvent
         fun onPlayerTick(event: PlayerTickEvent.Post) {
             val player = event.entity as? ServerPlayer ?: return
-            if (player.tickCount % 40 != 0) return
+            if (player.tickCount % 20 != 0) return
+            updateAndSend(player, forceSearch = false)
+        }
 
+        fun updateAndSend(player: ServerPlayer, forceSearch: Boolean) {
             val hasCityCompass = player.inventory.contains { it.`is`(ModItems.ANCIENT_CITY_LOCATOR.get()) }
             val hasAshenCompass = player.inventory.contains { it.`is`(ModItems.ASHEN_COMPASS.get()) }
             if (!hasCityCompass && !hasAshenCompass) return
 
             val level = player.serverLevel()
             val pos = player.blockPosition()
+            val prevPos = lastSearchPos[player.uuid]
+            val movedFar = cachedAltar[player.uuid] == null
             val dueTick = nextSearchTick[player.uuid] ?: 0
 
-            // Пересчитываем поиск не чаще раза в 15 секунд (300 тиков), чтобы стрелка не прыгала при полёте
-            if (player.tickCount >= dueTick) {
-                nextSearchTick[player.uuid] = player.tickCount + 300
+            if (forceSearch || (movedFar && player.tickCount >= dueTick)) {
+                lastSearchPos[player.uuid] = pos
+                nextSearchTick[player.uuid] = player.tickCount + 60
 
                 if (hasCityCompass && level.dimension() == Level.OVERWORLD) {
                     val found = level.findNearestMapStructure(ANCIENT_CITY_TAG, pos, 250, false)

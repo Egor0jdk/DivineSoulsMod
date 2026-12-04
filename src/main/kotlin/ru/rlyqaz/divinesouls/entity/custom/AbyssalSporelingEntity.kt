@@ -150,11 +150,15 @@ class AbyssalSporelingEntity(
 
     override fun getWalkTargetValue(pos: BlockPos, level: LevelReader): Float = 1.0f
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.SHROOMLIGHT_STEP
+    override fun getAmbientSound(): SoundEvent =
+        if (random.nextBoolean()) ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_AMBIENT_1.get()
+        else ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_AMBIENT_2.get()
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.FUNGUS_HIT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_HURT.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.FUNGUS_BREAK
+    override fun getDeathSound(): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_FUNGUS_DEATH.get()
 
-    override fun getVoicePitch(): Float = 0.8f
+    override fun getVoicePitch(): Float = 1.05f + random.nextFloat() * 0.1f
 }

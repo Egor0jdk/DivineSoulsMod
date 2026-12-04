@@ -34,6 +34,35 @@ object ModSounds {
     val ICE_ELEMENTAL_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("ice_elemental_death")
     val ICE_ELEMENTAL_SHOOT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("ice_elemental_shoot")
 
+    // ==================== ДЕМОН НЕЗЕРА (NETHER DEMON) ====================
+    val NETHER_DEMON_AMBIENT_1: DeferredHolder<SoundEvent, SoundEvent> = registerSound("nether_demon_ambient_1")
+    val NETHER_DEMON_AMBIENT_2: DeferredHolder<SoundEvent, SoundEvent> = registerSound("nether_demon_ambient_2")
+    val NETHER_DEMON_HURT_1: DeferredHolder<SoundEvent, SoundEvent> = registerSound("nether_demon_hurt_1")
+    val NETHER_DEMON_HURT_2: DeferredHolder<SoundEvent, SoundEvent> = registerSound("nether_demon_hurt_2")
+    val NETHER_DEMON_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("nether_demon_death")
+
+    // ============== ПУРПУРОВЫЙ СТРАЖ (PURPUR GUARDIAN) ==============
+    val PURPUR_GUARDIAN_HURT_1: DeferredHolder<SoundEvent, SoundEvent> = registerSound("purpur_guardian_hurt_1")
+    val PURPUR_GUARDIAN_HURT_2: DeferredHolder<SoundEvent, SoundEvent> = registerSound("purpur_guardian_hurt_2")
+    val PURPUR_GUARDIAN_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("purpur_guardian_death")
+
+    // ==================== ЭМБИЕНТ БЕЗДНЫ (THE ABYSS) ====================
+    val ABYSS_MOOD: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyss_mood")
+    val ABYSS_ADDITIONS: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyss_additions")
+
+    // ========== ГРИБНЫЕ ОБИТАТЕЛИ БЕЗДНЫ (SPORELING & WALKER) ==========
+    val ABYSSAL_FUNGUS_AMBIENT_1: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_fungus_ambient_1")
+    val ABYSSAL_FUNGUS_AMBIENT_2: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_fungus_ambient_2")
+    val ABYSSAL_FUNGUS_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_fungus_hurt")
+    val ABYSSAL_FUNGUS_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_fungus_death")
+
+    // ============== СКАЛКОВЫЙ ПОЛЗУН (SCULK CRAWLER) ==============
+    val SCULK_CRAWLER_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("sculk_crawler_ambient")
+    val SCULK_CRAWLER_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("sculk_crawler_hurt")
+    val SCULK_CRAWLER_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("sculk_crawler_death")
+    val SCULK_CRAWLER_STEP: DeferredHolder<SoundEvent, SoundEvent> = registerSound("sculk_crawler_step")
+    val SCULK_CRAWLER_ECHO: DeferredHolder<SoundEvent, SoundEvent> = registerSound("sculk_crawler_echo")
+
     val END_STAFF_SHOOT: Supplier<SoundEvent> = registerSound("end_staff_shoot")
 
     fun register(eventBus: IEventBus) {

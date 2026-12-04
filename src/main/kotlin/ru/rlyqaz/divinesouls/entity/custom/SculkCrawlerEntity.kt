@@ -170,8 +170,10 @@ class SculkCrawlerEntity(
     private fun performEcholocation(level: ServerLevel) {
         level.playSound(
             null, x, y, z,
-            SoundEvents.SCULK_CLICKING, SoundSource.HOSTILE,
-            1.1f, 1.25f
+            ru.rlyqaz.divinesouls.sound.ModSounds.SCULK_CRAWLER_ECHO.get(),
+            SoundSource.HOSTILE,
+            1.1f,
+            1.0f
         )
 
         echoWaveTicks = 14
@@ -215,11 +217,24 @@ class SculkCrawlerEntity(
 
     override fun getWalkTargetValue(pos: BlockPos, level: net.minecraft.world.level.LevelReader): Float = 1.0f
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.SCULK_CLICKING
+    override fun getAmbientSound(): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.SCULK_CRAWLER_AMBIENT.get()
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.SCULK_BLOCK_HIT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.SCULK_CRAWLER_HURT.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.SCULK_SHRIEKER_BREAK
+    override fun getDeathSound(): SoundEvent =
+        ru.rlyqaz.divinesouls.sound.ModSounds.SCULK_CRAWLER_DEATH.get()
+
+    override fun playStepSound(pos: BlockPos, block: net.minecraft.world.level.block.state.BlockState) {
+        playSound(
+            ru.rlyqaz.divinesouls.sound.ModSounds.SCULK_CRAWLER_STEP.get(),
+            0.35f,
+            0.95f + random.nextFloat() * 0.1f
+        )
+    }
+
+    override fun getVoicePitch(): Float = 0.95f + random.nextFloat() * 0.1f
 
     override fun finalizeSpawn(
         level: ServerLevelAccessor,

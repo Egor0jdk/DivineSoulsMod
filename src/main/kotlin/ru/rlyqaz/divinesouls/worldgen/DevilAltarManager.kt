@@ -54,46 +54,80 @@ object DevilAltarManager {
         if (level.dimension() != AbyssPortalBlock.THE_ABYSS_KEY) return null
 
         val saved = AltarSavedData.get(level)
+
+        // 1. Если в мире уже есть построенный активный алтарь — всегда ведём строго к ближайшему из них!
         val existing = saved.getNearestAltar(origin)
-        if (existing != null && existing.distSqr(origin) <= 1200.0 * 1200.0) {
+        if (existing != null) {
             return existing
         }
 
-        // Если стоим рядом с уже взорванным алтарём — ищем следующий биом Усопших земель в стороне
-        val searchOrigin = if (saved.isNearAnyAltar(origin, 320.0)) {
-            origin.offset(360, 0, 360)
-        } else {
-            origin
+        // 2. Ищем новый биом Усопших земель строго дальше 480 блоков от любого взорванного алтаря
+        val directions = listOf(
+            0 to 0,
+            520 to 0, -520 to 0, 0 to 520, 0 to -520,
+            380 to 380, -380 to 380, 380 to -380, -380 to -380
+        )
+
+        var bestBiomePos: BlockPos? = null
+        var bestDistSq = Double.MAX_VALUE
+
+        for ((ox, oz) in directions) {
+            val probe = origin.offset(ox, 0, oz)
+            val found = level.findClosestBiome3d(
+                { holder -> holder.`is`(ASHEN_LANDS_KEY) },
+                probe,
+                1600,
+                32,
+                64
+            )?.first ?: continue
+
+            // Игнорируем тот же самый биом, где уже взорвали алтарь (ближе 480 блоков)
+            if (saved.isNearUsedAltar(found, 480.0)) continue
+
+            val dSq = found.distSqr(origin)
+            if (dSq < bestDistSq) {
+                bestDistSq = dSq
+                bestBiomePos = found
+            }
         }
 
-        val biomeResult = level.findClosestBiome3d(
-            { holder -> holder.`is`(ASHEN_LANDS_KEY) },
-            searchOrigin,
-            1800,
-            32,
-            64
-        )
-        return biomeResult?.first
+        val targetBiomePos = bestBiomePos ?: return null
+
+        // Сразу закрепляем цель как активную точку призыва, чтобы компас НИКОГДА не дёргался в полёте!
+        saved.setPendingTarget(targetBiomePos)
+        return targetBiomePos
     }
 
-    // 1. Когда игрок входит в биом Усопших земель — строим красивый Алтарь Дьявола на ближайшей ровной террасе
+    // 1. Когда игрок подлетает к закреплённой цели (или входит в новый биом Усопших земель) — проявляем Алтарь Дьявола!
     @SubscribeEvent
     fun onPlayerInAshenLands(event: PlayerTickEvent.Post) {
         val player = event.entity
         val level = player.level() as? ServerLevel ?: return
         if (level.dimension() != AbyssPortalBlock.THE_ABYSS_KEY) return
-        if (player.tickCount % 30 != 0 || player.isSpectator) return
+        if (player.tickCount % 20 != 0 || player.isSpectator) return
 
         val playerPos = player.blockPosition()
-        if (!level.getBiome(playerPos).`is`(ASHEN_LANDS_KEY)) return
-
         val saved = AltarSavedData.get(level)
-        // Не строим новый алтарь в радиусе 320 блоков ни от активного, ни от уже взорванного алтаря!
-        if (saved.isNearAnyAltar(playerPos, 320.0)) return
+
+        // Если игрок подлетел ближе 64 блоков к закреплённой цели компаса — воздвигаем алтарь прямо там!
+        val pending = saved.getPendingTarget()
+        if (pending != null && pending.distSqr(playerPos) <= 64.0 * 64.0) {
+            val altarPos = findSuitableAltarGround(level, pending) ?: findSuitableAltarGround(level, playerPos) ?: return
+            saved.clearPendingTarget()
+            buildDevilAltar(level, altarPos)
+            saved.addAltar(altarPos)
+            CompassSyncPayload.ServerCompassUpdater.invalidateAndSyncAll(level)
+            return
+        }
+
+        if (!level.getBiome(playerPos).`is`(ASHEN_LANDS_KEY)) return
+        if (saved.isNearAnyAltar(playerPos, 480.0)) return
 
         val altarPos = findSuitableAltarGround(level, playerPos) ?: return
+        saved.clearPendingTarget()
         buildDevilAltar(level, altarPos)
         saved.addAltar(altarPos)
+        CompassSyncPayload.ServerCompassUpdater.invalidateAndSyncAll(level)
     }
 
     private fun findSuitableAltarGround(level: ServerLevel, center: BlockPos): BlockPos? {
@@ -212,6 +246,31 @@ object DevilAltarManager {
         val glowFrame = GlowItemFrame(level, framePos, Direction.SOUTH)
         glowFrame.isInvulnerable = true
         level.addFreshEntity(glowFrame)
+
+        // 6. Мистическое проявление алтаря: молния без огня, столб синего пламени душ и ритуальный гул
+        val bolt = net.minecraft.world.entity.LightningBolt(net.minecraft.world.entity.EntityType.LIGHTNING_BOLT, level)
+        bolt.moveTo(baseCenter.x + 0.5, (baseCenter.y + 4).toDouble(), baseCenter.z + 0.5)
+        bolt.setVisualOnly(true)
+        level.addFreshEntity(bolt)
+
+        level.sendParticles(
+            ParticleTypes.SOUL_FIRE_FLAME,
+            baseCenter.x + 0.5, baseCenter.y + 2.5, baseCenter.z + 0.5,
+            85, 3.2, 2.0, 3.2, 0.08
+        )
+        level.sendParticles(
+            ParticleTypes.LARGE_SMOKE,
+            baseCenter.x + 0.5, baseCenter.y + 2.0, baseCenter.z + 0.5,
+            45, 3.5, 1.5, 3.5, 0.05
+        )
+        level.playSound(
+            null, baseCenter.x + 0.5, baseCenter.y + 2.0, baseCenter.z + 0.5,
+            SoundEvents.BEACON_ACTIVATE, SoundSource.AMBIENT, 1.6f, 0.5f
+        )
+        level.playSound(
+            null, baseCenter.x + 0.5, baseCenter.y + 2.0, baseCenter.z + 0.5,
+            SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.AMBIENT, 1.4f, 0.55f
+        )
     }
 
     // 2. Ритуал призыва: когда игрок поворачивает Осквернённый крест в светящейся рамке на 180° (rotation == 4)
@@ -238,6 +297,7 @@ object DevilAltarManager {
                 // 1. Убираем рамку с крестом, чтобы крест не выпал предметом при взрыве
                 frame.discard()
                 AltarSavedData.get(level).markAltarUsed(altarCenter)
+                CompassSyncPayload.ServerCompassUpdater.invalidateAndSyncAll(level)
 
                 // 2. Сносим центральный жертвенный постамент (Y+1, Y+2, Y+3), чтобы расчистить центр алтаря для Дьявола
                 for (dy in 1..3) {
@@ -289,6 +349,25 @@ object DevilAltarManager {
         fun isNearAnyAltar(pos: BlockPos, radius: Double): Boolean {
             val rSq = radius * radius
             return activeAltars.any { it.distSqr(pos) < rSq } || usedAltars.any { it.distSqr(pos) < rSq }
+        }
+
+        private var pendingTarget: BlockPos? = null
+
+        fun setPendingTarget(pos: BlockPos) {
+            pendingTarget = pos
+            setDirty()
+        }
+
+        fun getPendingTarget(): BlockPos? = pendingTarget
+
+        fun clearPendingTarget() {
+            pendingTarget = null
+            setDirty()
+        }
+
+        fun isNearUsedAltar(pos: BlockPos, radius: Double): Boolean {
+            val rSq = radius * radius
+            return usedAltars.any { it.distSqr(pos) < rSq }
         }
 
         fun getNearestAltar(origin: BlockPos): BlockPos? {

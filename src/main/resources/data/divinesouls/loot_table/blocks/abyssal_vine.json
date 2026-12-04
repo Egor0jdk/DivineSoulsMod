@@ -6,12 +6,15 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "divinesouls:abyssal_vine"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
+          "name": "divinesouls:abyssal_vine",
+          "conditions": [
+            {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:shears"
+              }
+            }
+          ]
         }
       ]
     }

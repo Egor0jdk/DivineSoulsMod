@@ -8,8 +8,8 @@
     "water_color": 1134704,
     "water_fog_color": 466480,
     "mood_sound": {
-      "sound": "minecraft:ambient.soul_sand_valley.mood",
-      "tick_delay": 4000,
+      "sound": "divinesouls:abyss_mood",
+      "tick_delay": 2600,
       "block_search_extent": 8,
       "offset": 2.0
     },
@@ -18,6 +18,16 @@
         "type": "minecraft:warped_spore"
       },
       "probability": 0.012
+    },
+    "additions_sound": {
+      "sound": "divinesouls:abyss_additions",
+      "tick_chance": 0.0008
+    },
+    "music": {
+      "sound": "divinesouls:abyss_additions",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": true
     }
   },
   "spawners": {

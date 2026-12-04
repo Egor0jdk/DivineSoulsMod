@@ -81,5 +81,121 @@
         "volume": 1.0
       }
     ]
+  },
+  "nether_demon_ambient_1": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/nether_demon/ambient_1" ]
+  },
+  "nether_demon_ambient_2": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/nether_demon/ambient_2" ]
+  },
+  "nether_demon_hurt_1": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/nether_demon/hurt_1" ]
+  },
+  "nether_demon_hurt_2": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/nether_demon/hurt_2" ]
+  },
+  "nether_demon_death": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/nether_demon/death" ]
+  },
+  "purpur_guardian_hurt_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/purpur_guardian/hurt_1",
+        "volume": 0.75
+      }
+    ]
+  },
+  "purpur_guardian_hurt_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/purpur_guardian/hurt_2",
+        "volume": 0.75
+      }
+    ]
+  },
+  "purpur_guardian_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/purpur_guardian/death",
+        "volume": 0.75
+      }
+    ]
+  },
+  "abyss_mood": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "divinesouls:ambient/the_abyss/ambient_1",
+        "volume": 0.9
+      }
+    ]
+  },
+  "abyss_additions": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "divinesouls:ambient/the_abyss/ambient_2",
+        "volume": 0.85,
+        "stream": true
+      }
+    ]
+  },
+  "abyssal_fungus_ambient_1": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/abyssal_fungus/ambient_1" ]
+  },
+  "abyssal_fungus_ambient_2": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/abyssal_fungus/ambient_2" ]
+  },
+  "abyssal_fungus_hurt": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/abyssal_fungus/hurt" ]
+  },
+  "abyssal_fungus_death": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/abyssal_fungus/death" ]
+  },
+  "sculk_crawler_ambient": {
+    "category": "hostile",
+    "sounds": [
+      "divinesouls:mob/sculk_crawler/ambient_1",
+      "divinesouls:mob/sculk_crawler/ambient_2",
+      "divinesouls:mob/sculk_crawler/ambient_3"
+    ]
+  },
+  "sculk_crawler_hurt": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/sculk_crawler/hurt" ]
+  },
+  "sculk_crawler_death": {
+    "category": "hostile",
+    "sounds": [ "divinesouls:mob/sculk_crawler/death" ]
+  },
+  "sculk_crawler_step": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/sculk_crawler/step",
+        "volume": 0.45
+      }
+    ]
+  },
+  "sculk_crawler_echo": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/sculk_crawler/echo",
+        "volume": 0.95
+      }
+    ]
   }
 }
