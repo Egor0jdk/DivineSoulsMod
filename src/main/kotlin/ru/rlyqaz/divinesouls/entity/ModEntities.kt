@@ -36,6 +36,8 @@ import ru.rlyqaz.divinesouls.entity.custom.MechaRocketEntity
 import ru.rlyqaz.divinesouls.entity.custom.JungleBasiliskEntity
 import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
 import ru.rlyqaz.divinesouls.entity.custom.ViriditeArrowEntity
+import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
+import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
 import java.util.function.Supplier
 
 /**
@@ -269,6 +271,22 @@ object ModEntities {
             .clientTrackingRange(4)
             .updateInterval(20)
             .build("viridite_arrow")
+    })
+
+    val FALLEN_SERAPH: Supplier<EntityType<FallenSeraphEntity>> = REGISTRY.register("fallen_seraph", Supplier {
+        EntityType.Builder.of(::FallenSeraphEntity, MobCategory.MONSTER)
+            .sized(1.4f, 3.0f)
+            .fireImmune()
+            .clientTrackingRange(16)
+            .build("fallen_seraph")
+    })
+
+    val FALLEN_APOSTLE: Supplier<EntityType<FallenApostleEntity>> = REGISTRY.register("fallen_apostle", Supplier {
+        EntityType.Builder.of(::FallenApostleEntity, MobCategory.MONSTER)
+            .sized(0.8f, 2.2f)
+            .fireImmune()
+            .clientTrackingRange(14)
+            .build("fallen_apostle")
     })
 
     fun register(eventBus: IEventBus) {

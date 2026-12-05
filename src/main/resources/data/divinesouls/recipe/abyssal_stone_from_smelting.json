@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "divinesouls:abyssal_cobblestone"
+  },
+  "result": {
+    "id": "divinesouls:abyssal_stone"
+  }
+}

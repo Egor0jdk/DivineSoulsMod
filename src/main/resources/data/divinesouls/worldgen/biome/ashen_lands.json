@@ -43,6 +43,12 @@
         "weight": 40,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "divinesouls:fallen_apostle",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],
@@ -53,7 +59,20 @@
     "water_ambient": [],
     "misc": []
   },
-  "spawn_costs": {},
+  "spawn_costs": {
+    "divinesouls:abyssal_shadow": {
+      "energy_budget": 0.15,
+      "charge": 1.0
+    },
+    "divinesouls:abyssal_ray": {
+      "energy_budget": 0.12,
+      "charge": 1.0
+    },
+    "divinesouls:fallen_apostle": {
+      "energy_budget": 0.2,
+      "charge": 1.0
+    }
+  },
   "carvers": {},
   "features": [
     [],

@@ -8,4 +8,7 @@ object AshenAltarClientCache {
 
     @Volatile
     var nearestAncientCity: BlockPos? = null
+
+    @Volatile
+    var nearestEndGateway: BlockPos? = null
 }

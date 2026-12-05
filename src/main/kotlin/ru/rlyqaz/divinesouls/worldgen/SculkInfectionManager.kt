@@ -210,17 +210,23 @@ object SculkInfectionManager {
                         continue
                     }
 
-                    // 3. Цветы -> Скалковый цветок
+                    // 3. Цветы -> Скалковый цветок (верхнюю половинку высоких цветов убираем в воздух)
                     if (state.`is`(BlockTags.FLOWERS)) {
-                        chunk.setBlockState(mutablePos, ModBlocks.SCULK_FLOWER.get().defaultBlockState(), false)
+                        val isUpperHalf = state.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF) &&
+                                state.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
+                        val replacement = if (isUpperHalf) Blocks.AIR.defaultBlockState() else ModBlocks.SCULK_FLOWER.get().defaultBlockState()
+                        chunk.setBlockState(mutablePos, replacement, false)
                         level.chunkSource.blockChanged(mutablePos.immutable())
                         changedAny = true
                         continue
                     }
 
-                    // 4. Трава, папоротники и кусты -> Скалковая трава
+                    // 4. Трава, папоротники и кусты -> Скалковая трава (верхнюю половинку высокой травы/папоротника убираем в воздух)
                     if (isReplaceableFoliage(state)) {
-                        chunk.setBlockState(mutablePos, ModBlocks.SCULK_GRASS.get().defaultBlockState(), false)
+                        val isUpperHalf = state.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF) &&
+                                state.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
+                        val replacement = if (isUpperHalf) Blocks.AIR.defaultBlockState() else ModBlocks.SCULK_GRASS.get().defaultBlockState()
+                        chunk.setBlockState(mutablePos, replacement, false)
                         level.chunkSource.blockChanged(mutablePos.immutable())
                         changedAny = true
                         continue

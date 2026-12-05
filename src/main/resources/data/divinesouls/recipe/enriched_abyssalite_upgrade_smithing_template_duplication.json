@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:abyssal_ingot"
+    },
+    "S": {
+      "item": "divinesouls:enriched_abyssalite_upgrade_smithing_template"
+    },
+    "C": {
+      "item": "divinesouls:abyssal_stone"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "divinesouls:enriched_abyssalite_upgrade_smithing_template"
+  }
+}

@@ -397,6 +397,36 @@ object ModItems {
         )
     }
 
+    // Яйцо призыва ванильного Гиганта
+    val GIANT_SPAWN_EGG: Supplier<Item> = registerItem("giant_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            { net.minecraft.world.entity.EntityType.GIANT },
+            0x00AFAF,
+            0x4C763B,
+            Item.Properties()
+        )
+    }
+
+    // Яйцо призыва ванильного Эндер-дракона
+    val ENDER_DRAGON_SPAWN_EGG: Supplier<Item> = registerItem("ender_dragon_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            { net.minecraft.world.entity.EntityType.ENDER_DRAGON },
+            0x161616,
+            0xE079FA,
+            Item.Properties()
+        )
+    }
+
+    // Яйцо призыва ванильного Визера
+    val WITHER_SPAWN_EGG: Supplier<Item> = registerItem("wither_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            { net.minecraft.world.entity.EntityType.WITHER },
+            0x141414,
+            0x4D5B64,
+            Item.Properties()
+        )
+    }
+
     // Кузнечный шаблон улучшения незеритовой брони в броню Самоцвета Энда
     val END_CRYSTAL_UPGRADE_SMITHING_TEMPLATE: Supplier<Item> = registerItem("end_crystal_upgrade_smithing_template") {
         net.minecraft.world.item.SmithingTemplateItem(
@@ -696,6 +726,59 @@ object ModItems {
                 .component(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 16)
                 .rarity(Rarity.RARE)
                 .fireResistant()
+        )
+    }
+
+    // Яйцо призыва Падшего Серафима
+    val FALLEN_SERAPH_SPAWN_EGG: Supplier<Item> = registerItem("fallen_seraph_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.FALLEN_SERAPH,
+            0x2B0909,
+            0xF59E0B,
+            Item.Properties()
+        )
+    }
+
+    // Душа Серафима (100% трофей с Падшего Серафима -> крафт активатора портала в Insomnia)
+    val SERAPH_SOUL: Supplier<Item> = registerItem("seraph_soul") {
+        Item(Item.Properties().rarity(Rarity.EPIC))
+    }
+
+    // Кузнечный шаблон Обогащённого абиссалита (100% трофей с Падшего Серафима)
+    val ENRICHED_ABYSSALITE_UPGRADE_SMITHING_TEMPLATE: Supplier<Item> = registerItem("enriched_abyssalite_upgrade_smithing_template") {
+        net.minecraft.world.item.SmithingTemplateItem(
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.enriched_abyssalite_upgrade.applies_to")
+                .withStyle(net.minecraft.ChatFormatting.BLUE),
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.enriched_abyssalite_upgrade.ingredients")
+                .withStyle(net.minecraft.ChatFormatting.BLUE),
+            net.minecraft.network.chat.Component.translatable("upgrade.divinesouls.enriched_abyssalite_upgrade")
+                .withStyle(net.minecraft.ChatFormatting.GRAY),
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.enriched_abyssalite_upgrade.base_slot_description"),
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.enriched_abyssalite_upgrade.additions_slot_description"),
+            listOf(
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_armor_slot_helmet"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_armor_slot_chestplate"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_armor_slot_leggings"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_armor_slot_boots")
+            ),
+            listOf(
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_ingot")
+            )
+        )
+    }
+
+    // Падшая душа (редкий дроп с Падшего апостола в Усопших землях -> центр блока рамки портала Insomnia)
+    val FALLEN_SOUL: Supplier<Item> = registerItem("fallen_soul") {
+        Item(Item.Properties().rarity(Rarity.RARE))
+    }
+
+    // Яйцо призыва Падшего апостола
+    val FALLEN_APOSTLE_SPAWN_EGG: Supplier<Item> = registerItem("fallen_apostle_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.FALLEN_APOSTLE,
+            0x1E1B24,
+            0x38BDF8,
+            Item.Properties()
         )
     }
 

@@ -54,14 +54,14 @@ class AbyssalWalkerModel(root: ModelPart) : EntityModel<AbyssalWalkerEntity>() {
                 "left_arm",
                 CubeListBuilder.create()
                     .texOffs(0, 26)
-                    .addBox(0.0f, -1.0f, -1.25f, 2.5f, 15.0f, 2.5f, CubeDeformation(0.0f)),
+                    .addBox(0.0f, -1.0f, -1.0f, 2.0f, 15.0f, 2.0f, CubeDeformation(0.0f)),
                 PartPose.offset(4.0f, 0.0f, 0.0f)
             )
             root.addOrReplaceChild(
                 "right_arm",
                 CubeListBuilder.create()
                     .texOffs(0, 26).mirror()
-                    .addBox(-2.5f, -1.0f, -1.25f, 2.5f, 15.0f, 2.5f, CubeDeformation(0.0f)),
+                    .addBox(-2.0f, -1.0f, -1.0f, 2.0f, 15.0f, 2.0f, CubeDeformation(0.0f)),
                 PartPose.offset(-4.0f, 0.0f, 0.0f)
             )
 

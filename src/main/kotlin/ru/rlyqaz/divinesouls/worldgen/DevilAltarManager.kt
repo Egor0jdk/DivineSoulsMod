@@ -326,7 +326,52 @@ object DevilAltarManager {
                     70, 1.8, 1.5, 1.8, 0.12
                 )
 
-                // TODO: Здесь спавним сущность Дьявола в точке (altarCenter.x + 0.5, altarCenter.y + 1.0, altarCenter.z + 0.5)
+                spawnSeraphArenaPlatform(level, altarCenter)
+                val seraph = ru.rlyqaz.divinesouls.entity.ModEntities.FALLEN_SERAPH.get().create(level)
+                if (seraph != null) {
+                    seraph.altarAnchorPos = altarCenter
+                    seraph.moveTo(altarCenter.x + 0.5, altarCenter.y + 2.2, altarCenter.z + 0.5, 0.0f, 0.0f)
+                    seraph.setPersistenceRequired()
+                    level.addFreshEntity(seraph)
+                }
+            }
+        }
+    }
+
+    private fun spawnSeraphArenaPlatform(level: ServerLevel, altarCenter: BlockPos) {
+        val barrierState = ModBlocks.SERAPH_BARRIER_BLOCK.get().defaultBlockState()
+        val radius = 22
+        val radiusSq = radius * radius
+
+        for (dx in -radius..radius) {
+            for (dz in -radius..radius) {
+                if (dx * dx + dz * dz > radiusSq) continue
+                val floorPos = altarCenter.offset(dx, 0, dz)
+                val current = level.getBlockState(floorPos)
+
+                // Ставим платформу только вместо воздуха, жидкостей, травы, кустов и сталагмитов — твёрдую землю не ломаем!
+                val canReplaceFloor = current.isAir ||
+                        !current.fluidState.isEmpty ||
+                        current.canBeReplaced() ||
+                        current.`is`(ModBlocks.ABYSSAL_STALAGMITE.get()) ||
+                        current.`is`(ModBlocks.CHARRED_BUSH.get()) ||
+                        current.`is`(Blocks.WITHER_ROSE)
+
+                if (canReplaceFloor) {
+                    level.setBlock(floorPos, barrierState, 3)
+                }
+
+                // Над самой платформой убираем только мешающие сталагмиты/траву (не трогая подиум алтаря!)
+                for (dy in 1..4) {
+                    val abovePos = floorPos.above(dy)
+                    val aboveState = level.getBlockState(abovePos)
+                    if (aboveState.`is`(ModBlocks.ABYSSAL_STALAGMITE.get()) ||
+                        aboveState.`is`(ModBlocks.CHARRED_BUSH.get()) ||
+                        aboveState.canBeReplaced()
+                    ) {
+                        level.setBlock(abovePos, Blocks.AIR.defaultBlockState(), 3)
+                    }
+                }
             }
         }
     }

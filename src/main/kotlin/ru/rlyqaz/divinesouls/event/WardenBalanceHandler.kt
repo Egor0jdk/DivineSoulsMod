@@ -199,4 +199,22 @@ object WardenBalanceHandler {
             event.isCanceled = true
         }
     }
+
+    @SubscribeEvent
+    fun onPreventDuplicateWarden(event: net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck) {
+        if (event.entity.type != net.minecraft.world.entity.EntityType.WARDEN) return
+        if (event.spawnType == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG ||
+            event.spawnType == net.minecraft.world.entity.MobSpawnType.COMMAND
+        ) return
+
+        val level = event.level.level
+        val box = net.minecraft.world.phys.AABB(
+            event.x - 64.0, event.y - 48.0, event.z - 64.0,
+            event.x + 64.0, event.y + 48.0, event.z + 64.0
+        )
+        val hasActiveWarden = level.getEntitiesOfClass(Warden::class.java, box) { it.isAlive && !it.isRemoved }.isNotEmpty()
+        if (hasActiveWarden) {
+            event.result = net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL
+        }
+    }
 }

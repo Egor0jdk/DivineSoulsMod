@@ -56,7 +56,7 @@ class AstralWandererEntity(
                 .add(Attributes.MAX_HEALTH, 42.0)
                 .add(Attributes.FLYING_SPEED, 0.95)
                 .add(Attributes.MOVEMENT_SPEED, 0.42)
-                .add(Attributes.ATTACK_DAMAGE, 9.0)
+                .add(Attributes.ATTACK_DAMAGE, 7.0)
                 .add(Attributes.ARMOR, 2.0)
                 .add(Attributes.FOLLOW_RANGE, 32.0)
         }

@@ -58,6 +58,10 @@ import ru.rlyqaz.divinesouls.entity.client.JungleBasiliskRenderer
 import ru.rlyqaz.divinesouls.entity.client.NetherDemonModel
 import ru.rlyqaz.divinesouls.entity.client.NetherDemonRenderer
 import ru.rlyqaz.divinesouls.entity.client.ViriditeArrowRenderer
+import ru.rlyqaz.divinesouls.entity.client.FallenSeraphModel
+import ru.rlyqaz.divinesouls.entity.client.FallenSeraphRenderer
+import ru.rlyqaz.divinesouls.entity.client.FallenApostleModel
+import ru.rlyqaz.divinesouls.entity.client.FallenApostleRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -82,6 +86,8 @@ import ru.rlyqaz.divinesouls.entity.custom.AbyssalRayEntity
 import ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity
 import ru.rlyqaz.divinesouls.entity.custom.JungleBasiliskEntity
 import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
+import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
+import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
 
 object ModEntityEvents {
 
@@ -112,6 +118,8 @@ object ModEntityEvents {
             event.put(ModEntities.MECHA_WITHER.get(), MechaWitherEntity.createAttributes().build())
             event.put(ModEntities.JUNGLE_BASILISK.get(), JungleBasiliskEntity.createAttributes().build())
             event.put(ModEntities.NETHER_DEMON.get(), NetherDemonEntity.createAttributes().build())
+            event.put(ModEntities.FALLEN_SERAPH.get(), FallenSeraphEntity.createAttributes().build())
+            event.put(ModEntities.FALLEN_APOSTLE.get(), FallenApostleEntity.createAttributes().build())
         }
 
         // 2. Рендереры мобов
@@ -148,6 +156,8 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.JUNGLE_BASILISK.get(), ::JungleBasiliskRenderer)
             event.registerEntityRenderer(ModEntities.NETHER_DEMON.get(), ::NetherDemonRenderer)
             event.registerEntityRenderer(ModEntities.VIRIDITE_ARROW.get(), ::ViriditeArrowRenderer)
+            event.registerEntityRenderer(ModEntities.FALLEN_SERAPH.get(), ::FallenSeraphRenderer)
+            event.registerEntityRenderer(ModEntities.FALLEN_APOSTLE.get(), ::FallenApostleRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -217,6 +227,12 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(NetherDemonModel.LAYER_LOCATION) {
                 NetherDemonModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(FallenSeraphModel.LAYER_LOCATION) {
+                FallenSeraphModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(FallenApostleModel.LAYER_LOCATION) {
+                FallenApostleModel.createBodyLayer()
             }
         }
 
@@ -360,6 +376,13 @@ object ModEntityEvents {
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 JungleBasiliskEntity::checkJungleBasiliskSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.FALLEN_APOSTLE.get(),
+                SpawnPlacementTypes.NO_RESTRICTIONS,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                FallenApostleEntity::checkFallenApostleSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
         }

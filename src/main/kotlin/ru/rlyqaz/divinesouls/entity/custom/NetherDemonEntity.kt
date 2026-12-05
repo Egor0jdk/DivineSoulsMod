@@ -71,8 +71,8 @@ class NetherDemonEntity(
             if (level.difficulty == Difficulty.PEACEFUL) return false
             val serverLevel = level.level
             if (serverLevel.dimension() != Level.NETHER) return false
-            // Естественный спавн в Незере откроется только после победы над финальным боссом Бездны (Падшим Серафимом)
-            if (spawnType == MobSpawnType.NATURAL || spawnType == MobSpawnType.CHUNK_GENERATION) return false
+            // Демоны Незера появляются в Незере только после свержения Падшего Серафима!
+            if (!ru.rlyqaz.divinesouls.worldgen.SeraphDefeatedSavedData.get(serverLevel).isSeraphDefeated) return false
             if (!level.getBlockState(pos).isAir || !level.getBlockState(pos.above()).isAir) return false
 
             val nearby = level.getEntitiesOfClass(

@@ -61,10 +61,11 @@ object AbyssClientEffects {
             abyssTransitionActive = false
             AshenAltarClientCache.nearestAltar = null
             AshenAltarClientCache.nearestAncientCity = null
+            AshenAltarClientCache.nearestEndGateway = null
         }
 
         @SubscribeEvent
-        fun onClientTick(event: net.neoforged.neoforge.client.event.ClientTickEvent.Post) {
+        fun onClientTick(@Suppress("UNUSED_PARAMETER") event: net.neoforged.neoforge.client.event.ClientTickEvent.Post) {
             val mc = Minecraft.getInstance()
             val player = mc.player
             val level = mc.level
@@ -78,6 +79,33 @@ object AbyssClientEffects {
                     abyssTransitionActive = true
                 } else if (mc.screen == null) {
                     abyssTransitionActive = false
+                }
+
+                if (level.dimension() == net.minecraft.world.level.Level.END && player.tickCount % 20 == 0) {
+                    val hasCompass = player.mainHandItem.`is`(net.minecraft.world.item.Items.COMPASS) ||
+                            player.offhandItem.`is`(net.minecraft.world.item.Items.COMPASS) ||
+                            player.inventory.contains { it.`is`(net.minecraft.world.item.Items.COMPASS) }
+                    if (hasCompass) {
+                        var bestGateway: net.minecraft.core.BlockPos? = null
+                        var bestDistSq = Double.MAX_VALUE
+                        val pChunk = player.chunkPosition()
+                        for (cx in (pChunk.x - 10)..(pChunk.x + 10)) {
+                            for (cz in (pChunk.z - 10)..(pChunk.z + 10)) {
+                                if (!level.hasChunk(cx, cz)) continue
+                                val chunk = level.getChunk(cx, cz)
+                                for (be in chunk.blockEntities.values) {
+                                    if (be is net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity) {
+                                        val dSq = be.blockPos.distSqr(player.blockPosition())
+                                        if (dSq < bestDistSq) {
+                                            bestDistSq = dSq
+                                            bestGateway = be.blockPos
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        AshenAltarClientCache.nearestEndGateway = bestGateway
+                    }
                 }
             }
         }

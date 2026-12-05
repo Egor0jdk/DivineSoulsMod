@@ -175,8 +175,7 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         repair.`is`(ModItems.FLORABYSS_ALLOY.get()) || super.isValidRepairItem(toRepair, repair)
 
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltipComponents: MutableList<Component>, tooltipFlag: TooltipFlag) {
-        tooltipComponents.add(Component.translatable("tooltip.divinesouls.florabyss_crossbow_1").withStyle(ChatFormatting.AQUA))
-        tooltipComponents.add(Component.translatable("tooltip.divinesouls.florabyss_crossbow_2").withStyle(ChatFormatting.GRAY))
+        tooltipComponents.add(Component.translatable("tooltip.divinesouls.florabyss_crossbow_1").withStyle(ChatFormatting.GRAY))
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
     }
 }

@@ -119,11 +119,14 @@ object DivineSoulsMod {
                             potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
                 }
                 toRemove.forEach {
-                    event.remove(it, net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_TAB_ONLY)
+                    event.remove(it, net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
                 }
             }
             if (event.tabKey == net.minecraft.world.item.CreativeModeTabs.SPAWN_EGGS) {
                 event.accept(ModItems.ILLUSIONER_SPAWN_EGG.get())
+                event.accept(ModItems.WITHER_SPAWN_EGG.get())
+                event.accept(ModItems.ENDER_DRAGON_SPAWN_EGG.get())
+                event.accept(ModItems.GIANT_SPAWN_EGG.get())
             }
         }
 
@@ -161,7 +164,9 @@ object DivineSoulsMod {
                     if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
                 }
 
-                // В измерении The Abyss любой обычный компас указывает на обратный портал (0, 140, 0)!
+                // Обычный (не магнетитовый) компас:
+                // - в The Abyss указывает на обратный портал (0.5, 0.5)
+                // - в Энде указывает на ближайший мини-портал возврата (End Gateway), а без него болтается как в ваниле
                 val vanillaCompassProp = net.minecraft.client.renderer.item.ItemProperties.getProperty(
                     net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COMPASS),
                     net.minecraft.resources.ResourceLocation.withDefaultNamespace("angle")
@@ -172,16 +177,33 @@ object DivineSoulsMod {
                 ) { stack, clientLevel, entity, seed ->
                     val holder = entity ?: stack.entityRepresentation
                     val level = clientLevel ?: holder?.level()
-                    if (holder != null && level != null && level.dimension() == ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock.THE_ABYSS_KEY) {
-                        val dx = 0.5 - holder.x
-                        val dz = 0.5 - holder.z
-                        val targetAngle = kotlin.math.atan2(dz, dx) / (Math.PI * 2.0)
-                        val entityYaw = net.minecraft.util.Mth.positiveModulo((holder.visualRotationYInDegrees / 360.0).toDouble(), 1.0)
-                        val rawAngle = 0.5 - (entityYaw - 0.25 - targetAngle)
-                        net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
-                    } else {
-                        vanillaCompassProp?.call(stack, clientLevel, entity, seed) ?: 0.0f
+                    val isLodestone = stack.has(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER)
+
+                    if (!isLodestone && holder != null && level != null) {
+                        val targetXZ: Pair<Double, Double>? = when (level.dimension()) {
+                            ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock.THE_ABYSS_KEY -> 0.5 to 0.5
+                            net.minecraft.world.level.Level.END -> {
+                                val distCenterSq = holder.x * holder.x + holder.z * holder.z
+                                val cachedGateway = ru.rlyqaz.divinesouls.client.AshenAltarClientCache.nearestEndGateway
+                                if (distCenterSq >= 250.0 * 250.0 && cachedGateway != null) {
+                                    (cachedGateway.x + 0.5) to (cachedGateway.z + 0.5)
+                                } else {
+                                    null
+                                }
+                            }
+                            else -> null
+                        }
+
+                        if (targetXZ != null) {
+                            val dx = targetXZ.first - holder.x
+                            val dz = targetXZ.second - holder.z
+                            val targetAngle = kotlin.math.atan2(dz, dx) / (Math.PI * 2.0)
+                            val entityYaw = net.minecraft.util.Mth.positiveModulo((holder.visualRotationYInDegrees / 360.0).toDouble(), 1.0)
+                            val rawAngle = 0.5 - (entityYaw - 0.25 - targetAngle)
+                            return@register net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
+                        }
                     }
+                    vanillaCompassProp?.call(stack, clientLevel, entity, seed) ?: 0.0f
                 }
 
                 // Пепельный компас: в Бездне указывает на ближайший Алтарь Дьявола в Усопших землях
@@ -200,7 +222,7 @@ object DivineSoulsMod {
                         val dz = (targetAltar.z + 0.5) - holder.z
                         val targetAngle = kotlin.math.atan2(dz, dx) / (Math.PI * 2.0)
                         val entityYaw = net.minecraft.util.Mth.positiveModulo((holder.visualRotationYInDegrees / 360.0).toDouble(), 1.0)
-                        val rawAngle = entityYaw - 0.25 - targetAngle
+                        val rawAngle = targetAngle - entityYaw + 0.25
                         net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
                     } else {
                         val time = (level?.gameTime ?: 0L).toDouble() * 0.35
@@ -221,7 +243,7 @@ object DivineSoulsMod {
                         val dz = (targetCity.z + 0.5) - holder.z
                         val targetAngle = kotlin.math.atan2(dz, dx) / (Math.PI * 2.0)
                         val entityYaw = net.minecraft.util.Mth.positiveModulo((holder.visualRotationYInDegrees / 360.0).toDouble(), 1.0)
-                        val rawAngle = entityYaw - 0.25 - targetAngle
+                        val rawAngle = targetAngle - entityYaw + 0.25
                         net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
                     } else {
                         val time = (level?.gameTime ?: 0L).toDouble() * 0.35

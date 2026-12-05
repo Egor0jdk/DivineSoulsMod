@@ -766,6 +766,23 @@ object ModBlocks {
         }
     }
 
+    // Призрачный ритуальный барьер арены Падшего Серафима (появляется на время боя и исчезает после победы)
+    val SERAPH_BARRIER_BLOCK: Supplier<Block> = registerBlock("seraph_barrier_block") {
+        object : TransparentBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_ORANGE)
+                .strength(-1.0f, 3600000.0f)
+                .sound(SoundType.GLASS)
+                .lightLevel { 10 }
+                .noOcclusion()
+                .isValidSpawn { _, _, _, _ -> false }
+                .isRedstoneConductor { _, _, _ -> false }
+                .isSuffocating { _, _, _ -> false }
+                .isViewBlocking { _, _, _ -> false }
+                .noLootTable()
+        ) {}
+    }
+
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================

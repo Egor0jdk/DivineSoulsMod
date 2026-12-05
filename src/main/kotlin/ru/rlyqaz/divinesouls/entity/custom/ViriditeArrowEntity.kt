@@ -57,9 +57,8 @@ class ViriditeArrowEntity : AbstractArrow {
         val currentVel = deltaMovement
         val speed = currentVel.length()
         if (speed < 0.25) return
-
         val forward = currentVel.normalize()
-        val searchRadius = 13.5
+        val searchRadius = 18.0
         val candidates = level().getEntitiesOfClass(
             LivingEntity::class.java,
             boundingBox.inflate(searchRadius)
@@ -69,38 +68,31 @@ class ViriditeArrowEntity : AbstractArrow {
                     !target.isSpectator &&
                     target is Enemy
         }
-
         var bestTarget: LivingEntity? = null
         var bestScore = -1.0
-
         for (candidate in candidates) {
             val targetCenter = Vec3(candidate.x, candidate.getY(0.5), candidate.z)
             val toTarget = targetCenter.subtract(position())
             val dist = toTarget.length()
             if (dist !in 0.3..searchRadius) continue
-
             val dirToTarget = toTarget.normalize()
             val alignment = forward.dot(dirToTarget)
-
-            // Конус захвата ~70° (alignment > 0.35): уверенно ловит цели рядом с траекторией
-            if (alignment > 0.35) {
-                val score = alignment * 2.0 - (dist / searchRadius) * 0.4
+            // Широкий конус захвата (~81°): уверенно цепляет даже быстро уклоняющихся боссов
+            if (alignment > 0.15) {
+                val score = alignment * 2.2 - (dist / searchRadius) * 0.35
                 if (score > bestScore) {
                     bestScore = score
                     bestTarget = candidate
                 }
             }
         }
-
         if (bestTarget != null) {
             val targetCenter = Vec3(bestTarget.x, bestTarget.getY(0.55), bestTarget.z)
             val desiredDir = targetCenter.subtract(position()).normalize()
-            // Ощутимый, но плавный доворот (30% за тик)
-            val steeredDir = forward.lerp(desiredDir, 0.30).normalize()
+            // Усиленный доворот (46% за тик)
+            val steeredDir = forward.lerp(desiredDir, 0.46).normalize()
             val newVel = steeredDir.scale(speed)
             deltaMovement = newVel
-
-            // Принудительно поворачиваем 3D-модель стрелы строго носом по новому вектору полёта!
             val horizDist = newVel.horizontalDistance()
             yRot = (atan2(newVel.x, newVel.z) * (180.0 / Math.PI)).toFloat()
             xRot = (atan2(newVel.y, horizDist) * (180.0 / Math.PI)).toFloat()
