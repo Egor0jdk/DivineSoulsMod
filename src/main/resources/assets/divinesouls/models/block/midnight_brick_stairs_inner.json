@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "divinesouls:block/midnight_bricks",
+    "top": "divinesouls:block/midnight_bricks",
+    "side": "divinesouls:block/midnight_bricks"
+  }
+}

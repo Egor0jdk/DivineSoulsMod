@@ -28,6 +28,14 @@
     "divinesouls:raw_somnite_block",
     "divinesouls:somnite_block",
     "divinesouls:enriched_abyssalite_block",
-    "divinesouls:midnight_slate"
+    "divinesouls:midnight_slate",
+    "divinesouls:midnight_bricks",
+    "divinesouls:cracked_midnight_bricks",
+    "divinesouls:chiseled_midnight_bricks",
+    "divinesouls:polished_midnight_slate",
+    "divinesouls:midnight_pillar",
+    "divinesouls:midnight_brick_stairs",
+    "divinesouls:midnight_brick_slab",
+    "divinesouls:midnight_brick_wall"
   ]
 }

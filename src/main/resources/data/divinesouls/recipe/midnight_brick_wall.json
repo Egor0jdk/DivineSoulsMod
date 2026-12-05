@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:midnight_bricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "divinesouls:midnight_brick_wall"
+  }
+}

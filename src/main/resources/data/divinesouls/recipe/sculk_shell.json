@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PEP",
+    "PFP",
+    "PEP"
+  ],
+  "key": {
+    "E": {
+      "item": "divinesouls:ectoplasm"
+    },
+    "P": {
+      "item": "divinesouls:deepslate_plate"
+    },
+    "F": {
+      "item": "divinesouls:sensor_fang"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:sculk_shell"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:midnight_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:chiseled_midnight_bricks"
+  }
+}

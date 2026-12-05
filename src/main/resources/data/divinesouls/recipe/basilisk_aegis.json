@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "###",
-    "###",
-    "###"
+    "BBB",
+    "BSB",
+    "BBB"
   ],
   "key": {
-    "#": {
+    "B": {
       "item": "divinesouls:basilisk_scale"
+    },
+    "S": {
+      "item": "divinesouls:sculk_shell"
     }
   },
   "result": {

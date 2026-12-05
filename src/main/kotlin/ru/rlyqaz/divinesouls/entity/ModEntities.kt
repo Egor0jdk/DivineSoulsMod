@@ -39,6 +39,7 @@ import ru.rlyqaz.divinesouls.entity.custom.ViriditeArrowEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
+import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
 import java.util.function.Supplier
 
 /**
@@ -295,6 +296,13 @@ object ModEntities {
             .sized(0.75f, 2.0f)
             .clientTrackingRange(10)
             .build("abyssal_lurker")
+    })
+
+    val DEEPSLATE_ARMADILLO: Supplier<EntityType<DeepslateArmadilloEntity>> = REGISTRY.register("deepslate_armadillo", Supplier {
+        EntityType.Builder.of(::DeepslateArmadilloEntity, MobCategory.MONSTER)
+            .sized(1.05f, 0.95f)
+            .clientTrackingRange(10)
+            .build("deepslate_armadillo")
     })
 
     fun register(eventBus: IEventBus) {

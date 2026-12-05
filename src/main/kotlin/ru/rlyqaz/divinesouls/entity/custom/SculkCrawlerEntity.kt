@@ -84,8 +84,6 @@ class SculkCrawlerEntity(
 
             if (inDeepDark) {
                 if (level.getMaxLocalRawBrightness(pos).compareTo(7) == 1) return false
-                // В Тёмных глубинах нет конкурентов — прореживаем попытки спавна на 75%
-                if (random.nextInt(4) != 0) return false
             }
 
             // Жёсткий лимит: не больше 2 ползунов в радиусе 42 блоков

@@ -3,7 +3,7 @@
   "biomes": "#minecraft:is_overworld",
   "spawners": {
     "type": "divinesouls:sculk_crawler",
-    "weight": 45,
+    "weight": 95,
     "minCount": 1,
     "maxCount": 2
   }

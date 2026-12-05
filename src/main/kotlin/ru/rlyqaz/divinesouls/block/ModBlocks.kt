@@ -989,6 +989,86 @@ object ModBlocks {
         )
     }
 
+    // Висящий плод Фрукта жизни под листвой натуральных деревьев Insomnia
+    val LIFE_FRUIT_POD: Supplier<Block> = REGISTRY.register("life_fruit_pod", Supplier {
+        ru.rlyqaz.divinesouls.block.custom.LifeFruitPodBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PINK)
+                .strength(0.3f)
+                .sound(SoundType.GRASS)
+                .lightLevel { 7 }
+                .noOcclusion()
+        )
+    })
+
+    // ====================================================================
+    // АРХИТЕКТУРНЫЕ БЛОКИ INSOMNIA (КИРПИЧИ, СЛАНЕЦ, КОЛОННЫ, ОГРАДЫ)
+    // ====================================================================
+    val MIDNIGHT_BRICKS: Supplier<Block> = registerBlock("midnight_bricks") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(3.5f, 9.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+        )
+    }
+
+    val CRACKED_MIDNIGHT_BRICKS: Supplier<Block> = registerBlock("cracked_midnight_bricks") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(3.2f, 8.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+        )
+    }
+
+    val CHISELED_MIDNIGHT_BRICKS: Supplier<Block> = registerBlock("chiseled_midnight_bricks") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(3.5f, 9.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+        )
+    }
+
+    val POLISHED_MIDNIGHT_SLATE: Supplier<Block> = registerBlock("polished_midnight_slate") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .strength(3.5f, 9.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.POLISHED_DEEPSLATE)
+        )
+    }
+
+    val MIDNIGHT_PILLAR: Supplier<Block> = registerBlock("midnight_pillar") {
+        RotatedPillarBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(3.5f, 9.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+        )
+    }
+
+    val MIDNIGHT_BRICK_STAIRS: Supplier<Block> = registerBlock("midnight_brick_stairs") {
+        StairBlock(
+            MIDNIGHT_BRICKS.get().defaultBlockState(),
+            BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_BRICKS.get())
+        )
+    }
+
+    val MIDNIGHT_BRICK_SLAB: Supplier<Block> = registerBlock("midnight_brick_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_BRICKS.get()))
+    }
+
+    val MIDNIGHT_BRICK_WALL: Supplier<Block> = registerBlock("midnight_brick_wall") {
+        WallBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_BRICKS.get()))
+    }
+
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================

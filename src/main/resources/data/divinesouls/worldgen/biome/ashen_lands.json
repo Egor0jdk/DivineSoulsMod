@@ -46,7 +46,7 @@
       },
       {
         "type": "divinesouls:fallen_apostle",
-        "weight": 18,
+        "weight": 42,
         "minCount": 1,
         "maxCount": 1
       }

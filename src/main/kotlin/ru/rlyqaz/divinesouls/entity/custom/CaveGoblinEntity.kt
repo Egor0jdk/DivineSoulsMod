@@ -59,7 +59,7 @@ class CaveGoblinEntity(
                 CaveGoblinEntity::class.java,
                 net.minecraft.world.phys.AABB(pos).inflate(36.0)
             )
-            if (nearby.size >= 2) return false
+            if (nearby.size >= 3) return false
 
             return checkMonsterSpawnRules(type, level, spawnType, pos, random)
         }

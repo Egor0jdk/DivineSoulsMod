@@ -56,10 +56,10 @@ object ElderGuardianBossBarHandler {
             }
         }
 
-        // Убираем игроков, которые уплыли дальше 45 блоков
+        // Убираем игроков, которые уплыли дальше 45 блоков, умерли или пересоздались после респавна
         val currentPlayers = ArrayList<ServerPlayer>(bossBar.players)
         for (player in currentPlayers) {
-            if (!nearbyPlayers.contains(player)) {
+            if (player.hasDisconnected() || player.isRemoved || !player.isAlive || !nearbyPlayers.contains(player)) {
                 bossBar.removePlayer(player)
             }
         }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "divinesouls:midnight_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:midnight_bricks"
+  }
+}

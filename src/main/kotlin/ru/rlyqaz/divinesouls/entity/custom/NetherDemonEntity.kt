@@ -75,11 +75,19 @@ class NetherDemonEntity(
             if (!ru.rlyqaz.divinesouls.worldgen.SeraphDefeatedSavedData.get(serverLevel).isSeraphDefeated) return false
             if (!level.getBlockState(pos).isAir || !level.getBlockState(pos.above()).isAir) return false
 
+            var hasFloorBelow = false
+            for (dy in 1..3) {
+                if (level.getBlockState(pos.below(dy)).isSolidRender(level, pos.below(dy))) {
+                    hasFloorBelow = true
+                    break
+                }
+            }
+            if (!hasFloorBelow) return false
             val nearby = level.getEntitiesOfClass(
                 NetherDemonEntity::class.java,
-                AABB(pos).inflate(48.0)
+                AABB(pos).inflate(56.0)
             )
-            return nearby.size < 2
+            return nearby.isEmpty()
         }
     }
 

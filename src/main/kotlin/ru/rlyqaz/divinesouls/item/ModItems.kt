@@ -827,6 +827,26 @@ object ModItems {
         Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
     }
 
+    // Скалковый панцирь (промежуточный защитный талисман Хардмода -> центр Эгиды василиска)
+    val SCULK_SHELL: Supplier<Item> = registerItem("sculk_shell") {
+        ru.rlyqaz.divinesouls.item.custom.SculkShellItem(Item.Properties().stacksTo(1).rarity(Rarity.RARE))
+    }
+
+    // Сланцевая пластина (дроп с Глубинного панцирника -> крестом в крафт Скалкового панциря)
+    val DEEPSLATE_PLATE: Supplier<Item> = registerItem("deepslate_plate") {
+        Item(Item.Properties().rarity(Rarity.UNCOMMON))
+    }
+
+    // Яйцо призыва Глубинного панцирника
+    val DEEPSLATE_ARMADILLO_SPAWN_EGG: Supplier<Item> = registerItem("deepslate_armadillo_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.DEEPSLATE_ARMADILLO,
+            0x27272A,
+            0x64748B,
+            Item.Properties()
+        )
+    }
+
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
     val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
         DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)

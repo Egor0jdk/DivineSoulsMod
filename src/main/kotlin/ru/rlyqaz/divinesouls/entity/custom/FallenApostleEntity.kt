@@ -78,12 +78,11 @@ class FallenApostleEntity(
             if (!SeraphDefeatedSavedData.get(serverLevel).isSeraphDefeated) return false
 
             // Делаем моба нечастым: дополнительный отсев + строго максимум 1 в радиусе 80 блоков
-            if (random.nextInt(3) != 0) return false
             if (!level.getBlockState(pos).isAir || !level.getBlockState(pos.above()).isAir) return false
 
             val nearby = level.getEntitiesOfClass(
                 FallenApostleEntity::class.java,
-                AABB(pos).inflate(80.0)
+                AABB(pos).inflate(48.0)
             )
             return nearby.isEmpty()
         }

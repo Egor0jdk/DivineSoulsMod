@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:midnight_slate"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "divinesouls:polished_midnight_slate"
+  }
+}

@@ -44,7 +44,7 @@
         "type": "minecraft:y_clamped_gradient",
         "from_y": 82,
         "to_y": 114,
-        "from_value": -0.16,
+        "from_value": 0.12,
         "to_value": -1.45
       },
       "argument2": {
@@ -59,7 +59,7 @@
         "argument2": {
           "type": "minecraft:noise",
           "noise": "minecraft:continentalness",
-          "xz_scale": 2.15,
+          "xz_scale": 2.45,
           "y_scale": 1.15
         }
       }

@@ -43,18 +43,19 @@ object WardenBalanceHandler {
             val maxHealthAttr = entity.getAttribute(Attributes.MAX_HEALTH)
             val attackDamageAttr = entity.getAttribute(Attributes.ATTACK_DAMAGE)
 
-            if (isDragonKilled) {
-                maxHealthAttr?.baseValue = 500.0
-                attackDamageAttr?.baseValue = 30.0
-                entity.health = 500.0f
-                DivineSoulsMod.LOGGER.info("Divine Souls: Spawning an Awoken Warden (500 HP).")
-            } else {
-                maxHealthAttr?.baseValue = 200.0
-                attackDamageAttr?.baseValue = 14.0
-                entity.health = 200.0f
-                DivineSoulsMod.LOGGER.info("Divine Souls: Spawning a weakened Warden (200 HP).")
+            val targetMaxHp = if (isDragonKilled) 500.0 else 200.0
+            val targetDamage = if (isDragonKilled) 30.0 else 14.0
+            maxHealthAttr?.baseValue = targetMaxHp
+            attackDamageAttr?.baseValue = targetDamage
+            val alreadyScaled = entity.persistentData.getBoolean("DivineSoulsScaled")
+            if (!alreadyScaled) {
+                entity.health = targetMaxHp.toFloat()
+                entity.persistentData.putBoolean("DivineSoulsScaled", true)
+            } else if (entity.health > targetMaxHp.toFloat()) {
+                entity.health = targetMaxHp.toFloat()
             }
 
+            activeBossEvents.remove(entity.uuid)?.removeAllPlayers()
             val bossEvent = ServerBossEvent(
                 Component.translatable("entity.minecraft.warden"),
                 BossEvent.BossBarColor.PURPLE,
@@ -128,8 +129,13 @@ object WardenBalanceHandler {
                     val healthPercent = warden.health / warden.maxHealth
                     bossEvent.progress = healthPercent.coerceIn(0.0f, 1.0f)
 
+                    for (tracked in ArrayList(bossEvent.players)) {
+                        if (tracked.hasDisconnected() || tracked.isRemoved || !tracked.isAlive) {
+                            bossEvent.removePlayer(tracked)
+                        }
+                    }
                     val distanceSq = player.distanceToSqr(warden)
-                    if (distanceSq <= 32.0 * 32.0) {
+                    if (player.isAlive && distanceSq.compareTo(32.0 * 32.0) != 1) {
                         bossEvent.addPlayer(player)
                     } else {
                         bossEvent.removePlayer(player)

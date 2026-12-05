@@ -151,10 +151,10 @@ class MidnightThornBlock(properties: Properties) : DoublePlantBlock(properties) 
     ): PathType = PathType.DAMAGE_OTHER
 
     override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
-        if (!level.isClientSide && entity is LivingEntity) {
-            if (entity.tickCount % 10 == 0) {
+        if (entity is LivingEntity) {
+            entity.makeStuckInBlock(state, net.minecraft.world.phys.Vec3(0.75, 0.9, 0.75))
+            if (!level.isClientSide && entity.tickCount % 10 == 0) {
                 entity.hurt(level.damageSources().sweetBerryBush(), 2.5f)
-                entity.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0))
             }
         }
     }
@@ -183,5 +183,31 @@ class MidnightSaplingBlock(properties: Properties) : BushBlock(properties), Bone
 
     override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
         InsomniaFeature.growMidnightTree(level, pos, random)
+    }
+}
+
+class LifeFruitPodBlock(properties: Properties) : Block(properties) {
+    companion object {
+        private val SHAPE: VoxelShape = box(4.0, 8.0, 4.0, 12.0, 16.0, 12.0)
+    }
+
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
+
+    override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos): Boolean =
+        level.getBlockState(pos.above()).`is`(ModBlocks.MIDNIGHT_LEAVES.get())
+
+    override fun updateShape(
+        state: BlockState,
+        direction: Direction,
+        neighborState: BlockState,
+        level: net.minecraft.world.level.LevelAccessor,
+        pos: BlockPos,
+        neighborPos: BlockPos
+    ): BlockState {
+        return if (direction == Direction.UP && !canSurvive(state, level, pos)) {
+            net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()
+        } else {
+            super.updateShape(state, direction, neighborState, level, pos, neighborPos)
+        }
     }
 }
