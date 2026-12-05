@@ -783,6 +783,212 @@ object ModBlocks {
         ) {}
     }
 
+    // Пепел душ (блок рамки портала в измерение Insomnia)
+    val SOUL_ASH: Supplier<Block> = registerBlock("soul_ash") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(4.5f, 12.0f)
+                .sound(SoundType.SOUL_SOIL)
+                .requiresCorrectToolForDrops()
+        )
+    }
+
+    // Блок портала в измерение Insomnia
+    val INSOMNIA_PORTAL: Supplier<Block> = REGISTRY.register("insomnia_portal", Supplier {
+        ru.rlyqaz.divinesouls.block.custom.InsomniaPortalBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .noCollission()
+                .randomTicks()
+                .strength(-1.0f, 3600000.0f)
+                .sound(SoundType.GLASS)
+                .lightLevel { 12 }
+                .noLootTable()
+        )
+    })
+
+    // ====================================================================
+    // БЛОКИ ИЗМЕРЕНИЯ INSOMNIA (БЛОКИ ПОЛУНОЧНИКА)
+    // ====================================================================
+    val MIDNIGHT_STONE: Supplier<Block> = registerBlock("midnight_stone") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(3.0f, 8.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+        )
+    }
+
+    val MIDNIGHT_COBBLESTONE: Supplier<Block> = registerBlock("midnight_cobblestone") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(3.5f, 8.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+        )
+    }
+
+    val MIDNIGHT_SLATE: Supplier<Block> = registerBlock("midnight_slate") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .strength(3.2f, 8.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.TUFF)
+        )
+    }
+
+    val MIDNIGHT_DIRT: Supplier<Block> = registerBlock("midnight_dirt") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_PURPLE)
+                .strength(0.8f)
+                .sound(SoundType.GRAVEL)
+        )
+    }
+
+    val MIDNIGHT_GRASS_BLOCK: Supplier<Block> = registerBlock("midnight_grass_block") {
+        ru.rlyqaz.divinesouls.block.custom.MidnightGrassBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
+                .strength(0.9f)
+                .randomTicks()
+                .sound(SoundType.GRASS)
+        )
+    }
+
+    val MIDNIGHT_LOG: Supplier<Block> = registerBlock("midnight_log") {
+        RotatedPillarBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(2.2f)
+                .sound(SoundType.WOOD)
+                .ignitedByLava()
+        )
+    }
+
+    val MIDNIGHT_PLANKS: Supplier<Block> = registerBlock("midnight_planks") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
+                .strength(2.0f, 3.0f)
+                .sound(SoundType.WOOD)
+                .ignitedByLava()
+        )
+    }
+
+    val MIDNIGHT_LEAVES: Supplier<Block> = registerBlock("midnight_leaves") {
+        LeavesBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_BLUE)
+                .strength(0.2f)
+                .randomTicks()
+                .sound(SoundType.GRASS)
+                .noOcclusion()
+                .isValidSpawn { _, _, _, _ -> false }
+                .isSuffocating { _, _, _ -> false }
+                .isViewBlocking { _, _, _ -> false }
+                .ignitedByLava()
+        )
+    }
+
+    val MIDNIGHT_SAPLING: Supplier<Block> = registerBlock("midnight_sapling") {
+        ru.rlyqaz.divinesouls.block.custom.MidnightSaplingBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
+                .noCollission()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.GRASS)
+        )
+    }
+
+    val MIDNIGHT_GRASS: Supplier<Block> = registerBlock("midnight_grass") {
+        ru.rlyqaz.divinesouls.block.custom.MidnightGrassPlantBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
+                .replaceable()
+                .noCollission()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XYZ)
+        )
+    }
+
+    val MIDNIGHT_FLOWER: Supplier<Block> = registerBlock("midnight_flower") {
+        ru.rlyqaz.divinesouls.block.custom.MidnightFlowerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_BLUE)
+                .noCollission()
+                .instabreak()
+                .lightLevel { 8 }
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+        )
+    }
+
+    // Двухблочный колючий цветок (наносит урон при прохождении сквозь него!)
+    val MIDNIGHT_THORN: Supplier<Block> = registerBlock("midnight_thorn") {
+        ru.rlyqaz.divinesouls.block.custom.MidnightThornBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_RED)
+                .noCollission()
+                .instabreak()
+                .lightLevel { 5 }
+                .sound(SoundType.GRASS)
+        )
+    }
+
+    // ====================================================================
+    // РУДА И БЛОКИ СОМНИТА И ОБОГАЩЁННОГО АБИССАЛИТА
+    // ====================================================================
+    val SOMNITE_ORE: Supplier<Block> = registerBlock("somnite_ore") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
+                .strength(8.5f, 12.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+                .lightLevel { 5 }
+        )
+    }
+
+    val RAW_SOMNITE_BLOCK: Supplier<Block> = registerBlock("raw_somnite_block") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
+                .strength(7.5f, 10.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE)
+                .lightLevel { 5 }
+        )
+    }
+
+    val SOMNITE_BLOCK: Supplier<Block> = registerBlock("somnite_block") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
+                .strength(8.5f, 14.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.METAL)
+                .lightLevel { 6 }
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_BLOCK: Supplier<Block> = registerBlock("enriched_abyssalite_block") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLUE)
+                .strength(10.0f, 18.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.NETHERITE_BLOCK)
+                .lightLevel { 8 }
+        )
+    }
+
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================

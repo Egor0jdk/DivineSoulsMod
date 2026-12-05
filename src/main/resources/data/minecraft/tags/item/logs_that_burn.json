@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:sculk_log"
+    "divinesouls:sculk_log",
+    "divinesouls:midnight_log"
   ]
 }

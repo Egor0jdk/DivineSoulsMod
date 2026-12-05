@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:end_crystal_pickaxe"
+    "divinesouls:end_crystal_pickaxe",
+    "divinesouls:enriched_abyssalite_pickaxe"
   ]
 }

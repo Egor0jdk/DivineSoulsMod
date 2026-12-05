@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "divinesouls:block/midnight_dirt",
+    "bottom": "divinesouls:block/midnight_dirt",
+    "top": "divinesouls:block/midnight_grass_block_top",
+    "side": "divinesouls:block/midnight_grass_block_side"
+  }
+}

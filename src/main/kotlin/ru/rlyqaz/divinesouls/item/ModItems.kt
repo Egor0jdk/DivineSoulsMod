@@ -782,6 +782,51 @@ object ModItems {
         )
     }
 
+    // Сгусток Бездны (5 слитков абиссалита + 4 эссенции Бездны -> Ядро Мех-Визера и Ключ полуночника)
+    val ABYSSAL_CLOT: Supplier<Item> = registerItem("abyssal_clot") {
+        Item(Item.Properties())
+    }
+
+    // Демонический пепел (дроп с Демонов Незера -> крестом в Пепел душ)
+    val DEMONIC_ASH: Supplier<Item> = registerItem("demonic_ash") {
+        Item(Item.Properties())
+    }
+
+    // Осколок кошмара (дроп с Abyssal Lurker на нижних слоях пещер после Серафима -> крестом в Ключ полуночника)
+    val NIGHTMARE_SHARD: Supplier<Item> = registerItem("nightmare_shard") {
+        Item(Item.Properties().rarity(Rarity.UNCOMMON))
+    }
+
+    // Ключ полуночника (бесконечный активатор портала в измерение Insomnia)
+    val MIDNIGHT_KEY: Supplier<Item> = registerItem("midnight_key") {
+        ru.rlyqaz.divinesouls.item.custom.MidnightKeyItem(Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
+    }
+
+    // Яйцо призыва Abyssal Lurker
+    val ABYSSAL_LURKER_SPAWN_EGG: Supplier<Item> = registerItem("abyssal_lurker_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.ABYSSAL_LURKER,
+            0x0B0E17,
+            0x7E22CE,
+            Item.Properties()
+        )
+    }
+
+    // Рудный сомнит (добывается из Сомнитовой руды в Insomnia)
+    val RAW_SOMNITE: Supplier<Item> = registerItem("raw_somnite") {
+        Item(Item.Properties().rarity(Rarity.RARE))
+    }
+
+    // Слиток сомнита (переплавка Рудного сомнита)
+    val SOMNITE_INGOT: Supplier<Item> = registerItem("somnite_ingot") {
+        Item(Item.Properties().rarity(Rarity.RARE))
+    }
+
+    // Слиток обогащённого абиссалита (4 слитка абиссалита + 4 слитка сомнита)
+    val ENRICHED_ABYSSALITE_INGOT: Supplier<Item> = registerItem("enriched_abyssalite_ingot") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
     val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
         DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)

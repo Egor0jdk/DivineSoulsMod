@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "divinesouls:abyssal_ingot"
+    },
+    {
+      "item": "divinesouls:abyssal_ingot"
+    },
+    {
+      "item": "divinesouls:abyssal_ingot"
+    },
+    {
+      "item": "divinesouls:abyssal_ingot"
+    },
+    {
+      "item": "divinesouls:somnite_ingot"
+    },
+    {
+      "item": "divinesouls:somnite_ingot"
+    },
+    {
+      "item": "divinesouls:somnite_ingot"
+    },
+    {
+      "item": "divinesouls:somnite_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "divinesouls:enriched_abyssalite_ingot"
+  }
+}

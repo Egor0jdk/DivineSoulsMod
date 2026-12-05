@@ -39,6 +39,27 @@ object ModArmorMaterials {
         )
     })
 
+    val ENRICHED_ABYSSALITE: Holder<ArmorMaterial> = REGISTRY.register("enriched_abyssalite", Supplier<ArmorMaterial> {
+        val defenseMap = EnumMap<ArmorItem.Type, Int>(ArmorItem.Type::class.java).apply {
+            put(ArmorItem.Type.BOOTS, 4)
+            put(ArmorItem.Type.LEGGINGS, 7)
+            put(ArmorItem.Type.CHESTPLATE, 9)
+            put(ArmorItem.Type.HELMET, 4)
+        }
+        val layers = listOf(
+            ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "enriched_abyssalite"), "", true)
+        )
+        ArmorMaterial(
+            defenseMap,
+            25,
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            Supplier<Ingredient> { Ingredient.of(ModItems.ENRICHED_ABYSSALITE_INGOT.get()) },
+            layers,
+            5.0f,
+            0.25f
+        )
+    })
+
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)
     }

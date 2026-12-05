@@ -53,6 +53,38 @@ object ModArmor {
         )
     }
 
+    val ENRICHED_ABYSSALITE_HELMET: Supplier<Item> = registerArmor("enriched_abyssalite_helmet") {
+        EndCrystalArmorItem(
+            ModArmorMaterials.ENRICHED_ABYSSALITE,
+            ArmorItem.Type.HELMET,
+            Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(68)).fireResistant()
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_CHESTPLATE: Supplier<Item> = registerArmor("enriched_abyssalite_chestplate") {
+        EndCrystalArmorItem(
+            ModArmorMaterials.ENRICHED_ABYSSALITE,
+            ArmorItem.Type.CHESTPLATE,
+            Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(68)).fireResistant()
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_LEGGINGS: Supplier<Item> = registerArmor("enriched_abyssalite_leggings") {
+        EndCrystalArmorItem(
+            ModArmorMaterials.ENRICHED_ABYSSALITE,
+            ArmorItem.Type.LEGGINGS,
+            Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(68)).fireResistant()
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_BOOTS: Supplier<Item> = registerArmor("enriched_abyssalite_boots") {
+        EndCrystalArmorItem(
+            ModArmorMaterials.ENRICHED_ABYSSALITE,
+            ArmorItem.Type.BOOTS,
+            Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(68)).fireResistant()
+        )
+    }
+
     private fun <T : Item> registerArmor(name: String, itemSupplier: () -> T): Supplier<T> {
         return REGISTRY.register(name, itemSupplier)
     }

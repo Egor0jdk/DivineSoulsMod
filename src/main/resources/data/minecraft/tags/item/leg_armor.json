@@ -1,1 +1,7 @@
-{"replace": false, "values": ["divinesouls:end_crystal_leggings"]}
+{
+  "replace": false,
+  "values": [
+    "divinesouls:end_crystal_leggings",
+    "divinesouls:enriched_abyssalite_leggings"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "divinesouls:block/insomnia_portal_ns"
+    },
+    "axis=z": {
+      "model": "divinesouls:block/insomnia_portal_ew"
+    }
+  }
+}

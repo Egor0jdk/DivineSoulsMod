@@ -22,4 +22,13 @@ object ModItemTier {
         22,          // Зачаровываемость (enchantability)
         { Ingredient.of(ModItems.END_CRYSTAL_GEM.get()) } // Материал ремонта на наковальне
     )
+
+    val ENRICHED_ABYSSALITE: SimpleTier = SimpleTier(
+        BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+        4200,
+        15.0f,
+        9.0f,
+        25,
+        { Ingredient.of(ModItems.ENRICHED_ABYSSALITE_INGOT.get()) }
+    )
 }

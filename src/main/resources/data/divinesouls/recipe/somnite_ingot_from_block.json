@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "divinesouls:somnite_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "divinesouls:somnite_ingot"
+  }
+}

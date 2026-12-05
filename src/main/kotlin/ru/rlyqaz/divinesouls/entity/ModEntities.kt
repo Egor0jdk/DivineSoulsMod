@@ -38,6 +38,7 @@ import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
 import ru.rlyqaz.divinesouls.entity.custom.ViriditeArrowEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
+import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 import java.util.function.Supplier
 
 /**
@@ -287,6 +288,13 @@ object ModEntities {
             .fireImmune()
             .clientTrackingRange(14)
             .build("fallen_apostle")
+    })
+
+    val ABYSSAL_LURKER: Supplier<EntityType<AbyssalLurkerEntity>> = REGISTRY.register("abyssal_lurker", Supplier {
+        EntityType.Builder.of(::AbyssalLurkerEntity, MobCategory.MONSTER)
+            .sized(0.75f, 2.0f)
+            .clientTrackingRange(10)
+            .build("abyssal_lurker")
     })
 
     fun register(eventBus: IEventBus) {

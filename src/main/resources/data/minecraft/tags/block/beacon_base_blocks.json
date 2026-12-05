@@ -4,6 +4,8 @@
     "divinesouls:end_crystal_block",
     "divinesouls:abyssal_block",
     "divinesouls:viridite_block",
-    "divinesouls:florabyss_block"
+    "divinesouls:florabyss_block",
+    "divinesouls:somnite_block",
+    "divinesouls:enriched_abyssalite_block"
   ]
 }

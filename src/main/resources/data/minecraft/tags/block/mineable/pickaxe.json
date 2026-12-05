@@ -20,6 +20,14 @@
     "divinesouls:deepslate_viridite_ore",
     "divinesouls:viridite_block",
     "divinesouls:florabyss_block",
-    "divinesouls:raw_viridite_block"
+    "divinesouls:raw_viridite_block",
+    "divinesouls:soul_ash",
+    "divinesouls:midnight_stone",
+    "divinesouls:midnight_cobblestone",
+    "divinesouls:somnite_ore",
+    "divinesouls:raw_somnite_block",
+    "divinesouls:somnite_block",
+    "divinesouls:enriched_abyssalite_block",
+    "divinesouls:midnight_slate"
   ]
 }

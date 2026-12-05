@@ -62,6 +62,8 @@ import ru.rlyqaz.divinesouls.entity.client.FallenSeraphModel
 import ru.rlyqaz.divinesouls.entity.client.FallenSeraphRenderer
 import ru.rlyqaz.divinesouls.entity.client.FallenApostleModel
 import ru.rlyqaz.divinesouls.entity.client.FallenApostleRenderer
+import ru.rlyqaz.divinesouls.entity.client.AbyssalLurkerModel
+import ru.rlyqaz.divinesouls.entity.client.AbyssalLurkerRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -88,6 +90,7 @@ import ru.rlyqaz.divinesouls.entity.custom.JungleBasiliskEntity
 import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
+import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 
 object ModEntityEvents {
 
@@ -120,6 +123,7 @@ object ModEntityEvents {
             event.put(ModEntities.NETHER_DEMON.get(), NetherDemonEntity.createAttributes().build())
             event.put(ModEntities.FALLEN_SERAPH.get(), FallenSeraphEntity.createAttributes().build())
             event.put(ModEntities.FALLEN_APOSTLE.get(), FallenApostleEntity.createAttributes().build())
+            event.put(ModEntities.ABYSSAL_LURKER.get(), AbyssalLurkerEntity.createAttributes().build())
         }
 
         // 2. Рендереры мобов
@@ -158,6 +162,7 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.VIRIDITE_ARROW.get(), ::ViriditeArrowRenderer)
             event.registerEntityRenderer(ModEntities.FALLEN_SERAPH.get(), ::FallenSeraphRenderer)
             event.registerEntityRenderer(ModEntities.FALLEN_APOSTLE.get(), ::FallenApostleRenderer)
+            event.registerEntityRenderer(ModEntities.ABYSSAL_LURKER.get(), ::AbyssalLurkerRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -233,6 +238,9 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(FallenApostleModel.LAYER_LOCATION) {
                 FallenApostleModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(AbyssalLurkerModel.LAYER_LOCATION) {
+                AbyssalLurkerModel.createBodyLayer()
             }
         }
 
@@ -383,6 +391,13 @@ object ModEntityEvents {
                 SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 FallenApostleEntity::checkFallenApostleSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.ABYSSAL_LURKER.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                AbyssalLurkerEntity::checkAbyssalLurkerSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
         }

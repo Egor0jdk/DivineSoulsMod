@@ -175,6 +175,51 @@ object ModWeapons {
         )
     }
 
+    val ENRICHED_ABYSSALITE_SWORD: Supplier<Item> = registerWeapon("enriched_abyssalite_sword") {
+        SwordItem(
+            ModItemTier.ENRICHED_ABYSSALITE,
+            Item.Properties().fireResistant().attributes(
+                SwordItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 3f, -2.3f)
+            )
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_PICKAXE: Supplier<Item> = registerWeapon("enriched_abyssalite_pickaxe") {
+        PickaxeItem(
+            ModItemTier.ENRICHED_ABYSSALITE,
+            Item.Properties().fireResistant().attributes(
+                PickaxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 1f, -2.8f)
+            )
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_AXE: Supplier<Item> = registerWeapon("enriched_abyssalite_axe") {
+        AxeItem(
+            ModItemTier.ENRICHED_ABYSSALITE,
+            Item.Properties().fireResistant().attributes(
+                AxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 5f, -2.95f)
+            )
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_SHOVEL: Supplier<Item> = registerWeapon("enriched_abyssalite_shovel") {
+        ShovelItem(
+            ModItemTier.ENRICHED_ABYSSALITE,
+            Item.Properties().fireResistant().attributes(
+                ShovelItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 1.5f, -3.0f)
+            )
+        )
+    }
+
+    val ENRICHED_ABYSSALITE_HOE: Supplier<Item> = registerWeapon("enriched_abyssalite_hoe") {
+        HoeItem(
+            ModItemTier.ENRICHED_ABYSSALITE,
+            Item.Properties().fireResistant().attributes(
+                HoeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, -9f, 1.0f)
+            )
+        )
+    }
+
     // Хелпер для чистой регистрации
     private fun <T : Item> registerWeapon(name: String, itemSupplier: () -> T): Supplier<T> {
         return REGISTRY.register(name, itemSupplier)

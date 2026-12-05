@@ -1,1 +1,7 @@
-{"replace": false, "values": ["divinesouls:end_crystal_helmet"]}
+{
+  "replace": false,
+  "values": [
+    "divinesouls:end_crystal_helmet",
+    "divinesouls:enriched_abyssalite_helmet"
+  ]
+}

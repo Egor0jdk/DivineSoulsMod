@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "tools",
+  "pattern": [
+    "CNC",
+    "NSN",
+    "CNC"
+  ],
+  "key": {
+    "C": {
+      "item": "divinesouls:abyssal_clot"
+    },
+    "N": {
+      "item": "divinesouls:nightmare_shard"
+    },
+    "S": {
+      "item": "divinesouls:seraph_soul"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:midnight_key"
+  }
+}

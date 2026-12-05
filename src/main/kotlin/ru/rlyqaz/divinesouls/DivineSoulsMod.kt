@@ -70,6 +70,10 @@ object DivineSoulsMod {
         ru.rlyqaz.divinesouls.worldgen.AshenLandsFeature(NoneFeatureConfiguration.CODEC)
     }) as Supplier<Feature<NoneFeatureConfiguration>>
 
+    val INSOMNIA_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("insomnia_feature", Supplier<Feature<*>> {
+        ru.rlyqaz.divinesouls.worldgen.InsomniaFeature(NoneFeatureConfiguration.CODEC)
+    }) as Supplier<Feature<NoneFeatureConfiguration>>
+
     init {
         val modEventBus: IEventBus = MOD_BUS
 

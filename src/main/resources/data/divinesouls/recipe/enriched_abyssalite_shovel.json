@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "divinesouls:enriched_abyssalite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "divinesouls:end_crystal_shovel"
+  },
+  "addition": {
+    "item": "divinesouls:enriched_abyssalite_ingot"
+  },
+  "result": {
+    "id": "divinesouls:enriched_abyssalite_shovel"
+  }
+}

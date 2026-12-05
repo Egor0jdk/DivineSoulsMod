@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.5,
+  "ingredient": {
+    "item": "divinesouls:raw_somnite"
+  },
+  "result": {
+    "id": "divinesouls:somnite_ingot"
+  }
+}

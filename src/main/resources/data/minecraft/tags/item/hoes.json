@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:end_crystal_hoe"
+    "divinesouls:end_crystal_hoe",
+    "divinesouls:enriched_abyssalite_hoe"
   ]
 }

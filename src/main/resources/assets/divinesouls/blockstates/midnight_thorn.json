@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "divinesouls:block/midnight_thorn_bottom"
+    },
+    "half=upper": {
+      "model": "divinesouls:block/midnight_thorn_top"
+    }
+  }
+}

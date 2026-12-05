@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "divinesouls:block/midnight_log_top",
+    "side": "divinesouls:block/midnight_log"
+  }
+}

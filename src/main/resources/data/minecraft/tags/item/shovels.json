@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:end_crystal_shovel"
+    "divinesouls:end_crystal_shovel",
+    "divinesouls:enriched_abyssalite_shovel"
   ]
 }

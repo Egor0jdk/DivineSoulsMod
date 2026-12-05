@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AEA",
+    "EAE",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "divinesouls:abyssal_ingot"
+    },
+    "E": {
+      "item": "divinesouls:abyss_essence"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:abyssal_clot"
+  }
+}

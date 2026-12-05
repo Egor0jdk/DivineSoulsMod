@@ -1,1 +1,7 @@
-{"replace": false, "values": ["divinesouls:end_crystal_boots"]}
+{
+  "replace": false,
+  "values": [
+    "divinesouls:end_crystal_boots",
+    "divinesouls:enriched_abyssalite_boots"
+  ]
+}

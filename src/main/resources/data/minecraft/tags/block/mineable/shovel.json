@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:ashen_turf"
+    "divinesouls:ashen_turf",
+    "divinesouls:midnight_dirt",
+    "divinesouls:midnight_grass_block"
   ]
 }

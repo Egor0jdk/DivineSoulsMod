@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "divinesouls:abyssal_stone",
-    "divinesouls:abyssal_tuff"
+    "divinesouls:abyssal_tuff",
+    "divinesouls:midnight_stone",
+    "divinesouls:midnight_slate"
   ]
 }

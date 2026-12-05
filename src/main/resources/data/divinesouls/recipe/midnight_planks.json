@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "divinesouls:midnight_log"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "divinesouls:midnight_planks"
+  }
+}
