@@ -149,7 +149,7 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
         val frameState = ModBlocks.SOUL_ASH.get().defaultBlockState()
         val portalState = portalBlock.defaultBlockState().setValue(AXIS, Direction.Axis.X)
         val bridgeState = if (destLevel.dimension() == INSOMNIA_KEY) {
-            ModBlocks.MIDNIGHT_STONE.get().defaultBlockState()
+            ModBlocks.ASHEN_TURF.get().defaultBlockState()
         } else {
             Blocks.OBSIDIAN.defaultBlockState()
         }

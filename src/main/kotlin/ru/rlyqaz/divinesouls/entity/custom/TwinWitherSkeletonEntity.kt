@@ -238,6 +238,20 @@ class TwinWitherSkeletonEntity(
         this.bossEvent.name = this.displayName
     }
 
+    override fun addAdditionalSaveData(compound: net.minecraft.nbt.CompoundTag) {
+        super.addAdditionalSaveData(compound)
+        if (hasRestriction()) {
+            compound.putLong("ArenaHomePos", restrictCenter.asLong())
+        }
+    }
+
+    override fun readAdditionalSaveData(compound: net.minecraft.nbt.CompoundTag) {
+        super.readAdditionalSaveData(compound)
+        if (compound.contains("ArenaHomePos")) {
+            restrictTo(net.minecraft.core.BlockPos.of(compound.getLong("ArenaHomePos")), 5)
+        }
+    }
+
     // ИИ-цель: полный замах булавой (1.25 сек) -> удар по земле и пуск огненной волны
     private class FireWaveSlamGoal(private val boss: TwinWitherSkeletonEntity) : Goal() {
         private var cooldown = 50

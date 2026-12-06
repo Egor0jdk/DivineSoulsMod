@@ -40,6 +40,8 @@ import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
+import ru.rlyqaz.divinesouls.entity.custom.MidnightStagEntity
+import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
 import java.util.function.Supplier
 
 /**
@@ -303,6 +305,20 @@ object ModEntities {
             .sized(1.05f, 0.95f)
             .clientTrackingRange(10)
             .build("deepslate_armadillo")
+    })
+
+    val MIDNIGHT_STAG: Supplier<EntityType<MidnightStagEntity>> = REGISTRY.register("midnight_stag", Supplier {
+        EntityType.Builder.of(::MidnightStagEntity, MobCategory.CREATURE)
+            .sized(1.05f, 1.65f)
+            .clientTrackingRange(10)
+            .build("midnight_stag")
+    })
+
+    val SOMNI_HOPPER: Supplier<EntityType<SomniHopperEntity>> = REGISTRY.register("somni_hopper", Supplier {
+        EntityType.Builder.of(::SomniHopperEntity, MobCategory.CREATURE)
+            .sized(0.65f, 0.75f)
+            .clientTrackingRange(10)
+            .build("somni_hopper")
     })
 
     fun register(eventBus: IEventBus) {

@@ -11,10 +11,6 @@ import net.minecraft.world.level.block.DoublePlantBlock
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
-import net.minecraft.world.level.block.SlabBlock
-import net.minecraft.world.level.block.StairBlock
-import net.minecraft.world.level.block.state.properties.Half
-import net.minecraft.world.level.block.state.properties.SlabType
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
@@ -244,11 +240,6 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
             }
         }
 
-        // 4.8. Разрушенный древний мост на выдающемся мысе острова
-        if (surfaceSpots.isNotEmpty() && random.nextFloat().compareTo(0.28f) == -1) {
-            tryGenerateBrokenBridge(level, chunkStartX, chunkStartZ, surfaceSpots, random)
-        }
-
         // 5. Генерация жил Сомнитовой руды в толще Полуночного камня и сланца (8 жил по 4-7 блоков на чанк)
         val somniteOre = ModBlocks.SOMNITE_ORE.get().defaultBlockState()
         val midnightSlate = ModBlocks.MIDNIGHT_SLATE.get()
@@ -270,179 +261,6 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
         }
 
         return true
-    }
-
-    private fun tryGenerateBrokenBridge(
-        level: WorldGenLevel,
-        chunkStartX: Int,
-        chunkStartZ: Int,
-        surfaceSpots: List<BlockPos>,
-        random: RandomSource
-    ) {
-        val originChunkX = chunkStartX shr 4
-        val originChunkZ = chunkStartZ shr 4
-        val dirs = listOf(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)
-        val candidates = surfaceSpots.shuffled()
-
-        for (spot in candidates) {
-            val lx = spot.x and 15
-            val lz = spot.z and 15
-            if (lx < 3 || lx > 12 || lz < 3 || lz > 12) continue
-
-            for (dir in dirs) {
-                val side = dir.clockWise
-                var solidBank = true
-                for (w in -1..1) {
-                    for (b in 0..2) {
-                        val check = spot.relative(side, w).relative(dir.opposite, b)
-                        if (!level.getBlockState(check).isSolidRender(level, check)) {
-                            solidBank = false
-                            break
-                        }
-                    }
-                    if (!solidBank) break
-                }
-                if (!solidBank) continue
-
-
-                // Быстрый анти-спам в радиусе 15 блоков на уровне моста
-                var nearBridge = false
-                for (bx in -15..15 step 3) {
-                    for (bz in -15..15 step 3) {
-                        if (level.getBlockState(spot.offset(bx, 0, bz)).`is`(ModBlocks.MIDNIGHT_BRICKS.get())) {
-                            nearBridge = true
-                            break
-                        }
-                    }
-                    if (nearBridge) break
-                }
-                if (nearBridge) continue
-
-                // Широкий сектор открытой пустоты с самого первого шага (halfSpan = 7), чтобы мост смотрел строго в открытую пустоту, а не вдоль стены острова!
-                var hasVoidGap = true
-                for (step in 1..11) {
-                    val halfSpan = if (step == 1) 4 else 7
-                    for (w in -halfSpan..halfSpan) {
-                        val overVoid = spot.relative(dir, step).relative(side, w)
-                        for (dy in -8..5) {
-                            val checkVoid = overVoid.above(dy)
-                            if (!level.getBlockState(checkVoid).fluidState.isEmpty ||
-                                level.getBlockState(checkVoid).isSolidRender(level, checkVoid)
-                            ) {
-                                hasVoidGap = false
-                                break
-                            }
-                        }
-                        if (!hasVoidGap) break
-                    }
-                    if (!hasVoidGap) break
-                }
-                if (!hasVoidGap) continue
-
-                val bricks = ModBlocks.MIDNIGHT_BRICKS.get().defaultBlockState()
-                val cracked = ModBlocks.CRACKED_MIDNIGHT_BRICKS.get().defaultBlockState()
-                val chiseled = ModBlocks.CHISELED_MIDNIGHT_BRICKS.get().defaultBlockState()
-                val polished = ModBlocks.POLISHED_MIDNIGHT_SLATE.get().defaultBlockState()
-                val pillar = ModBlocks.MIDNIGHT_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y)
-                val wall = ModBlocks.MIDNIGHT_BRICK_WALL.get().defaultBlockState()
-                val slabBottom = ModBlocks.MIDNIGHT_BRICK_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM)
-                val slabTop = ModBlocks.MIDNIGHT_BRICK_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP)
-                val archBack = ModBlocks.MIDNIGHT_BRICK_STAIRS.get().defaultBlockState().setValue(StairBlock.FACING, dir.opposite).setValue(StairBlock.HALF, Half.TOP)
-
-                val bridgeLen = 10 + random.nextInt(2)
-                val farTip = spot.relative(dir, bridgeLen + 1)
-                if (farTip.x.compareTo(chunkStartX - 4) == -1 || farTip.x.compareTo(chunkStartX + 19) == 1 ||
-                    farTip.z.compareTo(chunkStartZ - 4) == -1 || farTip.z.compareTo(chunkStartZ + 19) == 1
-                ) continue
-                val pierStep = 5
-                val laneEnds = intArrayOf(
-                    bridgeLen - 4 + random.nextInt(2),
-                    bridgeLen - 2 + random.nextInt(2),
-                    bridgeLen - random.nextInt(2),
-                    bridgeLen - 3 + random.nextInt(2),
-                    bridgeLen - 5 + random.nextInt(2)
-                )
-                if (random.nextBoolean()) laneEnds.reverse()
-                val leftRailingEnd = laneEnds[0] - 1
-                val rightRailingEnd = laneEnds[4] - 1
-
-                for (w in -2..2) {
-                    val isEdge = abs(w) == 2
-                    for (b in -1..0) {
-                        val deck = spot.relative(dir, b).relative(side, w)
-                        if (abs((deck.x shr 4) - originChunkX).compareTo(1) == 1 || abs((deck.z shr 4) - originChunkZ).compareTo(1) == 1) continue
-                        level.setBlock(deck, if (isEdge) polished else bricks, 2)
-                        for (downY in 1..2) {
-                            val sub = deck.below(downY)
-                            if (level.getBlockState(sub).isSolidRender(level, sub)) break
-                            level.setBlock(sub, if (isEdge) polished else bricks, 2)
-                        }
-                        for (airY in 1..4) level.setBlock(deck.above(airY), Blocks.AIR.defaultBlockState(), 2)
-                        if (isEdge && b == 0) {
-                            level.setBlock(deck.above(1), chiseled, 2)
-                            level.setBlock(deck.above(2), pillar, 2)
-                            level.setBlock(deck.above(3), chiseled, 2)
-                        } else if (isEdge) {
-                            level.setBlock(deck.above(1), wall, 2)
-                        }
-                    }
-                    val underFirst = spot.relative(dir, 1).relative(side, w).below(1)
-                    if (abs((underFirst.x shr 4) - originChunkX).compareTo(1) != 1 && abs((underFirst.z shr 4) - originChunkZ).compareTo(1) != 1) {
-                        level.setBlock(underFirst, archBack, 2)
-                    }
-                }
-
-                for (step in 1..bridgeLen) {
-                    for (w in -2..2) {
-                        val maxStep = laneEnds[w + 2]
-                        if (step.compareTo(maxStep) == 1) continue
-                        val isLaneTip = (step == maxStep)
-                        val deck = spot.relative(dir, step).relative(side, w)
-                        if (abs(w) == 2) {
-                            level.setBlock(deck, if (isLaneTip) slabTop else polished, 2)
-                            val maxRail = if (w.compareTo(0) == -1) leftRailingEnd else rightRailingEnd
-                            if (step == pierStep) {
-                                level.setBlock(deck.above(1), chiseled, 2)
-                                level.setBlock(deck.above(2), pillar, 2)
-                            } else if (step.compareTo(maxRail) != 1) {
-                                level.setBlock(deck.above(1), if (step == maxRail) slabBottom else wall, 2)
-                            }
-                        } else {
-                            val deckBlock = when {
-                                isLaneTip -> slabTop
-                                step == maxStep - 1 || random.nextFloat().compareTo(0.40f) == -1 -> cracked
-                                else -> bricks
-                            }
-                            level.setBlock(deck, deckBlock, 2)
-                        }
-                    }
-                    if (step == 1) {
-                        for (w in listOf(-2, 2)) {
-                            val sub = spot.relative(dir, 1).relative(side, w).below(2)
-                            if (abs((sub.x shr 4) - originChunkX) <= 1 && abs((sub.z shr 4) - originChunkZ) <= 1 && level.isEmptyBlock(sub)) {
-                                level.setBlock(sub, archBack, 2)
-                            }
-                        }
-                    }
-                }
-
-                for (step in -1..bridgeLen) {
-                    for (w in -2..2) {
-                        val wp = spot.relative(dir, step).relative(side, w).above(1)
-                        val st = level.getBlockState(wp)
-                        if (st.`is`(ModBlocks.MIDNIGHT_BRICK_WALL.get())) {
-                            var updated = st
-                            for (d in Direction.Plane.HORIZONTAL) {
-                                val np = wp.relative(d)
-                                updated = updated.updateShape(d, level.getBlockState(np), level, wp, np)
-                            }
-                            level.setBlock(wp, updated, 2)
-                        }
-                    }
-                }
-                return
-            }
-        }
     }
 
     companion object {

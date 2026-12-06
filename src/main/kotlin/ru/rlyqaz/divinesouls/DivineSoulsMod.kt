@@ -74,6 +74,7 @@ object DivineSoulsMod {
         ru.rlyqaz.divinesouls.worldgen.InsomniaFeature(NoneFeatureConfiguration.CODEC)
     }) as Supplier<Feature<NoneFeatureConfiguration>>
 
+
     init {
         val modEventBus: IEventBus = MOD_BUS
 
@@ -108,6 +109,7 @@ object DivineSoulsMod {
 
         NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.event.EndAuraHandler)
         NeoForge.EVENT_BUS.register(this)
+        ru.rlyqaz.divinesouls.worldgen.structure.ModStructures.register(modEventBus)
 
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient) {
             modEventBus.addListener(ru.rlyqaz.divinesouls.mana.ManaHudOverlay::registerGuiLayer)
@@ -120,7 +122,10 @@ object DivineSoulsMod {
                     val contents = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS)
                     val potionHolder = contents?.potion()?.orElse(null)
                     potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.MANA_POTION ||
-                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
+                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION ||
+                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION ||
+                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.LONG_DREAMER_POTION ||
+                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_DREAMER_POTION
                 }
                 toRemove.forEach {
                     event.remove(it, net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)

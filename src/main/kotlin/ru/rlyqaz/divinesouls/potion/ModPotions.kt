@@ -68,6 +68,32 @@ object ModPotions {
         Potion("mana_potion", MobEffectInstance(INSTANT_MANA_EFFECT, 1, 1))
     })
 
+    val DREAMER_POTION: Holder<Potion> = POTIONS.register("dreamer_potion", java.util.function.Supplier {
+        Potion(
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP, 1800, 1),
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 1800, 0),
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 1800, 0)
+        )
+    })
+
+    val LONG_DREAMER_POTION: Holder<Potion> = POTIONS.register("long_dreamer_potion", java.util.function.Supplier {
+        Potion(
+            "dreamer_potion",
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP, 3600, 1),
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 3600, 0),
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 3600, 0)
+        )
+    })
+
+    val STRONG_DREAMER_POTION: Holder<Potion> = POTIONS.register("strong_dreamer_potion", java.util.function.Supplier {
+        Potion(
+            "dreamer_potion",
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP, 2400, 2),
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 2400, 1),
+            MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 2400, 0)
+        )
+    })
+
     fun register(modEventBus: IEventBus) {
         MOB_EFFECTS.register(modEventBus)
         POTIONS.register(modEventBus)
@@ -82,5 +108,9 @@ object ModPotions {
 
         // 2. Зелье маны + Светопыль = Зелье маны II (100 ед.)
         builder.addMix(MANA_POTION, Items.GLOWSTONE_DUST, STRONG_MANA_POTION)
+
+        builder.addMix(Potions.AWKWARD, ru.rlyqaz.divinesouls.item.ModItems.DREAM_PAW.get(), DREAMER_POTION)
+        builder.addMix(DREAMER_POTION, Items.REDSTONE, LONG_DREAMER_POTION)
+        builder.addMix(DREAMER_POTION, Items.GLOWSTONE_DUST, STRONG_DREAMER_POTION)
     }
 }

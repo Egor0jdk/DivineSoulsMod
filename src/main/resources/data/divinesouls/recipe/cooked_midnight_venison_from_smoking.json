@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "divinesouls:raw_midnight_venison"
+  },
+  "result": {
+    "id": "divinesouls:cooked_midnight_venison"
+  }
+}

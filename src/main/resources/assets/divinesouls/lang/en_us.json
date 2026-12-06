@@ -283,7 +283,7 @@
   "tooltip.divinesouls.jungle_locator": "Single-use. Points toward the nearest Jungle",
   "message.divinesouls.post_mech_unlocked": "The ancient jungle and molten depths have awakened!",
   "tooltip.divinesouls.basilisk_aegis_1": "Grants immunity to Poison and Wither",
-  "tooltip.divinesouls.basilisk_aegis_2": "Absorbs up to 25% incoming damage based on current Mana",
+  "tooltip.divinesouls.basilisk_aegis_2": "Absorbs up to 30% additional damage using Mana",
   "tooltip.divinesouls.basilisk_aegis_3": "Consumes Mana when absorbing damage",
   "biome.divinesouls.the_abyss_depths": "The Abyss Depths",
   "biome.divinesouls.ashen_lands": "Ashen Lands",
@@ -296,5 +296,17 @@
   "tooltip.divinesouls.viridite_battleaxe": "Heavy oversized viridite cleaver that poisons foes on hit",
   "message.divinesouls.seraph_defeated": "The Fallen Seraph has been defeated. The depths of the Nether tremble as ancient demons break free...",
   "tooltip.divinesouls.sculk_shell_1": "+2 Armor",
-  "tooltip.divinesouls.sculk_shell_2": "Reduces magic and sonic damage by 35%"
+  "tooltip.divinesouls.sculk_shell_2": "Reduces magic and sonic damage by 35%",
+  "entity.divinesouls.midnight_stag": "Midnight Stag",
+  "item.divinesouls.midnight_stag_spawn_egg": "Midnight Stag Spawn Egg",
+  "item.divinesouls.raw_midnight_venison": "Raw Midnight Venison",
+  "item.divinesouls.cooked_midnight_venison": "Cooked Midnight Venison",
+  "entity.divinesouls.somni_hopper": "Somni Hopper",
+  "item.divinesouls.somni_hopper_spawn_egg": "Somni Hopper Spawn Egg",
+  "item.divinesouls.dream_paw": "Dream Paw",
+  "item.minecraft.potion.effect.dreamer_potion": "Potion of the Dreamer",
+  "item.minecraft.splash_potion.effect.dreamer_potion": "Splash Potion of the Dreamer",
+  "item.minecraft.lingering_potion.effect.dreamer_potion": "Lingering Potion of the Dreamer",
+  "item.minecraft.tipped_arrow.effect.dreamer_potion": "Arrow of the Dreamer",
+  "tooltip.divinesouls.basilisk_aegis_armor": "+3 Armor & 35% magic/sonic damage reduction"
 }

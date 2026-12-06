@@ -847,6 +847,48 @@ object ModItems {
         )
     }
 
+    val RAW_MIDNIGHT_VENISON: Supplier<Item> = registerItem("raw_midnight_venison") {
+        Item(
+            Item.Properties().food(
+                net.minecraft.world.food.FoodProperties.Builder()
+                    .nutrition(4)
+                    .saturationModifier(0.35f)
+                    .build()
+            )
+        )
+    }
+    val COOKED_MIDNIGHT_VENISON: Supplier<Item> = registerItem("cooked_midnight_venison") {
+        Item(
+            Item.Properties().food(
+                net.minecraft.world.food.FoodProperties.Builder()
+                    .nutrition(9)
+                    .saturationModifier(0.9f)
+                    .effect({ net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 200, 0) }, 1.0f)
+                    .build()
+            )
+        )
+    }
+    val MIDNIGHT_STAG_SPAWN_EGG: Supplier<Item> = registerItem("midnight_stag_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.MIDNIGHT_STAG,
+            0x2E1A47,
+            0x38BDF8,
+            Item.Properties()
+        )
+    }
+
+    val DREAM_PAW: Supplier<Item> = registerItem("dream_paw") {
+        Item(Item.Properties().rarity(Rarity.UNCOMMON))
+    }
+    val SOMNI_HOPPER_SPAWN_EGG: Supplier<Item> = registerItem("somni_hopper_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.SOMNI_HOPPER,
+            0x6B3FA0,
+            0x67E8F9,
+            Item.Properties()
+        )
+    }
+
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
     val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
         DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)

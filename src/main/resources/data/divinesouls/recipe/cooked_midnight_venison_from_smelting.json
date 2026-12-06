@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "divinesouls:raw_midnight_venison"
+  },
+  "result": {
+    "id": "divinesouls:cooked_midnight_venison"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:ruined_insomnia_portal",
+  "biomes": "divinesouls:insomnia_plains",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

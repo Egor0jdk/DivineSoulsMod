@@ -283,7 +283,7 @@
   "tooltip.divinesouls.jungle_locator": "Одноразовый. Указывает направление к ближайшим джунглям",
   "message.divinesouls.post_mech_unlocked": "Древние джунгли и расплавленные недра пробудились!",
   "tooltip.divinesouls.basilisk_aegis_1": "Даёт иммунитет к Отравлению и Иссушению",
-  "tooltip.divinesouls.basilisk_aegis_2": "Поглощает до 25% урона в зависимости от запаса маны",
+  "tooltip.divinesouls.basilisk_aegis_2": "Поглощает до 30% дополнительного урона за счёт маны",
   "tooltip.divinesouls.basilisk_aegis_3": "Расходует ману при поглощении урона",
   "biome.divinesouls.the_abyss_depths": "Глубины Бездны",
   "biome.divinesouls.ashen_lands": "Усопшие земли",
@@ -296,5 +296,17 @@
   "tooltip.divinesouls.viridite_battleaxe": "Тяжёлый двуручный клинок из виридита, отравляющий врагов при ударе",
   "message.divinesouls.seraph_defeated": "Падший Серафим повержен. Недра Незера содрогнулись, и древние демоны вырвались на свободу...",
   "tooltip.divinesouls.sculk_shell_1": "+2 к броне",
-  "tooltip.divinesouls.sculk_shell_2": "Снижает магический и звуковой урон на 35%"
+  "tooltip.divinesouls.sculk_shell_2": "Снижает магический и звуковой урон на 35%",
+  "entity.divinesouls.midnight_stag": "Полуночный олень",
+  "item.divinesouls.midnight_stag_spawn_egg": "Яйцо призыва полуночного оленя",
+  "item.divinesouls.raw_midnight_venison": "Сырая полуночная оленина",
+  "item.divinesouls.cooked_midnight_venison": "Жареная полуночная оленина",
+  "entity.divinesouls.somni_hopper": "Сомни-тушканчик",
+  "item.divinesouls.somni_hopper_spawn_egg": "Яйцо призыва сомни-тушканчика",
+  "item.divinesouls.dream_paw": "Сновидная лапка",
+  "item.minecraft.potion.effect.dreamer_potion": "Зелье Сновидца",
+  "item.minecraft.splash_potion.effect.dreamer_potion": "Взрывное зелье Сновидца",
+  "item.minecraft.lingering_potion.effect.dreamer_potion": "Туманное зелье Сновидца",
+  "item.minecraft.tipped_arrow.effect.dreamer_potion": "Стрела Сновидца",
+  "tooltip.divinesouls.basilisk_aegis_armor": "+3 к броне и -35% магического и звукового урона"
 }

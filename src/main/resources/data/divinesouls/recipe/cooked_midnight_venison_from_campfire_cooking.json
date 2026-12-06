@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "divinesouls:raw_midnight_venison"
+  },
+  "result": {
+    "id": "divinesouls:cooked_midnight_venison"
+  }
+}

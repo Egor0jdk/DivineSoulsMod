@@ -111,15 +111,7 @@ object InsomniaClientEffects {
             RenderSystem.disableDepthTest()
             RenderSystem.depthMask(false)
             gui.setColor(0.75f, 0.55f, 0.95f, 1.0f)
-            var x = 0
-            while (x < width) {
-                var y = 0
-                while (y < height) {
-                    gui.blit(PORTAL_TEXTURE, x, y, 32, 32, 0.0f, 0.0f, 16, 16, 16, 16)
-                    y += 32
-                }
-                x += 32
-            }
+            gui.blit(PORTAL_TEXTURE, 0, 0, width, height, 0.0f, 0.0f, 16, 16, 16, 16)
             gui.setColor(1.0f, 1.0f, 1.0f, 1.0f)
             RenderSystem.depthMask(true)
             RenderSystem.enableDepthTest()

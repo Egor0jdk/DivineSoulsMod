@@ -40,6 +40,7 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.BASILISK_SCALE.get())
                 output.accept(ModItems.DEMONIC_ASH.get())
                 output.accept(ModItems.NIGHTMARE_SHARD.get())
+                output.accept(ModItems.DREAM_PAW.get())
                 output.accept(ModItems.LOCATOR_CORE.get())
                 output.accept(ModItems.NETHER_ESSENCE.get())
                 output.accept(ModItems.END_WOOD_STICK.get())
@@ -118,7 +119,22 @@ object ModCreativeModeTabs {
                     net.minecraft.world.item.Items.TIPPED_ARROW,
                     ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
                 ))
+
                 output.accept(ModItems.VIRIDITE_ARROW.get())
+
+                // Стрелы Сновидца (I и II)
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.TIPPED_ARROW,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.TIPPED_ARROW,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.TIPPED_ARROW,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_DREAMER_POTION
+                ))
             }
             .build()
     })
@@ -172,6 +188,8 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.NETHER_DEMON_SPAWN_EGG.get())
                 output.accept(ModItems.FALLEN_APOSTLE_SPAWN_EGG.get())
                 output.accept(ModItems.ABYSSAL_LURKER_SPAWN_EGG.get())
+                output.accept(ModItems.MIDNIGHT_STAG_SPAWN_EGG.get())
+                output.accept(ModItems.SOMNI_HOPPER_SPAWN_EGG.get())
                 output.accept(ModItems.TWIN_WITHER_SKELETON_SPAWN_EGG.get())
                 output.accept(ModItems.MECHA_WITHER_SPAWN_EGG.get())
                 output.accept(ModItems.FALLEN_SERAPH_SPAWN_EGG.get())
@@ -280,6 +298,8 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.COOKED_CRAB_MEAT.get())
                 output.accept(ModItems.RAW_RAY_MEAT.get())
                 output.accept(ModItems.COOKED_RAY_MEAT.get())
+                output.accept(ModItems.RAW_MIDNIGHT_VENISON.get())
+                output.accept(ModItems.COOKED_MIDNIGHT_VENISON.get())
 
                 // Обычные зелья маны (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
@@ -289,6 +309,20 @@ object ModCreativeModeTabs {
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
                     net.minecraft.world.item.Items.POTION,
                     ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
+                ))
+
+                // Обычные зелья Сновидца (I и II)
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_DREAMER_POTION
                 ))
 
                 // Взрывные зелья маны (I и II)
@@ -301,6 +335,20 @@ object ModCreativeModeTabs {
                     ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
                 ))
 
+                // Взрывные зелья Сновидца (I и II)
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.SPLASH_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.SPLASH_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.SPLASH_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_DREAMER_POTION
+                ))
+
                 // Туманные зелья маны (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
                     net.minecraft.world.item.Items.LINGERING_POTION,
@@ -309,6 +357,20 @@ object ModCreativeModeTabs {
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
                     net.minecraft.world.item.Items.LINGERING_POTION,
                     ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
+                ))
+
+                // Туманные зелья Сновидца (I и II)
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.LINGERING_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.LINGERING_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_DREAMER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.LINGERING_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_DREAMER_POTION
                 ))
             }
             .build()

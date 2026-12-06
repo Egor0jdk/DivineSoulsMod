@@ -66,6 +66,10 @@ import ru.rlyqaz.divinesouls.entity.client.AbyssalLurkerModel
 import ru.rlyqaz.divinesouls.entity.client.AbyssalLurkerRenderer
 import ru.rlyqaz.divinesouls.entity.client.DeepslateArmadilloModel
 import ru.rlyqaz.divinesouls.entity.client.DeepslateArmadilloRenderer
+import ru.rlyqaz.divinesouls.entity.client.MidnightStagModel
+import ru.rlyqaz.divinesouls.entity.client.MidnightStagRenderer
+import ru.rlyqaz.divinesouls.entity.client.SomniHopperModel
+import ru.rlyqaz.divinesouls.entity.client.SomniHopperRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -94,6 +98,8 @@ import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
 import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
+import ru.rlyqaz.divinesouls.entity.custom.MidnightStagEntity
+import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
 
 object ModEntityEvents {
 
@@ -128,6 +134,8 @@ object ModEntityEvents {
             event.put(ModEntities.FALLEN_APOSTLE.get(), FallenApostleEntity.createAttributes().build())
             event.put(ModEntities.ABYSSAL_LURKER.get(), AbyssalLurkerEntity.createAttributes().build())
             event.put(ModEntities.DEEPSLATE_ARMADILLO.get(), DeepslateArmadilloEntity.createAttributes().build())
+            event.put(ModEntities.MIDNIGHT_STAG.get(), MidnightStagEntity.createAttributes().build())
+            event.put(ModEntities.SOMNI_HOPPER.get(), SomniHopperEntity.createAttributes().build())
         }
 
         // 2. Рендереры мобов
@@ -168,6 +176,8 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.FALLEN_APOSTLE.get(), ::FallenApostleRenderer)
             event.registerEntityRenderer(ModEntities.ABYSSAL_LURKER.get(), ::AbyssalLurkerRenderer)
             event.registerEntityRenderer(ModEntities.DEEPSLATE_ARMADILLO.get(), ::DeepslateArmadilloRenderer)
+            event.registerEntityRenderer(ModEntities.MIDNIGHT_STAG.get(), ::MidnightStagRenderer)
+            event.registerEntityRenderer(ModEntities.SOMNI_HOPPER.get(), ::SomniHopperRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -249,6 +259,12 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(DeepslateArmadilloModel.LAYER_LOCATION) {
                 DeepslateArmadilloModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(MidnightStagModel.LAYER_LOCATION) {
+                MidnightStagModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(SomniHopperModel.LAYER_LOCATION) {
+                SomniHopperModel.createBodyLayer()
             }
         }
 
@@ -420,6 +436,20 @@ object ModEntityEvents {
                 SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 NetherDemonEntity::checkNetherDemonSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.MIDNIGHT_STAG.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MidnightStagEntity::checkMidnightStagSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.SOMNI_HOPPER.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                SomniHopperEntity::checkSomniHopperSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
         }

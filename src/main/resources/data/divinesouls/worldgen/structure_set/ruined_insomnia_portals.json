@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "divinesouls:ruined_insomnia_portal",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 6,
+    "salt": 59283741
+  }
+}

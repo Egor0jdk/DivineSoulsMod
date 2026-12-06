@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:broken_bridge",
+  "biomes": "divinesouls:insomnia_plains",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}
