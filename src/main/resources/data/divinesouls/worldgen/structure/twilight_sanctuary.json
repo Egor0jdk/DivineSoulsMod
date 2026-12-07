@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:twilight_sanctuary",
+  "biomes": "divinesouls:twilight_alley",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

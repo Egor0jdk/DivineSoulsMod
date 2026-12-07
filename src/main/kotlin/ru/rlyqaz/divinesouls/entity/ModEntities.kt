@@ -42,6 +42,11 @@ import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
 import ru.rlyqaz.divinesouls.entity.custom.MidnightStagEntity
 import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
+import ru.rlyqaz.divinesouls.entity.custom.FiendEntity
+import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
+import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitEntity
+import ru.rlyqaz.divinesouls.entity.custom.FlorabyssKnifeEntity
+import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
 import java.util.function.Supplier
 
 /**
@@ -319,6 +324,42 @@ object ModEntities {
             .sized(0.65f, 0.75f)
             .clientTrackingRange(10)
             .build("somni_hopper")
+    })
+
+    val FIEND: Supplier<EntityType<FiendEntity>> = REGISTRY.register("fiend", Supplier {
+        EntityType.Builder.of(::FiendEntity, MobCategory.MONSTER)
+            .sized(0.85f, 2.15f)
+            .clientTrackingRange(10)
+            .build("fiend")
+    })
+
+    val NIGHTMARE_SPITTER: Supplier<EntityType<NightmareSpitterEntity>> = REGISTRY.register("nightmare_spitter", Supplier {
+        EntityType.Builder.of(::NightmareSpitterEntity, MobCategory.MONSTER)
+            .sized(0.75f, 2.0f)
+            .clientTrackingRange(12)
+            .build("nightmare_spitter")
+    })
+    val NIGHTMARE_SPIT: Supplier<EntityType<NightmareSpitEntity>> = REGISTRY.register("nightmare_spit", Supplier {
+        EntityType.Builder.of(::NightmareSpitEntity, MobCategory.MISC)
+            .sized(0.35f, 0.35f)
+            .clientTrackingRange(10)
+            .updateInterval(4)
+            .build("nightmare_spit")
+    })
+
+    val FLORABYSS_KNIFE: Supplier<EntityType<FlorabyssKnifeEntity>> = REGISTRY.register("florabyss_knife", Supplier {
+        EntityType.Builder.of(::FlorabyssKnifeEntity, MobCategory.MISC)
+            .sized(0.4f, 0.4f)
+            .clientTrackingRange(10)
+            .updateInterval(4)
+            .build("florabyss_knife")
+    })
+    val NIGHTMARE_ORB: Supplier<EntityType<NightmareOrbEntity>> = REGISTRY.register("nightmare_orb", Supplier {
+        EntityType.Builder.of(::NightmareOrbEntity, MobCategory.MISC)
+            .sized(0.4f, 0.4f)
+            .clientTrackingRange(10)
+            .updateInterval(4)
+            .build("nightmare_orb")
     })
 
     fun register(eventBus: IEventBus) {

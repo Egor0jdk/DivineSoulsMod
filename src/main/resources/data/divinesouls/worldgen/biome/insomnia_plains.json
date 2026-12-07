@@ -7,7 +7,7 @@
     "sky_color": 3152218,
     "water_color": 5912985,
     "water_fog_color": 2955848,
-    "grass_color": 8083104,
+    "grass_color": 8083680,
     "foliage_color": 6067618,
     "particle": {
       "options": {
@@ -18,19 +18,26 @@
     "ambient_sound": "minecraft:ambient.crimson_forest.loop"
   },
   "spawners": {
-    "monster": [],
+    "monster": [
+      {
+        "type": "divinesouls:fiend",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "creature": [
       {
         "type": "divinesouls:midnight_stag",
-        "weight": 35,
+        "weight": 40,
         "minCount": 1,
         "maxCount": 3
       },
       {
         "type": "divinesouls:somni_hopper",
-        "weight": 45,
+        "weight": 40,
         "minCount": 1,
-        "maxCount": 3
+        "maxCount": 2
       }
     ],
     "ambient": [],

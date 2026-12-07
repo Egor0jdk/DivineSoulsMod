@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NGN",
+    "GSG",
+    "NGN"
+  ],
+  "key": {
+    "S": {
+      "item": "divinesouls:somnite_block"
+    },
+    "G": {
+      "item": "divinesouls:nightmare_glob"
+    },
+    "N": {
+      "item": "divinesouls:nightmare_shard"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:twins_sigil"
+  }
+}

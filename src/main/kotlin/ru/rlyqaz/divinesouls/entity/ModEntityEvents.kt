@@ -70,6 +70,12 @@ import ru.rlyqaz.divinesouls.entity.client.MidnightStagModel
 import ru.rlyqaz.divinesouls.entity.client.MidnightStagRenderer
 import ru.rlyqaz.divinesouls.entity.client.SomniHopperModel
 import ru.rlyqaz.divinesouls.entity.client.SomniHopperRenderer
+import ru.rlyqaz.divinesouls.entity.client.FiendModel
+import ru.rlyqaz.divinesouls.entity.client.FiendRenderer
+import ru.rlyqaz.divinesouls.entity.client.NightmareSpitterModel
+import ru.rlyqaz.divinesouls.entity.client.NightmareSpitterRenderer
+import ru.rlyqaz.divinesouls.entity.client.NightmareSpitRenderer
+import ru.rlyqaz.divinesouls.entity.client.NightmareOrbRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -100,6 +106,9 @@ import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
 import ru.rlyqaz.divinesouls.entity.custom.MidnightStagEntity
 import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
+import ru.rlyqaz.divinesouls.entity.custom.FiendEntity
+import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
+
 
 object ModEntityEvents {
 
@@ -136,6 +145,8 @@ object ModEntityEvents {
             event.put(ModEntities.DEEPSLATE_ARMADILLO.get(), DeepslateArmadilloEntity.createAttributes().build())
             event.put(ModEntities.MIDNIGHT_STAG.get(), MidnightStagEntity.createAttributes().build())
             event.put(ModEntities.SOMNI_HOPPER.get(), SomniHopperEntity.createAttributes().build())
+            event.put(ModEntities.FIEND.get(), FiendEntity.createAttributes().build())
+            event.put(ModEntities.NIGHTMARE_SPITTER.get(), NightmareSpitterEntity.createAttributes().build())
         }
 
         // 2. Рендереры мобов
@@ -178,6 +189,13 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.DEEPSLATE_ARMADILLO.get(), ::DeepslateArmadilloRenderer)
             event.registerEntityRenderer(ModEntities.MIDNIGHT_STAG.get(), ::MidnightStagRenderer)
             event.registerEntityRenderer(ModEntities.SOMNI_HOPPER.get(), ::SomniHopperRenderer)
+            event.registerEntityRenderer(ModEntities.FIEND.get(), ::FiendRenderer)
+            event.registerEntityRenderer(ModEntities.NIGHTMARE_SPITTER.get(), ::NightmareSpitterRenderer)
+            event.registerEntityRenderer(ModEntities.NIGHTMARE_SPIT.get(), ::NightmareSpitRenderer)
+            event.registerEntityRenderer(ModEntities.FLORABYSS_KNIFE.get()) { ctx ->
+                ru.rlyqaz.divinesouls.entity.client.FlorabyssKnifeRenderer(ctx)
+            }
+            event.registerEntityRenderer(ModEntities.NIGHTMARE_ORB.get(), ::NightmareOrbRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -265,6 +283,12 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(SomniHopperModel.LAYER_LOCATION) {
                 SomniHopperModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(FiendModel.LAYER_LOCATION) {
+                FiendModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(NightmareSpitterModel.LAYER_LOCATION) {
+                NightmareSpitterModel.createBodyLayer()
             }
         }
 
@@ -450,6 +474,20 @@ object ModEntityEvents {
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 SomniHopperEntity::checkSomniHopperSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.FIEND.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                FiendEntity::checkFiendSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.NIGHTMARE_SPITTER.get(),
+                SpawnPlacementTypes.NO_RESTRICTIONS,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                NightmareSpitterEntity::checkNightmareSpitterSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
         }

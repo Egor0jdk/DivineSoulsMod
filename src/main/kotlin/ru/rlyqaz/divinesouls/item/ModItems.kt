@@ -900,6 +900,49 @@ object ModItems {
         )
     }
 
+    val FIEND_HORN: Supplier<Item> = registerItem("fiend_horn") {
+        Item(Item.Properties().rarity(Rarity.UNCOMMON))
+    }
+    val FIEND_SPAWN_EGG: Supplier<Item> = registerItem("fiend_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.FIEND,
+            0x180C26,
+            0xE11D48,
+            Item.Properties()
+        )
+    }
+
+    val NIGHTMARE_SPITTER_SPAWN_EGG: Supplier<Item> = registerItem("nightmare_spitter_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.NIGHTMARE_SPITTER,
+            0x2E1065,
+            0xE879F9,
+            Item.Properties()
+        )
+    }
+
+    val NIGHTMARE_GLOB: Supplier<Item> = registerItem("nightmare_glob") {
+        Item(Item.Properties().rarity(Rarity.UNCOMMON))
+    }
+
+    val MIDNIGHT_STICK: Supplier<Item> = registerItem("midnight_stick") {
+        Item(Item.Properties())
+    }
+
+    val TWILIGHT_ALLEY_LOCATOR: Supplier<Item> = registerItem("twilight_alley_locator") {
+        ru.rlyqaz.divinesouls.item.custom.SingleUseLocatorItem(
+            properties = Item.Properties().stacksTo(16).rarity(Rarity.RARE),
+            tooltipKey = "tooltip.divinesouls.twilight_alley_locator",
+            structureTag = net.minecraft.tags.TagKey.create(
+                net.minecraft.core.registries.Registries.STRUCTURE,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "twilight_alley_locator")
+            )
+        )
+    }
+    val TWINS_SIGIL: Supplier<Item> = registerItem("twins_sigil") {
+        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+    }
+
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
     val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
         DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)

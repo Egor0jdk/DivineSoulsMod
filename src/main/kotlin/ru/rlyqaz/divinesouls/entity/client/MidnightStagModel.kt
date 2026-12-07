@@ -72,18 +72,18 @@ class MidnightStagModel(root: ModelPart) : EntityModel<MidnightStagEntity>() {
                 CubeListBuilder.create()
                     // Левый основной ствол рога + ответвления
                     .texOffs(0, 42)
-                    .addBox(1.5f, -23.0f, -1.0f, 1.5f, 9.0f, 1.5f, CubeDeformation(0.0f))
+                    .addBox(1.5f, -23.0f, -1.0f, 2.0f, 9.0f, 2.0f, CubeDeformation(0.0f))
                     .texOffs(8, 42)
-                    .addBox(2.5f, -21.0f, -3.5f, 1.5f, 1.5f, 3.5f, CubeDeformation(0.0f))
+                    .addBox(2.5f, -21.0f, -3.5f, 2.0f, 2.0f, 4.0f, CubeDeformation(0.0f))
                     .texOffs(8, 48)
-                    .addBox(2.5f, -24.5f, 0.0f, 1.5f, 3.5f, 1.5f, CubeDeformation(0.0f))
+                    .addBox(2.5f, -24.5f, 0.0f, 2.0f, 4.0f, 2.0f, CubeDeformation(0.0f))
                     // Правый основной ствол рога + ответвления
                     .texOffs(0, 42).mirror()
-                    .addBox(-3.0f, -23.0f, -1.0f, 1.5f, 9.0f, 1.5f, CubeDeformation(0.0f))
+                    .addBox(-3.0f, -23.0f, -1.0f, 2.0f, 9.0f, 2.0f, CubeDeformation(0.0f))
                     .texOffs(8, 42).mirror()
-                    .addBox(-4.0f, -21.0f, -3.5f, 1.5f, 1.5f, 3.5f, CubeDeformation(0.0f))
+                    .addBox(-4.0f, -21.0f, -3.5f, 2.0f, 2.0f, 4.0f, CubeDeformation(0.0f))
                     .texOffs(8, 48).mirror()
-                    .addBox(-4.0f, -24.5f, 0.0f, 1.5f, 3.5f, 1.5f, CubeDeformation(0.0f)),
+                    .addBox(-4.0f, -24.5f, 0.0f, 2.0f, 4.0f, 2.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, 0.0f, 0.0f)
             )
 

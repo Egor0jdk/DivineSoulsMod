@@ -74,6 +74,13 @@ object DivineSoulsMod {
         ru.rlyqaz.divinesouls.worldgen.InsomniaFeature(NoneFeatureConfiguration.CODEC)
     }) as Supplier<Feature<NoneFeatureConfiguration>>
 
+    val DEAD_GLOOM_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("dead_gloom", Supplier<Feature<*>> {
+        ru.rlyqaz.divinesouls.worldgen.DeadGloomFeature(NoneFeatureConfiguration.CODEC)
+    }) as Supplier<Feature<NoneFeatureConfiguration>>
+
+    val TWILIGHT_ALLEY_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("twilight_alley", Supplier<Feature<*>> {
+        ru.rlyqaz.divinesouls.worldgen.TwilightAlleyFeature(NoneFeatureConfiguration.CODEC)
+    }) as Supplier<Feature<NoneFeatureConfiguration>>
 
     init {
         val modEventBus: IEventBus = MOD_BUS
@@ -161,6 +168,13 @@ object DivineSoulsMod {
 
                 net.minecraft.client.renderer.item.ItemProperties.register(
                     ModWeapons.END_CRYSTAL_SHIELD.get(),
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("blocking")
+                ) { stack, _, entity, _ ->
+                    if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
+                }
+
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    ModWeapons.ENRICHED_ABYSSALITE_SHIELD.get(),
                     net.minecraft.resources.ResourceLocation.withDefaultNamespace("blocking")
                 ) { stack, _, entity, _ ->
                     if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
@@ -347,6 +361,18 @@ object DivineSoulsMod {
                     }
                 },
                 ModWeapons.END_CRYSTAL_SHIELD.get()
+            )
+            event.registerItem(
+                object : net.neoforged.neoforge.client.extensions.common.IClientItemExtensions {
+                    private var renderer: ru.rlyqaz.divinesouls.client.renderer.CrystalShieldRenderer? = null
+                    override fun getCustomRenderer(): net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer {
+                        if (renderer == null) {
+                            renderer = ru.rlyqaz.divinesouls.client.renderer.CrystalShieldRenderer("enriched_abyssalite_shield")
+                        }
+                        return renderer!!
+                    }
+                },
+                ModWeapons.ENRICHED_ABYSSALITE_SHIELD.get()
             )
             event.registerItem(
                 object : net.neoforged.neoforge.client.extensions.common.IClientItemExtensions {

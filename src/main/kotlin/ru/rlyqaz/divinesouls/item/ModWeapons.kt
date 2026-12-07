@@ -220,6 +220,25 @@ object ModWeapons {
         )
     }
 
+    val ENRICHED_ABYSSALITE_SHIELD: Supplier<Item> = registerWeapon("enriched_abyssalite_shield") {
+        object : ShieldItem(Item.Properties().durability(1680).rarity(Rarity.EPIC).fireResistant()) {
+            override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean {
+                return repair.`is`(ModItems.ENRICHED_ABYSSALITE_INGOT.get())
+            }
+        }
+    }
+
+    val FLORABYSS_THROWING_KNIFE: Supplier<Item> = registerWeapon("florabyss_throwing_knife") {
+        ru.rlyqaz.divinesouls.item.custom.FlorabyssThrowingKnifeItem(
+            Item.Properties().stacksTo(64).rarity(Rarity.RARE)
+        )
+    }
+    val NIGHTMARE_STAFF: Supplier<Item> = registerWeapon("nightmare_staff") {
+        ru.rlyqaz.divinesouls.item.custom.NightmareStaffItem(
+            Item.Properties().stacksTo(1).durability(850).rarity(Rarity.EPIC).fireResistant()
+        )
+    }
+
     // Хелпер для чистой регистрации
     private fun <T : Item> registerWeapon(name: String, itemSupplier: () -> T): Supplier<T> {
         return REGISTRY.register(name, itemSupplier)

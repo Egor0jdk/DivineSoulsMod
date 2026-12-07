@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  G",
+    " E ",
+    "/  "
+  ],
+  "key": {
+    "G": {
+      "item": "divinesouls:nightmare_glob"
+    },
+    "E": {
+      "item": "divinesouls:enriched_abyssalite_ingot"
+    },
+    "/": {
+      "item": "divinesouls:midnight_stick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:nightmare_staff"
+  }
+}

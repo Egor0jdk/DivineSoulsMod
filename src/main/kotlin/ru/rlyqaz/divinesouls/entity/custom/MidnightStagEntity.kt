@@ -59,9 +59,9 @@ class MidnightStagEntity(
             if (!level.getBlockState(pos.below()).`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get())) return false
             val nearby = level.getEntitiesOfClass(
                 MidnightStagEntity::class.java,
-                AABB(pos).inflate(44.0)
+                AABB(pos).inflate(48.0)
             )
-            return nearby.size < 4
+            return nearby.size.compareTo(6) == -1
         }
     }
 

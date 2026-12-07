@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:end_crystal_shield"
+    "divinesouls:end_crystal_shield",
+    "divinesouls:enriched_abyssalite_shield"
   ]
 }

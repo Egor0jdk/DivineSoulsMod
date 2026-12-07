@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    "HCH",
+    "SHS"
+  ],
+  "key": {
+    "S": {
+      "item": "divinesouls:somnite_ingot"
+    },
+    "H": {
+      "item": "divinesouls:fiend_horn"
+    },
+    "C": {
+      "item": "divinesouls:locator_core"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:twilight_alley_locator"
+  }
+}

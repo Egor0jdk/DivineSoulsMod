@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "divinesouls:twilight_sanctuary",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 28,
+    "salt": 73645219
+  }
+}

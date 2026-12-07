@@ -1,0 +1,52 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.45,
+  "downfall": 0.4,
+  "effects": {
+    "fog_color": 3478580,
+    "sky_color": 2493742,
+    "water_color": 5842008,
+    "water_fog_color": 2690342,
+    "grass_color": 10234436,
+    "foliage_color": 8529980,
+    "particle": {
+      "options": {
+        "type": "minecraft:crimson_spore"
+      },
+      "probability": 0.012
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [
+      {
+        "type": "divinesouls:midnight_stag",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "divinesouls:twilight_alley"
+    ]
+  ]
+}

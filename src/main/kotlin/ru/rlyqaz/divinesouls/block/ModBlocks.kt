@@ -1069,6 +1069,16 @@ object ModBlocks {
         WallBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_BRICKS.get()))
     }
 
+    val TWIN_ALTAR: Supplier<Block> = registerBlock("twin_altar") {
+        ru.rlyqaz.divinesouls.block.custom.TwinAltarBlock(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(-1.0f, 3600000.0f)
+                .noLootTable()
+                .lightLevel { 11 }
+        )
+    }
+
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================

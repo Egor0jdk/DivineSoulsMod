@@ -6,6 +6,7 @@ import net.minecraft.core.Direction
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.WorldGenLevel
+import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.DoublePlantBlock
 import net.minecraft.world.level.material.Fluids
@@ -101,7 +102,8 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
             for (dz in 0..15) {
                 val wx = chunkStartX + dx
                 val wz = chunkStartZ + dz
-                for (y in 210 downTo 30) {
+                val maxScanY = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, wx, wz).coerceIn(45, 165)
+                for (y in maxScanY downTo 45) {
                     val ground = BlockPos(wx, y, wz)
                     if (level.getBlockState(ground).`is`(grassBlock) && level.isEmptyBlock(ground.above())) {
                         surfaceSpots.add(ground)
@@ -303,8 +305,9 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                 }
             }
 
-            // Только у натуральных деревьев Insomnia: с шансом 12% вешаем строго 1 плод Фрукта жизни под нижней листвой
-            if (natural && bottomLeaves.isNotEmpty() && random.nextFloat().compareTo(0.12f) == -1) {
+            // У натуральных деревьев шанс 12%, у выращенных из саженца — редкие 4% (строго 1 плод на крону)
+            val fruitChance = if (natural) 0.12f else 0.04f
+            if (bottomLeaves.isNotEmpty() && random.nextFloat().compareTo(fruitChance) == -1) {
                 bottomLeaves.shuffle()
                 val podState = ModBlocks.LIFE_FRUIT_POD.get().defaultBlockState()
                 for (leafPos in bottomLeaves) {

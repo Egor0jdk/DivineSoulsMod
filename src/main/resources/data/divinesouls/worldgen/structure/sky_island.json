@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:sky_island",
+  "biomes": "divinesouls:dead_gloom",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

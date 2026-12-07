@@ -79,9 +79,9 @@ class SomniHopperEntity(
             if (!level.getBlockState(pos.below()).`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get())) return false
             val nearby = level.getEntitiesOfClass(
                 SomniHopperEntity::class.java,
-                AABB(pos).inflate(40.0)
+                AABB(pos).inflate(48.0)
             )
-            return nearby.size.compareTo(4) == -1
+            return nearby.size.compareTo(6) == -1
         }
     }
 

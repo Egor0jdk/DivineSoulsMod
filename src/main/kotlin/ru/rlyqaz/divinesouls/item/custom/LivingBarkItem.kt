@@ -31,6 +31,11 @@ class LivingBarkItem(properties: Properties) : Item(properties) {
 
         // Проверяем раз в 10 тиков, чтобы вообще не нагружать сервер
         if (entity.tickCount % 10 != 0) return
+        if (entity.inventory.contains { it.`is`(ru.rlyqaz.divinesouls.item.ModItems.MYCELIAL_BARK.get()) }) {
+            entity.getAttribute(Attributes.MOVEMENT_SPEED)?.removeModifier(SPEED_MODIFIER_ID)
+            entity.getAttribute(Attributes.SAFE_FALL_DISTANCE)?.removeModifier(SAFE_FALL_MODIFIER_ID)
+            return
+        }
 
         val speedAttr = entity.getAttribute(Attributes.MOVEMENT_SPEED)
         if (speedAttr != null && !speedAttr.hasModifier(SPEED_MODIFIER_ID)) {

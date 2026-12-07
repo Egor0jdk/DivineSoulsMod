@@ -42,7 +42,7 @@ class SomniHopperModel(root: ModelPart) : EntityModel<SomniHopperEntity>() {
                     .texOffs(0, 14)
                     .addBox(-2.5f, -3.5f, -5.0f, 5.0f, 5.0f, 5.0f, CubeDeformation(0.0f))
                     .texOffs(20, 14)
-                    .addBox(-1.5f, -1.5f, -6.5f, 3.0f, 2.5f, 2.0f, CubeDeformation(0.0f)),
+                    .addBox(-1.5f, -1.5f, -6.5f, 3.0f, 3.0f, 2.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, -1.0f, -4.0f)
             )
 
@@ -90,12 +90,12 @@ class SomniHopperModel(root: ModelPart) : EntityModel<SomniHopperEntity>() {
                 .texOffs(10, 24)
                 .addBox(-1.0f, 0.0f, -1.5f, 2.0f, 4.0f, 3.0f, CubeDeformation(0.0f))
                 .texOffs(20, 24)
-                .addBox(-1.0f, 3.0f, -4.5f, 2.0f, 1.5f, 5.0f, CubeDeformation(0.0f))
+                .addBox(-1.0f, 3.0f, -4.5f, 2.0f, 2.0f, 5.0f, CubeDeformation(0.0f))
             val backRight = CubeListBuilder.create()
                 .texOffs(10, 24).mirror()
                 .addBox(-1.0f, 0.0f, -1.5f, 2.0f, 4.0f, 3.0f, CubeDeformation(0.0f))
                 .texOffs(20, 24).mirror()
-                .addBox(-1.0f, 3.0f, -4.5f, 2.0f, 1.5f, 5.0f, CubeDeformation(0.0f))
+                .addBox(-1.0f, 3.0f, -4.5f, 2.0f, 2.0f, 5.0f, CubeDeformation(0.0f))
             root.addOrReplaceChild("back_left_leg", backLeft, PartPose.offset(2.8f, 19.5f, 1.5f))
             root.addOrReplaceChild("back_right_leg", backRight, PartPose.offset(-2.8f, 19.5f, 1.5f))
 

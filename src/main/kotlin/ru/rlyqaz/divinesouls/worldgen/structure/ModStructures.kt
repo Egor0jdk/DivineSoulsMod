@@ -30,6 +30,30 @@ object ModStructures {
             StructurePieceType { ctx, tag -> RuinedInsomniaPortalStructure.Piece(ctx, tag) }
         })
 
+    val OVERHANG_RIDGE: Supplier<StructureType<OverhangRidgeStructure>> =
+        STRUCTURE_TYPES.register("overhang_ridge", Supplier { StructureType { OverhangRidgeStructure.CODEC } })
+
+    val OVERHANG_RIDGE_PIECE: Supplier<StructurePieceType> =
+        PIECE_TYPES.register("overhang_ridge_piece", Supplier {
+            StructurePieceType { ctx, tag -> OverhangRidgeStructure.Piece(ctx, tag) }
+        })
+
+    val SKY_ISLAND: Supplier<StructureType<SkyIslandStructure>> =
+        STRUCTURE_TYPES.register("sky_island", Supplier { StructureType { SkyIslandStructure.CODEC } })
+
+    val SKY_ISLAND_PIECE: Supplier<StructurePieceType> =
+        PIECE_TYPES.register("sky_island_piece", Supplier {
+            StructurePieceType { ctx, tag -> SkyIslandStructure.Piece(ctx, tag) }
+        })
+
+    val TWILIGHT_SANCTUARY: Supplier<StructureType<TwilightSanctuaryStructure>> =
+        STRUCTURE_TYPES.register("twilight_sanctuary", Supplier { StructureType { TwilightSanctuaryStructure.CODEC } })
+
+    val TWILIGHT_SANCTUARY_PIECE: Supplier<StructurePieceType> =
+        PIECE_TYPES.register("twilight_sanctuary_piece", Supplier {
+            StructurePieceType { ctx, tag -> TwilightSanctuaryStructure.Piece(ctx, tag) }
+        })
+
     fun register(eventBus: IEventBus) {
         STRUCTURE_TYPES.register(eventBus)
         PIECE_TYPES.register(eventBus)

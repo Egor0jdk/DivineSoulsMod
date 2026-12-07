@@ -21,11 +21,11 @@
         },
         {
           "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "unenchanted_chance": 0.25,
+          "unenchanted_chance": 0.12,
           "enchanted_chance": {
             "type": "minecraft:linear",
-            "base": 0.3,
-            "per_level_above_first": 0.05
+            "base": 0.16,
+            "per_level_above_first": 0.04
           },
           "enchantment": "minecraft:looting"
         }

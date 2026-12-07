@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:overhang_ridge",
+  "biomes": "divinesouls:dead_gloom",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

@@ -12,15 +12,16 @@ import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
-class CrystalShieldRenderer : BlockEntityWithoutLevelRenderer(
+class CrystalShieldRenderer(
+    textureName: String = "end_crystal_shield"
+) : BlockEntityWithoutLevelRenderer(
     Minecraft.getInstance().blockEntityRenderDispatcher,
     Minecraft.getInstance().entityModels
 ) {
     private val texture = ResourceLocation.fromNamespaceAndPath(
         DivineSoulsMod.MOD_ID,
-        "textures/entity/end_crystal_shield.png"
+        "textures/entity/$textureName.png"
     )
-
     private val shieldModel: ShieldModel by lazy {
         ShieldModel(Minecraft.getInstance().entityModels.bakeLayer(ModelLayers.SHIELD))
     }
@@ -35,17 +36,14 @@ class CrystalShieldRenderer : BlockEntityWithoutLevelRenderer(
     ) {
         poseStack.pushPose()
         poseStack.scale(1.0f, -1.0f, -1.0f)
-
         val vertexConsumer = ItemRenderer.getFoilBufferDirect(
             buffer,
             shieldModel.renderType(texture),
             false,
             stack.hasFoil()
         )
-
         shieldModel.handle().render(poseStack, vertexConsumer, packedLight, packedOverlay)
         shieldModel.plate().render(poseStack, vertexConsumer, packedLight, packedOverlay)
-
         poseStack.popPose()
     }
 }
