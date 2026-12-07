@@ -889,6 +889,17 @@ object ModItems {
         )
     }
 
+    val MONUMENT_LOCATOR: Supplier<Item> = registerItem("monument_locator") {
+        ru.rlyqaz.divinesouls.item.custom.SingleUseLocatorItem(
+            properties = Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
+            tooltipKey = "tooltip.divinesouls.monument_locator",
+            structureTag = net.minecraft.tags.TagKey.create(
+                net.minecraft.core.registries.Registries.STRUCTURE,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "monument_locator")
+            )
+        )
+    }
+
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
     val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
         DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)

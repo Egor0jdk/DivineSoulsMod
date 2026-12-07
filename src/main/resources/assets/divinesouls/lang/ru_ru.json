@@ -270,7 +270,6 @@
   "message.divinesouls.health_tier_locked": "Сначала достигните %s сердец!",
   "message.divinesouls.mana_tier_locked": "Сначала достигните %s макс. маны!",
   "message.divinesouls.abyss_portal_no_head": "Пьедестал пуст... Сначала возложите на него Голову Эндер-дракона!",
-  "tooltip.divinesouls.ancient_city_locator": "Указывает направление к ближайшему Древнему городу",
   "tooltip.divinesouls.swamp_locator": "Одноразовый. Указывает направление к ближайшему болоту",
   "message.divinesouls.locator_not_found": "Поблизости не обнаружено отклика...",
   "tooltip.divinesouls.end_city_locator": "Одноразовый. Указывает направление к ближайшему городу Энда",
@@ -308,5 +307,7 @@
   "item.minecraft.splash_potion.effect.dreamer_potion": "Взрывное зелье Сновидца",
   "item.minecraft.lingering_potion.effect.dreamer_potion": "Туманное зелье Сновидца",
   "item.minecraft.tipped_arrow.effect.dreamer_potion": "Стрела Сновидца",
-  "tooltip.divinesouls.basilisk_aegis_armor": "+3 к броне и -35% магического и звукового урона"
+  "tooltip.divinesouls.basilisk_aegis_armor": "+3 к броне и -35% магического и звукового урона",
+  "item.divinesouls.monument_locator": "Искатель подводного монумента",
+  "tooltip.divinesouls.monument_locator": "Одноразовый. Указывает направление к ближайшему подводному монументу"
 }

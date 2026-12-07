@@ -62,6 +62,7 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.BASILISK_AEGIS.get())
                 output.accept(ModItems.ANCIENT_CITY_LOCATOR.get())
                 output.accept(ModItems.ASHEN_COMPASS.get())
+                output.accept(ModItems.MONUMENT_LOCATOR.get())
                 output.accept(ModItems.TRIAL_CHAMBERS_LOCATOR.get())
                 output.accept(ModItems.FORTRESS_LOCATOR.get())
                 output.accept(ModItems.BASTION_LOCATOR.get())
@@ -109,6 +110,7 @@ object ModCreativeModeTabs {
                 output.accept(ModWeapons.FLORABYSS_CROSSBOW.get())
                 output.accept(ModItems.INFERNAL_CORE.get())
                 output.accept(ModItems.FLORABYSS_MAGAZINE.get())
+                output.accept(ModItems.VIRIDITE_ARROW.get())
 
                 // Стрелы маны (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
@@ -119,8 +121,6 @@ object ModCreativeModeTabs {
                     net.minecraft.world.item.Items.TIPPED_ARROW,
                     ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION
                 ))
-
-                output.accept(ModItems.VIRIDITE_ARROW.get())
 
                 // Стрелы Сновидца (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
@@ -251,11 +251,11 @@ object ModCreativeModeTabs {
                 output.accept(ModBlocks.END_CRYSTAL_BLOCK.get())
                 output.accept(ModBlocks.LIFE_CRYSTAL_CLUSTER.get())
                 output.accept(ModBlocks.ABYSSAL_ORE.get())
-                output.accept(ModBlocks.RAW_ABYSSAL_BLOCK.get())
                 output.accept(ModBlocks.VIRIDITE_ORE.get())
                 output.accept(ModBlocks.DEEPSLATE_VIRIDITE_ORE.get())
-                output.accept(ModBlocks.RAW_VIRIDITE_BLOCK.get())
                 output.accept(ModBlocks.SOMNITE_ORE.get())
+                output.accept(ModBlocks.RAW_ABYSSAL_BLOCK.get())
+                output.accept(ModBlocks.RAW_VIRIDITE_BLOCK.get())
                 output.accept(ModBlocks.RAW_SOMNITE_BLOCK.get())
                 output.accept(ModBlocks.ABYSSAL_BLOCK.get())
                 output.accept(ModBlocks.VIRIDITE_BLOCK.get())

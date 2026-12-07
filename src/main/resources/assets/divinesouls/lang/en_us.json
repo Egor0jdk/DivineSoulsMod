@@ -270,7 +270,6 @@
   "message.divinesouls.health_tier_locked": "You must reach %s hearts first!",
   "message.divinesouls.mana_tier_locked": "You must reach %s max mana first!",
   "message.divinesouls.abyss_portal_no_head": "The pedestal is empty... Place the Ender Dragon Head upon it first!",
-  "tooltip.divinesouls.ancient_city_locator": "Points toward the nearest Ancient City",
   "tooltip.divinesouls.swamp_locator": "Single-use. Points toward the nearest Swamp",
   "message.divinesouls.locator_not_found": "No resonance detected nearby...",
   "tooltip.divinesouls.end_city_locator": "Single-use. Points toward the nearest End City",
@@ -308,5 +307,7 @@
   "item.minecraft.splash_potion.effect.dreamer_potion": "Splash Potion of the Dreamer",
   "item.minecraft.lingering_potion.effect.dreamer_potion": "Lingering Potion of the Dreamer",
   "item.minecraft.tipped_arrow.effect.dreamer_potion": "Arrow of the Dreamer",
-  "tooltip.divinesouls.basilisk_aegis_armor": "+3 Armor & 35% magic/sonic damage reduction"
+  "tooltip.divinesouls.basilisk_aegis_armor": "+3 Armor & 35% magic/sonic damage reduction",
+  "item.divinesouls.monument_locator": "Ocean Monument Locator",
+  "tooltip.divinesouls.monument_locator": "Single-use. Points toward the nearest Ocean Monument"
 }
