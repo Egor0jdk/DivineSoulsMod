@@ -147,6 +147,8 @@ object ModEntityEvents {
             event.put(ModEntities.SOMNI_HOPPER.get(), SomniHopperEntity.createAttributes().build())
             event.put(ModEntities.FIEND.get(), FiendEntity.createAttributes().build())
             event.put(ModEntities.NIGHTMARE_SPITTER.get(), NightmareSpitterEntity.createAttributes().build())
+            event.put(ModEntities.TWILIGHT_TWIN_AXE.get(), ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity.createAttributes().build())
+            event.put(ModEntities.TWILIGHT_TWIN_BOW.get(), ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity.createAttributes().build())
         }
 
         // 2. Рендереры мобов
@@ -196,6 +198,26 @@ object ModEntityEvents {
                 ru.rlyqaz.divinesouls.entity.client.FlorabyssKnifeRenderer(ctx)
             }
             event.registerEntityRenderer(ModEntities.NIGHTMARE_ORB.get(), ::NightmareOrbRenderer)
+            event.registerEntityRenderer(ModEntities.TWILIGHT_TWIN_AXE.get()) { ctx ->
+                ru.rlyqaz.divinesouls.entity.client.TwilightTwinRenderer(
+                    ctx,
+                    ru.rlyqaz.divinesouls.entity.client.TwilightTwinAxeModel(
+                        ctx.bakeLayer(ru.rlyqaz.divinesouls.entity.client.TwilightTwinAxeModel.LAYER_LOCATION)
+                    ),
+                    "twilight_twin_axe",
+                    1.44f
+                )
+            }
+            event.registerEntityRenderer(ModEntities.TWILIGHT_TWIN_BOW.get()) { ctx ->
+                ru.rlyqaz.divinesouls.entity.client.TwilightTwinRenderer(
+                    ctx,
+                    ru.rlyqaz.divinesouls.entity.client.TwilightTwinBowModel(
+                        ctx.bakeLayer(ru.rlyqaz.divinesouls.entity.client.TwilightTwinBowModel.LAYER_LOCATION)
+                    ),
+                    "twilight_twin_bow",
+                    1.40f
+                )
+            }
         }
 
         // 3. 3D-слои моделей
@@ -289,6 +311,12 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(NightmareSpitterModel.LAYER_LOCATION) {
                 NightmareSpitterModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(ru.rlyqaz.divinesouls.entity.client.TwilightTwinAxeModel.LAYER_LOCATION) {
+                ru.rlyqaz.divinesouls.entity.client.TwilightTwinAxeModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(ru.rlyqaz.divinesouls.entity.client.TwilightTwinBowModel.LAYER_LOCATION) {
+                ru.rlyqaz.divinesouls.entity.client.TwilightTwinBowModel.createBodyLayer()
             }
         }
 

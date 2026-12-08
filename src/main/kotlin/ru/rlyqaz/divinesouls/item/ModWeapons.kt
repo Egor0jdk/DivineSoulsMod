@@ -56,7 +56,7 @@ object ModWeapons {
     val END_CRYSTAL_SHIELD: Supplier<Item> = registerWeapon("end_crystal_shield") {
         object : ShieldItem(Item.Properties().durability(1008).rarity(Rarity.RARE)) {
             override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean {
-                return repair.`is`(ModItems.END_CRYSTAL_GEM.get())
+                return repair.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.END_WOOD_PLANKS.get().asItem())
             }
         }
     }
@@ -223,7 +223,7 @@ object ModWeapons {
     val ENRICHED_ABYSSALITE_SHIELD: Supplier<Item> = registerWeapon("enriched_abyssalite_shield") {
         object : ShieldItem(Item.Properties().durability(1680).rarity(Rarity.EPIC).fireResistant()) {
             override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean {
-                return repair.`is`(ModItems.ENRICHED_ABYSSALITE_INGOT.get())
+                return repair.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.MIDNIGHT_PLANKS.get().asItem())
             }
         }
     }
@@ -237,6 +237,16 @@ object ModWeapons {
         ru.rlyqaz.divinesouls.item.custom.NightmareStaffItem(
             Item.Properties().stacksTo(1).durability(850).rarity(Rarity.EPIC).fireResistant()
         )
+    }
+
+    val TWILIGHT_GREATBOW: Supplier<Item> = registerWeapon("twilight_greatbow") {
+        ru.rlyqaz.divinesouls.item.custom.TwilightGreatbowItem(
+            Item.Properties().durability(1450).rarity(Rarity.EPIC).fireResistant()
+        )
+    }
+
+    val TWILIGHT_TWIN_GREATAXE: Supplier<Item> = registerWeapon("twilight_twin_greataxe") {
+        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
     }
 
     // Хелпер для чистой регистрации

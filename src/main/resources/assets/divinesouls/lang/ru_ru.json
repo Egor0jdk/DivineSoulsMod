@@ -332,5 +332,16 @@
   "item.divinesouls.twilight_alley_locator": "Искатель Сумеречной аллеи",
   "tooltip.divinesouls.twilight_alley_locator": "Одноразовый. Указывает путь к Святилищу Сумеречной аллеи",
   "item.divinesouls.twins_sigil": "Печать Близнецов",
-  "message.divinesouls.twins_awakened": "Сумеречные Близнецы пробудились в багрово-лазурной вспышке!"
+  "message.divinesouls.twins_awakened": "Сумеречные Близнецы пробудились в багрово-лазурной вспышке!",
+  "item.divinesouls.somnite_nugget": "Сомнитовый самородок",
+  "item.divinesouls.left_twin_soul": "Левый фрагмент души",
+  "item.divinesouls.right_twin_soul": "Правый фрагмент души",
+  "item.divinesouls.twins_soul": "Душа Близнецов",
+  "item.divinesouls.twilight_greatbow": "Сумеречный большой лук",
+  "tooltip.divinesouls.twilight_greatbow": "Тяжёлый большой лук: долгое натяжение, сокрушительная скорость и урон",
+  "entity.divinesouls.twilight_twin_axe": "Багровый Близнец (Секира)",
+  "entity.divinesouls.twilight_twin_bow": "Лазурный Близнец (Лук)",
+  "bossbar.divinesouls.twilight_twins": "Сумеречные Близнецы",
+  "item.divinesouls.twilight_twin_axe_spawn_egg": "Яйцо призыва Багрового Близнеца",
+  "item.divinesouls.twilight_twin_bow_spawn_egg": "Яйцо призыва Лазурного Близнеца"
 }

@@ -63,6 +63,7 @@ class TwinAltarBlock(properties: Properties) : Block(properties) {
                     .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
                 true
             )
+            ru.rlyqaz.divinesouls.entity.custom.TwilightTwinsCoordinator.spawnDuoAtAltar(serverLevel, pos)
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
     }

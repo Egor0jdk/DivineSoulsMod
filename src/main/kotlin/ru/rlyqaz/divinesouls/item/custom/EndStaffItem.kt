@@ -142,4 +142,9 @@ class EndStaffItem(properties: Properties) : BaseMagicStaffItem(
             1.35f
         )
     }
+
+    override fun isValidRepairItem(
+        toRepair: net.minecraft.world.item.ItemStack,
+        repair: net.minecraft.world.item.ItemStack
+    ): Boolean = repair.`is`(net.minecraft.world.item.Items.END_CRYSTAL)
 }

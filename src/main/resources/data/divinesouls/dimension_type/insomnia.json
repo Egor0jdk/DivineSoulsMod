@@ -10,11 +10,11 @@
   "coordinate_scale": 1.0,
   "ambient_light": 0.24,
   "fixed_time": 18000,
-  "logical_height": 256,
+  "logical_height": 192,
   "effects": "divinesouls:insomnia",
   "infiniburn": "#minecraft:infiniburn_overworld",
   "min_y": 0,
-  "height": 256,
+  "height": 192,
   "monster_spawn_light_level": {
     "type": "minecraft:uniform",
     "min_inclusive": 0,

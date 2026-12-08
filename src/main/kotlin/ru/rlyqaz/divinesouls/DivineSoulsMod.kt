@@ -167,6 +167,20 @@ object DivineSoulsMod {
                 }
 
                 net.minecraft.client.renderer.item.ItemProperties.register(
+                    ModWeapons.TWILIGHT_GREATBOW.get(),
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("pull")
+                ) { stack, _, entity, _ ->
+                    if (entity == null || entity.useItem != stack) 0.0f
+                    else (stack.getUseDuration(entity) - entity.useItemRemainingTicks).toFloat() / 26.0f
+                }
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    ModWeapons.TWILIGHT_GREATBOW.get(),
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("pulling")
+                ) { stack, _, entity, _ ->
+                    if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
+                }
+
+                net.minecraft.client.renderer.item.ItemProperties.register(
                     ModWeapons.END_CRYSTAL_SHIELD.get(),
                     net.minecraft.resources.ResourceLocation.withDefaultNamespace("blocking")
                 ) { stack, _, entity, _ ->

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "divinesouls:insomnia_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 9,
+    "separation": 4,
+    "salt": 61948275
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:insomnia_ruins",
+  "biomes": "#divinesouls:has_insomnia_ruins",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

@@ -332,5 +332,16 @@
   "item.divinesouls.twilight_alley_locator": "Twilight Alley Locator",
   "tooltip.divinesouls.twilight_alley_locator": "Single-use. Points toward the Sanctuary of the Twilight Alley",
   "item.divinesouls.twins_sigil": "Sigil of the Twins",
-  "message.divinesouls.twins_awakened": "The Twilight Twins awaken in a surge of crimson and azure!"
+  "message.divinesouls.twins_awakened": "The Twilight Twins awaken in a surge of crimson and azure!",
+  "item.divinesouls.somnite_nugget": "Somnite Nugget",
+  "item.divinesouls.left_twin_soul": "Left Soul Fragment",
+  "item.divinesouls.right_twin_soul": "Right Soul Fragment",
+  "item.divinesouls.twins_soul": "Soul of the Twins",
+  "item.divinesouls.twilight_greatbow": "Twilight Greatbow",
+  "tooltip.divinesouls.twilight_greatbow": "Heavy greatbow: longer draw, devastating velocity and damage",
+  "entity.divinesouls.twilight_twin_axe": "Crimson Twin (Axe)",
+  "entity.divinesouls.twilight_twin_bow": "Azure Twin (Bow)",
+  "bossbar.divinesouls.twilight_twins": "The Twilight Twins",
+  "item.divinesouls.twilight_twin_axe_spawn_egg": "Crimson Twin Spawn Egg",
+  "item.divinesouls.twilight_twin_bow_spawn_egg": "Azure Twin Spawn Egg"
 }

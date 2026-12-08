@@ -47,6 +47,8 @@ import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
 import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitEntity
 import ru.rlyqaz.divinesouls.entity.custom.FlorabyssKnifeEntity
 import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
+import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity
+import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity
 import java.util.function.Supplier
 
 /**
@@ -360,6 +362,21 @@ object ModEntities {
             .clientTrackingRange(10)
             .updateInterval(4)
             .build("nightmare_orb")
+    })
+
+    val TWILIGHT_TWIN_AXE: Supplier<EntityType<TwilightTwinAxeEntity>> = REGISTRY.register("twilight_twin_axe", Supplier {
+        EntityType.Builder.of(::TwilightTwinAxeEntity, MobCategory.MONSTER)
+            .sized(0.95f, 2.8f)
+            .fireImmune()
+            .clientTrackingRange(16)
+            .build("twilight_twin_axe")
+    })
+    val TWILIGHT_TWIN_BOW: Supplier<EntityType<TwilightTwinBowEntity>> = REGISTRY.register("twilight_twin_bow", Supplier {
+        EntityType.Builder.of(::TwilightTwinBowEntity, MobCategory.MONSTER)
+            .sized(0.95f, 2.8f)
+            .fireImmune()
+            .clientTrackingRange(16)
+            .build("twilight_twin_bow")
     })
 
     fun register(eventBus: IEventBus) {

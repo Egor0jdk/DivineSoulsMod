@@ -19,6 +19,7 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import java.util.Optional
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -53,7 +54,7 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
         val maxHeight = 8 + context.random().nextInt(4) // 8..11 блоков высотой
         val backLen = 26 + context.random().nextInt(7)    // 26..32 блока плавный пологий подъём!
         val overhangLen = 10 + context.random().nextInt(4) // 10..13 блоков нависающий клюв!
-        val halfWidth = 7 + context.random().nextInt(4)   // ширина 15..21 блок!
+        val halfWidth = 15 + context.random().nextInt(6)  // ширина 31..41 блок!
 
         return Optional.of(
             GenerationStub(center) { builder: StructurePiecesBuilder ->
@@ -83,8 +84,8 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
             ModStructures.OVERHANG_RIDGE_PIECE.get(),
             0,
             BoundingBox(
-                center.x - 36, center.y - 4, center.z - 36,
-                center.x + 36, center.y + maxHeight + 4, center.z + 36
+                center.x - 46, center.y - 4, center.z - 46,
+                center.x + 46, center.y + maxHeight + 4, center.z + 46
             )
         ) {
             this.center = center
@@ -132,16 +133,18 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
             val stoneState = ModBlocks.MIDNIGHT_STONE.get().defaultBlockState()
             val slateState = ModBlocks.MIDNIGHT_SLATE.get().defaultBlockState()
             val cobbleState = ModBlocks.MIDNIGHT_COBBLESTONE.get().defaultBlockState()
+            val dryGrass = ModBlocks.MIDNIGHT_GRASS.get().defaultBlockState()
+            val charredBush = ModBlocks.CHARRED_BUSH.get().defaultBlockState()
 
             val dirX = cos(angle.toDouble())
             val dirZ = sin(angle.toDouble())
             val sideX = -dirZ
             val sideZ = dirX
 
-            val minX = maxOf(box.minX(), center.x - 34)
-            val maxX = minOf(box.maxX(), center.x + 34)
-            val minZ = maxOf(box.minZ(), center.z - 34)
-            val maxZ = minOf(box.maxZ(), center.z + 34)
+            val minX = maxOf(box.minX(), center.x - 44)
+            val maxX = minOf(box.maxX(), center.x + 44)
+            val minZ = maxOf(box.minZ(), center.z - 44)
+            val maxZ = minOf(box.maxZ(), center.z + 44)
 
             // Проходим по каждой колонке (wx, wz) в пределах текущего чанка с плавным втеканием в рельеф со всех сторон
             for (wx in minX..maxX) {
@@ -163,12 +166,12 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
                         sqrt(tFront)
                     }
 
-                    val localHalfW = halfWidth * (0.25 + 0.75 * endTaper)
+                    val localHalfW = halfWidth * (0.45 + 0.55 * endTaper)
                     if (abs(w).compareTo(localHalfW) == 1) continue
 
                     // Косинусный колокол по ширине w -> края плавно сходят в ноль без вертикальных стенок!
                     val wNorm = (w / localHalfW).coerceIn(-1.0, 1.0)
-                    val wBell = 0.5 * (1.0 + cos(wNorm * Math.PI))
+                    val wBell = (0.5 * (1.0 + cos(wNorm * Math.PI))).pow(0.55)
 
                     val rawTop: Double
                     val rawBot: Double
@@ -214,7 +217,10 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
 
                         val depthFromTop = endY - y
                         val isFrontTip = s.compareTo(overhangLen * 0.55) == 1
+                        val surfacePatch = if (depthFromTop == 0 && !isFrontTip) random.nextFloat() else 1.0f
                         val block = when {
+                            depthFromTop == 0 && !isFrontTip && surfacePatch.compareTo(0.14f) == -1 -> slateState
+                            depthFromTop == 0 && !isFrontTip && surfacePatch.compareTo(0.22f) == -1 -> cobbleState
                             depthFromTop == 0 && !isFrontTip -> grassState
                             depthFromTop in 1..2 && !isFrontTip -> dirtState
                             (wx * 3 + y * 5 + wz * 7) % 5 == 0 -> slateState
@@ -222,6 +228,17 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
                             else -> stoneState
                         }
                         level.setBlock(pos, block, 2)
+                        if (depthFromTop == 0 && !isFrontTip && surfacePatch.compareTo(0.22f) != -1) {
+                            val abovePos = pos.above()
+                            if (level.isEmptyBlock(abovePos)) {
+                                val plantRoll = random.nextFloat()
+                                if (plantRoll.compareTo(0.12f) == -1) {
+                                    level.setBlock(abovePos, dryGrass, 2)
+                                } else if (plantRoll.compareTo(0.16f) == -1) {
+                                    level.setBlock(abovePos, charredBush, 2)
+                                }
+                            }
+                        }
                     }
                 }
             }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "divinesouls:left_twin_soul"
+    },
+    {
+      "item": "divinesouls:right_twin_soul"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "divinesouls:twins_soul"
+  }
+}

@@ -95,4 +95,9 @@ class FrostStaffItem(properties: Properties) : BaseMagicStaffItem(
             activeBursts.add(BurstTask(player.uuid, remainingShots = 2, delayTicks = 3))
         }
     }
+
+    override fun isValidRepairItem(
+        toRepair: net.minecraft.world.item.ItemStack,
+        repair: net.minecraft.world.item.ItemStack
+    ): Boolean = repair.`is`(ModItems.ICE_CORE.get())
 }

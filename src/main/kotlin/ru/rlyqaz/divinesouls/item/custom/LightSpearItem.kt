@@ -133,7 +133,9 @@ class LightSpearItem(properties: Properties) : SwordItem(
         return super.hurtEnemy(stack, target, attacker)
     }
 
-    override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean {
-        return repair.`is`(ModItems.UNICORN_HORN.get())
-    }
+
+    override fun isValidRepairItem(
+        toRepair: net.minecraft.world.item.ItemStack,
+        repair: net.minecraft.world.item.ItemStack
+    ): Boolean = repair.`is`(ModItems.UNICORN_HORN.get())
 }

@@ -5,8 +5,11 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.ReceivingLevelScreen
 import net.minecraft.client.renderer.DimensionSpecialEffects
 import net.minecraft.client.renderer.FogRenderer
+import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.phys.Vec3
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
@@ -26,6 +29,22 @@ object InsomniaClientEffects {
         "textures/block/insomnia_portal.png"
     )
 
+    private val DEAD_GLOOM_KEY: ResourceKey<Biome> = ResourceKey.create(
+        Registries.BIOME,
+        ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "dead_gloom")
+    )
+    private val TWILIGHT_ALLEY_KEY: ResourceKey<Biome> = ResourceKey.create(
+        Registries.BIOME,
+        ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "twilight_alley")
+    )
+
+    // Текущие плавно интерполируемые параметры атмосферы (R, G, B, nearFog, farFog)
+    @Volatile private var curR = 0.24f
+    @Volatile private var curG = 0.16f
+    @Volatile private var curB = 0.34f
+    @Volatile private var curNear = 42.0f
+    @Volatile private var curFar = 175.0f
+
     @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = [Dist.CLIENT])
     object ModBusEvents {
         @SubscribeEvent
@@ -38,8 +57,7 @@ object InsomniaClientEffects {
                 false
             ) {
                 override fun getBrightnessDependentFogColor(fogColor: Vec3, brightness: Float): Vec3 {
-                    // Приглушённо-лиловый сновидческий оттенок в духе Везеи
-                    return Vec3(0.24, 0.16, 0.34)
+                    return Vec3(curR.toDouble(), curG.toDouble(), curB.toDouble())
                 }
 
                 override fun isFoggyAt(x: Int, y: Int): Boolean = false
@@ -58,6 +76,11 @@ object InsomniaClientEffects {
         @SubscribeEvent
         fun onClientLogout(@Suppress("UNUSED_PARAMETER") event: ClientPlayerNetworkEvent.LoggingOut) {
             insomniaTransitionActive = false
+            curR = 0.24f
+            curG = 0.16f
+            curB = 0.34f
+            curNear = 42.0f
+            curFar = 175.0f
         }
 
         @SubscribeEvent
@@ -74,6 +97,49 @@ object InsomniaClientEffects {
                 } else if (mc.screen == null) {
                     insomniaTransitionActive = false
                 }
+
+                if (inInsomnia) {
+                    val biome = level.getBiome(player.blockPosition())
+                    val targetR: Float
+                    val targetG: Float
+                    val targetB: Float
+                    val targetNear: Float
+                    val targetFar: Float
+
+                    when {
+                        biome.`is`(DEAD_GLOOM_KEY) -> {
+                            // Выветренные пустоши: мрачная пепельно-угольная мгла и плотный туман
+                            targetR = 0.08f
+                            targetG = 0.07f
+                            targetB = 0.11f
+                            targetNear = 22.0f
+                            targetFar = 102.0f
+                        }
+                        biome.`is`(TWILIGHT_ALLEY_KEY) -> {
+                            // Сумеречная аллея: глубокий багрово-рубиновый туман
+                            targetR = 0.29f
+                            targetG = 0.10f
+                            targetB = 0.18f
+                            targetNear = 48.0f
+                            targetFar = 185.0f
+                        }
+                        else -> {
+                            // Сумеречные равнины: сновидческий лилово-фиолетовый горизонт
+                            targetR = 0.24f
+                            targetG = 0.16f
+                            targetB = 0.34f
+                            targetNear = 42.0f
+                            targetFar = 175.0f
+                        }
+                    }
+
+                    val blend = 0.06f
+                    curR += (targetR - curR) * blend
+                    curG += (targetG - curG) * blend
+                    curB += (targetB - curB) * blend
+                    curNear += (targetNear - curNear) * blend
+                    curFar += (targetFar - curFar) * blend
+                }
             }
         }
 
@@ -82,8 +148,8 @@ object InsomniaClientEffects {
             val level = Minecraft.getInstance().level ?: return
             if (level.dimension() != InsomniaPortalBlock.INSOMNIA_KEY) return
             if (event.mode != FogRenderer.FogMode.FOG_TERRAIN && event.mode != FogRenderer.FogMode.FOG_SKY) return
-            event.nearPlaneDistance = 42.0f
-            event.farPlaneDistance = 175.0f
+            event.nearPlaneDistance = curNear
+            event.farPlaneDistance = curFar
             event.isCanceled = true
         }
 
@@ -91,9 +157,9 @@ object InsomniaClientEffects {
         fun onComputeFogColor(event: ViewportEvent.ComputeFogColor) {
             val level = Minecraft.getInstance().level ?: return
             if (level.dimension() != InsomniaPortalBlock.INSOMNIA_KEY) return
-            event.red = 0.24f
-            event.green = 0.16f
-            event.blue = 0.34f
+            event.red = curR
+            event.green = curG
+            event.blue = curB
         }
 
         @SubscribeEvent
@@ -103,11 +169,9 @@ object InsomniaClientEffects {
             val level = mc.level
             val isInsomniaScreen = insomniaTransitionActive || level?.dimension() == InsomniaPortalBlock.INSOMNIA_KEY
             if (!isInsomniaScreen) return
-
             val gui = event.guiGraphics
             val width = gui.guiWidth()
             val height = gui.guiHeight()
-
             RenderSystem.disableDepthTest()
             RenderSystem.depthMask(false)
             gui.setColor(0.75f, 0.55f, 0.95f, 1.0f)
@@ -115,7 +179,6 @@ object InsomniaClientEffects {
             gui.setColor(1.0f, 1.0f, 1.0f, 1.0f)
             RenderSystem.depthMask(true)
             RenderSystem.enableDepthTest()
-
             gui.drawCenteredString(
                 mc.font,
                 Component.translatable("multiplayer.downloadingTerrain"),

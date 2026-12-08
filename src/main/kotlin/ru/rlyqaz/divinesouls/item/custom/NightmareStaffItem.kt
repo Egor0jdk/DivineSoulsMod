@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
+import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
 
 class NightmareStaffItem(properties: Properties) : BaseMagicStaffItem(properties, manaCost = 45, cooldownTicks = 32) {
@@ -62,4 +63,9 @@ class NightmareStaffItem(properties: Properties) : BaseMagicStaffItem(properties
         )
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
     }
+
+    override fun isValidRepairItem(
+        toRepair: net.minecraft.world.item.ItemStack,
+        repair: net.minecraft.world.item.ItemStack
+    ): Boolean = repair.`is`(ModItems.NIGHTMARE_GLOB.get())
 }

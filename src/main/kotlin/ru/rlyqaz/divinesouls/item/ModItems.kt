@@ -943,6 +943,37 @@ object ModItems {
         Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
     }
 
+    val SOMNITE_NUGGET: Supplier<Item> = registerItem("somnite_nugget") {
+        Item(Item.Properties())
+    }
+
+    val LEFT_TWIN_SOUL: Supplier<Item> = registerItem("left_twin_soul") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+    val RIGHT_TWIN_SOUL: Supplier<Item> = registerItem("right_twin_soul") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+    val TWINS_SOUL: Supplier<Item> = registerItem("twins_soul") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+
+    val TWILIGHT_TWIN_AXE_SPAWN_EGG: Supplier<Item> = registerItem("twilight_twin_axe_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.TWILIGHT_TWIN_AXE,
+            0x2A0815,
+            0xF43F5E,
+            Item.Properties()
+        )
+    }
+    val TWILIGHT_TWIN_BOW_SPAWN_EGG: Supplier<Item> = registerItem("twilight_twin_bow_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.TWILIGHT_TWIN_BOW,
+            0x0B192C,
+            0x38BDF8,
+            Item.Properties()
+        )
+    }
+
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
     val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
         DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)

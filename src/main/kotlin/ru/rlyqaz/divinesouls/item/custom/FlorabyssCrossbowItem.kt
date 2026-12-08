@@ -171,11 +171,9 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         projectile.shootFromRotation(shooter, shooter.xRot, shooter.yRot + angle, 0.0f, velocity, inaccuracy)
     }
 
-    override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean =
-        repair.`is`(ModItems.FLORABYSS_ALLOY.get()) || super.isValidRepairItem(toRepair, repair)
 
-    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltipComponents: MutableList<Component>, tooltipFlag: TooltipFlag) {
-        tooltipComponents.add(Component.translatable("tooltip.divinesouls.florabyss_crossbow_1").withStyle(ChatFormatting.GRAY))
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
-    }
+    override fun isValidRepairItem(
+        toRepair: net.minecraft.world.item.ItemStack,
+        repair: net.minecraft.world.item.ItemStack
+    ): Boolean = repair.`is`(ModItems.FLORABYSS_ALLOY.get())
 }

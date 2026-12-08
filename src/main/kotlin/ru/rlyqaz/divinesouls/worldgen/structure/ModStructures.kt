@@ -54,6 +54,14 @@ object ModStructures {
             StructurePieceType { ctx, tag -> TwilightSanctuaryStructure.Piece(ctx, tag) }
         })
 
+    val INSOMNIA_RUINS: Supplier<StructureType<InsomniaRuinsStructure>> =
+        STRUCTURE_TYPES.register("insomnia_ruins", Supplier { StructureType { InsomniaRuinsStructure.CODEC } })
+
+    val INSOMNIA_RUINS_PIECE: Supplier<StructurePieceType> =
+        PIECE_TYPES.register("insomnia_ruins_piece", Supplier {
+            StructurePieceType { ctx, tag -> InsomniaRuinsStructure.Piece(ctx, tag) }
+        })
+
     fun register(eventBus: IEventBus) {
         STRUCTURE_TYPES.register(eventBus)
         PIECE_TYPES.register(eventBus)

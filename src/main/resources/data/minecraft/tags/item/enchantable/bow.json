@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:fire_bow"
+    "divinesouls:fire_bow",
+    "divinesouls:twilight_greatbow"
   ]
 }
