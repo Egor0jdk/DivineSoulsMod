@@ -974,6 +974,48 @@ object ModItems {
         )
     }
 
+    val PHANTOM_PLASMA: Supplier<Item> = registerItem("phantom_plasma") {
+        Item(Item.Properties().rarity(Rarity.RARE).fireResistant())
+    }
+    val SPECTRAL_KNIGHT_SPAWN_EGG: Supplier<Item> = registerItem("spectral_knight_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.SPECTRAL_KNIGHT,
+            0x1E1B4B,
+            0x38BDF8,
+            Item.Properties()
+        )
+    }
+
+    val DREAMER_CALL: Supplier<Item> = registerItem("dreamer_call") {
+        ru.rlyqaz.divinesouls.item.custom.DreamerCallItem(
+            Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+        )
+    }
+    val DREAMER_SOUL: Supplier<Item> = registerItem("dreamer_soul") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+    val PHANTOM_WINGS: Supplier<Item> = registerItem("phantom_wings") {
+        object : Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()),
+            top.theillusivec4.curios.api.type.capability.ICurioItem {
+            override fun appendHoverText(
+                stack: net.minecraft.world.item.ItemStack,
+                context: TooltipContext,
+                tooltipComponents: MutableList<net.minecraft.network.chat.Component>,
+                tooltipFlag: net.minecraft.world.item.TooltipFlag
+            ) {
+                tooltipComponents.add(
+                    net.minecraft.network.chat.Component.translatable("tooltip.divinesouls.phantom_wings_1")
+                        .withStyle(net.minecraft.ChatFormatting.AQUA)
+                )
+                tooltipComponents.add(
+                    net.minecraft.network.chat.Component.translatable("tooltip.divinesouls.phantom_wings_2")
+                        .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
+                )
+                super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
+            }
+        }
+    }
+
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)
     val RECIPE_SERIALIZERS: DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<*>> =
         DeferredRegister.create(net.minecraft.core.registries.Registries.RECIPE_SERIALIZER, DivineSoulsMod.MOD_ID)

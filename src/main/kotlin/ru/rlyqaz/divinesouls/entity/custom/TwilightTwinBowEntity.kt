@@ -49,6 +49,8 @@ class TwilightTwinBowEntity(
 
     var partnerUuid: UUID? = null
     var arenaCenter: BlockPos? = null
+    var partnerDead: Boolean = false
+    private var coordinatedShotRequested: Boolean = false
 
     companion object {
         private val PHASE_TWO: EntityDataAccessor<Boolean> =
@@ -58,7 +60,7 @@ class TwilightTwinBowEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 230.0)
+                .add(Attributes.MAX_HEALTH, 200.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.35)
                 .add(Attributes.ATTACK_DAMAGE, 12.0)
                 .add(Attributes.ARMOR, 10.0)
@@ -82,6 +84,9 @@ class TwilightTwinBowEntity(
     fun isPhaseTwo(): Boolean = entityData.get(PHASE_TWO)
     fun isDrawingBow(): Boolean = entityData.get(DRAWING_BOW)
     fun setDrawingBow(v: Boolean) = entityData.set(DRAWING_BOW, v)
+    fun triggerCoordinatedShot() {
+        coordinatedShotRequested = true
+    }
 
     fun enterPhaseTwo(serverLevel: ServerLevel) {
         if (isPhaseTwo()) return
@@ -115,21 +120,27 @@ class TwilightTwinBowEntity(
     ): SpawnGroupData? {
         val data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData)
         populateDefaultEquipmentSlots(level.random, difficulty)
+        if (arenaCenter == null) arenaCenter = blockPosition()
         return data
     }
 
     override fun customServerAiStep() {
         super.customServerAiStep()
         val serverLevel = level() as? ServerLevel ?: return
-        if (tickCount == 2 && partnerUuid == null) {
+
+        if (target != null && !TwilightTwinsCoordinator.isValidTwinTarget(target)) {
+            target = null
+        }
+
+        if (tickCount == 2 && partnerUuid == null && !partnerDead) {
             TwilightTwinsCoordinator.ensurePartnerExists(serverLevel, this)
         }
-        if (tickCount % 10 == 0) {
+        if (tickCount % 8 == 0) {
             TwilightTwinsCoordinator.onTwinDamagedOrTick(serverLevel, this, partnerUuid)
-            TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, partnerUuid, target)
+            TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, this, partnerUuid, target)
         }
         val anchor = arenaCenter
-        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5).compareTo(56.0 * 56.0) == 1) {
+        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5).compareTo(34.0 * 34.0) == 1) {
             teleportTo(anchor.x + 4.5, (anchor.y + 1).toDouble(), anchor.z + 0.5)
         }
     }
@@ -149,11 +160,13 @@ class TwilightTwinBowEntity(
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         if (source.entity is TwilightTwinAxeEntity) return false
+        val attacker = source.entity as? LivingEntity
+        if (attacker is Player && (attacker.isCreative || attacker.isSpectator)) return super.hurt(source, amount)
         val ok = super.hurt(source, amount)
         if (ok && !level().isClientSide) {
             val sl = level() as ServerLevel
             TwilightTwinsCoordinator.onTwinDamagedOrTick(sl, this, partnerUuid)
-            TwilightTwinsCoordinator.syncPartnerTarget(sl, partnerUuid, source.entity as? LivingEntity)
+            TwilightTwinsCoordinator.syncPartnerTarget(sl, this, partnerUuid, attacker)
         }
         return ok
     }
@@ -169,12 +182,19 @@ class TwilightTwinBowEntity(
         super.addAdditionalSaveData(compound)
         partnerUuid?.let { compound.putUUID("PartnerUuid", it) }
         arenaCenter?.let { compound.putLong("ArenaCenter", it.asLong()) }
+        compound.putBoolean("PhaseTwo", isPhaseTwo())
+        compound.putBoolean("PartnerDead", partnerDead)
     }
 
     override fun readAdditionalSaveData(compound: CompoundTag) {
         super.readAdditionalSaveData(compound)
         if (compound.hasUUID("PartnerUuid")) partnerUuid = compound.getUUID("PartnerUuid")
         if (compound.contains("ArenaCenter")) arenaCenter = BlockPos.of(compound.getLong("ArenaCenter"))
+        if (compound.getBoolean("PhaseTwo")) {
+            entityData.set(PHASE_TWO, true)
+            getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.41
+        }
+        partnerDead = compound.getBoolean("PartnerDead")
     }
 
     override fun fireImmune(): Boolean = true
@@ -194,49 +214,71 @@ class TwilightTwinBowEntity(
             flags = EnumSet.of(Flag.MOVE, Flag.LOOK)
         }
 
-        override fun canUse(): Boolean = twin.target?.isAlive == true
+        override fun canUse(): Boolean = TwilightTwinsCoordinator.isValidTwinTarget(twin.target)
+
+        override fun canContinueToUse(): Boolean = TwilightTwinsCoordinator.isValidTwinTarget(twin.target)
 
         override fun stop() {
             twin.setDrawingBow(false)
             drawTicks = 0
         }
 
+        private fun hasSafeGroundAt(level: ServerLevel, wx: Double, wz: Double): Boolean {
+            val base = BlockPos.containing(wx, twin.y, wz)
+            return !level.isEmptyBlock(base.below()) || !level.isEmptyBlock(base.below(2)) || !level.isEmptyBlock(base.below(3))
+        }
         override fun tick() {
             val target = twin.target ?: return
+            if (!TwilightTwinsCoordinator.isValidTwinTarget(target)) {
+                twin.target = null
+                return
+            }
             val level = twin.level() as? ServerLevel ?: return
             val p2 = twin.isPhaseTwo()
-
             if (shootCooldown != 0) shootCooldown--
             if (dodgeCooldown != 0) dodgeCooldown--
-
+            if (twin.coordinatedShotRequested) {
+                twin.coordinatedShotRequested = false
+                if (drawTicks == 0) {
+                    shootCooldown = 0
+                }
+            }
             twin.lookControl.setLookAt(target, 40.0f, 40.0f)
             val distSq = twin.distanceToSqr(target)
-
-            // Во время прицеливания: разворачивается строго на цель и медленно пятится назад
+// Во время прицеливания: разворачивается строго на цель и медленно пятится назад (только если сзади есть пол!)
             if (drawTicks != 0) {
                 twin.navigation.stop()
                 val faceYaw = (Mth.atan2(target.z - twin.z, target.x - twin.x) * (180.0 / Math.PI)).toFloat() - 90.0f
                 twin.yRot = faceYaw
                 twin.yBodyRot = faceYaw
                 twin.yHeadRot = faceYaw
-
                 val away = Vec3(twin.x - target.x, 0.0, twin.z - target.z)
                 if (away.lengthSqr().compareTo(0.01) == 1 && distSq.compareTo(225.0) == -1) {
                     val backDir = away.normalize()
-                    twin.deltaMovement = Vec3(backDir.x * 0.14, twin.deltaMovement.y, backDir.z * 0.14)
+                    val stepX = twin.x + backDir.x * 1.4
+                    val stepZ = twin.z + backDir.z * 1.4
+                    if (hasSafeGroundAt(level, stepX, stepZ)) {
+                        twin.deltaMovement = Vec3(backDir.x * 0.14, twin.deltaMovement.y, backDir.z * 0.14)
+                    }
                 }
-
                 drawTicks--
                 if (drawTicks == 0) {
                     twin.setDrawingBow(false)
                     fireGreatbowVolley(level, target, p2)
-                    shootCooldown = if (p2) 34 else 48
+                    shootCooldown = if (p2) 38 else 54
                 }
                 return
             }
-
-            // Обычный бег и отступление: без принудительного разворота, чтобы не болтаться!
-            if (distSq.compareTo(49.0) == -1 && dodgeCooldown == 0 && twin.onGround()) {
+// Безопасное маневрирование по арене (проверяет пол на 3 блока вниз, чтобы не бежать в пропасть!)
+            val anchor = twin.arenaCenter
+            val maxArenaRadius = 24.0
+            val distFromCenterSq = if (anchor != null) {
+                twin.distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5)
+            } else {
+                0.0
+            }
+            val nearEdge = anchor != null && distFromCenterSq.compareTo(maxArenaRadius * maxArenaRadius) == 1
+            if (distSq.compareTo(49.0) == -1 && dodgeCooldown == 0 && twin.onGround() && !nearEdge) {
                 dodgeCooldown = if (p2) 45 else 65
                 strafeSign = -strafeSign
                 val away = twin.position().subtract(target.position())
@@ -244,42 +286,69 @@ class TwilightTwinBowEntity(
                     if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else twin.lookAngle.scale(-1.0)
                 }
                 val side = Vec3(-horiz.z * strafeSign, 0.0, horiz.x * strafeSign)
-                twin.deltaMovement = Vec3((horiz.x * 0.85 + side.x * 0.55), 0.42, (horiz.z * 0.85 + side.z * 0.55))
-                twin.hurtMarked = true
-                twin.playSound(SoundEvents.BREEZE_JUMP, 1.1f, 1.2f)
+                val jumpVec = Vec3(horiz.x * 0.72 + side.x * 0.65, 0.42, horiz.z * 0.72 + side.z * 0.65)
+                if (hasSafeGroundAt(level, twin.x + jumpVec.x * 3.5, twin.z + jumpVec.z * 3.5)) {
+                    twin.deltaMovement = jumpVec
+                    twin.hurtMarked = true
+                    twin.playSound(SoundEvents.BREEZE_JUMP, 1.1f, 1.2f)
+                }
+            } else if (nearEdge && anchor != null) {
+                val toCenter = Vec3((anchor.x + 0.5) - twin.x, 0.0, (anchor.z + 0.5) - twin.z).normalize()
+                val tangent = Vec3(-toCenter.z * strafeSign, 0.0, toCenter.x * strafeSign)
+                val safeDest = twin.position().add(toCenter.scale(8.0)).add(tangent.scale(5.0))
+                twin.navigation.moveTo(safeDest.x, twin.y, safeDest.z, if (p2) 1.35 else 1.2)
             } else if (distSq.compareTo(100.0) == -1) {
-                val away = twin.position().subtract(target.position()).normalize()
-                twin.navigation.moveTo(twin.x + away.x * 7.0, twin.y, twin.z + away.z * 7.0, if (p2) 1.35 else 1.2)
+                val away = Vec3(twin.x - target.x, 0.0, twin.z - target.z).normalize()
+                val side = Vec3(-away.z * strafeSign, 0.0, away.x * strafeSign)
+                var dest = twin.position().add(away.scale(5.5)).add(side.scale(4.5))
+                if (anchor != null) {
+                    val fromCenter = Vec3(dest.x - (anchor.x + 0.5), 0.0, dest.z - (anchor.z + 0.5))
+                    if (fromCenter.length().compareTo(maxArenaRadius) == 1) {
+                        dest = Vec3(anchor.x + 0.5, twin.y, anchor.z + 0.5).add(fromCenter.normalize().scale(maxArenaRadius - 2.0))
+                    }
+                }
+                if (!hasSafeGroundAt(level, dest.x, dest.z)) {
+                    strafeSign = -strafeSign
+                    val altDest = twin.position().add(Vec3(away.z * strafeSign, 0.0, -away.x * strafeSign).scale(5.5))
+                    if (hasSafeGroundAt(level, altDest.x, altDest.z)) {
+                        twin.navigation.moveTo(altDest.x, twin.y, altDest.z, if (p2) 1.3 else 1.15)
+                    }
+                } else {
+                    twin.navigation.moveTo(dest.x, twin.y, dest.z, if (p2) 1.3 else 1.15)
+                }
             } else if (distSq.compareTo(484.0) == 1) {
                 twin.navigation.moveTo(target, if (p2) 1.3 else 1.15)
             } else {
                 val toTarget = Vec3(target.x - twin.x, 0.0, target.z - twin.z).normalize()
                 val side = Vec3(-toTarget.z * strafeSign, 0.0, toTarget.x * strafeSign)
-                twin.navigation.moveTo(twin.x + side.x * 4.0, twin.y, twin.z + side.z * 4.0, if (p2) 1.2 else 1.05)
+                val dest = twin.position().add(side.scale(4.5))
+                if (!hasSafeGroundAt(level, dest.x, dest.z)) {
+                    strafeSign = -strafeSign
+                } else {
+                    twin.navigation.moveTo(dest.x, twin.y, dest.z, if (p2) 1.2 else 1.05)
+                }
             }
-
             if (shootCooldown == 0 && distSq.compareTo(1225.0) != 1 && twin.sensing.hasLineOfSight(target)) {
-                drawTicks = if (p2) 14 else 18
+                drawTicks = if (p2) 13 else 17
                 twin.setDrawingBow(true)
                 twin.playSound(SoundEvents.CROSSBOW_LOADING_START.value(), 1.1f, 0.8f)
             }
         }
-
         private fun fireGreatbowVolley(level: ServerLevel, target: LivingEntity, p2: Boolean) {
-            val spreadAngles = if (p2) floatArrayOf(-12.0f, -4.0f, 4.0f, 12.0f) else floatArrayOf(-9.0f, 0.0f, 9.0f)
-            val baseDx = target.x + target.deltaMovement.x * 3.0 - twin.x
+            val spreadAngles = if (p2) floatArrayOf(-14.0f, -7.0f, 0.0f, 7.0f, 14.0f) else floatArrayOf(-9.0f, 0.0f, 9.0f)
+            val baseDx = target.x + target.deltaMovement.x * 3.5 - twin.x
             val baseDy = target.getY(0.5) - (twin.eyeY - 0.1)
-            val baseDz = target.z + target.deltaMovement.z * 3.0 - twin.z
+            val baseDz = target.z + target.deltaMovement.z * 3.5 - twin.z
             val baseYaw = (Mth.atan2(baseDz, baseDx) * (180.0 / Math.PI)).toFloat() - 90.0f
             val horiz = Mth.sqrt((baseDx * baseDx + baseDz * baseDz).toFloat()).toDouble()
             val basePitch = -(Mth.atan2(baseDy, horiz) * (180.0 / Math.PI)).toFloat()
             for (angleOffset in spreadAngles) {
                 val arrow = Arrow(level, twin, ItemStack(Items.ARROW), ItemStack(ModWeapons.TWILIGHT_GREATBOW.get()))
                 arrow.setPos(twin.x, twin.eyeY - 0.1, twin.z)
-                arrow.baseDamage = if (p2) 4.4 else 3.8
+                arrow.baseDamage = if (p2) 3.9 else 3.3
                 arrow.pickup = AbstractArrow.Pickup.DISALLOWED
                 arrow.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0))
-                arrow.shootFromRotation(twin, basePitch, baseYaw + angleOffset, 0.0f, 2.75f, 0.6f)
+                arrow.shootFromRotation(twin, basePitch, baseYaw + angleOffset, 0.0f, 2.85f, 0.5f)
                 level.addFreshEntity(arrow)
             }
             level.playSound(null, twin.x, twin.y, twin.z, SoundEvents.ARROW_SHOOT, SoundSource.HOSTILE, 1.35f, 0.72f)

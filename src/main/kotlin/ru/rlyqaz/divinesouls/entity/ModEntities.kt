@@ -49,6 +49,7 @@ import ru.rlyqaz.divinesouls.entity.custom.FlorabyssKnifeEntity
 import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
 import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity
 import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity
+import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
 import java.util.function.Supplier
 
 /**
@@ -377,6 +378,14 @@ object ModEntities {
             .fireImmune()
             .clientTrackingRange(16)
             .build("twilight_twin_bow")
+    })
+
+    val SPECTRAL_KNIGHT: Supplier<EntityType<SpectralKnightEntity>> = REGISTRY.register("spectral_knight", Supplier {
+        EntityType.Builder.of(::SpectralKnightEntity, MobCategory.MONSTER)
+            .sized(0.85f, 2.25f)
+            .fireImmune()
+            .clientTrackingRange(14)
+            .build("spectral_knight")
     })
 
     fun register(eventBus: IEventBus) {

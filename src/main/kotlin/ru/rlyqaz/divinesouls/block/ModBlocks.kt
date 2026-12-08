@@ -1079,6 +1079,27 @@ object ModBlocks {
         )
     }
 
+    val DREAMER_ALTAR: Supplier<Block> = registerBlock("dreamer_altar") {
+        ru.rlyqaz.divinesouls.block.custom.DreamerAltarBlock(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(-1.0f, 3600000.0f)
+                .noLootTable()
+                .sound(net.minecraft.world.level.block.SoundType.DEEPSLATE_BRICKS)
+                .lightLevel { 11 }
+        )
+    }
+    val DREAM_CHEST: Supplier<Block> = registerBlock("dream_chest") {
+        ru.rlyqaz.divinesouls.block.custom.DreamChestBlock(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(-1.0f, 3600000.0f)
+                .noLootTable()
+                .sound(net.minecraft.world.level.block.SoundType.DEEPSLATE_BRICKS)
+                .lightLevel { 8 }
+        )
+    }
+
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================

@@ -245,10 +245,6 @@ object ModWeapons {
         )
     }
 
-    val TWILIGHT_TWIN_GREATAXE: Supplier<Item> = registerWeapon("twilight_twin_greataxe") {
-        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
-    }
-
     // Хелпер для чистой регистрации
     private fun <T : Item> registerWeapon(name: String, itemSupplier: () -> T): Supplier<T> {
         return REGISTRY.register(name, itemSupplier)

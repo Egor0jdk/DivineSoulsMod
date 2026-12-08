@@ -36,9 +36,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
-import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
-import ru.rlyqaz.divinesouls.item.ModWeapons
 import java.util.EnumSet
 import java.util.UUID
 
@@ -49,6 +47,7 @@ class TwilightTwinAxeEntity(
 
     var partnerUuid: UUID? = null
     var arenaCenter: BlockPos? = null
+    var partnerDead: Boolean = false
 
     companion object {
         private val PHASE_TWO: EntityDataAccessor<Boolean> =
@@ -58,9 +57,9 @@ class TwilightTwinAxeEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 230.0)
+                .add(Attributes.MAX_HEALTH, 200.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.ATTACK_DAMAGE, 14.0)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
@@ -81,7 +80,7 @@ class TwilightTwinAxeEntity(
 
     fun isPhaseTwo(): Boolean = entityData.get(PHASE_TWO)
     fun getSlamWindup(): Int = entityData.get(SLAM_WINDUP)
-    fun setSlamWindup(v: Int) = entityData.set(PHASE_TWO.let { SLAM_WINDUP }, v)
+    fun setSlamWindup(v: Int) = entityData.set(SLAM_WINDUP, v)
 
     fun enterPhaseTwo(serverLevel: ServerLevel) {
         if (isPhaseTwo()) return
@@ -102,7 +101,7 @@ class TwilightTwinAxeEntity(
     }
 
     override fun populateDefaultEquipmentSlots(random: net.minecraft.util.RandomSource, difficulty: DifficultyInstance) {
-        setItemSlot(EquipmentSlot.MAINHAND, ItemStack(ModWeapons.TWILIGHT_TWIN_GREATAXE.get()))
+        setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY)
         setDropChance(EquipmentSlot.MAINHAND, 0.0f)
     }
 
@@ -115,21 +114,28 @@ class TwilightTwinAxeEntity(
     ): SpawnGroupData? {
         val data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData)
         populateDefaultEquipmentSlots(level.random, difficulty)
+        if (arenaCenter == null) arenaCenter = blockPosition()
         return data
     }
 
     override fun customServerAiStep() {
         super.customServerAiStep()
         val serverLevel = level() as? ServerLevel ?: return
-        if (tickCount == 2 && partnerUuid == null) {
+
+        // Мгновенно сбрасываем цель, если игрок переключился в Креатив или Наблюдателя
+        if (target != null && !TwilightTwinsCoordinator.isValidTwinTarget(target)) {
+            target = null
+        }
+
+        if (tickCount == 2 && partnerUuid == null && !partnerDead) {
             TwilightTwinsCoordinator.ensurePartnerExists(serverLevel, this)
         }
-        if (tickCount % 10 == 0) {
+        if (tickCount % 8 == 0) {
             TwilightTwinsCoordinator.onTwinDamagedOrTick(serverLevel, this, partnerUuid)
-            TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, partnerUuid, target)
+            TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, this, partnerUuid, target)
         }
         val anchor = arenaCenter
-        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5).compareTo(56.0 * 56.0) == 1) {
+        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5).compareTo(34.0 * 34.0) == 1) {
             teleportTo(anchor.x - 3.5, (anchor.y + 1).toDouble(), anchor.z + 0.5)
         }
     }
@@ -149,16 +155,19 @@ class TwilightTwinAxeEntity(
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         if (source.entity is TwilightTwinBowEntity) return false
+        val attacker = source.entity as? LivingEntity
+        if (attacker is Player && (attacker.isCreative || attacker.isSpectator)) return super.hurt(source, amount)
         val ok = super.hurt(source, amount)
         if (ok && !level().isClientSide) {
             val sl = level() as ServerLevel
             TwilightTwinsCoordinator.onTwinDamagedOrTick(sl, this, partnerUuid)
-            TwilightTwinsCoordinator.syncPartnerTarget(sl, partnerUuid, source.entity as? LivingEntity)
+            TwilightTwinsCoordinator.syncPartnerTarget(sl, this, partnerUuid, attacker)
         }
         return ok
     }
 
     override fun doHurtTarget(entity: Entity): Boolean {
+        if (entity is Player && (entity.isCreative || entity.isSpectator)) return false
         val hit = super.doHurtTarget(entity)
         if (hit && entity is LivingEntity) {
             entity.addEffect(MobEffectInstance(MobEffects.DARKNESS, 60, 0), this)
@@ -177,12 +186,19 @@ class TwilightTwinAxeEntity(
         super.addAdditionalSaveData(compound)
         partnerUuid?.let { compound.putUUID("PartnerUuid", it) }
         arenaCenter?.let { compound.putLong("ArenaCenter", it.asLong()) }
+        compound.putBoolean("PhaseTwo", isPhaseTwo())
+        compound.putBoolean("PartnerDead", partnerDead)
     }
 
     override fun readAdditionalSaveData(compound: CompoundTag) {
         super.readAdditionalSaveData(compound)
         if (compound.hasUUID("PartnerUuid")) partnerUuid = compound.getUUID("PartnerUuid")
         if (compound.contains("ArenaCenter")) arenaCenter = BlockPos.of(compound.getLong("ArenaCenter"))
+        if (compound.getBoolean("PhaseTwo")) {
+            entityData.set(PHASE_TWO, true)
+            getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.40
+        }
+        partnerDead = compound.getBoolean("PartnerDead")
     }
 
     override fun fireImmune(): Boolean = true
@@ -205,18 +221,24 @@ class TwilightTwinAxeEntity(
             flags = EnumSet.of(Flag.MOVE, Flag.LOOK)
         }
 
-        override fun canUse(): Boolean = twin.target?.isAlive == true
-
+        override fun canUse(): Boolean = TwilightTwinsCoordinator.isValidTwinTarget(twin.target)
+        override fun canContinueToUse(): Boolean = TwilightTwinsCoordinator.isValidTwinTarget(twin.target)
+        override fun stop() {
+            dashTicks = 0
+            windupTicks = 0
+            twin.setSlamWindup(0)
+        }
         override fun tick() {
             val target = twin.target ?: return
+            if (!TwilightTwinsCoordinator.isValidTwinTarget(target)) {
+                twin.target = null
+                return
+            }
             val level = twin.level() as? ServerLevel ?: return
             val p2 = twin.isPhaseTwo()
-
             if (dashCooldown != 0) dashCooldown--
             if (slamCooldown != 0) slamCooldown--
             if (meleeCooldown != 0) meleeCooldown--
-
-            // 1. Замах секирой для сокрушающего удара по земле
             if (windupTicks != 0) {
                 twin.navigation.stop()
                 twin.lookControl.setLookAt(target, 40.0f, 40.0f)
@@ -227,8 +249,6 @@ class TwilightTwinAxeEntity(
                 }
                 return
             }
-
-            // 2. Таранный рывок секирой
             if (dashTicks != 0) {
                 dashTicks--
                 val speed = if (p2) 1.38 else 1.15
@@ -242,7 +262,7 @@ class TwilightTwinAxeEntity(
                     hitInDash = true
                     twin.swing(InteractionHand.MAIN_HAND, true)
                     target.invulnerableTime = 0
-                    target.hurt(twin.damageSources().mobAttack(twin), if (p2) 18.0f else 14.0f)
+                    target.hurt(twin.damageSources().mobAttack(twin), if (p2) 15.5f else 12.0f)
                     target.push(dashDir.x * 1.45, 0.45, dashDir.z * 1.45)
                     target.hurtMarked = true
                     level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.3f, 0.7f)
@@ -255,7 +275,6 @@ class TwilightTwinAxeEntity(
             }
             twin.lookControl.setLookAt(target, 35.0f, 35.0f)
             val distSq = twin.distanceToSqr(target)
-// Ближний рубящий удар
             if (distSq.compareTo(11.5) != 1) {
                 twin.navigation.stop()
                 if (meleeCooldown == 0) {
@@ -266,19 +285,27 @@ class TwilightTwinAxeEntity(
             } else {
                 twin.navigation.moveTo(target, if (p2) 1.35 else 1.18)
             }
-// Рывок на средней дистанции
             if (dashCooldown == 0 && distSq.compareTo(25.0) != -1 && distSq.compareTo(324.0) != 1 && twin.sensing.hasLineOfSight(target)) {
-                dashCooldown = if (p2) 60 else 90
+                dashCooldown = if (p2) 65 else 95
                 dashTicks = 10
                 hitInDash = false
                 val toTarget = Vec3(target.x - twin.x, 0.0, target.z - twin.z)
                 dashDir = if (toTarget.lengthSqr().compareTo(0.01) == 1) toTarget.normalize() else twin.lookAngle
                 twin.playSound(SoundEvents.RAVAGER_ROAR, 1.1f, 0.85f)
+// Командная синергия: при рывке Багрового брат-лучник сразу готовит поддерживающий залп!
+                val partnerBow = twin.partnerUuid?.let { level.getEntity(it) as? TwilightTwinBowEntity }
+                if (partnerBow != null && partnerBow.isAlive) {
+                    partnerBow.triggerCoordinatedShot()
+                }
                 return
             }
-// Удар секирой в землю с волной урона
-            if (slamCooldown == 0 && distSq.compareTo(144.0) != 1 && twin.onGround()) {
-                slamCooldown = if (p2) 85 else 120
+            val targetElevated = (target.y - twin.y).compareTo(1.8) != -1
+            if (targetElevated && slamCooldown != 0) {
+                slamCooldown--
+            }
+            val maxSlamDistSq = if (targetElevated) 400.0 else 256.0
+            if (slamCooldown == 0 && distSq.compareTo(maxSlamDistSq) != 1 && twin.onGround()) {
+                slamCooldown = if (p2) 90 else 120
                 windupTicks = 14
                 twin.setSlamWindup(windupTicks)
                 twin.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2f, 0.6f)
@@ -286,25 +313,73 @@ class TwilightTwinAxeEntity(
         }
         private fun performEarthShatter(level: ServerLevel, target: LivingEntity, p2: Boolean) {
             twin.swing(InteractionHand.MAIN_HAND, true)
-            level.playSound(null, twin.x, twin.y, twin.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.1f, 0.75f)
-            val dir = Vec3(target.x - twin.x, 0.0, target.z - twin.z).let {
-                if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else twin.lookAngle
+            level.playSound(null, twin.x, twin.y, twin.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.25f, 0.70f)
+
+            val ringRadius = if (p2) 10.0 else 7.5
+            for (deg in 0 until 360 step 12) {
+                val rad = Math.toRadians(deg.toDouble())
+                val rx = twin.x + kotlin.math.cos(rad) * ringRadius
+                val rz = twin.z + kotlin.math.sin(rad) * ringRadius
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, rx, twin.y + 0.65, rz, 3, 0.25, 0.15, 0.25, 0.04)
+                level.sendParticles(ParticleTypes.CRIMSON_SPORE, rx, twin.y + 0.75, rz, 4, 0.3, 0.2, 0.3, 0.04)
             }
-            val length = if (p2) 14 else 10
-            for (step in 1..length) {
-                val wx = twin.x + dir.x * step
-                val wz = twin.z + dir.z * step
-                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, wx, twin.y + 0.25, wz, 8, 0.45, 0.15, 0.45, 0.03)
-                level.sendParticles(ParticleTypes.CRIMSON_SPORE, wx, twin.y + 0.35, wz, 8, 0.45, 0.2, 0.45, 0.03)
-                val box = AABB(wx - 1.2, twin.y - 0.5, wz - 1.2, wx + 1.2, twin.y + 2.2, wz + 1.2)
-                val hits = level.getEntitiesOfClass(LivingEntity::class.java, box) {
-                    it != twin && it !is TwilightTwinBowEntity && it.isAlive
+
+            val baseDir = Vec3(target.x - twin.x, 0.0, target.z - twin.z).let {
+                if (it.lengthSqr().compareTo(0.04) == 1) it.normalize()
+                else Vec3(twin.lookAngle.x, 0.0, twin.lookAngle.z).normalize()
+            }
+            val forwardLength = if (p2) 22 else 18
+            val spreadAngles = doubleArrayOf(-0.28, 0.0, 0.28)
+            val hitTargets = HashSet<LivingEntity>()
+
+            // Собираем цели из ближнего кольца вокруг босса
+            val ringBox = twin.boundingBox.inflate(ringRadius, 3.0, ringRadius)
+            level.getEntitiesOfClass(LivingEntity::class.java, ringBox) {
+                TwilightTwinsCoordinator.isValidTwinTarget(it) &&
+                    it.distanceToSqr(twin).compareTo(ringRadius * ringRadius) != 1
+            }.forEach { hitTargets.add(it) }
+
+            // Длинный тройной разлом вперёд с подъёмом по рельефу до +9 блоков вверх
+            for (ang in spreadAngles) {
+                val cosA = kotlin.math.cos(ang)
+                val sinA = kotlin.math.sin(ang)
+                val rayX = baseDir.x * cosA - baseDir.z * sinA
+                val rayZ = baseDir.x * sinA + baseDir.z * cosA
+                for (step in 1..forwardLength) {
+                    val wx = twin.x + rayX * step
+                    val wz = twin.z + rayZ * step
+
+                    // Ищем поверхность земли в этой точке (от -2 до +9 блоков от высоты босса)
+                    var surfaceY = twin.y
+                    val baseBlockY = Mth.floor(twin.y)
+                    for (dy in 9 downTo -2) {
+                        val checkPos = BlockPos(Mth.floor(wx), baseBlockY + dy, Mth.floor(wz))
+                        if (!level.isEmptyBlock(checkPos) && level.isEmptyBlock(checkPos.above())) {
+                            surfaceY = (baseBlockY + dy + 1).toDouble()
+                            break
+                        }
+                    }
+
+                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, wx, surfaceY + 0.45, wz, 4, 0.3, 0.25, 0.3, 0.03)
+                    level.sendParticles(ParticleTypes.CRIMSON_SPORE, wx, surfaceY + 0.65, wz, 5, 0.35, 0.3, 0.35, 0.03)
+
+                    val segBox = net.minecraft.world.phys.AABB(
+                        wx - 1.45, twin.y - 1.5, wz - 1.45,
+                        wx + 1.45, maxOf(surfaceY + 2.5, twin.y + 9.5), wz + 1.45
+                    )
+                    level.getEntitiesOfClass(LivingEntity::class.java, segBox) {
+                        TwilightTwinsCoordinator.isValidTwinTarget(it)
+                    }.forEach { hitTargets.add(it) }
                 }
-                for (h in hits) {
-                    h.hurt(twin.damageSources().indirectMagic(twin, twin), if (p2) 11.0f else 8.5f)
-                    h.push(dir.x * 0.65, 0.42, dir.z * 0.65)
-                    h.hurtMarked = true
+            }
+
+            for (h in hitTargets) {
+                h.hurt(twin.damageSources().indirectMagic(twin, twin), if (p2) 11.5f else 8.5f)
+                val push = Vec3(h.x - twin.x, 0.0, h.z - twin.z).let {
+                    if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else baseDir
                 }
+                h.push(push.x * 0.95, 0.48, push.z * 0.95)
+                h.hurtMarked = true
             }
         }
     }

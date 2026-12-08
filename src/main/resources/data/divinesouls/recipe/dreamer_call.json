@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "divinesouls:phantom_plasma"
+    },
+    "S": {
+      "item": "divinesouls:twins_soul"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:dreamer_call"
+  }
+}

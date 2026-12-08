@@ -62,6 +62,16 @@ object ModStructures {
             StructurePieceType { ctx, tag -> InsomniaRuinsStructure.Piece(ctx, tag) }
         })
 
+    val DREAMER_CATACOMBS: Supplier<StructureType<DreamerCatacombsStructure>> =
+        STRUCTURE_TYPES.register("dreamer_catacombs", Supplier {
+            StructureType { DreamerCatacombsStructure.CODEC }
+        })
+
+    val DREAMER_CATACOMBS_PIECE: Supplier<StructurePieceType> =
+        PIECE_TYPES.register("dreamer_catacombs_piece", Supplier {
+            StructurePieceType { ctx, tag -> DreamerCatacombsStructure.DreamerCatacombsPiece(ctx, tag) }
+        })
+    
     fun register(eventBus: IEventBus) {
         STRUCTURE_TYPES.register(eventBus)
         PIECE_TYPES.register(eventBus)

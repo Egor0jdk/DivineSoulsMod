@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:dreamer_catacombs",
+  "biomes": "divinesouls:insomnia_plains",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

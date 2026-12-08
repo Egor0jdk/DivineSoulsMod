@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "divinesouls:block/polished_midnight_slate",
+    "top": "divinesouls:block/dreamer_altar_top",
+    "side": "divinesouls:block/dreamer_altar_side"
+  }
+}

@@ -343,5 +343,22 @@
   "entity.divinesouls.twilight_twin_bow": "Лазурный Близнец (Лук)",
   "bossbar.divinesouls.twilight_twins": "Сумеречные Близнецы",
   "item.divinesouls.twilight_twin_axe_spawn_egg": "Яйцо призыва Багрового Близнеца",
-  "item.divinesouls.twilight_twin_bow_spawn_egg": "Яйцо призыва Лазурного Близнеца"
+  "item.divinesouls.twilight_twin_bow_spawn_egg": "Яйцо призыва Лазурного Близнеца",
+  "entity.divinesouls.spectral_knight": "Призрачный рыцарь",
+  "item.divinesouls.phantom_plasma": "Фантомная плазма",
+  "item.divinesouls.spectral_knight_spawn_egg": "Яйцо призыва Призрачного рыцаря",
+  "message.divinesouls.twins_defeated": "Сумеречные Близнецы пали... Забытые тени древних воинов пробуждаются на просторах Бессонницы...",
+  "item.divinesouls.dreamer_call": "Зов Сновидца",
+  "tooltip.divinesouls.dreamer_call": "ПКМ в Бессоннице выпускает путеводный луч снов к Катакомбам Сновидца; ПКМ по Алтарю Сновидца пробуждает босса",
+  "item.divinesouls.dreamer_soul": "Душа Сновидца",
+  "block.divinesouls.dreamer_altar": "Алтарь Сновидца",
+  "block.divinesouls.dream_chest": "Запечатанный сундук снов",
+  "container.divinesouls.dream_chest": "Запечатанный сундук снов",
+  "message.divinesouls.dreamer_altar_dormant": "Алтарь мерцает звёздной пылью, ожидая Зов Сновидца...",
+  "message.divinesouls.dreamer_awakened": "Завеса сна разрывается — Сновидец нисходит на арену!",
+  "message.divinesouls.dream_chest_locked": "Печать сновидений сковывает этот сундук... Одолейте Сновидца, чтобы снять её!",
+  "message.divinesouls.dreamer_defeated": "Сновидец растворяется в лучах пробуждения... Запечатанные сундуки в катакомбах отперты!",
+  "item.divinesouls.phantom_wings": "Фантомные крылья",
+  "tooltip.divinesouls.phantom_wings_1": "Дают 9 сек. быстрого подъёма и рывок вперёд (W+W)",
+  "tooltip.divinesouls.phantom_wings_2": "Двойное нажатие S совершает фантомный рывок назад"
 }

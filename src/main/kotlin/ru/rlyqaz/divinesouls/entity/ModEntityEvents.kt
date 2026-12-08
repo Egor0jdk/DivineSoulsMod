@@ -76,6 +76,8 @@ import ru.rlyqaz.divinesouls.entity.client.NightmareSpitterModel
 import ru.rlyqaz.divinesouls.entity.client.NightmareSpitterRenderer
 import ru.rlyqaz.divinesouls.entity.client.NightmareSpitRenderer
 import ru.rlyqaz.divinesouls.entity.client.NightmareOrbRenderer
+import ru.rlyqaz.divinesouls.entity.client.SpectralKnightModel
+import ru.rlyqaz.divinesouls.entity.client.SpectralKnightRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -108,6 +110,7 @@ import ru.rlyqaz.divinesouls.entity.custom.MidnightStagEntity
 import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
 import ru.rlyqaz.divinesouls.entity.custom.FiendEntity
 import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
+import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
 
 
 object ModEntityEvents {
@@ -149,6 +152,7 @@ object ModEntityEvents {
             event.put(ModEntities.NIGHTMARE_SPITTER.get(), NightmareSpitterEntity.createAttributes().build())
             event.put(ModEntities.TWILIGHT_TWIN_AXE.get(), ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity.createAttributes().build())
             event.put(ModEntities.TWILIGHT_TWIN_BOW.get(), ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity.createAttributes().build())
+            event.put(ModEntities.SPECTRAL_KNIGHT.get(), SpectralKnightEntity.createAttributes().build())
         }
 
         // 2. Рендереры мобов
@@ -218,6 +222,7 @@ object ModEntityEvents {
                     1.40f
                 )
             }
+            event.registerEntityRenderer(ModEntities.SPECTRAL_KNIGHT.get(), ::SpectralKnightRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -317,6 +322,9 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(ru.rlyqaz.divinesouls.entity.client.TwilightTwinBowModel.LAYER_LOCATION) {
                 ru.rlyqaz.divinesouls.entity.client.TwilightTwinBowModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(SpectralKnightModel.LAYER_LOCATION) {
+                SpectralKnightModel.createBodyLayer()
             }
         }
 
@@ -516,6 +524,13 @@ object ModEntityEvents {
                 SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 NightmareSpitterEntity::checkNightmareSpitterSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.SPECTRAL_KNIGHT.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                SpectralKnightEntity::checkSpectralKnightSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
         }

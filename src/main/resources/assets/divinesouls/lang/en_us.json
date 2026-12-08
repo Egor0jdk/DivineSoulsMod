@@ -343,5 +343,22 @@
   "entity.divinesouls.twilight_twin_bow": "Azure Twin (Bow)",
   "bossbar.divinesouls.twilight_twins": "The Twilight Twins",
   "item.divinesouls.twilight_twin_axe_spawn_egg": "Crimson Twin Spawn Egg",
-  "item.divinesouls.twilight_twin_bow_spawn_egg": "Azure Twin Spawn Egg"
+  "item.divinesouls.twilight_twin_bow_spawn_egg": "Azure Twin Spawn Egg",
+  "entity.divinesouls.spectral_knight": "Spectral Knight",
+  "item.divinesouls.phantom_plasma": "Phantom Plasma",
+  "item.divinesouls.spectral_knight_spawn_egg": "Spectral Knight Spawn Egg",
+  "message.divinesouls.twins_defeated": "The Twilight Twins have fallen... Forgotten shadows of ancient warriors now stir across Insomnia...",
+  "item.divinesouls.dreamer_call": "Dreamer's Call",
+  "tooltip.divinesouls.dreamer_call": "Right-click in Insomnia to send a guiding dream beam toward the Dreamer's Catacombs; use on the Dreamer's Altar to awaken him",
+  "item.divinesouls.dreamer_soul": "Soul of the Dreamer",
+  "block.divinesouls.dreamer_altar": "Dreamer's Altar",
+  "block.divinesouls.dream_chest": "Sealed Dream Chest",
+  "container.divinesouls.dream_chest": "Sealed Dream Chest",
+  "message.divinesouls.dreamer_altar_dormant": "The altar shimmers with astral dust, awaiting the Dreamer's Call...",
+  "message.divinesouls.dreamer_awakened": "The veil of slumber tears open — The Dreamer descends!",
+  "message.divinesouls.dream_chest_locked": "An oneiric seal binds this chest... Defeat The Dreamer to break it!",
+  "message.divinesouls.dreamer_defeated": "The Dreamer fades into waking light... Sealed chests in the catacombs have unlocked!",
+  "item.divinesouls.phantom_wings": "Phantom Wings",
+  "tooltip.divinesouls.phantom_wings_1": "Grants 9s of rapid ascent and forward dash (W+W)",
+  "tooltip.divinesouls.phantom_wings_2": "Double-tap S to perform a backward phantom dash"
 }

@@ -1,7 +1,6 @@
 package ru.rlyqaz.divinesouls.entity.client
 
 import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.math.Axis
 import net.minecraft.client.animation.AnimationChannel
 import net.minecraft.client.animation.AnimationDefinition
 import net.minecraft.client.animation.Keyframe
@@ -91,7 +90,7 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
                     AnimationChannel.Targets.ROTATION,
                     Keyframe(0.0f, KeyframeAnimations.degreeVec(0.0f, 0.0f, 0.0f), AnimationChannel.Interpolations.CATMULLROM),
                     Keyframe(0.22f, KeyframeAnimations.degreeVec(-90.0f, 10.0f, -12.0f), AnimationChannel.Interpolations.CATMULLROM),
-                    Keyframe(0.45f, KeyframeAnimations.degreeVec(46.0f, -14.0f, 10.0f), AnimationChannel.Interpolations.CATMULLROM),
+                    Keyframe(0.45f, KeyframeAnimations.degreeVec(14.0f, -14.0f, 10.0f), AnimationChannel.Interpolations.CATMULLROM),
                     Keyframe(0.75f, KeyframeAnimations.degreeVec(0.0f, 0.0f, 0.0f), AnimationChannel.Interpolations.CATMULLROM)
                 )
             )
@@ -100,8 +99,8 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
                 AnimationChannel(
                     AnimationChannel.Targets.ROTATION,
                     Keyframe(0.0f, KeyframeAnimations.degreeVec(0.0f, 0.0f, 0.0f), AnimationChannel.Interpolations.CATMULLROM),
-                    Keyframe(0.22f, KeyframeAnimations.degreeVec(-82.0f, -12.0f, 10.0f), AnimationChannel.Interpolations.CATMULLROM),
-                    Keyframe(0.45f, KeyframeAnimations.degreeVec(48.0f, 14.0f, -8.0f), AnimationChannel.Interpolations.CATMULLROM),
+                    Keyframe(0.22f, KeyframeAnimations.degreeVec(-90.0f, 10.0f, -12.0f), AnimationChannel.Interpolations.CATMULLROM),
+                    Keyframe(0.45f, KeyframeAnimations.degreeVec(14.0f, -14.0f, 10.0f), AnimationChannel.Interpolations.CATMULLROM),
                     Keyframe(0.75f, KeyframeAnimations.degreeVec(0.0f, 0.0f, 0.0f), AnimationChannel.Interpolations.CATMULLROM)
                 )
             )
@@ -126,7 +125,6 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
                     .addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, -15.0f, 0.0f)
             )
-            // Загнутые вперёд рога (основание вбок-вверх + остриё, загнутое вперёд!)
             val rightHornBase = head.addOrReplaceChild(
                 "right_horn_base",
                 CubeListBuilder.create()
@@ -157,8 +155,7 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
                 PartPose.offsetAndRotation(2.0f, -4.0f, 0.0f, 0.72f, 0.0f, -0.35f)
             )
 
-            // Рука 5x14x4 и наплечник 6x5x6 (выступает на 1px со всех сторон — 0 Z-fighting!)
-            body.addOrReplaceChild(
+            val rightArm = body.addOrReplaceChild(
                 "right_arm",
                 CubeListBuilder.create()
                     .texOffs(40, 18)
@@ -166,6 +163,25 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
                     .texOffs(62, 18)
                     .addBox(-6.0f, -3.0f, -3.0f, 6.0f, 5.0f, 6.0f, CubeDeformation(0.0f)),
                 PartPose.offset(-6.0f, -13.0f, 0.0f)
+            )
+
+            // Объёмная 3D-секира из целых пикселей: древко + перекрестие + двусторонние лезвия-полумесяцы
+            rightArm.addOrReplaceChild(
+                "greataxe",
+                CubeListBuilder.create()
+                    .texOffs(88, 0)
+                    .addBox(-1.0f, -17.0f, -1.0f, 2.0f, 25.0f, 2.0f, CubeDeformation(0.0f))
+                    .texOffs(98, 0)
+                    .addBox(-2.0f, -16.0f, -2.0f, 4.0f, 5.0f, 4.0f, CubeDeformation(0.0f))
+                    .texOffs(88, 32)
+                    .addBox(-7.0f, -18.0f, 0.0f, 5.0f, 10.0f, 1.0f, CubeDeformation(0.0f))
+                    .texOffs(102, 32)
+                    .addBox(-9.0f, -19.0f, 0.0f, 2.0f, 12.0f, 1.0f, CubeDeformation(0.0f))
+                    .texOffs(88, 32).mirror()
+                    .addBox(2.0f, -18.0f, 0.0f, 5.0f, 10.0f, 1.0f, CubeDeformation(0.0f))
+                    .texOffs(102, 32).mirror()
+                    .addBox(7.0f, -19.0f, 0.0f, 2.0f, 12.0f, 1.0f, CubeDeformation(0.0f)),
+                PartPose.offsetAndRotation(-2.0f, 10.0f, -2.0f, 0.48f, -0.24f, 1.30f)
             )
 
             body.addOrReplaceChild(
@@ -177,8 +193,6 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
                     .addBox(0.0f, -3.0f, -3.0f, 6.0f, 5.0f, 6.0f, CubeDeformation(0.0f)),
                 PartPose.offset(6.0f, -13.0f, 0.0f)
             )
-
-// Ноги 5x12x5 (глубже торса 6px — 0 Z-fighting на стыке!)
             root.addOrReplaceChild(
                 "right_leg",
                 CubeListBuilder.create()
@@ -214,15 +228,13 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
         root().allParts.forEach { it.resetPose() }
         head.yRot = netHeadYaw * (Math.PI.toFloat() / 180.0f) * 0.85f
         head.xRot = headPitch * (Math.PI.toFloat() / 180.0f) * 0.75f
-// Диагональный двуручный хват секиры поперёк груди:
-// Правая кисть внизу у правого бедра, левая кисть поднята выше перед грудью и держит верх древка!
         val idleBreath = Mth.sin(ageInTicks * 0.08f) * 0.025f
-        rightArm.xRot = -0.52f + idleBreath
-        rightArm.yRot = -0.36f
-        rightArm.zRot = 0.10f
-        leftArm.xRot = -1.05f + idleBreath
-        leftArm.yRot = 0.78f
-        leftArm.zRot = -0.34f
+        rightArm.xRot = -0.58f + idleBreath
+        rightArm.yRot = -0.18f
+        rightArm.zRot = 0.05f
+        leftArm.xRot = -1.04f + idleBreath
+        leftArm.yRot = 0.72f
+        leftArm.zRot = -0.35f
         animateWalk(WALK_ANIM, limbSwing, limbSwingAmount, 1.8f, 2.2f)
         val isSwingingNow = attackTime.compareTo(0.0f) == 1
         if (isSwingingNow && !wasSwinging) {
@@ -237,20 +249,14 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
             body.xRot -= 0.24f * ease
             rightArm.xRot -= 1.80f * ease
             rightArm.yRot += 0.25f * ease
-            leftArm.xRot -= 1.55f * ease
-            leftArm.yRot -= 0.22f * ease
+            leftArm.xRot -= 1.80f * ease
+            leftArm.yRot += 0.25f * ease
         }
     }
     override fun translateToHand(side: HumanoidArm, poseStack: PoseStack) {
         body.translateAndRotate(poseStack)
         val arm = if (side == HumanoidArm.RIGHT) rightArm else leftArm
         arm.translateAndRotate(poseStack)
-        if (side == HumanoidArm.RIGHT) {
-            poseStack.translate(0.08, 0.02, -0.06)
-            poseStack.mulPose(Axis.YP.rotationDegrees(-62.0f))
-            poseStack.mulPose(Axis.XP.rotationDegrees(-55.0f))
-        } else {
-            poseStack.translate(0.15, 0.0, 0.0)
-        }
+        poseStack.translate(if (side == HumanoidArm.RIGHT) -0.15 else 0.15, 0.0, 0.0)
     }
 }

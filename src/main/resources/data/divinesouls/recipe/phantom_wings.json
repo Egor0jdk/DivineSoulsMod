@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PEP",
+    "PSP",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "item": "divinesouls:phantom_plasma"
+    },
+    "E": {
+      "item": "minecraft:elytra"
+    },
+    "S": {
+      "item": "divinesouls:soul_of_flight"
+    },
+    "M": {
+      "item": "divinesouls:abyssal_membrane"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:phantom_wings"
+  }
+}

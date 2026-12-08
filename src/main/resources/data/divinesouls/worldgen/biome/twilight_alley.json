@@ -17,7 +17,14 @@
     }
   },
   "spawners": {
-    "monster": [],
+    "monster": [
+      {
+        "type": "divinesouls:spectral_knight",
+        "weight": 25,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "creature": [
       {
         "type": "divinesouls:midnight_stag",

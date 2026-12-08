@@ -93,6 +93,7 @@ object DivineSoulsMod {
         ru.rlyqaz.divinesouls.sound.ModSounds.register(modEventBus)
         ModWeapons.register(modEventBus)
         ModBlocks.register(modEventBus)
+        ru.rlyqaz.divinesouls.block.ModBlockEntities.register(modEventBus)
         ModItems.register(modEventBus)
         ModEntities.register(modEventBus)
         ru.rlyqaz.divinesouls.entity.ModEntityEvents.register(modEventBus)
@@ -350,6 +351,11 @@ object DivineSoulsMod {
                     ru.rlyqaz.divinesouls.item.ModItems.WINGS_OF_WIND.get()
                 ) {
                     ru.rlyqaz.divinesouls.client.renderer.WingsCurioRenderer("wings_of_wind")
+                }
+                top.theillusivec4.curios.api.client.CuriosRendererRegistry.register(
+                    ru.rlyqaz.divinesouls.item.ModItems.PHANTOM_WINGS.get()
+                ) {
+                    ru.rlyqaz.divinesouls.client.renderer.WingsCurioRenderer("phantom_wings")
                 }
 
                 // Регистрируем 3D-модель для ванильных Элитр в слоте Curios

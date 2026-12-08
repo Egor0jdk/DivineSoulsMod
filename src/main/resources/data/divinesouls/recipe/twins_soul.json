@@ -1,14 +1,28 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    {
+  "pattern": [
+    "SFS",
+    "LER",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "item": "divinesouls:somnite_ingot"
+    },
+    "F": {
+      "item": "divinesouls:fallen_soul"
+    },
+    "L": {
       "item": "divinesouls:left_twin_soul"
     },
-    {
+    "E": {
+      "item": "divinesouls:enriched_abyssalite_ingot"
+    },
+    "R": {
       "item": "divinesouls:right_twin_soul"
     }
-  ],
+  },
   "result": {
     "count": 1,
     "id": "divinesouls:twins_soul"
