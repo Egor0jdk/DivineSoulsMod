@@ -39,10 +39,10 @@ object ModArmorMaterials {
 
     val ENRICHED_ABYSSALITE: Holder<ArmorMaterial> = REGISTRY.register("enriched_abyssalite", Supplier<ArmorMaterial> {
         val defenseMap = EnumMap<ArmorItem.Type, Int>(ArmorItem.Type::class.java).apply {
-            put(ArmorItem.Type.BOOTS, 5)
-            put(ArmorItem.Type.LEGGINGS, 7)
-            put(ArmorItem.Type.CHESTPLATE, 10)
-            put(ArmorItem.Type.HELMET, 4)
+            put(ArmorItem.Type.BOOTS, 6)
+            put(ArmorItem.Type.LEGGINGS, 9)
+            put(ArmorItem.Type.CHESTPLATE, 12)
+            put(ArmorItem.Type.HELMET, 5)
         }
         val layers = listOf(
             ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "enriched_abyssalite"), "", true)
@@ -53,7 +53,7 @@ object ModArmorMaterials {
             SoundEvents.ARMOR_EQUIP_NETHERITE,
             Supplier<Ingredient> { Ingredient.of(ModItems.ENRICHED_ABYSSALITE_INGOT.get()) },
             layers,
-            6.5f,
+            8.5f,
             0.35f
         )
     })

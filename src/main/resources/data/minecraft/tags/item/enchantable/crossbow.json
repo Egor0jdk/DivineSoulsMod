@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:florabyss_crossbow"
+    "divinesouls:florabyss_crossbow",
+    "divinesouls:oneirite_crossbow"
   ]
 }

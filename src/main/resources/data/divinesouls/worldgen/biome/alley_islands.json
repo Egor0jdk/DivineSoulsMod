@@ -1,0 +1,36 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 7635912,
+    "sky_color": 7967432,
+    "water_color": 3718136,
+    "water_fog_color": 1982312,
+    "grass_color": 9741240,
+    "foliage_color": 9741240,
+    "particle": {
+      "options": {
+        "type": "minecraft:end_rod"
+      },
+      "probability": 0.0025
+    }
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "divinesouls:final_alley_feature"
+    ]
+  ]
+}

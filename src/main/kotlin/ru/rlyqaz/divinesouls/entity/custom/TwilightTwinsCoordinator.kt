@@ -144,7 +144,7 @@ object TwilightTwinsCoordinator {
         if (!partnerDead && partner == null) return
 
         val partnerCurHp = if (!partnerDead && partner != null && partner.isAlive) partner.health.coerceAtLeast(0.0f) else 0.0f
-        val partnerMaxHp = if (partner != null) partner.maxHealth.coerceAtLeast(1.0f) else 200.0f
+        val partnerMaxHp = if (partner != null) partner.maxHealth.coerceAtLeast(1.0f) else 240.0f
         val totalMax = self.maxHealth + partnerMaxHp
         val totalCur = self.health.coerceAtLeast(0.0f) + partnerCurHp
         val ratio = (totalCur / totalMax).coerceIn(0.0f, 1.0f)
@@ -244,7 +244,7 @@ object TwilightTwinsCoordinator {
                     else -> false
                 }
                 if (hadPartner) {
-                    maxHp += 200.0f
+                    maxHp += 240.0f
                 }
             }
             val title = Component.translatable("bossbar.divinesouls.twilight_twins")

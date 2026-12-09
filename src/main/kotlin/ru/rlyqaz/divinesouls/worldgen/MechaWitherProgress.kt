@@ -200,6 +200,18 @@ object MechaWitherProgress {
             event.output = ItemStack(ModItems.FLORABYSS_ALLOY.get(), craftCount)
             event.cost = 3L * craftCount
             event.materialCost = craftCount
+            return
+        }
+        if (left.`is`(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get()) && right.`is`(ModItems.ENRICHED_ABYSSALITE_INGOT.get())) {
+            event.output = ItemStack(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get(), 2)
+            event.cost = 6L
+            event.materialCost = 1
+            return
+        }
+        if (left.`is`(ru.rlyqaz.divinesouls.item.ModWeapons.FLORABYSS_CROSSBOW.get()) && right.`is`(ModItems.ONEIRITE_CLUSTER.get())) {
+            event.output = left.transmuteCopy(ru.rlyqaz.divinesouls.item.ModWeapons.ONEIRITE_CROSSBOW.get(), 1)
+            event.cost = 8L
+            event.materialCost = 1
         }
     }
 

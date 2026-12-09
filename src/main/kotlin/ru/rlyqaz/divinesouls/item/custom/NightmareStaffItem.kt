@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
 
-class NightmareStaffItem(properties: Properties) : BaseMagicStaffItem(properties, manaCost = 45, cooldownTicks = 32) {
+class NightmareStaffItem(properties: Properties) : BaseMagicStaffItem(properties, manaCost = 45, cooldownTicks = 28) {
     override fun castSpell(level: Level, player: Player, hand: InteractionHand, stack: ItemStack) {
         val serverLevel = level as? ServerLevel ?: return
         val forward = player.lookAngle
@@ -34,7 +34,7 @@ class NightmareStaffItem(properties: Properties) : BaseMagicStaffItem(properties
                 player.eyeY + heightSpread,
                 player.z + horizForward.z * forwardSpread + right.z * sideSpread
             )
-            val orb = NightmareOrbEntity(serverLevel, player, 8.5f, hoverTicks = 13 + i * 4)
+            val orb = NightmareOrbEntity(serverLevel, player, 12.0f, hoverTicks = 13 + i * 4)
             orb.setPos(spawnPos.x, spawnPos.y, spawnPos.z)
             orb.deltaMovement = Vec3.ZERO
             serverLevel.addFreshEntity(orb)

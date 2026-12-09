@@ -198,9 +198,9 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
                 .setValue(StairBlock.FACING, Direction.NORTH)
                 .setValue(StairBlock.HALF, Half.BOTTOM)
 
-            // Входной портик спуска на краю арены (dz = +10..+12)
+            // Входной портик спуска на южном краю арены (dz = +13..+15)
             for (dx in -2..2) {
-                for (dz in 10..12) {
+                for (dz in 13..15) {
                     for (dy in 1..4) {
                         val isWall = kotlin.math.abs(dx) == 2 || dy == 4
                         put(center.offset(dx, dy, dz), if (isWall) (if (dy == 4) slate else pillar) else air)
@@ -208,9 +208,9 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
                 }
             }
 
-            // Наклонный лестничный тоннель на 11 блоков вниз (в Центральный Зал Печати на Y = -11)
+            // Наклонный лестничный тоннель (sz = 14..24, sy = 0..-10) ровно до входа в Зал А
             for (step in 0..10) {
-                val sz = 11 + step
+                val sz = 14 + step
                 val sy = -step
                 for (dx in -2..2) {
                     put(center.offset(dx, sy - 1, sz), slate)
@@ -252,10 +252,11 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             }
 // --- ЗАЛ А: Центральный Зал Печати (x = -7..7, z = 4..18, высота 6) ---
             carveRoom(-7, 7, 4, 18, 6)
-// Пробиваем выход из лестничного марша в зал (x = -1..1, z = 18..21)
+// Пробиваем чистый высокий выход из лестничного марша в зал (x = -1..1, z = 18..24)
             for (x in -1..1) {
-                for (z in 18..21) {
-                    for (y in 1..3) {
+                for (z in 18..24) {
+                    put(center.offset(x, floorY, z), slate)
+                    for (y in 1..4) {
                         put(center.offset(x, floorY + y, z), air)
                     }
                 }
@@ -270,6 +271,11 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             put(center.offset(-5, floorY + 2, 11), Blocks.SOUL_FIRE.defaultBlockState())
             put(center.offset(5, floorY + 1, 11), soulAsh)
             put(center.offset(5, floorY + 2, 11), Blocks.SOUL_FIRE.defaultBlockState())
+            for (dx in -6..6) {
+                put(center.offset(dx, floorY, 11), chiseled)
+            }
+            put(center.offset(-6, floorY + 4, 11), Blocks.SOUL_LANTERN.defaultBlockState())
+            put(center.offset(6, floorY + 4, 11), Blocks.SOUL_LANTERN.defaultBlockState())
 // 2 Запечатанных сундука снов в северных нишах Центрального Зала
             put(center.offset(-3, floorY + 1, 6), chiseled)
             placeDreamChest(center.offset(-3, floorY + 2, 6), Direction.SOUTH)
@@ -322,14 +328,15 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
                 put(center.offset(21, floorY + 1, z), topSlab)
                 put(center.offset(22, floorY + 1, z), slate)
             }
+            val alleyFrame = ModBlocks.ALLEY_PORTAL_FRAME.get().defaultBlockState()
             for (y in 2..6) {
-                put(center.offset(22, floorY + y, 9), pillar)
-                put(center.offset(22, floorY + y, 13), pillar)
+                put(center.offset(22, floorY + y, 9), alleyFrame)
+                put(center.offset(22, floorY + y, 13), alleyFrame)
             }
             for (z in 9..13) {
-                put(center.offset(22, floorY + 6, z), chiseled)
+                put(center.offset(22, floorY + 6, z), alleyFrame)
                 if (z in 10..12) {
-                    put(center.offset(22, floorY + 1, z), chiseled)
+                    put(center.offset(22, floorY + 1, z), alleyFrame)
                 }
             }
             put(center.offset(22, floorY + 7, 11), chiseled)

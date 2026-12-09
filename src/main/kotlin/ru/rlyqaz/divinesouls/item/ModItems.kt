@@ -826,6 +826,32 @@ object ModItems {
     val ENRICHED_ABYSSALITE_INGOT: Supplier<Item> = registerItem("enriched_abyssalite_ingot") {
         Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
     }
+    val ENRICHED_ABYSSALITE_NUGGET: Supplier<Item> = registerItem("enriched_abyssalite_nugget") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+    val ONEIRITE: Supplier<Item> = registerItem("oneirite") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+    val ONEIRITE_CLUSTER: Supplier<Item> = registerItem("oneirite_cluster") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+    val ONEIRITE_UPGRADE_SMITHING_TEMPLATE: Supplier<Item> = registerItem("oneirite_upgrade_smithing_template") {
+        net.minecraft.world.item.SmithingTemplateItem(
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.oneirite_upgrade.applies_to").withStyle(net.minecraft.ChatFormatting.AQUA),
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.oneirite_upgrade.ingredients").withStyle(net.minecraft.ChatFormatting.AQUA),
+            net.minecraft.network.chat.Component.translatable("upgrade.divinesouls.oneirite_upgrade").withStyle(net.minecraft.ChatFormatting.GRAY),
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.oneirite_upgrade.base_slot_description"),
+            net.minecraft.network.chat.Component.translatable("item.divinesouls.smithing_template.oneirite_upgrade.additions_slot_description"),
+            listOf(
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_sword"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_pickaxe"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_axe"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_shovel"),
+                net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_hoe")
+            ),
+            listOf(net.minecraft.resources.ResourceLocation.withDefaultNamespace("item/empty_slot_diamond"))
+        )
+    }
 
     // Скалковый панцирь (промежуточный защитный талисман Хардмода -> центр Эгиды василиска)
     val SCULK_SHELL: Supplier<Item> = registerItem("sculk_shell") {
@@ -1014,6 +1040,15 @@ object ModItems {
                 super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
             }
         }
+    }
+
+    val DREAMER_SPAWN_EGG: Supplier<Item> = registerItem("dreamer_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.DREAMER,
+            0x1E1B4B,
+            0xC084FC,
+            Item.Properties()
+        )
     }
 
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)

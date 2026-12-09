@@ -12,12 +12,14 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LightningBolt
+import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.BlockHitResult
+import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 
 class DreamerAltarBlock(properties: Properties) : Block(properties) {
@@ -71,6 +73,20 @@ class DreamerAltarBlock(properties: Properties) : Block(properties) {
                 Component.translatable("message.divinesouls.dreamer_awakened").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
                 false
             )
+
+            val dreamer = ModEntities.DREAMER.get().create(serverLevel)
+            if (dreamer != null) {
+                dreamer.arenaCenter = pos
+                dreamer.moveTo(pos.x + 0.5, pos.y + 2.5, pos.z + 0.5, 0.0f, 0.0f)
+                dreamer.setPersistenceRequired()
+                dreamer.finalizeSpawn(
+                    serverLevel,
+                    serverLevel.getCurrentDifficultyAt(pos.above(2)),
+                    MobSpawnType.EVENT,
+                    null
+                )
+                serverLevel.addFreshEntity(dreamer)
+            }
         }
 
         return ItemInteractionResult.sidedSuccess(level.isClientSide)

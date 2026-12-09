@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:enriched_abyssalite_nugget"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:enriched_abyssalite_ingot"
+  }
+}

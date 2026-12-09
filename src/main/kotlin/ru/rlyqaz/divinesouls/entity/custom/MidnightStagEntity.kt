@@ -42,7 +42,7 @@ class MidnightStagEntity(
     companion object {
         fun createAttributes(): AttributeSupplier.Builder {
             return Animal.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 24.0)
+                .add(Attributes.MAX_HEALTH, 44.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.27)
                 .add(Attributes.STEP_HEIGHT, 1.1)
                 .add(Attributes.FOLLOW_RANGE, 20.0)

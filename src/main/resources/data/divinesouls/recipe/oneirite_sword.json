@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "divinesouls:oneirite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "divinesouls:enriched_abyssalite_sword"
+  },
+  "addition": {
+    "item": "divinesouls:oneirite_cluster"
+  },
+  "result": {
+    "id": "divinesouls:oneirite_sword"
+  }
+}

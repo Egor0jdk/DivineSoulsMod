@@ -57,10 +57,10 @@ class SpectralKnightEntity(
     companion object {
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 78.0)
+                .add(Attributes.MAX_HEALTH, 92.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.35)
-                .add(Attributes.ATTACK_DAMAGE, 15.0)
-                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.ATTACK_DAMAGE, 17.5)
+                .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.65)
                 .add(Attributes.STEP_HEIGHT, 1.3)
                 .add(Attributes.FOLLOW_RANGE, 34.0)

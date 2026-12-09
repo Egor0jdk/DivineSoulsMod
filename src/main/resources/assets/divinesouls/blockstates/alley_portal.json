@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "divinesouls:block/alley_portal_ns"
+    },
+    "axis=z": {
+      "model": "divinesouls:block/alley_portal_ew"
+    }
+  }
+}

@@ -196,6 +196,7 @@ object ModCommonEvents {
             ru.rlyqaz.divinesouls.item.ModWeapons.END_CRYSTAL_AXE.get() -> net.minecraft.world.item.Items.NETHERITE_AXE
             ru.rlyqaz.divinesouls.item.ModWeapons.END_CRYSTAL_SHOVEL.get() -> net.minecraft.world.item.Items.NETHERITE_SHOVEL
             ru.rlyqaz.divinesouls.item.ModWeapons.END_CRYSTAL_HOE.get() -> net.minecraft.world.item.Items.NETHERITE_HOE
+            ru.rlyqaz.divinesouls.item.ModWeapons.NIGHTMARE_STAFF.get() -> ru.rlyqaz.divinesouls.item.ModWeapons.FROST_STAFF.get()
             else -> return
         }
 

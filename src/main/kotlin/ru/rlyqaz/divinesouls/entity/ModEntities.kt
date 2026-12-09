@@ -50,6 +50,9 @@ import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
 import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity
 import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity
 import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
+import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
+import ru.rlyqaz.divinesouls.entity.custom.DreamBeamEntity
+import ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity
 import java.util.function.Supplier
 
 /**
@@ -386,6 +389,33 @@ object ModEntities {
             .fireImmune()
             .clientTrackingRange(14)
             .build("spectral_knight")
+    })
+
+    val DREAMER: Supplier<EntityType<DreamerEntity>> = REGISTRY.register("dreamer", Supplier {
+        EntityType.Builder.of(::DreamerEntity, MobCategory.MONSTER)
+            .sized(1.1f, 3.2f)
+            .fireImmune()
+            .clientTrackingRange(18)
+            .build("dreamer")
+    })
+
+    val DREAM_BEAM: Supplier<EntityType<DreamBeamEntity>> = REGISTRY.register("dream_beam", Supplier {
+        EntityType.Builder.of(::DreamBeamEntity, MobCategory.MISC)
+            .sized(0.5f, 16.0f)
+            .fireImmune()
+            .noSummon()
+            .clientTrackingRange(16)
+            .updateInterval(2)
+            .build("dream_beam")
+    })
+    val ONEIRITE_BOLT: Supplier<EntityType<OneiriteBoltEntity>> = REGISTRY.register("oneirite_bolt", Supplier {
+        EntityType.Builder.of(::OneiriteBoltEntity, MobCategory.MISC)
+            .sized(0.35f, 0.35f)
+            .fireImmune()
+            .noSummon()
+            .clientTrackingRange(12)
+            .updateInterval(1)
+            .build("oneirite_bolt")
     })
 
     fun register(eventBus: IEventBus) {

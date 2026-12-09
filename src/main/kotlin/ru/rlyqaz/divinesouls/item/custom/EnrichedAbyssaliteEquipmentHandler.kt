@@ -19,14 +19,18 @@ object EnrichedAbyssaliteEquipmentHandler {
         val target = event.target
         val level = player.level()
         if (level.isClientSide || target !is LivingEntity) return
-        if (!player.mainHandItem.`is`(ModWeapons.ENRICHED_ABYSSALITE_SWORD.get())) return
+        val isEnriched = player.mainHandItem.`is`(ModWeapons.ENRICHED_ABYSSALITE_SWORD.get())
+        val isOneirite = player.mainHandItem.`is`(ModWeapons.ONEIRITE_SWORD.get())
+        if (!isEnriched && !isOneirite) return
         val attackStrength = player.getAttackStrengthScale(0.5f)
         if (attackStrength.compareTo(0.5f) == -1) return
-        if (player.random.nextFloat().compareTo(0.45f * attackStrength) == -1) {
+        val chance = if (isOneirite) 0.62f else 0.55f
+        val bonusDmg = if (isOneirite) 17.5f else 12.5f
+        if (player.random.nextFloat().compareTo(chance * attackStrength) == -1) {
             val serverLevel = level as ServerLevel
-            target.hurt(serverLevel.damageSources().indirectMagic(player, player), 8.5f * attackStrength)
-            serverLevel.playSound(null, target.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.1f, 1.35f)
-            serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, target.x, target.getY(0.5), target.z, 22, 0.35, 0.4, 0.35, 0.08)
+            target.hurt(serverLevel.damageSources().indirectMagic(player, player), bonusDmg * attackStrength)
+            serverLevel.playSound(null, target.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.15f, if (isOneirite) 1.55f else 1.35f)
+            serverLevel.sendParticles(if (isOneirite) ParticleTypes.END_ROD else ParticleTypes.SOUL_FIRE_FLAME, target.x, target.getY(0.5), target.z, 26, 0.4, 0.45, 0.4, 0.09)
         }
     }
 }

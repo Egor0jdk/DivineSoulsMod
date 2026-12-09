@@ -179,7 +179,7 @@ object ModWeapons {
         SwordItem(
             ModItemTier.ENRICHED_ABYSSALITE,
             Item.Properties().fireResistant().attributes(
-                SwordItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 3f, -2.3f)
+                SwordItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 4f, -2.15f)
             )
         )
     }
@@ -188,7 +188,7 @@ object ModWeapons {
         PickaxeItem(
             ModItemTier.ENRICHED_ABYSSALITE,
             Item.Properties().fireResistant().attributes(
-                PickaxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 1f, -2.8f)
+                PickaxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 1.5f, -2.75f)
             )
         )
     }
@@ -197,7 +197,7 @@ object ModWeapons {
         AxeItem(
             ModItemTier.ENRICHED_ABYSSALITE,
             Item.Properties().fireResistant().attributes(
-                AxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 5f, -2.95f)
+                AxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 5.5f, -2.9f)
             )
         )
     }
@@ -206,7 +206,7 @@ object ModWeapons {
         ShovelItem(
             ModItemTier.ENRICHED_ABYSSALITE,
             Item.Properties().fireResistant().attributes(
-                ShovelItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 1.5f, -3.0f)
+                ShovelItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 2.0f, -3.0f)
             )
         )
     }
@@ -215,13 +215,13 @@ object ModWeapons {
         HoeItem(
             ModItemTier.ENRICHED_ABYSSALITE,
             Item.Properties().fireResistant().attributes(
-                HoeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, -9f, 1.0f)
+                HoeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, -11.5f, 1.0f)
             )
         )
     }
 
     val ENRICHED_ABYSSALITE_SHIELD: Supplier<Item> = registerWeapon("enriched_abyssalite_shield") {
-        object : ShieldItem(Item.Properties().durability(1680).rarity(Rarity.EPIC).fireResistant()) {
+        object : ShieldItem(Item.Properties().durability(2200).rarity(Rarity.EPIC).fireResistant()) {
             override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean {
                 return repair.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.MIDNIGHT_PLANKS.get().asItem())
             }
@@ -233,16 +233,43 @@ object ModWeapons {
             Item.Properties().stacksTo(64).rarity(Rarity.RARE)
         )
     }
+
     val NIGHTMARE_STAFF: Supplier<Item> = registerWeapon("nightmare_staff") {
         ru.rlyqaz.divinesouls.item.custom.NightmareStaffItem(
-            Item.Properties().stacksTo(1).durability(850).rarity(Rarity.EPIC).fireResistant()
+            Item.Properties().stacksTo(1).durability(1250).rarity(Rarity.EPIC).fireResistant()
         )
     }
 
     val TWILIGHT_GREATBOW: Supplier<Item> = registerWeapon("twilight_greatbow") {
         ru.rlyqaz.divinesouls.item.custom.TwilightGreatbowItem(
-            Item.Properties().durability(1450).rarity(Rarity.EPIC).fireResistant()
+            Item.Properties().durability(1950).rarity(Rarity.EPIC).fireResistant()
         )
+    }
+    val ONEIRITE_SWORD: Supplier<Item> = registerWeapon("oneirite_sword") {
+        SwordItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(SwordItem.createAttributes(ModItemTier.ONEIRITE, 5f, -2.05f)))
+    }
+    val ONEIRITE_PICKAXE: Supplier<Item> = registerWeapon("oneirite_pickaxe") {
+        PickaxeItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(PickaxeItem.createAttributes(ModItemTier.ONEIRITE, 2f, -2.7f)))
+    }
+    val ONEIRITE_AXE: Supplier<Item> = registerWeapon("oneirite_axe") {
+        AxeItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(AxeItem.createAttributes(ModItemTier.ONEIRITE, 6.5f, -2.85f)))
+    }
+    val ONEIRITE_SHOVEL: Supplier<Item> = registerWeapon("oneirite_shovel") {
+        ShovelItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(ShovelItem.createAttributes(ModItemTier.ONEIRITE, 2.5f, -2.95f)))
+    }
+    val ONEIRITE_HOE: Supplier<Item> = registerWeapon("oneirite_hoe") {
+        HoeItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(HoeItem.createAttributes(ModItemTier.ONEIRITE, -15.0f, 1.0f)))
+    }
+    val ONEIRITE_SHIELD: Supplier<Item> = registerWeapon("oneirite_shield") {
+        object : ShieldItem(Item.Properties().durability(2800).rarity(Rarity.EPIC).fireResistant()) {
+            override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean = repair.`is`(ModItems.ONEIRITE.get())
+        }
+    }
+    val ONEIRITE_STAFF: Supplier<Item> = registerWeapon("oneirite_staff") {
+        ru.rlyqaz.divinesouls.item.custom.OneiriteStaffItem(Item.Properties().stacksTo(1).durability(1650).rarity(Rarity.EPIC).fireResistant())
+    }
+    val ONEIRITE_CROSSBOW: Supplier<Item> = registerWeapon("oneirite_crossbow") {
+        ru.rlyqaz.divinesouls.item.custom.OneiriteCrossbowItem(Item.Properties().stacksTo(1).durability(1650).rarity(Rarity.EPIC).fireResistant())
     }
 
     // Хелпер для чистой регистрации

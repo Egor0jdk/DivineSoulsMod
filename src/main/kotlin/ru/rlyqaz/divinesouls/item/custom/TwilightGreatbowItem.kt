@@ -37,7 +37,7 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
 
         val ammoList = draw(stack, projectileStack, entity)
         if (level is ServerLevel && ammoList.isNotEmpty()) {
-            shoot(level, entity, entity.usedItemHand, stack, ammoList, power * 4.35f, 0.5f, power == 1.0f, null)
+            shoot(level, entity, entity.usedItemHand, stack, ammoList, power * 5.4f, 0.5f, power == 1.0f, null)
         }
 
         level.playSound(

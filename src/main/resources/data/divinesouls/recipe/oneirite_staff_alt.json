@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    " CB",
+    "/  "
+  ],
+  "key": {
+    "A": {
+      "item": "divinesouls:end_staff"
+    },
+    "B": {
+      "item": "divinesouls:nightmare_staff"
+    },
+    "C": {
+      "item": "divinesouls:oneirite_cluster"
+    },
+    "/": {
+      "item": "divinesouls:midnight_stick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:oneirite_staff"
+  }
+}

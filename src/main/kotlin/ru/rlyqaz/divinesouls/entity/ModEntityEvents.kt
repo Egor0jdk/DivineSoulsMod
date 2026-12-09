@@ -78,6 +78,10 @@ import ru.rlyqaz.divinesouls.entity.client.NightmareSpitRenderer
 import ru.rlyqaz.divinesouls.entity.client.NightmareOrbRenderer
 import ru.rlyqaz.divinesouls.entity.client.SpectralKnightModel
 import ru.rlyqaz.divinesouls.entity.client.SpectralKnightRenderer
+import ru.rlyqaz.divinesouls.entity.client.DreamerModel
+import ru.rlyqaz.divinesouls.entity.client.DreamerRenderer
+import ru.rlyqaz.divinesouls.entity.client.DreamBeamRenderer
+import ru.rlyqaz.divinesouls.entity.client.OneiriteBoltRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -111,6 +115,7 @@ import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
 import ru.rlyqaz.divinesouls.entity.custom.FiendEntity
 import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
 import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
+import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
 
 
 object ModEntityEvents {
@@ -153,6 +158,8 @@ object ModEntityEvents {
             event.put(ModEntities.TWILIGHT_TWIN_AXE.get(), ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity.createAttributes().build())
             event.put(ModEntities.TWILIGHT_TWIN_BOW.get(), ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity.createAttributes().build())
             event.put(ModEntities.SPECTRAL_KNIGHT.get(), SpectralKnightEntity.createAttributes().build())
+            event.put(ModEntities.DREAMER.get(), DreamerEntity.createAttributes().build())
+
         }
 
         // 2. Рендереры мобов
@@ -223,6 +230,9 @@ object ModEntityEvents {
                 )
             }
             event.registerEntityRenderer(ModEntities.SPECTRAL_KNIGHT.get(), ::SpectralKnightRenderer)
+            event.registerEntityRenderer(ModEntities.DREAMER.get(), ::DreamerRenderer)
+            event.registerEntityRenderer(ModEntities.DREAM_BEAM.get(), ::DreamBeamRenderer)
+            event.registerEntityRenderer(ModEntities.ONEIRITE_BOLT.get(), ::OneiriteBoltRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -325,6 +335,9 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(SpectralKnightModel.LAYER_LOCATION) {
                 SpectralKnightModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(DreamerModel.LAYER_LOCATION) {
+                DreamerModel.createBodyLayer()
             }
         }
 

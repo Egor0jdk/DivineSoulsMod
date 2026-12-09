@@ -25,10 +25,18 @@ object ModItemTier {
 
     val ENRICHED_ABYSSALITE: SimpleTier = SimpleTier(
         BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
-        4200,
-        15.0f,
-        9.0f,
+        5200,
+        18.0f,
+        11.5f,
         25,
         { Ingredient.of(ModItems.ENRICHED_ABYSSALITE_INGOT.get()) }
+    )
+    val ONEIRITE: SimpleTier = SimpleTier(
+        ru.rlyqaz.divinesouls.util.ModTags.Blocks.INCORRECT_FOR_ONEIRITE_TOOL,
+        6800,
+        22.0f,
+        15.0f,
+        28,
+        { Ingredient.of(ModItems.ONEIRITE.get()) }
     )
 }

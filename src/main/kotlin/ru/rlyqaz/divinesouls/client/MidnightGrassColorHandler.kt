@@ -27,6 +27,7 @@ object MidnightGrassColorHandler {
                 }
             },
             ModBlocks.MIDNIGHT_GRASS_BLOCK.get(),
+            ModBlocks.GREAT_GRASS_BLOCK.get(),
             ModBlocks.MIDNIGHT_GRASS.get()
         )
     }
@@ -42,6 +43,7 @@ object MidnightGrassColorHandler {
                 }
             },
             ModBlocks.MIDNIGHT_GRASS_BLOCK.get(),
+            ModBlocks.GREAT_GRASS_BLOCK.get(),
             ModBlocks.MIDNIGHT_GRASS.get()
         )
     }

@@ -48,10 +48,10 @@ class NightmareSpitterEntity(
     companion object {
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 34.0)
+                .add(Attributes.MAX_HEALTH, 52.0)
                 .add(Attributes.FLYING_SPEED, 0.56)
                 .add(Attributes.MOVEMENT_SPEED, 0.30)
-                .add(Attributes.ATTACK_DAMAGE, 7.0)
+                .add(Attributes.ATTACK_DAMAGE, 11.0)
                 .add(Attributes.ARMOR, 3.0)
                 .add(Attributes.FOLLOW_RANGE, 30.0)
         }
@@ -171,7 +171,7 @@ class NightmareSpitterEntity(
 
             if (distSq.compareTo(625.0) != 1 && spitter.sensing.hasLineOfSight(target)) {
                 spitCooldown = 38
-                val glob = NightmareSpitEntity(serverLevel, spitter, 8.5f)
+                val glob = NightmareSpitEntity(serverLevel, spitter, 13.0f)
                 val sx = spitter.x
                 val sy = spitter.eyeY - 0.15
                 val sz = spitter.z

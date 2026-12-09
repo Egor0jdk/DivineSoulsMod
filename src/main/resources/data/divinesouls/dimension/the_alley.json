@@ -1,0 +1,36 @@
+{
+  "type": "divinesouls:the_alley",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "divinesouls:the_alley",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "divinesouls:the_alley",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "divinesouls:alley_islands",
+          "parameters": {
+            "temperature": 0.5,
+            "humidity": 0.5,
+            "continentalness": 0.5,
+            "erosion": 0.5,
+            "weirdness": 0.5,
+            "depth": 0.0,
+            "offset": 0.35
+          }
+        }
+      ]
+    }
+  }
+}

@@ -2,18 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "  G",
-    " E ",
-    "/  "
+    " GF",
+    " EG",
+    "M  "
   ],
   "key": {
     "G": {
       "item": "divinesouls:nightmare_glob"
     },
+    "F": {
+      "item": "divinesouls:frost_staff"
+    },
     "E": {
       "item": "divinesouls:enriched_abyssalite_ingot"
     },
-    "/": {
+    "M": {
       "item": "divinesouls:midnight_stick"
     }
   },

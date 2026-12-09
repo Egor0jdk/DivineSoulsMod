@@ -46,10 +46,10 @@ class FiendEntity(
     companion object {
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 36.0)
+                .add(Attributes.MAX_HEALTH, 48.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)
-                .add(Attributes.ATTACK_DAMAGE, 9.5)
-                .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.ATTACK_DAMAGE, 13.0)
+                .add(Attributes.ARMOR, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 28.0)
                 .add(Attributes.STEP_HEIGHT, 1.2)
         }

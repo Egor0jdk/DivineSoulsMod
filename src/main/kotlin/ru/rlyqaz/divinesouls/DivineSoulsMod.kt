@@ -81,6 +81,9 @@ object DivineSoulsMod {
     val TWILIGHT_ALLEY_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("twilight_alley", Supplier<Feature<*>> {
         ru.rlyqaz.divinesouls.worldgen.TwilightAlleyFeature(NoneFeatureConfiguration.CODEC)
     }) as Supplier<Feature<NoneFeatureConfiguration>>
+    val FINAL_ALLEY_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("final_alley_feature", Supplier<Feature<*>> {
+        ru.rlyqaz.divinesouls.worldgen.FinalAlleyFeature(NoneFeatureConfiguration.CODEC)
+    }) as Supplier<Feature<NoneFeatureConfiguration>>
 
     init {
         val modEventBus: IEventBus = MOD_BUS
@@ -194,6 +197,12 @@ object DivineSoulsMod {
                 ) { stack, _, entity, _ ->
                     if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
                 }
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                    ModWeapons.ONEIRITE_SHIELD.get(),
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("blocking")
+                ) { stack, _, entity, _ ->
+                    if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
+                }
 
                 net.minecraft.client.renderer.item.ItemProperties.register(
                     ModWeapons.LIGHT_SPEAR.get(),
@@ -289,6 +298,29 @@ object DivineSoulsMod {
                     }
                 }
 
+                for (cb in listOf(ModWeapons.ONEIRITE_CROSSBOW.get())) {
+                    net.minecraft.client.renderer.item.ItemProperties.register(cb, net.minecraft.resources.ResourceLocation.withDefaultNamespace("pull")) { stack, _, entity, _ ->
+                        val pl = entity as? net.minecraft.world.entity.player.Player
+                        val mm = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(stack) || (pl != null && !ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.findPreferredLoadedMagazine(pl).isEmpty)
+                        if (entity == null || (!mm && ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(stack))) 0.0f
+                        else if (mm) { val u = stack.getUseDuration(entity) - entity.useItemRemainingTicks; val ph = u % 9; if (ph in 0..2) 0.0f else ((ph - 3).toFloat() / 5.0f).coerceIn(0.0f, 1.0f) }
+                        else ((stack.getUseDuration(entity) - entity.useItemRemainingTicks).toFloat() / 18.0f).coerceIn(0.0f, 1.0f)
+                    }
+                    net.minecraft.client.renderer.item.ItemProperties.register(cb, net.minecraft.resources.ResourceLocation.withDefaultNamespace("pulling")) { stack, _, entity, _ ->
+                        val pl = entity as? net.minecraft.world.entity.player.Player
+                        val mm = ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(stack) || (pl != null && !ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.findPreferredLoadedMagazine(pl).isEmpty)
+                        if (entity == null || !entity.isUsingItem || !entity.useItem.`is`(cb)) 0.0f
+                        else if (mm) { if ((stack.getUseDuration(entity) - entity.useItemRemainingTicks) % 9 >= 3) 1.0f else 0.0f }
+                        else if (!ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(stack) && (stack.getUseDuration(entity) - entity.useItemRemainingTicks) >= 1) 1.0f else 0.0f
+                    }
+                    net.minecraft.client.renderer.item.ItemProperties.register(cb, net.minecraft.resources.ResourceLocation.withDefaultNamespace("charged")) { stack, _, _, _ ->
+                        if (!ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isUsingMagazine(stack) && ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem.isCharged(stack)) 1.0f else 0.0f
+                    }
+                    net.minecraft.client.renderer.item.ItemProperties.register(cb, net.minecraft.resources.ResourceLocation.withDefaultNamespace("firework")) { stack, _, _, _ ->
+                        val ch = stack.get(net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES)
+                        if (ch != null && ch.contains(net.minecraft.world.item.Items.FIREWORK_ROCKET)) 1.0f else 0.0f
+                    }
+                }
                 // Анимация натяжения и заряда Арбалета Флорабис (чистая кастомная логика)
                 val florabyssCrossbow = ModWeapons.FLORABYSS_CROSSBOW.get()
                 net.minecraft.client.renderer.item.ItemProperties.register(
@@ -396,6 +428,16 @@ object DivineSoulsMod {
             )
             event.registerItem(
                 object : net.neoforged.neoforge.client.extensions.common.IClientItemExtensions {
+                    private var renderer: ru.rlyqaz.divinesouls.client.renderer.CrystalShieldRenderer? = null
+                    override fun getCustomRenderer(): net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer {
+                        if (renderer == null) renderer = ru.rlyqaz.divinesouls.client.renderer.CrystalShieldRenderer("oneirite_shield")
+                        return renderer!!
+                    }
+                },
+                ModWeapons.ONEIRITE_SHIELD.get()
+            )
+            event.registerItem(
+                object : net.neoforged.neoforge.client.extensions.common.IClientItemExtensions {
                     override fun getArmPose(
                         entityLiving: net.minecraft.world.entity.LivingEntity,
                         hand: net.minecraft.world.InteractionHand,
@@ -483,7 +525,8 @@ object DivineSoulsMod {
                         return false
                     }
                 },
-                ModWeapons.FLORABYSS_CROSSBOW.get()
+                ModWeapons.FLORABYSS_CROSSBOW.get(),
+                ModWeapons.ONEIRITE_CROSSBOW.get()
             )
         }
 

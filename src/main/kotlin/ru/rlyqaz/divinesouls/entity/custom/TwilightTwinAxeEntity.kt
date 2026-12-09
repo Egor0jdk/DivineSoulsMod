@@ -57,10 +57,10 @@ class TwilightTwinAxeEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.MAX_HEALTH, 240.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
-                .add(Attributes.ATTACK_DAMAGE, 14.0)
-                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ATTACK_DAMAGE, 16.5)
+                .add(Attributes.ARMOR, 14.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
                 .add(Attributes.STEP_HEIGHT, 1.5)
@@ -262,7 +262,7 @@ class TwilightTwinAxeEntity(
                     hitInDash = true
                     twin.swing(InteractionHand.MAIN_HAND, true)
                     target.invulnerableTime = 0
-                    target.hurt(twin.damageSources().mobAttack(twin), if (p2) 15.5f else 12.0f)
+                    target.hurt(twin.damageSources().mobAttack(twin), if (p2) 18.5f else 14.5f)
                     target.push(dashDir.x * 1.45, 0.45, dashDir.z * 1.45)
                     target.hurtMarked = true
                     level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.3f, 0.7f)
@@ -374,7 +374,7 @@ class TwilightTwinAxeEntity(
             }
 
             for (h in hitTargets) {
-                h.hurt(twin.damageSources().indirectMagic(twin, twin), if (p2) 11.5f else 8.5f)
+                h.hurt(twin.damageSources().indirectMagic(twin, twin), if (p2) 14.0f else 10.5f)
                 val push = Vec3(h.x - twin.x, 0.0, h.z - twin.z).let {
                     if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else baseDir
                 }

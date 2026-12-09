@@ -988,6 +988,66 @@ object ModBlocks {
                 .lightLevel { 8 }
         )
     }
+    val ONEIRITE_ORE: Supplier<Block> = registerBlock("oneirite_ore") {
+        DropExperienceBlock(
+            net.minecraft.util.valueproviders.UniformInt.of(6, 12),
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_BLUE)
+                .strength(10.5f, 18.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.ANCIENT_DEBRIS)
+                .lightLevel { 6 }
+        )
+    }
+    val ONEIRITE_BLOCK: Supplier<Block> = registerBlock("oneirite_block") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.SNOW)
+                .strength(11.0f, 20.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.AMETHYST)
+                .lightLevel { 8 }
+        )
+    }
+    val GREAT_SOIL: Supplier<Block> = registerBlock("great_soil") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_BLUE)
+                .strength(1.1f)
+                .sound(SoundType.GRAVEL)
+        )
+    }
+    val GREAT_GRASS_BLOCK: Supplier<Block> = registerBlock("great_grass_block") {
+        ru.rlyqaz.divinesouls.block.custom.GreatGrassBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.SNOW)
+                .strength(1.2f)
+                .randomTicks()
+                .sound(SoundType.GRASS)
+        )
+    }
+    val ALLEY_PORTAL_FRAME: Supplier<Block> = registerBlock("alley_portal_frame") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(-1.0f, 3600000.0f)
+                .sound(SoundType.DEEPSLATE_BRICKS)
+                .lightLevel { 9 }
+                .noLootTable()
+        )
+    }
+    val ALLEY_PORTAL: Supplier<Block> = REGISTRY.register("alley_portal", Supplier {
+        ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_BLUE)
+                .noCollission()
+                .randomTicks()
+                .strength(-1.0f, 3600000.0f)
+                .sound(SoundType.GLASS)
+                .lightLevel { 14 }
+                .noLootTable()
+        )
+    })
 
     // Висящий плод Фрукта жизни под листвой натуральных деревьев Insomnia
     val LIFE_FRUIT_POD: Supplier<Block> = REGISTRY.register("life_fruit_pod", Supplier {

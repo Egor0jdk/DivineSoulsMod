@@ -30,11 +30,12 @@ object DashAttackPayload : CustomPacketPayload {
             val usedItem = player.useItem.item
             val isCrystalShield = usedItem == ModWeapons.END_CRYSTAL_SHIELD.get()
             val isEnrichedShield = usedItem == ModWeapons.ENRICHED_ABYSSALITE_SHIELD.get()
-            if (!isCrystalShield && !isEnrichedShield) return@enqueueWork
+            val isOneiriteShield = usedItem == ModWeapons.ONEIRITE_SHIELD.get()
+            if (!isCrystalShield && !isEnrichedShield && !isOneiriteShield) return@enqueueWork
 
-            val dashDamage = if (isEnrichedShield) 11.0f else 6.0f
-            val knockbackStrength = if (isEnrichedShield) 1.15 else 0.8
-            val reach = if (isEnrichedShield) 2.1 else 1.75
+            val dashDamage = when { isOneiriteShield -> 22.5f; isEnrichedShield -> 16.5f; else -> 6.0f }
+            val knockbackStrength = if (isOneiriteShield) 1.4 else if (isEnrichedShield) 1.15 else 0.8
+            val reach = if (isOneiriteShield) 2.4 else if (isEnrichedShield) 2.1 else 1.75
 
             val lookVec = player.lookAngle
             val searchBox = player.boundingBox.expandTowards(lookVec.scale(reach)).inflate(0.75)
@@ -52,9 +53,9 @@ object DashAttackPayload : CustomPacketPayload {
                     SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS,
                     1.0f, if (isEnrichedShield) 1.05f else 1.3f
                 )
-                if (isEnrichedShield && level is ServerLevel) {
+                if ((isEnrichedShield || isOneiriteShield) && level is ServerLevel) {
                     level.sendParticles(
-                        ParticleTypes.SOUL_FIRE_FLAME,
+                        if (isOneiriteShield) ParticleTypes.END_ROD else ParticleTypes.SOUL_FIRE_FLAME,
                         player.x + lookVec.x * 1.1,
                         player.y + 1.0,
                         player.z + lookVec.z * 1.1,

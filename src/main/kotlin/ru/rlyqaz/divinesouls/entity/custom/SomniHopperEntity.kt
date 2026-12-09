@@ -61,9 +61,9 @@ class SomniHopperEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 22.0)
+                .add(Attributes.MAX_HEALTH, 34.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.38)
-                .add(Attributes.ATTACK_DAMAGE, 8.5)
+                .add(Attributes.ATTACK_DAMAGE, 12.5)
                 .add(Attributes.STEP_HEIGHT, 1.2)
                 .add(Attributes.FOLLOW_RANGE, 26.0)
         }

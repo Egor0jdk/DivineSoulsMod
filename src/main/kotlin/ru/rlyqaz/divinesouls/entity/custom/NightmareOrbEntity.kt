@@ -112,8 +112,11 @@ class NightmareOrbEntity : ThrowableProjectile {
     }
 
     private fun findBestTarget(referenceDir: Vec3, radius: Double, minDot: Double): LivingEntity? {
+        val shooterIsEnemy = owner is Enemy
         val candidates = level().getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(radius)) { e ->
-            e != owner && e.isAlive && e is Enemy && !e.isSpectator
+            if (e == owner || !e.isAlive || e.isSpectator) false
+            else if (shooterIsEnemy) (e is net.minecraft.world.entity.player.Player && !e.isCreative)
+            else (e is Enemy)
         }
         var best: LivingEntity? = null
         var bestScore = -999.0

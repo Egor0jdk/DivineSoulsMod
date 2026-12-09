@@ -60,10 +60,10 @@ class TwilightTwinBowEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.MAX_HEALTH, 240.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.35)
-                .add(Attributes.ATTACK_DAMAGE, 12.0)
-                .add(Attributes.ARMOR, 10.0)
+                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.85)
                 .add(Attributes.STEP_HEIGHT, 1.5)
@@ -345,7 +345,7 @@ class TwilightTwinBowEntity(
             for (angleOffset in spreadAngles) {
                 val arrow = Arrow(level, twin, ItemStack(Items.ARROW), ItemStack(ModWeapons.TWILIGHT_GREATBOW.get()))
                 arrow.setPos(twin.x, twin.eyeY - 0.1, twin.z)
-                arrow.baseDamage = if (p2) 3.9 else 3.3
+                arrow.baseDamage = if (p2) 4.6 else 3.9
                 arrow.pickup = AbstractArrow.Pickup.DISALLOWED
                 arrow.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0))
                 arrow.shootFromRotation(twin, basePitch, baseYaw + angleOffset, 0.0f, 2.85f, 0.5f)
