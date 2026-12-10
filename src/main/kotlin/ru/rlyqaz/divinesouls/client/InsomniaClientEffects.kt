@@ -17,6 +17,7 @@ import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent
+import net.neoforged.neoforge.client.event.RenderGuiEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
@@ -38,7 +39,6 @@ object InsomniaClientEffects {
         ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "twilight_alley")
     )
 
-    // Текущие плавно интерполируемые параметры атмосферы (R, G, B, nearFog, farFog)
     @Volatile private var curR = 0.24f
     @Volatile private var curG = 0.16f
     @Volatile private var curB = 0.34f
@@ -91,7 +91,7 @@ object InsomniaClientEffects {
             if (player != null && level != null) {
                 val inInsomnia = level.dimension() == InsomniaPortalBlock.INSOMNIA_KEY
                 val insidePortal = level.getBlockState(player.blockPosition()).`is`(ModBlocks.INSOMNIA_PORTAL.get()) ||
-                        level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.INSOMNIA_PORTAL.get())
+                    level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.INSOMNIA_PORTAL.get())
                 if (inInsomnia || insidePortal) {
                     insomniaTransitionActive = true
                 } else if (mc.screen == null) {
@@ -108,7 +108,6 @@ object InsomniaClientEffects {
 
                     when {
                         biome.`is`(DEAD_GLOOM_KEY) -> {
-                            // Выветренные пустоши: мрачная пепельно-угольная мгла и плотный туман
                             targetR = 0.08f
                             targetG = 0.07f
                             targetB = 0.11f
@@ -116,7 +115,6 @@ object InsomniaClientEffects {
                             targetFar = 102.0f
                         }
                         biome.`is`(TWILIGHT_ALLEY_KEY) -> {
-                            // Сумеречная аллея: глубокий багрово-рубиновый туман
                             targetR = 0.29f
                             targetG = 0.10f
                             targetB = 0.18f
@@ -124,7 +122,6 @@ object InsomniaClientEffects {
                             targetFar = 185.0f
                         }
                         else -> {
-                            // Сумеречные равнины: сновидческий лилово-фиолетовый горизонт
                             targetR = 0.24f
                             targetG = 0.16f
                             targetB = 0.34f
@@ -160,6 +157,29 @@ object InsomniaClientEffects {
             event.red = curR
             event.green = curG
             event.blue = curB
+        }
+
+        @SubscribeEvent
+        fun onRenderGuiPost(event: RenderGuiEvent.Post) {
+            val mc = Minecraft.getInstance()
+            val player = mc.player ?: return
+            val level = mc.level ?: return
+            val inPortal = level.getBlockState(player.blockPosition()).`is`(ModBlocks.INSOMNIA_PORTAL.get()) ||
+                level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.INSOMNIA_PORTAL.get())
+            if (!inPortal) return
+            val guiGraphics = event.guiGraphics
+            val width = guiGraphics.guiWidth()
+            val height = guiGraphics.guiHeight()
+            RenderSystem.disableDepthTest()
+            RenderSystem.depthMask(false)
+            RenderSystem.enableBlend()
+            RenderSystem.defaultBlendFunc()
+            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 0.78f)
+            guiGraphics.blit(PORTAL_TEXTURE, 0, 0, width, height, 0.0f, 0.0f, 16, 16, 16, 16)
+            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f)
+            RenderSystem.disableBlend()
+            RenderSystem.depthMask(true)
+            RenderSystem.enableDepthTest()
         }
 
         @SubscribeEvent

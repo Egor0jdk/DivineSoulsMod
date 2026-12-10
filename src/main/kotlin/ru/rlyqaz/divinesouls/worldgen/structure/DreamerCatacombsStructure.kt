@@ -236,6 +236,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             // 4. ЧЕТЫРЕ ОТДЕЛЬНЫЕ КОМНАТЫ-ТАЙНИКА С 4 ЗАПЕЧАТАННЫМИ СУНДУКАМИ СНОВ
             val treasureNodes = listOf(0 to 0, 4 to 0, 0 to 3, 4 to 3)
             val chestDirs = listOf(Direction.SOUTH, Direction.SOUTH, Direction.EAST, Direction.WEST)
+            val keyChestIdx = rng.nextInt(treasureNodes.size)
             for (idx in treasureNodes.indices) {
                 val (tx, tz) = treasureNodes[idx]
                 val roomPos = baseOrigin.offset((tx - gridHalf) * cellSize, 0, (tz - gridHalf) * cellSize)
@@ -244,7 +245,12 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
                 if (box.isInside(chestPos)) {
                     level.setBlock(chestPos, ModBlocks.DREAM_CHEST.get().defaultBlockState().setValue(DreamChestBlock.FACING, chestDirs[idx]).setValue(DreamChestBlock.UNLOCKED, false), 2)
                     val be = level.getBlockEntity(chestPos)
-                    if (be is DreamChestBlockEntity) be.setLootTable(LOOT_ID, random.nextLong())
+                    if (be is DreamChestBlockEntity) {
+                        be.setLootTable(LOOT_ID, random.nextLong())
+                        if (idx == keyChestIdx) {
+                            be.setItem(13, net.minecraft.world.item.ItemStack(ru.rlyqaz.divinesouls.item.ModItems.ASTRAL_KEY.get(), 1))
+                        }
+                    }
                 }
                 put(roomPos.offset(-1, 1, -1), soulAsh); put(roomPos.offset(-1, 2, -1), Blocks.SOUL_FIRE.defaultBlockState())
                 put(roomPos.offset(1, 1, 1), soulAsh); put(roomPos.offset(1, 2, 1), Blocks.SOUL_FIRE.defaultBlockState())
@@ -273,7 +279,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             for (fy in 2..4) {
                 put(sanctumCenter.offset(-2, fy, -2), frame)
                 put(sanctumCenter.offset(2, fy, -2), frame)
-                for (fx in -1..1) put(sanctumCenter.offset(fx, fy, -2), portalX)
+                for (fx in -1..1) put(sanctumCenter.offset(fx, fy, -2), air)
             }
             put(sanctumCenter.offset(-3, 1, 1), soulAsh); put(sanctumCenter.offset(-3, 2, 1), Blocks.SOUL_FIRE.defaultBlockState())
             put(sanctumCenter.offset(3, 1, 1), soulAsh); put(sanctumCenter.offset(3, 2, 1), Blocks.SOUL_FIRE.defaultBlockState())

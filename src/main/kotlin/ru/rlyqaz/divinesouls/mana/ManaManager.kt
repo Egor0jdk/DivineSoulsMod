@@ -61,9 +61,19 @@ object ManaManager {
     }
 
     @SubscribeEvent
+    fun onPlayerLogout(event: net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent) {
+        val player = event.entity as? net.minecraft.server.level.ServerPlayer ?: return
+        player.persistentData.putFloat("DivineSoulsSavedHealth", player.health)
+    }
+
+    @SubscribeEvent
     fun onPlayerLogin(event: PlayerEvent.PlayerLoggedInEvent) {
         val player = event.entity as? ServerPlayer ?: return
         applyBonusHealth(player)
+        if (player.persistentData.contains("DivineSoulsSavedHealth")) {
+            val savedHp = player.persistentData.getFloat("DivineSoulsSavedHealth")
+            if (savedHp.compareTo(0.0f) == 1) player.health = savedHp.coerceAtMost(player.maxHealth)
+        }
         syncToClient(player)
     }
 

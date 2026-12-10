@@ -1072,6 +1072,16 @@ object ModBlocks {
                 .noLootTable()
         )
     }
+    val ALLEY_TRIAL_ANCHOR: Supplier<Block> = registerBlock("alley_trial_anchor") {
+        ru.rlyqaz.divinesouls.block.custom.AlleyTrialAnchorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .strength(-1.0f, 3600000.0f)
+                .sound(SoundType.AMETHYST)
+                .lightLevel { state -> state.getValue(ru.rlyqaz.divinesouls.block.custom.AlleyTrialAnchorBlock.CHARGES) * 3 + 3 }
+                .noLootTable()
+        )
+    }
     val ALLEY_PORTAL: Supplier<Block> = REGISTRY.register("alley_portal", Supplier {
         ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock(
             BlockBehaviour.Properties.of()

@@ -51,7 +51,7 @@ object EndAuraHandler {
 
                         // Выводим жуткое предупреждение прямо НАД панелью предметов (ActionBar), чтобы не забивать чат
                         player.sendSystemMessage(
-                            Component.literal("§c§lVOID AURA: §4You cannot leave the central island while the Dragon is alive!"),
+                            Component.translatable("message.divinesouls.void_aura").withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD),
                             true
                         )
                     }

@@ -238,28 +238,8 @@ object ModCommonEvents {
                         return@executes 0
                     }
 
-                    // Ставим dragonKilled = true и previouslyKilled = true прямо в живой объект EndDragonFight
-                    for (field in net.minecraft.world.level.dimension.end.EndDragonFight::class.java.declaredFields) {
-                        if (field.type == Boolean::class.javaPrimitiveType && !java.lang.reflect.Modifier.isStatic(field.modifiers)) {
-                            if (field.name == "previouslyKilled" || field.name == "dragonKilled") {
-                                field.isAccessible = true
-                                field.setBoolean(fight, true)
-                            }
-                        }
-                    }
-
-                    // На случай если имена полей обфусцированы — дублируем по порядку (1 = dragonKilled, 2 = previouslyKilled)
-                    if (!fight.hasPreviouslyKilledDragon()) {
-                        val boolFields = net.minecraft.world.level.dimension.end.EndDragonFight::class.java.declaredFields.filter {
-                            it.type == Boolean::class.javaPrimitiveType && !java.lang.reflect.Modifier.isStatic(it.modifiers)
-                        }
-                        if (boolFields.size >= 3) {
-                            boolFields[1].isAccessible = true
-                            boolFields[1].setBoolean(fight, true)
-                            boolFields[2].isAccessible = true
-                            boolFields[2].setBoolean(fight, true)
-                        }
-                    }
+                    fight.dragonKilled = true
+                    fight.previouslyKilled = true
 
                     // Сразу фиксируем сохранение в worldData, чтобы не сбросилось при перезаходе в мир!
                     endLevel.server.worldData.setEndDragonFightData(fight.saveData())

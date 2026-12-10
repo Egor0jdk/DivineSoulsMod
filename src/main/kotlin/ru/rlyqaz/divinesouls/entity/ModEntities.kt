@@ -53,6 +53,10 @@ import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
 import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
 import ru.rlyqaz.divinesouls.entity.custom.DreamBeamEntity
 import ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity
+import ru.rlyqaz.divinesouls.entity.custom.AetherDrifterEntity
+import ru.rlyqaz.divinesouls.entity.custom.StarlightWeaverEntity
+import ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity
+
 import java.util.function.Supplier
 
 /**
@@ -416,6 +420,27 @@ object ModEntities {
             .clientTrackingRange(12)
             .updateInterval(1)
             .build("oneirite_bolt")
+    })
+    val AETHER_DRIFTER: Supplier<EntityType<AetherDrifterEntity>> = REGISTRY.register("aether_drifter", Supplier {
+        EntityType.Builder.of(::AetherDrifterEntity, MobCategory.MONSTER)
+            .sized(0.7f, 2.2f)
+            .fireImmune()
+            .clientTrackingRange(10)
+            .build("aether_drifter")
+    })
+    val STARLIGHT_WEAVER: Supplier<EntityType<StarlightWeaverEntity>> = REGISTRY.register("starlight_weaver", Supplier {
+        EntityType.Builder.of(::StarlightWeaverEntity, MobCategory.MONSTER)
+            .sized(0.75f, 2.1f)
+            .fireImmune()
+            .clientTrackingRange(10)
+            .build("starlight_weaver")
+    })
+    val ASTRAL_COLOSSUS: Supplier<EntityType<AstralColossusEntity>> = REGISTRY.register("astral_colossus", Supplier {
+        EntityType.Builder.of(::AstralColossusEntity, MobCategory.MONSTER)
+            .sized(1.45f, 2.85f)
+            .fireImmune()
+            .clientTrackingRange(10)
+            .build("astral_colossus")
     })
 
     fun register(eventBus: IEventBus) {

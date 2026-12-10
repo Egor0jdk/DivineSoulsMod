@@ -129,7 +129,7 @@ class SculkStalkerEntity(
         } else {
             scanCooldown = 90 + random.nextInt(30)
             val nearbyPrey = serverLevel.getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(14.0)) {
-                isValidSculkPrey(it)
+                isValidSculkPrey(it) && hasLineOfSight(it)
             }.minByOrNull { distanceToSqr(it) }
 
             if (nearbyPrey != null) {

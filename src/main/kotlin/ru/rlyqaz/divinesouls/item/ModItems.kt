@@ -1020,6 +1020,11 @@ object ModItems {
     val DREAMER_SOUL: Supplier<Item> = registerItem("dreamer_soul") {
         Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
     }
+    val ASTRAL_KEY: Supplier<Item> = registerItem("astral_key") {
+        ru.rlyqaz.divinesouls.item.custom.AstralKeyItem(
+            Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+        )
+    }
     val AETHER: Supplier<Item> = registerItem("aether") {
         Item(Item.Properties().rarity(Rarity.RARE).fireResistant())
     }
@@ -1068,6 +1073,30 @@ object ModItems {
             ModEntities.DREAMER,
             0x1E1B4B,
             0xC084FC,
+            Item.Properties()
+        )
+    }
+    val AETHER_DRIFTER_SPAWN_EGG: Supplier<Item> = registerItem("aether_drifter_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.AETHER_DRIFTER,
+            0x7DD3FC,
+            0xFDE047,
+            Item.Properties()
+        )
+    }
+    val STARLIGHT_WEAVER_SPAWN_EGG: Supplier<Item> = registerItem("starlight_weaver_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.STARLIGHT_WEAVER,
+            0x581C87,
+            0x7DD3FC,
+            Item.Properties()
+        )
+    }
+    val ASTRAL_COLOSSUS_SPAWN_EGG: Supplier<Item> = registerItem("astral_colossus_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ModEntities.ASTRAL_COLOSSUS,
+            0x18142C,
+            0xFDE047,
             Item.Properties()
         )
     }

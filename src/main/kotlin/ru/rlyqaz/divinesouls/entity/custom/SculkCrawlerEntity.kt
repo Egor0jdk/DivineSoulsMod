@@ -178,7 +178,7 @@ class SculkCrawlerEntity(
 
         val pulseRadius = 13.5
         val detected = level.getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(pulseRadius)) { e ->
-            isValidSculkPrey(e) && distanceToSqr(e).compareTo(pulseRadius * pulseRadius) != 1
+            isValidSculkPrey(e) && hasLineOfSight(e) && distanceToSqr(e).compareTo(pulseRadius * pulseRadius) != 1
         }.minByOrNull { distanceToSqr(it) }
 
         if (detected != null) {

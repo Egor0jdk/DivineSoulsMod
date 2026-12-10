@@ -6,6 +6,7 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.registries.DeferredRegister
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.custom.DreamChestBlockEntity
+import ru.rlyqaz.divinesouls.block.custom.AlleyTrialAnchorBlockEntity
 import java.util.function.Supplier
 
 object ModBlockEntities {
@@ -17,6 +18,14 @@ object ModBlockEntities {
             BlockEntityType.Builder.of(
                 { pos, state -> DreamChestBlockEntity(pos, state) },
                 ModBlocks.DREAM_CHEST.get()
+            ).build(null)
+        })
+
+    val ALLEY_TRIAL_ANCHOR_BE: Supplier<BlockEntityType<ru.rlyqaz.divinesouls.block.custom.AlleyTrialAnchorBlockEntity>> =
+        REGISTRY.register("alley_trial_anchor_be", Supplier {
+            BlockEntityType.Builder.of(
+                ::AlleyTrialAnchorBlockEntity,
+                ModBlocks.ALLEY_TRIAL_ANCHOR.get()
             ).build(null)
         })
 

@@ -406,5 +406,18 @@
   "block.divinesouls.astral_rime_cluster": "Кластер Астрального инея",
   "item.divinesouls.astral_rime": "Астральный иней",
   "tooltip.divinesouls.oneirite_armor_rime": "Шипы Астрального инея: возвращает 2.5 ледяного урона за часть и сковывает атакующих",
-  "gui.divinesouls.repair_cost": "Цена починки: %s"
+  "gui.divinesouls.repair_cost": "Цена починки: %s",
+  "block.divinesouls.alley_trial_anchor": "Якорь Испытаний Аллеи",
+  "message.divinesouls.anchor_wave_active": "Текущая волна ещё не зачищена!",
+  "message.divinesouls.anchor_need_plasma": "Для пробуждения следующей волны нужна Фантомная плазма.",
+  "bossbar.divinesouls.alley_wave": "Испытание Аллеи — Волна %s/4 (Осталось: %s)",
+  "message.divinesouls.void_aura": "АУРА ПУСТОТЫ: Нельзя покинуть центральный остров, пока жив Дракон Края!",
+  "entity.divinesouls.aether_drifter": "Эфирный скиталец",
+  "entity.divinesouls.starlight_weaver": "Звёздный ткач",
+  "entity.divinesouls.astral_colossus": "Астральный колосс",
+  "item.divinesouls.aether_drifter_spawn_egg": "Яйцо призыва эфирного скитальца",
+  "item.divinesouls.starlight_weaver_spawn_egg": "Яйцо призыва звёздного ткача",
+  "item.divinesouls.astral_colossus_spawn_egg": "Яйцо призыва астрального колосса",
+  "item.divinesouls.astral_key": "Астральный ключ",
+  "tooltip.divinesouls.astral_key": "Открывает Врата в Финальную Аллею"
 }

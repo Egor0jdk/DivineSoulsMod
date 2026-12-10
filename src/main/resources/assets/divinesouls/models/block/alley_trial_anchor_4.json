@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "divinesouls:block/alley_trial_anchor_bottom",
+    "top": "divinesouls:block/alley_trial_anchor_top",
+    "side": "divinesouls:block/alley_trial_anchor_side4"
+  }
+}

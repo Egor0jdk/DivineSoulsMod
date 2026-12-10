@@ -82,6 +82,9 @@ import ru.rlyqaz.divinesouls.entity.client.DreamerModel
 import ru.rlyqaz.divinesouls.entity.client.DreamerRenderer
 import ru.rlyqaz.divinesouls.entity.client.DreamBeamRenderer
 import ru.rlyqaz.divinesouls.entity.client.OneiriteBoltRenderer
+import ru.rlyqaz.divinesouls.entity.client.AetherDrifterRenderer
+import ru.rlyqaz.divinesouls.entity.client.StarlightWeaverRenderer
+import ru.rlyqaz.divinesouls.entity.client.AstralColossusRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -159,6 +162,9 @@ object ModEntityEvents {
             event.put(ModEntities.TWILIGHT_TWIN_BOW.get(), ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity.createAttributes().build())
             event.put(ModEntities.SPECTRAL_KNIGHT.get(), SpectralKnightEntity.createAttributes().build())
             event.put(ModEntities.DREAMER.get(), DreamerEntity.createAttributes().build())
+            event.put(ModEntities.AETHER_DRIFTER.get(), ru.rlyqaz.divinesouls.entity.custom.AetherDrifterEntity.createAttributes().build())
+            event.put(ModEntities.STARLIGHT_WEAVER.get(), ru.rlyqaz.divinesouls.entity.custom.StarlightWeaverEntity.createAttributes().build())
+            event.put(ModEntities.ASTRAL_COLOSSUS.get(), ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity.createAttributes().build())
 
         }
 
@@ -233,6 +239,9 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.DREAMER.get(), ::DreamerRenderer)
             event.registerEntityRenderer(ModEntities.DREAM_BEAM.get(), ::DreamBeamRenderer)
             event.registerEntityRenderer(ModEntities.ONEIRITE_BOLT.get(), ::OneiriteBoltRenderer)
+            event.registerEntityRenderer(ModEntities.AETHER_DRIFTER.get(), ::AetherDrifterRenderer)
+            event.registerEntityRenderer(ModEntities.STARLIGHT_WEAVER.get(), ::StarlightWeaverRenderer)
+            event.registerEntityRenderer(ModEntities.ASTRAL_COLOSSUS.get(), ::AstralColossusRenderer)
         }
 
         // 3. 3D-слои моделей

@@ -32,6 +32,9 @@ object DashAttackPayload : CustomPacketPayload {
             val isEnrichedShield = usedItem == ModWeapons.ENRICHED_ABYSSALITE_SHIELD.get()
             val isOneiriteShield = usedItem == ModWeapons.ONEIRITE_SHIELD.get()
             if (!isCrystalShield && !isEnrichedShield && !isOneiriteShield) return@enqueueWork
+            val nowTick = level.gameTime
+            if (nowTick - player.persistentData.getLong("DivineSoulsLastShieldDash") < 25L) return@enqueueWork
+            player.persistentData.putLong("DivineSoulsLastShieldDash", nowTick)
 
             val dashDamage = when { isOneiriteShield -> 22.5f; isEnrichedShield -> 16.5f; else -> 6.0f }
             val knockbackStrength = if (isOneiriteShield) 1.4 else if (isEnrichedShield) 1.15 else 0.8

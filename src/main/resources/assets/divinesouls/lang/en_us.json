@@ -406,5 +406,18 @@
   "block.divinesouls.astral_rime_cluster": "Astral Rime Cluster",
   "item.divinesouls.astral_rime": "Astral Rime",
   "tooltip.divinesouls.oneirite_armor_rime": "Astral Rime Spikes: Reflects 2.5 frost damage per piece and chills attackers",
-  "gui.divinesouls.repair_cost": "Repair Cost: %s"
+  "gui.divinesouls.repair_cost": "Repair Cost: %s",
+  "block.divinesouls.alley_trial_anchor": "Alley Trial Anchor",
+  "message.divinesouls.anchor_wave_active": "The trial wave is not yet cleared!",
+  "message.divinesouls.anchor_need_plasma": "Requires Phantom Plasma to awaken the next wave.",
+  "bossbar.divinesouls.alley_wave": "Alley Trial — Wave %s/4 (Remaining: %s)",
+  "message.divinesouls.void_aura": "VOID AURA: You cannot leave the central island while the Dragon is alive!",
+  "entity.divinesouls.aether_drifter": "Aether Drifter",
+  "entity.divinesouls.starlight_weaver": "Starlight Weaver",
+  "entity.divinesouls.astral_colossus": "Astral Colossus",
+  "item.divinesouls.aether_drifter_spawn_egg": "Aether Drifter Spawn Egg",
+  "item.divinesouls.starlight_weaver_spawn_egg": "Starlight Weaver Spawn Egg",
+  "item.divinesouls.astral_colossus_spawn_egg": "Astral Colossus Spawn Egg",
+  "item.divinesouls.astral_key": "Astral Key",
+  "tooltip.divinesouls.astral_key": "Opens the Gate to The Final Alley"
 }
