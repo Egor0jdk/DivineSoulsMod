@@ -11,4 +11,7 @@ object AshenAltarClientCache {
 
     @Volatile
     var nearestEndGateway: BlockPos? = null
+    var wobbleLastTick: Long = -1L
+    var wobbleRot: Double = 0.0
+    var wobbleRota: Double = 0.0
 }

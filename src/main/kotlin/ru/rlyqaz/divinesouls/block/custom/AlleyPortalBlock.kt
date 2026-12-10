@@ -45,27 +45,6 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
             ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "the_alley")
         )
 
-        @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
-        object Events {
-            @SubscribeEvent
-            fun onUseDreamerSoulOnFrame(event: PlayerInteractEvent.RightClickBlock) {
-            val level = event.level
-            val pos = event.pos
-            val stack = event.itemStack
-            if (!stack.`is`(ModItems.DREAMER_SOUL.get())) return
-            if (!level.getBlockState(pos).`is`(ModBlocks.ALLEY_PORTAL_FRAME.get())) return
-            val targetAir = pos.relative(event.face)
-            if (trySpawnPortal(level, targetAir) || trySpawnPortal(level, pos.above())) {
-                if (!level.isClientSide) {
-                    level.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.25f, 1.15f)
-                    (level as ServerLevel).sendParticles(ParticleTypes.END_ROD, pos.x + 0.5, pos.y + 1.5, pos.z + 0.5, 45, 1.2, 1.5, 1.2, 0.08)
-                    if (!event.entity.isCreative) stack.shrink(1)
-                }
-                event.isCanceled = true
-                event.cancellationResult = InteractionResult.sidedSuccess(level.isClientSide)
-            }
-        }
-        }
 
         fun trySpawnPortal(level: LevelAccessor, pos: BlockPos): Boolean {
             val shapeX = PortalShape(level, pos, Direction.Axis.X)
@@ -97,10 +76,49 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
 
     override fun getPortalDestination(serverLevel: ServerLevel, entity: Entity, pos: BlockPos): DimensionTransition? {
         val enteringAlley = serverLevel.dimension() != THE_ALLEY_KEY
-        val targetKey = if (enteringAlley) THE_ALLEY_KEY else InsomniaPortalBlock.INSOMNIA_KEY
-        val destLevel = serverLevel.server.getLevel(targetKey) ?: return null
-        val destPos = if (enteringAlley) ensureAlleyArrivalPortal(destLevel) else findReturnCatacombsPortal(destLevel, pos)
-        return DimensionTransition(destLevel, Vec3(destPos.x + 0.5, destPos.y.toDouble(), destPos.z + 0.5), Vec3.ZERO, entity.yRot, entity.xRot, DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET))
+        if (enteringAlley) {
+            val destLevel = serverLevel.server.getLevel(THE_ALLEY_KEY) ?: return null
+            val tag = entity.persistentData
+            tag.putString("AlleyReturnDim", serverLevel.dimension().location().toString())
+            tag.putDouble("AlleyReturnX", entity.x)
+            tag.putDouble("AlleyReturnY", entity.y)
+            tag.putDouble("AlleyReturnZ", entity.z)
+            val destPos = ensureAlleyArrivalPortal(destLevel)
+            return DimensionTransition(destLevel, Vec3(destPos.x + 0.5, destPos.y.toDouble(), destPos.z + 0.5), Vec3.ZERO, 0.0f, entity.xRot, DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET))
+        } else {
+            val tag = entity.persistentData
+            val dimStr = tag.getString("AlleyReturnDim")
+            val targetKey = if (dimStr.isNotEmpty()) {
+                ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(dimStr))
+            } else {
+                InsomniaPortalBlock.INSOMNIA_KEY
+            }
+            val destLevel = serverLevel.server.getLevel(targetKey) ?: serverLevel.server.getLevel(InsomniaPortalBlock.INSOMNIA_KEY) ?: return null
+            val destVec = if (tag.contains("AlleyReturnX")) {
+                val savedPos = BlockPos.containing(tag.getDouble("AlleyReturnX"), tag.getDouble("AlleyReturnY"), tag.getDouble("AlleyReturnZ"))
+                val safeSpot = findSafeSpotNearPortal(destLevel, savedPos)
+                Vec3(safeSpot.x + 0.5, safeSpot.y.toDouble(), safeSpot.z + 0.5)
+            } else {
+                val fallback = findReturnCatacombsPortal(destLevel, pos)
+                Vec3(fallback.x + 0.5, fallback.y.toDouble(), fallback.z + 0.5)
+            }
+            return DimensionTransition(destLevel, destVec, Vec3.ZERO, entity.yRot, entity.xRot, DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET))
+        }
+    }
+    private fun findSafeSpotNearPortal(level: ServerLevel, origin: BlockPos): BlockPos {
+        val portalBlock = ModBlocks.ALLEY_PORTAL.get()
+        for (dx in -4..4) {
+            for (dz in -4..4) {
+                for (dy in -2..2) {
+                    val p = origin.offset(dx, dy, dz)
+                    val st = level.getBlockState(p)
+                    if (!st.`is`(portalBlock) && level.isEmptyBlock(p) && level.isEmptyBlock(p.above()) && level.getBlockState(p.below()).blocksMotion()) {
+                        return p
+                    }
+                }
+            }
+        }
+        return origin
     }
 
     private fun ensureAlleyArrivalPortal(alleyLevel: ServerLevel): BlockPos {

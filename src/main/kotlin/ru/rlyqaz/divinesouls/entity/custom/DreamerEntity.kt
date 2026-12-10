@@ -307,6 +307,23 @@ class DreamerEntity(
         val serverLevel = level() as ServerLevel
         dispelAllIllusions(serverLevel)
         DreamerDefeatedSavedData.markDefeatedAndAnnounce(serverLevel)
+        val center = arenaCenter ?: blockPosition()
+        val sealBlock = ru.rlyqaz.divinesouls.block.ModBlocks.DREAM_SEAL_BARRIER.get()
+        val chestBlock = ru.rlyqaz.divinesouls.block.ModBlocks.DREAM_CHEST.get()
+        for (dx in -48..48) {
+            for (dy in -26..16) {
+                for (dz in -48..48) {
+                    val p = center.offset(dx, dy, dz)
+                    val st = serverLevel.getBlockState(p)
+                    if (st.`is`(sealBlock)) {
+                        serverLevel.destroyBlock(p, false)
+                        serverLevel.sendParticles(ParticleTypes.END_ROD, p.x + 0.5, p.y + 0.5, p.z + 0.5, 8, 0.3, 0.3, 0.3, 0.05)
+                    } else if (st.`is`(chestBlock) && !st.getValue(ru.rlyqaz.divinesouls.block.custom.DreamChestBlock.UNLOCKED)) {
+                        serverLevel.setBlock(p, st.setValue(ru.rlyqaz.divinesouls.block.custom.DreamChestBlock.UNLOCKED, true), 3)
+                    }
+                }
+            }
+        }
         val bolt = LightningBolt(EntityType.LIGHTNING_BOLT, serverLevel)
         bolt.moveTo(x, y, z)
         bolt.setVisualOnly(true)

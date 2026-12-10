@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "divinesouls:starlight_shard"
+    },
+    "B": {
+      "item": "divinesouls:aether"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:astral_star"
+  }
+}

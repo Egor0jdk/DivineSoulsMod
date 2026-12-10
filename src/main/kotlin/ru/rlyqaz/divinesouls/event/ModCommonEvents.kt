@@ -197,6 +197,10 @@ object ModCommonEvents {
             ru.rlyqaz.divinesouls.item.ModWeapons.END_CRYSTAL_SHOVEL.get() -> net.minecraft.world.item.Items.NETHERITE_SHOVEL
             ru.rlyqaz.divinesouls.item.ModWeapons.END_CRYSTAL_HOE.get() -> net.minecraft.world.item.Items.NETHERITE_HOE
             ru.rlyqaz.divinesouls.item.ModWeapons.NIGHTMARE_STAFF.get() -> ru.rlyqaz.divinesouls.item.ModWeapons.FROST_STAFF.get()
+            ru.rlyqaz.divinesouls.item.ModArmor.ONEIRITE_HELMET.get() -> ru.rlyqaz.divinesouls.item.ModArmor.ENRICHED_ABYSSALITE_HELMET.get()
+            ru.rlyqaz.divinesouls.item.ModArmor.ONEIRITE_CHESTPLATE.get() -> ru.rlyqaz.divinesouls.item.ModArmor.ENRICHED_ABYSSALITE_CHESTPLATE.get()
+            ru.rlyqaz.divinesouls.item.ModArmor.ONEIRITE_LEGGINGS.get() -> ru.rlyqaz.divinesouls.item.ModArmor.ENRICHED_ABYSSALITE_LEGGINGS.get()
+            ru.rlyqaz.divinesouls.item.ModArmor.ONEIRITE_BOOTS.get() -> ru.rlyqaz.divinesouls.item.ModArmor.ENRICHED_ABYSSALITE_BOOTS.get()
             else -> return
         }
 

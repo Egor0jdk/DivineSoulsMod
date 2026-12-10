@@ -1020,6 +1020,27 @@ object ModItems {
     val DREAMER_SOUL: Supplier<Item> = registerItem("dreamer_soul") {
         Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
     }
+    val AETHER: Supplier<Item> = registerItem("aether") {
+        Item(Item.Properties().rarity(Rarity.RARE).fireResistant())
+    }
+    val ASTRAL_RIME: Supplier<Item> = registerItem("astral_rime") {
+        Item(Item.Properties().rarity(Rarity.RARE).fireResistant())
+    }
+    val PRIMORDIAL_SHARD: Supplier<Item> = registerItem("primordial_shard") {
+        Item(Item.Properties().rarity(Rarity.RARE).fireResistant())
+    }
+    val STARLIGHT_SHARD: Supplier<Item> = registerItem("starlight_shard") {
+        Item(Item.Properties().rarity(Rarity.RARE).fireResistant())
+    }
+    val CREATION_FRAGMENT: Supplier<Item> = registerItem("creation_fragment") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
+    val CREATION_HEART: Supplier<Item> = registerItem("creation_heart") {
+        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+    }
+    val SOUL_OF_CREATION: Supplier<Item> = registerItem("soul_of_creation") {
+        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+    }
     val PHANTOM_WINGS: Supplier<Item> = registerItem("phantom_wings") {
         object : Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()),
             top.theillusivec4.curios.api.type.capability.ICurioItem {

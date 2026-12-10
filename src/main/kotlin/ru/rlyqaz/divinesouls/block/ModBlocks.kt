@@ -1009,6 +1009,17 @@ object ModBlocks {
                 .lightLevel { 8 }
         )
     }
+    val ASTRAL_RIME_CLUSTER: Supplier<Block> = registerBlock("astral_rime_cluster") {
+        ru.rlyqaz.divinesouls.block.custom.AstralRimeClusterBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.SNOW)
+                .strength(2.2f, 4.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.AMETHYST_CLUSTER)
+                .noOcclusion()
+                .lightLevel { 9 }
+        )
+    }
     val GREAT_SOIL: Supplier<Block> = registerBlock("great_soil") {
         Block(
             BlockBehaviour.Properties.of()
@@ -1033,6 +1044,31 @@ object ModBlocks {
                 .strength(-1.0f, 3600000.0f)
                 .sound(SoundType.DEEPSLATE_BRICKS)
                 .lightLevel { 9 }
+                .noLootTable()
+        )
+    }
+    val REINFORCED_DREAMSLATE: Supplier<Block> = registerBlock("reinforced_dreamslate") {
+        Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .strength(-1.0f, 3600000.0f)
+                .sound(SoundType.DEEPSLATE_TILES)
+                .lightLevel { 4 }
+                .noLootTable()
+        )
+    }
+    val DREAM_SEAL_BARRIER: Supplier<Block> = registerBlock("dream_seal_barrier") {
+        TransparentBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_BLUE)
+                .strength(-1.0f, 3600000.0f)
+                .sound(SoundType.GLASS)
+                .lightLevel { 12 }
+                .noOcclusion()
+                .isValidSpawn { _, _, _, _ -> false }
+                .isRedstoneConductor { _, _, _ -> false }
+                .isSuffocating { _, _, _ -> false }
+                .isViewBlocking { _, _, _ -> false }
                 .noLootTable()
         )
     }

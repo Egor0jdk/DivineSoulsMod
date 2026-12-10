@@ -390,5 +390,21 @@
   "block.divinesouls.alley_portal": "Портал Финальной Аллеи",
   "biome.divinesouls.the_alley": "Финальная Аллея",
   "biome.divinesouls.alley_islands": "Дальние островки Аллеи",
-  "item.divinesouls.enriched_abyssalite_nugget": "Самородок обогащённого абиссалита"
+  "item.divinesouls.enriched_abyssalite_nugget": "Самородок обогащённого абиссалита",
+  "item.divinesouls.aether": "Эфир",
+  "item.divinesouls.primordial_shard": "Осколок Мироздания",
+  "item.divinesouls.starlight_shard": "Звёздный осколок",
+  "item.divinesouls.creation_fragment": "Фрагмент Мироздания",
+  "item.divinesouls.creation_heart": "Сердце Мироздания",
+  "item.divinesouls.soul_of_creation": "Душа Мироздания",
+  "item.divinesouls.oneirite_helmet": "Онейритовый шлем",
+  "item.divinesouls.oneirite_chestplate": "Онейритовый нагрудник",
+  "item.divinesouls.oneirite_leggings": "Онейритовые поножи",
+  "item.divinesouls.oneirite_boots": "Онейритовые ботинки",
+  "block.divinesouls.reinforced_dreamslate": "Укреплённый сновидный сланец",
+  "block.divinesouls.dream_seal_barrier": "Печать Сновидца",
+  "block.divinesouls.astral_rime_cluster": "Кластер Астрального инея",
+  "item.divinesouls.astral_rime": "Астральный иней",
+  "tooltip.divinesouls.oneirite_armor_rime": "Шипы Астрального инея: возвращает 2.5 ледяного урона за часть и сковывает атакующих",
+  "gui.divinesouls.repair_cost": "Цена починки: %s"
 }

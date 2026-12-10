@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ORO",
+    "OAO",
+    "OEO"
+  ],
+  "key": {
+    "O": {
+      "item": "divinesouls:oneirite"
+    },
+    "A": {
+      "item": "divinesouls:enriched_abyssalite_chestplate"
+    },
+    "E": {
+      "item": "divinesouls:aether"
+    },
+    "R": {
+      "item": "divinesouls:astral_rime"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:oneirite_chestplate"
+  }
+}

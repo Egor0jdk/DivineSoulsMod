@@ -124,7 +124,7 @@ class MidnightGrassPlantBlock(properties: Properties) : BushBlock(properties) {
     override fun codec(): MapCodec<out BushBlock> = CODEC
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
     override fun mayPlaceOn(state: BlockState, level: BlockGetter, pos: BlockPos): Boolean =
-        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get())
+        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get())
 }
 
 class MidnightFlowerBlock(properties: Properties) : BushBlock(properties) {
@@ -136,12 +136,12 @@ class MidnightFlowerBlock(properties: Properties) : BushBlock(properties) {
     override fun codec(): MapCodec<out BushBlock> = CODEC
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
     override fun mayPlaceOn(state: BlockState, level: BlockGetter, pos: BlockPos): Boolean =
-        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get())
+        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get())
 }
 
 class MidnightThornBlock(properties: Properties) : DoublePlantBlock(properties) {
     override fun mayPlaceOn(state: BlockState, level: BlockGetter, pos: BlockPos): Boolean =
-        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get())
+        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get())
 
     override fun getBlockPathType(
         state: BlockState,
@@ -169,7 +169,7 @@ class MidnightSaplingBlock(properties: Properties) : BushBlock(properties), Bone
     override fun codec(): MapCodec<out BushBlock> = CODEC
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
     override fun mayPlaceOn(state: BlockState, level: BlockGetter, pos: BlockPos): Boolean =
-        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get())
+        state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get())
 
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         if (random.nextInt(7) == 0) {

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FAF",
+    "ADA",
+    "FAF"
+  ],
+  "key": {
+    "F": {
+      "item": "divinesouls:creation_fragment"
+    },
+    "A": {
+      "item": "divinesouls:aether"
+    },
+    "D": {
+      "item": "divinesouls:dreamer_soul"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:creation_heart"
+  }
+}

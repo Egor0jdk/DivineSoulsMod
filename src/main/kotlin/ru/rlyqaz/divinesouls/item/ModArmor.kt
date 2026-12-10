@@ -5,7 +5,6 @@ import net.minecraft.world.item.Item
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.registries.DeferredRegister
 import ru.rlyqaz.divinesouls.DivineSoulsMod
-import ru.rlyqaz.divinesouls.item.custom.EndCrystalArmorItem
 import java.util.function.Supplier
 
 /**
@@ -19,7 +18,7 @@ object ModArmor {
 
     // Шлем (11 * 52 = 572 прочности)
     val END_CRYSTAL_HELMET: Supplier<Item> = registerArmor("end_crystal_helmet") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.END_CRYSTAL,
             ArmorItem.Type.HELMET,
             Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(52))
@@ -28,7 +27,7 @@ object ModArmor {
 
     // Нагрудник (16 * 52 = 832 прочности)
     val END_CRYSTAL_CHESTPLATE: Supplier<Item> = registerArmor("end_crystal_chestplate") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.END_CRYSTAL,
             ArmorItem.Type.CHESTPLATE,
             Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(52))
@@ -37,7 +36,7 @@ object ModArmor {
 
     // Поножи (15 * 52 = 780 прочности)
     val END_CRYSTAL_LEGGINGS: Supplier<Item> = registerArmor("end_crystal_leggings") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.END_CRYSTAL,
             ArmorItem.Type.LEGGINGS,
             Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(52))
@@ -46,7 +45,7 @@ object ModArmor {
 
     // Ботинки (13 * 52 = 676 прочности)
     val END_CRYSTAL_BOOTS: Supplier<Item> = registerArmor("end_crystal_boots") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.END_CRYSTAL,
             ArmorItem.Type.BOOTS,
             Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(52))
@@ -54,31 +53,59 @@ object ModArmor {
     }
 
     val ENRICHED_ABYSSALITE_HELMET: Supplier<Item> = registerArmor("enriched_abyssalite_helmet") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.ENRICHED_ABYSSALITE,
             ArmorItem.Type.HELMET,
             Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(82)).fireResistant()
         )
     }
     val ENRICHED_ABYSSALITE_CHESTPLATE: Supplier<Item> = registerArmor("enriched_abyssalite_chestplate") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.ENRICHED_ABYSSALITE,
             ArmorItem.Type.CHESTPLATE,
             Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(82)).fireResistant()
         )
     }
     val ENRICHED_ABYSSALITE_LEGGINGS: Supplier<Item> = registerArmor("enriched_abyssalite_leggings") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.ENRICHED_ABYSSALITE,
             ArmorItem.Type.LEGGINGS,
             Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(82)).fireResistant()
         )
     }
     val ENRICHED_ABYSSALITE_BOOTS: Supplier<Item> = registerArmor("enriched_abyssalite_boots") {
-        EndCrystalArmorItem(
+        ArmorItem(
             ModArmorMaterials.ENRICHED_ABYSSALITE,
             ArmorItem.Type.BOOTS,
             Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(82)).fireResistant()
+        )
+    }
+    val ONEIRITE_HELMET: Supplier<Item> = registerArmor("oneirite_helmet") {
+        ru.rlyqaz.divinesouls.item.custom.OneiriteArmorItem(
+            ModArmorMaterials.ONEIRITE,
+            ArmorItem.Type.HELMET,
+            Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(105)).fireResistant()
+        )
+    }
+    val ONEIRITE_CHESTPLATE: Supplier<Item> = registerArmor("oneirite_chestplate") {
+        ru.rlyqaz.divinesouls.item.custom.OneiriteArmorItem(
+            ModArmorMaterials.ONEIRITE,
+            ArmorItem.Type.CHESTPLATE,
+            Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(105)).fireResistant()
+        )
+    }
+    val ONEIRITE_LEGGINGS: Supplier<Item> = registerArmor("oneirite_leggings") {
+        ru.rlyqaz.divinesouls.item.custom.OneiriteArmorItem(
+            ModArmorMaterials.ONEIRITE,
+            ArmorItem.Type.LEGGINGS,
+            Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(105)).fireResistant()
+        )
+    }
+    val ONEIRITE_BOOTS: Supplier<Item> = registerArmor("oneirite_boots") {
+        ru.rlyqaz.divinesouls.item.custom.OneiriteArmorItem(
+            ModArmorMaterials.ONEIRITE,
+            ArmorItem.Type.BOOTS,
+            Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(105)).fireResistant()
         )
     }
 

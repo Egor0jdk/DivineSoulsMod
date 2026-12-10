@@ -390,5 +390,21 @@
   "block.divinesouls.alley_portal": "Final Alley Portal",
   "biome.divinesouls.the_alley": "The Alley",
   "biome.divinesouls.alley_islands": "Alley Outer Isles",
-  "item.divinesouls.enriched_abyssalite_nugget": "Enriched Abyssalite Nugget"
+  "item.divinesouls.enriched_abyssalite_nugget": "Enriched Abyssalite Nugget",
+  "item.divinesouls.aether": "Aether",
+  "item.divinesouls.primordial_shard": "Primordial Shard",
+  "item.divinesouls.starlight_shard": "Starlight Shard",
+  "item.divinesouls.creation_fragment": "Creation Fragment",
+  "item.divinesouls.creation_heart": "Heart of Creation",
+  "item.divinesouls.soul_of_creation": "Soul of Creation",
+  "item.divinesouls.oneirite_helmet": "Oneirite Helmet",
+  "item.divinesouls.oneirite_chestplate": "Oneirite Chestplate",
+  "item.divinesouls.oneirite_leggings": "Oneirite Leggings",
+  "item.divinesouls.oneirite_boots": "Oneirite Boots",
+  "block.divinesouls.reinforced_dreamslate": "Reinforced Dreamslate",
+  "block.divinesouls.dream_seal_barrier": "Dream Seal Barrier",
+  "block.divinesouls.astral_rime_cluster": "Astral Rime Cluster",
+  "item.divinesouls.astral_rime": "Astral Rime",
+  "tooltip.divinesouls.oneirite_armor_rime": "Astral Rime Spikes: Reflects 2.5 frost damage per piece and chills attackers",
+  "gui.divinesouls.repair_cost": "Repair Cost: %s"
 }

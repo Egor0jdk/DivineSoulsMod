@@ -272,8 +272,20 @@ object DivineSoulsMod {
                         val rawAngle = targetAngle - entityYaw + 0.25
                         net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
                     } else {
-                        val time = (level?.gameTime ?: 0L).toDouble() * 0.35
-                        net.minecraft.util.Mth.positiveModulo((kotlin.math.sin(time) * 0.5 + 0.5).toFloat(), 1.0f)
+                        val gt = level?.gameTime ?: 0L
+                        if (gt != ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleLastTick) {
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleLastTick = gt
+                            val rnd = level?.random?.nextDouble() ?: Math.random()
+                            val d0 = rnd - ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot
+                            val d1 = net.minecraft.util.Mth.positiveModulo(d0 + 0.5, 1.0) - 0.5
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRota += d1 * 0.1
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRota *= 0.8
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot = net.minecraft.util.Mth.positiveModulo(
+                                ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot + ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRota,
+                                1.0
+                            )
+                        }
+                        ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot.toFloat()
                     }
                 }
 
@@ -293,8 +305,20 @@ object DivineSoulsMod {
                         val rawAngle = targetAngle - entityYaw + 0.25
                         net.minecraft.util.Mth.positiveModulo(rawAngle.toFloat(), 1.0f)
                     } else {
-                        val time = (level?.gameTime ?: 0L).toDouble() * 0.35
-                        net.minecraft.util.Mth.positiveModulo((kotlin.math.sin(time) * 0.5 + 0.5).toFloat(), 1.0f)
+                        val gt = level?.gameTime ?: 0L
+                        if (gt != ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleLastTick) {
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleLastTick = gt
+                            val rnd = level?.random?.nextDouble() ?: Math.random()
+                            val d0 = rnd - ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot
+                            val d1 = net.minecraft.util.Mth.positiveModulo(d0 + 0.5, 1.0) - 0.5
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRota += d1 * 0.1
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRota *= 0.8
+                            ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot = net.minecraft.util.Mth.positiveModulo(
+                                ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot + ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRota,
+                                1.0
+                            )
+                        }
+                        ru.rlyqaz.divinesouls.client.AshenAltarClientCache.wobbleRot.toFloat()
                     }
                 }
 

@@ -134,6 +134,10 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                     if (topIsGrass && random.nextFloat().compareTo(0.08f) == -1) {
                         level.setBlock(BlockPos(ix + ox, iy + 1, iz + oz), plantGrass, 2)
                     }
+                    val underPos = BlockPos(ix + ox, iy + bot - 1, iz + oz)
+                    if (level.isEmptyBlock(underPos) && random.nextFloat().compareTo(0.04f) == -1) {
+                        level.setBlock(underPos, ModBlocks.ASTRAL_RIME_CLUSTER.get().defaultBlockState(), 2)
+                    }
                 }
             }
         }

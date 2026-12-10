@@ -57,6 +57,26 @@ object ModArmorMaterials {
             0.35f
         )
     })
+    val ONEIRITE: Holder<ArmorMaterial> = REGISTRY.register("oneirite", Supplier<ArmorMaterial> {
+        val defenseMap = EnumMap<ArmorItem.Type, Int>(ArmorItem.Type::class.java).apply {
+            put(ArmorItem.Type.BOOTS, 7)
+            put(ArmorItem.Type.LEGGINGS, 11)
+            put(ArmorItem.Type.CHESTPLATE, 14)
+            put(ArmorItem.Type.HELMET, 6)
+        }
+        val layers = listOf(
+            ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "oneirite"), "", true)
+        )
+        ArmorMaterial(
+            defenseMap,
+            28,
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            Supplier<Ingredient> { Ingredient.EMPTY },
+            layers,
+            11.0f,
+            0.45f
+        )
+    })
 
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)

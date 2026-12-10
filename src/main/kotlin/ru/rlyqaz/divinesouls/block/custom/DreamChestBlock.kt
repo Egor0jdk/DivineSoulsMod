@@ -79,7 +79,7 @@ class DreamChestBlock(properties: Properties) : BaseEntityBlock(properties) {
         if (level.isClientSide) return InteractionResult.SUCCESS
 
         val serverLevel = level as ServerLevel
-        val unlocked = state.getValue(UNLOCKED) || DreamerDefeatedSavedData.get(serverLevel).isDreamerDefeated
+        val unlocked = state.getValue(UNLOCKED)
 
         if (!unlocked) {
             player.displayClientMessage(
