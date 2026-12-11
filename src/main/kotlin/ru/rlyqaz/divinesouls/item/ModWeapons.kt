@@ -248,6 +248,9 @@ object ModWeapons {
     val ONEIRITE_SWORD: Supplier<Item> = registerWeapon("oneirite_sword") {
         SwordItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(SwordItem.createAttributes(ModItemTier.ONEIRITE, 5f, -2.05f)))
     }
+    val ETERNITY_GREATSWORD: Supplier<Item> = registerWeapon("eternity_greatsword") {
+        ru.rlyqaz.divinesouls.item.custom.EternityGreatswordItem(ModItemTier.ONEIRITE, Item.Properties().attributes(ru.rlyqaz.divinesouls.item.custom.EternityGreatswordItem.createGreatswordAttributes()).fireResistant())
+    }
     val ONEIRITE_PICKAXE: Supplier<Item> = registerWeapon("oneirite_pickaxe") {
         PickaxeItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(PickaxeItem.createAttributes(ModItemTier.ONEIRITE, 2f, -2.7f)))
     }

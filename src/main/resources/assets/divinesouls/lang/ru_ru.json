@@ -419,5 +419,8 @@
   "item.divinesouls.starlight_weaver_spawn_egg": "Яйцо призыва звёздного ткача",
   "item.divinesouls.astral_colossus_spawn_egg": "Яйцо призыва астрального колосса",
   "item.divinesouls.astral_key": "Астральный ключ",
-  "tooltip.divinesouls.astral_key": "Открывает Врата в Финальную Аллею"
+  "tooltip.divinesouls.astral_key": "Открывает Врата в Финальную Аллею",
+  "item.divinesouls.eternity_greatsword": "Двуручный меч Вечности",
+  "tooltip.divinesouls.eternity_greatsword_1": "ЛКМ: шанс 55% оставить пространственный разрез под случайным углом",
+  "tooltip.divinesouls.eternity_greatsword_2": "ПКМ: выпускает из клинка пронзающий энергетический серп (45 маны)"
 }

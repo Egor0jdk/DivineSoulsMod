@@ -53,6 +53,19 @@ class ViriditeArrowEntity : AbstractArrow {
         }
     }
 
+    private fun canSeeTarget(target: LivingEntity): Boolean {
+        val hit = level().clip(
+            net.minecraft.world.level.ClipContext(
+                position(),
+                target.getEyePosition(0.5f),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,
+                this
+            )
+        )
+        return hit.type == net.minecraft.world.phys.HitResult.Type.MISS
+    }
+
     private fun applyGentleHoming() {
         val currentVel = deltaMovement
         val speed = currentVel.length()
@@ -66,7 +79,7 @@ class ViriditeArrowEntity : AbstractArrow {
             target != this.owner &&
                     target.isAlive &&
                     !target.isSpectator &&
-                    target is Enemy
+                    target is Enemy && canSeeTarget(target)
         }
         var bestTarget: LivingEntity? = null
         var bestScore = -1.0

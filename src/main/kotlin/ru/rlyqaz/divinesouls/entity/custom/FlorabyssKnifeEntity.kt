@@ -26,6 +26,19 @@ class FlorabyssKnifeEntity : ThrowableItemProjectile {
     override fun getDefaultItem(): Item = ModWeapons.FLORABYSS_THROWING_KNIFE.get()
     override fun getDefaultGravity(): Double = 0.045
 
+    private fun canSeeTarget(target: LivingEntity): Boolean {
+        val hit = level().clip(
+            net.minecraft.world.level.ClipContext(
+                position(),
+                target.getEyePosition(0.5f),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,
+                this
+            )
+        )
+        return hit.type == net.minecraft.world.phys.HitResult.Type.MISS
+    }
+
     override fun tick() {
         super.tick()
         ticksInAir++
@@ -36,7 +49,7 @@ class FlorabyssKnifeEntity : ThrowableItemProjectile {
             val forward = currentVel.normalize()
             val searchBox = boundingBox.inflate(11.0)
             val candidates = level().getEntitiesOfClass(LivingEntity::class.java, searchBox) { entity ->
-                entity != owner && entity.isAlive && entity is Enemy && !entity.isSpectator
+                entity != owner && entity.isAlive && entity is Enemy && !entity.isSpectator && canSeeTarget(entity)
             }
             var bestTarget: LivingEntity? = null
             var bestScore = -1.0

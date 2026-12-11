@@ -119,9 +119,9 @@ object OneiriteEquipmentHandler {
     @SubscribeEvent
     fun onPlayerTickSmithingRepair(event: PlayerTickEvent.Post) {
         val player = event.entity
-        if (player.level().isClientSide) return
         val menu = player.containerMenu as? SmithingMenu ?: return
         val resultSlot = menu.getSlot(3)
+        val isRepairSlot = menu.getSlot(0).item.`is`(ModItems.ONEIRITE.get())
         if (isSmithingRepairRecipe(menu)) {
             val base = menu.getSlot(1).item
             val cost = getRepairXpCost(base)
@@ -134,7 +134,7 @@ object OneiriteEquipmentHandler {
             } else if (!resultSlot.item.isEmpty) {
                 resultSlot.set(ItemStack.EMPTY)
             }
-        } else if (isOneiriteArmor(resultSlot.item)) {
+        } else if (isRepairSlot && !resultSlot.item.isEmpty) {
             resultSlot.set(ItemStack.EMPTY)
         }
     }

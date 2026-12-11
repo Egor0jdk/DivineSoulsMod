@@ -115,6 +115,7 @@ object ModCreativeModeTabs {
                 output.accept(ModWeapons.VIRIDITE_BATTLEAXE.get())
                 output.accept(ModWeapons.ENRICHED_ABYSSALITE_SWORD.get())
                 output.accept(ModWeapons.ONEIRITE_SWORD.get())
+                output.accept(ModWeapons.ETERNITY_GREATSWORD.get())
                 output.accept(ModWeapons.END_CRYSTAL_SHOVEL.get())
                 output.accept(ModWeapons.END_CRYSTAL_PICKAXE.get())
                 output.accept(ModWeapons.END_CRYSTAL_AXE.get())

@@ -111,10 +111,23 @@ class NightmareOrbEntity : ThrowableProjectile {
         )
     }
 
+    private fun canSeeTarget(target: LivingEntity): Boolean {
+        val hit = level().clip(
+            net.minecraft.world.level.ClipContext(
+                position(),
+                target.getEyePosition(0.5f),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,
+                this
+            )
+        )
+        return hit.type == net.minecraft.world.phys.HitResult.Type.MISS
+    }
+
     private fun findBestTarget(referenceDir: Vec3, radius: Double, minDot: Double): LivingEntity? {
         val shooterIsEnemy = owner is Enemy
         val candidates = level().getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(radius)) { e ->
-            if (e == owner || !e.isAlive || e.isSpectator) false
+            if (e == owner || !e.isAlive || e.isSpectator || !canSeeTarget(e)) false
             else if (shooterIsEnemy) (e is net.minecraft.world.entity.player.Player && !e.isCreative)
             else (e is Enemy)
         }

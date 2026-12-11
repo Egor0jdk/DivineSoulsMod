@@ -73,9 +73,22 @@ class OneiriteBoltEntity : ThrowableProjectile {
         }
     }
 
+    private fun canSeeTarget(target: LivingEntity): Boolean {
+        val hit = level().clip(
+            net.minecraft.world.level.ClipContext(
+                position(),
+                target.getEyePosition(0.5f),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,
+                this
+            )
+        )
+        return hit.type == net.minecraft.world.phys.HitResult.Type.MISS
+    }
+
     private fun findTarget(forward: Vec3, radius: Double): LivingEntity? {
         val candidates = level().getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(radius)) {
-            it != owner && it.isAlive && !it.isSpectator && it is Enemy
+            it != owner && it.isAlive && !it.isSpectator && it is Enemy && canSeeTarget(it)
         }
         var best: LivingEntity? = null
         var bestScore = -999.0

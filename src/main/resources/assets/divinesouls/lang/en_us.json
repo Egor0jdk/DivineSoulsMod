@@ -419,5 +419,8 @@
   "item.divinesouls.starlight_weaver_spawn_egg": "Starlight Weaver Spawn Egg",
   "item.divinesouls.astral_colossus_spawn_egg": "Astral Colossus Spawn Egg",
   "item.divinesouls.astral_key": "Astral Key",
-  "tooltip.divinesouls.astral_key": "Opens the Gate to The Final Alley"
+  "tooltip.divinesouls.astral_key": "Opens the Gate to The Final Alley",
+  "item.divinesouls.eternity_greatsword": "Eternity Greatsword",
+  "tooltip.divinesouls.eternity_greatsword_1": "Left-Click: 55% chance to cleave with a randomized dimensional slash",
+  "tooltip.divinesouls.eternity_greatsword_2": "Right-Click: Launches a piercing blade crescent from the sword (45 Mana)"
 }

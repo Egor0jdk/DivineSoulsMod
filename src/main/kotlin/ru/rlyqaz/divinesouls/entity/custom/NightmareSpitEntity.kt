@@ -59,9 +59,22 @@ class NightmareSpitEntity : ThrowableProjectile {
         }
     }
 
+    private fun canSeeTarget(target: LivingEntity): Boolean {
+        val hit = level().clip(
+            net.minecraft.world.level.ClipContext(
+                position(),
+                target.getEyePosition(0.5f),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,
+                this
+            )
+        )
+        return hit.type == net.minecraft.world.phys.HitResult.Type.MISS
+    }
+
     private fun findHomingPlayer(forward: Vec3): Player? {
         val players = level().getEntitiesOfClass(Player::class.java, boundingBox.inflate(24.0)) { p ->
-            p != owner && p.isAlive && !p.isCreative && !p.isSpectator
+            p != owner && p.isAlive && !p.isCreative && !p.isSpectator && canSeeTarget(p)
         }
         var best: Player? = null
         var bestScore = -1.0

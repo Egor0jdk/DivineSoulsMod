@@ -37,8 +37,8 @@ class OneiriteStaffItem(properties: Properties) : BaseMagicStaffItem(properties,
 
         for (side in floatArrayOf(-1.0f, 1.0f)) {
             val bolt = OneiriteBoltEntity(serverLevel, player, if (isThirdShot) 15.0f else 13.5f, isThirdShot)
-            val spawnPos = startBase.add(pairAxis.scale(side * 0.35))
-            val deviatedDir = look.add(pairAxis.scale(side * 0.22)).normalize()
+            val spawnPos = startBase.add(pairAxis.scale(side * 0.26))
+            val deviatedDir = look.add(pairAxis.scale(side * 0.10)).normalize()
             bolt.setPos(spawnPos.x, spawnPos.y, spawnPos.z)
             bolt.deltaMovement = deviatedDir.scale(1.85)
             serverLevel.addFreshEntity(bolt)

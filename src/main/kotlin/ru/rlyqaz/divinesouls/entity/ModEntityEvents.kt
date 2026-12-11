@@ -85,6 +85,8 @@ import ru.rlyqaz.divinesouls.entity.client.OneiriteBoltRenderer
 import ru.rlyqaz.divinesouls.entity.client.AetherDrifterRenderer
 import ru.rlyqaz.divinesouls.entity.client.StarlightWeaverRenderer
 import ru.rlyqaz.divinesouls.entity.client.AstralColossusRenderer
+import ru.rlyqaz.divinesouls.entity.client.EternitySlashRenderer
+import ru.rlyqaz.divinesouls.entity.client.EternityCutRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -242,6 +244,8 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.AETHER_DRIFTER.get(), ::AetherDrifterRenderer)
             event.registerEntityRenderer(ModEntities.STARLIGHT_WEAVER.get(), ::StarlightWeaverRenderer)
             event.registerEntityRenderer(ModEntities.ASTRAL_COLOSSUS.get(), ::AstralColossusRenderer)
+            event.registerEntityRenderer(ModEntities.ETERNITY_SLASH.get(), ::EternitySlashRenderer)
+            event.registerEntityRenderer(ModEntities.ETERNITY_CUT.get(), ::EternityCutRenderer)
         }
 
         // 3. 3D-слои моделей

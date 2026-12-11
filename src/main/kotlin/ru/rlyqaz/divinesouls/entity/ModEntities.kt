@@ -446,4 +446,24 @@ object ModEntities {
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)
     }
+
+    val ETERNITY_SLASH: Supplier<EntityType<ru.rlyqaz.divinesouls.entity.custom.EternitySlashEntity>> = REGISTRY.register("eternity_slash", Supplier {
+        EntityType.Builder.of({ type, level -> ru.rlyqaz.divinesouls.entity.custom.EternitySlashEntity(type, level) }, MobCategory.MISC)
+            .sized(1.6f, 0.75f)
+            .fireImmune()
+            .noSummon()
+            .clientTrackingRange(12)
+            .updateInterval(1)
+            .build("eternity_slash")
+    })
+
+    val ETERNITY_CUT: Supplier<EntityType<ru.rlyqaz.divinesouls.entity.custom.EternityCutEntity>> = REGISTRY.register("eternity_cut", Supplier {
+        EntityType.Builder.of({ type, level -> ru.rlyqaz.divinesouls.entity.custom.EternityCutEntity(type, level) }, MobCategory.MISC)
+            .sized(0.1f, 0.1f)
+            .fireImmune()
+            .noSummon()
+            .clientTrackingRange(8)
+            .updateInterval(1)
+            .build("eternity_cut")
+    })
 }
