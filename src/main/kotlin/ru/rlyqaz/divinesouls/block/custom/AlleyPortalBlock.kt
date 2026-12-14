@@ -94,26 +94,38 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
                 InsomniaPortalBlock.INSOMNIA_KEY
             }
             val destLevel = serverLevel.server.getLevel(targetKey) ?: serverLevel.server.getLevel(InsomniaPortalBlock.INSOMNIA_KEY) ?: return null
-            val destVec = if (tag.contains("AlleyReturnX")) {
+            val targetBlockPos = if (tag.contains("AlleyReturnX")) {
                 val savedPos = BlockPos.containing(tag.getDouble("AlleyReturnX"), tag.getDouble("AlleyReturnY"), tag.getDouble("AlleyReturnZ"))
-                val safeSpot = findSafeSpotNearPortal(destLevel, savedPos)
-                Vec3(safeSpot.x + 0.5, safeSpot.y.toDouble(), safeSpot.z + 0.5)
+                findPortalInteriorSpot(destLevel, savedPos)
             } else {
-                val fallback = findReturnCatacombsPortal(destLevel, pos)
-                Vec3(fallback.x + 0.5, fallback.y.toDouble(), fallback.z + 0.5)
+                findReturnCatacombsPortal(destLevel, pos)
             }
-            return DimensionTransition(destLevel, destVec, Vec3.ZERO, entity.yRot, entity.xRot, DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET))
+            val destState = destLevel.getBlockState(targetBlockPos)
+            val exitYaw = if (destState.`is`(ModBlocks.ALLEY_PORTAL.get())) computePortalExitYaw(destState.getValue(AXIS), entity.yRot) else entity.yRot
+            val destVec = Vec3(targetBlockPos.x + 0.5, targetBlockPos.y.toDouble(), targetBlockPos.z + 0.5)
+            return DimensionTransition(destLevel, destVec, Vec3.ZERO, exitYaw, entity.xRot, DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET))
         }
     }
-    private fun findSafeSpotNearPortal(level: ServerLevel, origin: BlockPos): BlockPos {
+
+    private fun computePortalExitYaw(destAxis: Direction.Axis, currentYaw: Float): Float {
+        val norm = net.minecraft.util.Mth.wrapDegrees(currentYaw)
+        return if (destAxis == Direction.Axis.X) {
+            if (kotlin.math.abs(norm).compareTo(90.0f) == 1) 180.0f else 0.0f
+        } else {
+            if (norm.compareTo(0.0f) == 1) 90.0f else -90.0f
+        }
+    }
+
+    private fun findPortalInteriorSpot(level: ServerLevel, origin: BlockPos): BlockPos {
         val portalBlock = ModBlocks.ALLEY_PORTAL.get()
-        for (dx in -4..4) {
-            for (dz in -4..4) {
+        for (dx in -3..3) {
+            for (dz in -3..3) {
                 for (dy in -2..2) {
                     val p = origin.offset(dx, dy, dz)
-                    val st = level.getBlockState(p)
-                    if (!st.`is`(portalBlock) && level.isEmptyBlock(p) && level.isEmptyBlock(p.above()) && level.getBlockState(p.below()).blocksMotion()) {
-                        return p
+                    if (level.getBlockState(p).`is`(portalBlock)) {
+                        var floor = p
+                        while (level.getBlockState(floor.below()).`is`(portalBlock)) floor = floor.below()
+                        return floor
                     }
                 }
             }
@@ -124,7 +136,7 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
     private fun ensureAlleyArrivalPortal(alleyLevel: ServerLevel): BlockPos {
         val base = BlockPos(0, 96, -88)
         val portalBlock = ModBlocks.ALLEY_PORTAL.get()
-        if (alleyLevel.getBlockState(base.above(2)).`is`(portalBlock)) return base.offset(0, 1, 2)
+        if (alleyLevel.getBlockState(base.above(1)).`is`(portalBlock)) return base.above(1)
         val frame = ModBlocks.ALLEY_PORTAL_FRAME.get().defaultBlockState()
         val portal = portalBlock.defaultBlockState().setValue(AXIS, Direction.Axis.X)
         for (dx in -2..2) {
@@ -141,7 +153,7 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
             alleyLevel.setBlockAndUpdate(base.offset(2, fy, 0), frame)
             for (fx in -1..1) alleyLevel.setBlockAndUpdate(base.offset(fx, fy, 0), portal)
         }
-        return base.offset(0, 1, 2)
+        return base.above(1)
     }
 
     private fun findReturnCatacombsPortal(insomniaLevel: ServerLevel, hint: BlockPos): BlockPos {
@@ -153,8 +165,6 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
                     if (insomniaLevel.getBlockState(p).`is`(portalBlock)) {
                         var floor = p
                         while (insomniaLevel.getBlockState(floor.below()).`is`(portalBlock)) floor = floor.below()
-                        if (insomniaLevel.isEmptyBlock(floor.west(2))) return floor.west(2)
-                        if (insomniaLevel.isEmptyBlock(floor.east(2))) return floor.east(2)
                         return floor
                     }
                 }

@@ -341,7 +341,7 @@ object AbyssPortalManager {
                 destLevel,
                 Vec3(arrivalCenter.x + 0.5, (arrivalCenter.y + 1).toDouble(), arrivalCenter.z + 2.5),
                 Vec3.ZERO,
-                180.0f,
+                0.0f,
                 entity.xRot,
                 DimensionTransition.DO_NOTHING
             )

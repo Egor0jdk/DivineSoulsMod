@@ -1,6 +1,18 @@
 {
-  "parent": "divinesouls:item/twilight_greatbow",
-  "textures": {
-    "layer0": "divinesouls:item/twilight_greatbow_pulling_1"
-  }
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "divinesouls:item/twilight_greatbow_pulling_1_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "divinesouls:item/twilight_greatbow_pulling_1_gui"
+    },
+    "fixed": {
+      "parent": "divinesouls:item/twilight_greatbow_pulling_1_gui"
+    },
+    "ground": {
+      "parent": "divinesouls:item/twilight_greatbow_pulling_1_gui"
+    }
+  },
+  "gui_light": "front"
 }

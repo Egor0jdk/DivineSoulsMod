@@ -1,76 +1,18 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "divinesouls:item/viridite_battleaxe"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "divinesouls:item/viridite_battleaxe_hand"
   },
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        55
-      ],
-      "translation": [
-        0,
-        7.5,
-        1.5
-      ],
-      "scale": [
-        1.7,
-        1.7,
-        0.85
-      ]
+  "perspectives": {
+    "gui": {
+      "parent": "divinesouls:item/viridite_battleaxe_gui"
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -55
-      ],
-      "translation": [
-        0,
-        7.5,
-        1.5
-      ],
-      "scale": [
-        1.7,
-        1.7,
-        0.85
-      ]
+    "fixed": {
+      "parent": "divinesouls:item/viridite_battleaxe_gui"
     },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        25
-      ],
-      "translation": [
-        1.5,
-        5.2,
-        1.0
-      ],
-      "scale": [
-        1.45,
-        1.45,
-        0.75
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -25
-      ],
-      "translation": [
-        1.5,
-        5.2,
-        1.0
-      ],
-      "scale": [
-        1.45,
-        1.45,
-        0.75
-      ]
+    "ground": {
+      "parent": "divinesouls:item/viridite_battleaxe_gui"
     }
-  }
+  },
+  "gui_light": "front"
 }

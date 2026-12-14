@@ -46,10 +46,31 @@ object OneiriteEquipmentHandler {
             right.`is`(ModItems.ASTRAL_RIME.get())
     }
 
-    fun getRepairXpCost(baseStack: ItemStack): Int {
-        if (!baseStack.isDamaged || baseStack.maxDamage.compareTo(0) != 1) return 0
-        val ratio = baseStack.damageValue.toFloat() / baseStack.maxDamage.toFloat()
-        return (2 + (ratio * 4.0f).toInt()).coerceIn(2, 6)
+    fun getRepairPairsUsed(menu: SmithingMenu, player: Player): Int {
+        val left = menu.getSlot(0).item
+        val base = menu.getSlot(1).item
+        val right = menu.getSlot(2).item
+        if (!base.isDamaged || base.maxDamage.compareTo(0) != 1) return 0
+        val step = (base.maxDamage / 4).coerceAtLeast(1)
+        val neededPairs = ((base.damageValue + step - 1) / step).coerceAtLeast(1)
+        val availablePairs = minOf(left.count, right.count)
+        val maxByItems = minOf(neededPairs, availablePairs)
+        if (maxByItems.compareTo(0) != 1) return 0
+        if (player.isCreative) return maxByItems
+        val affordablePairs = player.experienceLevel / 2
+        return if (affordablePairs.compareTo(1) != -1) minOf(maxByItems, affordablePairs) else maxByItems
+    }
+
+    fun getRepairXpCost(menu: SmithingMenu, player: Player): Int {
+        val pairs = getRepairPairsUsed(menu, player)
+        return if (pairs.compareTo(0) == 1) pairs * 2 else 0
+    }
+
+    fun getRepairedCopy(baseStack: ItemStack, pairs: Int): ItemStack {
+        val repaired = baseStack.copy()
+        val step = (baseStack.maxDamage / 4).coerceAtLeast(1)
+        repaired.damageValue = (baseStack.damageValue - step * pairs).coerceAtLeast(0)
+        return repaired
     }
 
     private class AllowItemSlot(
@@ -59,9 +80,38 @@ object OneiriteEquipmentHandler {
         override fun mayPlace(stack: ItemStack): Boolean = stack.`is`(allowedItem()) || delegate.mayPlace(stack)
     }
 
+    fun updateSmithingRepairSlot(menu: SmithingMenu, player: Player) {
+        val resultSlot = menu.getSlot(3)
+        val isRepairSlot = menu.getSlot(0).item.`is`(ModItems.ONEIRITE.get())
+        if (isSmithingRepairRecipe(menu)) {
+            val base = menu.getSlot(1).item
+            val pairs = getRepairPairsUsed(menu, player)
+            val cost = pairs * 2
+            if (pairs.compareTo(0) == 1 && (player.isCreative || player.experienceLevel.compareTo(cost) != -1)) {
+                val repaired = getRepairedCopy(base, pairs)
+                if (!ItemStack.matches(resultSlot.item, repaired)) {
+                    resultSlot.set(repaired)
+                }
+            } else if (!resultSlot.item.isEmpty) {
+                resultSlot.set(ItemStack.EMPTY)
+            }
+        } else if (isRepairSlot && !resultSlot.item.isEmpty) {
+            resultSlot.set(ItemStack.EMPTY)
+        }
+    }
+
+    @SubscribeEvent
+    fun onPlayerTickSmithingRepair(event: PlayerTickEvent.Post) {
+        val player = event.entity
+        if (player.level().isClientSide) return
+        val menu = player.containerMenu as? SmithingMenu ?: return
+        updateSmithingRepairSlot(menu, player)
+    }
+
     @SubscribeEvent
     fun onOpenSmithingMenu(event: PlayerContainerEvent.Open) {
         val menu = event.container as? SmithingMenu ?: return
+        val player = event.entity
         val s0 = menu.getSlot(0)
         if (s0 !is AllowItemSlot) {
             val w0 = AllowItemSlot(s0) { ModItems.ONEIRITE.get() }
@@ -79,6 +129,14 @@ object OneiriteEquipmentHandler {
             val wrapped = OneiriteRepairResultSlot(menu, origSlot)
             wrapped.index = origSlot.index
             menu.slots[3] = wrapped
+            menu.addSlotListener(object : net.minecraft.world.inventory.ContainerListener {
+                override fun slotChanged(containerToSend: net.minecraft.world.inventory.AbstractContainerMenu, dataSlotIndex: Int, stack: ItemStack) {
+                    if (dataSlotIndex in 0..2) {
+                        updateSmithingRepairSlot(menu, player)
+                    }
+                }
+                override fun dataChanged(containerMenu: net.minecraft.world.inventory.AbstractContainerMenu, dataSlotIndex: Int, value: Int) {}
+            })
         }
     }
 
@@ -91,7 +149,7 @@ object OneiriteEquipmentHandler {
 
         override fun mayPickup(player: Player): Boolean {
             if (isSmithingRepairRecipe(menu)) {
-                val cost = getRepairXpCost(menu.getSlot(1).item)
+                val cost = getRepairXpCost(menu, player)
                 return player.isCreative || player.experienceLevel.compareTo(cost) != -1
             }
             return delegate.mayPickup(player)
@@ -99,14 +157,15 @@ object OneiriteEquipmentHandler {
 
         override fun onTake(player: Player, stack: ItemStack) {
             if (isSmithingRepairRecipe(menu)) {
-                val cost = getRepairXpCost(menu.getSlot(1).item)
+                val pairs = getRepairPairsUsed(menu, player)
+                val cost = pairs * 2
                 if (!player.level().isClientSide) {
                     if (!player.isCreative) {
                         player.giveExperienceLevels(-cost)
                     }
-                    menu.getSlot(0).item.shrink(1)
+                    menu.getSlot(0).item.shrink(pairs)
                     menu.getSlot(1).set(ItemStack.EMPTY)
-                    menu.getSlot(2).item.shrink(1)
+                    menu.getSlot(2).item.shrink(pairs)
                     menu.broadcastChanges()
                     player.level().playSound(null, player.x, player.y, player.z, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0f, 1.15f)
                 }
@@ -116,28 +175,7 @@ object OneiriteEquipmentHandler {
         }
     }
 
-    @SubscribeEvent
-    fun onPlayerTickSmithingRepair(event: PlayerTickEvent.Post) {
-        val player = event.entity
-        val menu = player.containerMenu as? SmithingMenu ?: return
-        val resultSlot = menu.getSlot(3)
-        val isRepairSlot = menu.getSlot(0).item.`is`(ModItems.ONEIRITE.get())
-        if (isSmithingRepairRecipe(menu)) {
-            val base = menu.getSlot(1).item
-            val cost = getRepairXpCost(base)
-            if (player.isCreative || player.experienceLevel.compareTo(cost) != -1) {
-                val repaired = base.copy()
-                repaired.damageValue = 0
-                if (!ItemStack.matches(resultSlot.item, repaired)) {
-                    resultSlot.set(repaired)
-                }
-            } else if (!resultSlot.item.isEmpty) {
-                resultSlot.set(ItemStack.EMPTY)
-            }
-        } else if (isRepairSlot && !resultSlot.item.isEmpty) {
-            resultSlot.set(ItemStack.EMPTY)
-        }
-    }
+
 
     @SubscribeEvent
     fun onOneiriteSwordAttack(event: AttackEntityEvent) {

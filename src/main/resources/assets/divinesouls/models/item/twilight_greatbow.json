@@ -1,76 +1,17 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "divinesouls:item/twilight_greatbow"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "divinesouls:item/twilight_greatbow_hand"
   },
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        -80,
-        260,
-        -40
-      ],
-      "translation": [
-        -1,
-        -2,
-        2.5
-      ],
-      "scale": [
-        1.25,
-        1.25,
-        1.05
-      ]
+  "perspectives": {
+    "gui": {
+      "parent": "divinesouls:item/twilight_greatbow_gui"
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        -80,
-        -280,
-        40
-      ],
-      "translation": [
-        -1,
-        -2,
-        2.5
-      ],
-      "scale": [
-        1.25,
-        1.25,
-        1.05
-      ]
+    "fixed": {
+      "parent": "divinesouls:item/twilight_greatbow_gui"
     },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        25
-      ],
-      "translation": [
-        1.13,
-        3.2,
-        1.13
-      ],
-      "scale": [
-        0.95,
-        0.95,
-        0.85
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -25
-      ],
-      "translation": [
-        1.13,
-        3.2,
-        1.13
-      ],
-      "scale": [
-        0.95,
-        0.95,
-        0.85
-      ]
+    "ground": {
+      "parent": "divinesouls:item/twilight_greatbow_gui"
     }
   },
   "overrides": [
@@ -94,5 +35,6 @@
       },
       "model": "divinesouls:item/twilight_greatbow_pulling_2"
     }
-  ]
+  ],
+  "gui_light": "front"
 }

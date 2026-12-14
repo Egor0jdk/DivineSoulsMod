@@ -20,7 +20,7 @@ object OneiriteSmithingHud {
         val menu = screen.menu
         if (!OneiriteEquipmentHandler.isSmithingRepairRecipe(menu)) return
 
-        val cost = OneiriteEquipmentHandler.getRepairXpCost(menu.getSlot(1).item)
+        val cost = OneiriteEquipmentHandler.getRepairXpCost(menu, player)
         if (cost <= 0) return
 
         val canAfford = player.isCreative || player.experienceLevel >= cost

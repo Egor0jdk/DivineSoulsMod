@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "divinesouls:item/twilight_greatbow_pulling_2_icon"
+  }
+}

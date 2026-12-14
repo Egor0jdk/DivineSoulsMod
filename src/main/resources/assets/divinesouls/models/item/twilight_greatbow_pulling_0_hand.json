@@ -1,0 +1,6 @@
+{
+  "parent": "divinesouls:item/twilight_greatbow",
+  "textures": {
+    "layer0": "divinesouls:item/twilight_greatbow_pulling_0"
+  }
+}

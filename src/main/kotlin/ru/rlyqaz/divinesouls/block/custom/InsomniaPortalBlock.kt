@@ -100,14 +100,25 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
         val destLevel = serverLevel.server.getLevel(targetKey) ?: return null
 
         val destPos = findOrCreateReturnPortal(destLevel, pos)
+        val destState = destLevel.getBlockState(destPos)
+        val exitYaw = if (destState.`is`(ModBlocks.INSOMNIA_PORTAL.get())) computePortalExitYaw(destState.getValue(AXIS), entity.yRot) else entity.yRot
         return DimensionTransition(
             destLevel,
             Vec3(destPos.x + 0.5, destPos.y.toDouble(), destPos.z + 0.5),
-            entity.deltaMovement,
-            entity.yRot,
+            Vec3.ZERO,
+            exitYaw,
             entity.xRot,
             DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET)
         )
+    }
+
+    private fun computePortalExitYaw(destAxis: Direction.Axis, currentYaw: Float): Float {
+        val norm = net.minecraft.util.Mth.wrapDegrees(currentYaw)
+        return if (destAxis == Direction.Axis.X) {
+            if (kotlin.math.abs(norm).compareTo(90.0f) == 1) 180.0f else 0.0f
+        } else {
+            if (norm.compareTo(0.0f) == 1) 90.0f else -90.0f
+        }
     }
 
     private fun findOrCreateReturnPortal(destLevel: ServerLevel, sourcePos: BlockPos): BlockPos {

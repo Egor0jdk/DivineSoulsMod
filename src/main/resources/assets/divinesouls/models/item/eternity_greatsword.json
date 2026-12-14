@@ -1,76 +1,18 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "divinesouls:item/eternity_greatsword"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "divinesouls:item/eternity_greatsword_hand"
   },
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        55
-      ],
-      "translation": [
-        0,
-        8.0,
-        1.5
-      ],
-      "scale": [
-        1.7,
-        1.7,
-        0.85
-      ]
+  "perspectives": {
+    "gui": {
+      "parent": "divinesouls:item/eternity_greatsword_gui"
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -55
-      ],
-      "translation": [
-        0,
-        8.0,
-        1.5
-      ],
-      "scale": [
-        1.7,
-        1.7,
-        0.85
-      ]
+    "fixed": {
+      "parent": "divinesouls:item/eternity_greatsword_gui"
     },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        25
-      ],
-      "translation": [
-        1.5,
-        5.5,
-        0.5
-      ],
-      "scale": [
-        1.35,
-        1.35,
-        0.68
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -25
-      ],
-      "translation": [
-        1.5,
-        5.5,
-        0.5
-      ],
-      "scale": [
-        1.35,
-        1.35,
-        0.68
-      ]
+    "ground": {
+      "parent": "divinesouls:item/eternity_greatsword_gui"
     }
-  }
+  },
+  "gui_light": "front"
 }

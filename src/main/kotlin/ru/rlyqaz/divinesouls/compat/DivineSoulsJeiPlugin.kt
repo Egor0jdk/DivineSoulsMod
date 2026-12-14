@@ -11,16 +11,23 @@ import net.minecraft.world.item.ArrowItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.alchemy.PotionContents
+import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.item.crafting.CraftingBookCategory
+import net.minecraft.world.item.crafting.CraftingRecipe
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeHolder
 import net.minecraft.world.item.crafting.ShapedRecipe
 import net.minecraft.world.item.crafting.ShapedRecipePattern
+import net.minecraft.world.item.crafting.SmithingRecipe
+import net.minecraft.world.item.crafting.SmithingTransformRecipe
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
+import ru.rlyqaz.divinesouls.item.ModArmor
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.item.ModWeapons
 import ru.rlyqaz.divinesouls.item.custom.FlorabyssMagazineItem
+import ru.rlyqaz.divinesouls.potion.ModPotions
 
 @JeiPlugin
 class DivineSoulsJeiPlugin : IModPlugin {
@@ -32,6 +39,8 @@ class DivineSoulsJeiPlugin : IModPlugin {
         registerFlorabyssAlloyAnvilRecipe(registration)
         registerAnvilRepairs(registration)
         registerMagazineReloadRecipe(registration)
+        registerOneiriteSmithingRepairs(registration)
+        registerBrewingJeiRecipes(registration)
     }
 
     // 1. Ковка Сплава Флорабис на Наковальне
@@ -47,7 +56,19 @@ class DivineSoulsJeiPlugin : IModPlugin {
             output,
             ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_florabyss_alloy_anvil")
         )
-        registration.addRecipes(RecipeTypes.ANVIL, listOf(anvilRecipe))
+        val templateDupRecipe = anvilFactory.createAnvilRecipe(
+            listOf(ItemStack(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get())),
+            listOf(ItemStack(ModItems.ENRICHED_ABYSSALITE_INGOT.get())),
+            listOf(ItemStack(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get(), 2)),
+            ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_oneirite_template_dup_anvil")
+        )
+        val oneiriteCrossbowRecipe = anvilFactory.createAnvilRecipe(
+            listOf(ItemStack(ModWeapons.FLORABYSS_CROSSBOW.get())),
+            listOf(ItemStack(ModItems.ONEIRITE_CLUSTER.get())),
+            listOf(ItemStack(ModWeapons.ONEIRITE_CROSSBOW.get())),
+            ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_oneirite_crossbow_anvil")
+        )
+        registration.addRecipes(RecipeTypes.ANVIL, listOf(anvilRecipe, templateDupRecipe, oneiriteCrossbowRecipe))
     }
 
     // 2. Рецепты ремонта на Наковальне для всех кастомных оружий, посохов и щитов
@@ -62,7 +83,12 @@ class DivineSoulsJeiPlugin : IModPlugin {
             Triple("jei_repair_florabyss_crossbow", ModWeapons.FLORABYSS_CROSSBOW.get(), ModItems.FLORABYSS_ALLOY.get()),
             Triple("jei_repair_light_spear", ModWeapons.LIGHT_SPEAR.get(), ModItems.UNICORN_HORN.get()),
             Triple("jei_repair_viridite_battleaxe", ModWeapons.VIRIDITE_BATTLEAXE.get(), ModItems.VIRIDITE_INGOT.get()),
-            Triple("jei_repair_fire_bow", ModWeapons.FIRE_BOW.get(), Items.BLAZE_ROD)
+            Triple("jei_repair_fire_bow", ModWeapons.FIRE_BOW.get(), Items.BLAZE_ROD),
+            Triple("jei_repair_oneirite_sword", ModWeapons.ONEIRITE_SWORD.get(), ModItems.ONEIRITE.get()),
+            Triple("jei_repair_eternity_greatsword", ModWeapons.ETERNITY_GREATSWORD.get(), ModItems.ONEIRITE.get()),
+            Triple("jei_repair_oneirite_staff", ModWeapons.ONEIRITE_STAFF.get(), ModItems.ONEIRITE.get()),
+            Triple("jei_repair_oneirite_crossbow", ModWeapons.ONEIRITE_CROSSBOW.get(), ModItems.ONEIRITE.get()),
+            Triple("jei_repair_oneirite_shield", ModWeapons.ONEIRITE_SHIELD.get(), ModItems.ONEIRITE.get())
         )
 
         val recipes = mutableListOf<mezz.jei.api.recipe.vanilla.IJeiAnvilRecipe>()
@@ -79,7 +105,6 @@ class DivineSoulsJeiPlugin : IModPlugin {
             )
         }
 
-        // Ремонт объединением двух повреждённых предметов (для Булавы Скорби и Дубинки с шипами)
         val selfRepairs = listOf(
             Pair("jei_repair_wither_mace", ModWeapons.WITHER_MACE.get()),
             Pair("jei_repair_spiked_club", ModWeapons.SPIKED_STONE_CLUB.get())
@@ -126,10 +151,57 @@ class DivineSoulsJeiPlugin : IModPlugin {
             loadedPreview
         )
 
-        val holder = RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>(
+        val holder = RecipeHolder<CraftingRecipe>(
             ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_florabyss_magazine_reload"),
             shapedRecipe
         )
         registration.addRecipes(RecipeTypes.CRAFTING, listOf(holder))
+    }
+
+    // 4. Починка Онейритовой брони на столе кузнеца
+    private fun registerOneiriteSmithingRepairs(registration: IRecipeRegistration) {
+        val pieces = listOf(
+            "helmet" to ModArmor.ONEIRITE_HELMET.get(),
+            "chestplate" to ModArmor.ONEIRITE_CHESTPLATE.get(),
+            "leggings" to ModArmor.ONEIRITE_LEGGINGS.get(),
+            "boots" to ModArmor.ONEIRITE_BOOTS.get()
+        )
+        val recipes = pieces.map { (slotName, armorItem) ->
+            val damaged = ItemStack(armorItem).apply { damageValue = maxDamage / 2 }
+            val repaired = ItemStack(armorItem).apply { damageValue = maxDamage / 4 }
+            val smithing: SmithingRecipe = SmithingTransformRecipe(
+                Ingredient.of(ModItems.ONEIRITE.get()),
+                Ingredient.of(damaged),
+                Ingredient.of(ModItems.ASTRAL_RIME.get()),
+                repaired
+            )
+            RecipeHolder<SmithingRecipe>(
+                ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_smithing_repair_oneirite_$slotName"),
+                smithing
+            )
+        }
+        registration.addRecipes(RecipeTypes.SMITHING, recipes)
+    }
+
+    // 5. Рецепты зельеварения в JEI
+    private fun registerBrewingJeiRecipes(registration: IRecipeRegistration) {
+        val factory = registration.vanillaRecipeFactory
+        val awkward = PotionContents.createItemStack(Items.POTION, Potions.AWKWARD)
+        val mana1 = PotionContents.createItemStack(Items.POTION, ModPotions.MANA_POTION)
+        val mana2 = PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_MANA_POTION)
+        val dreamer1 = PotionContents.createItemStack(Items.POTION, ModPotions.DREAMER_POTION)
+        val dreamerLong = PotionContents.createItemStack(Items.POTION, ModPotions.LONG_DREAMER_POTION)
+        val dreamerStrong = PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_DREAMER_POTION)
+        val poison = PotionContents.createItemStack(Items.POTION, Potions.POISON)
+
+        val brews = listOf(
+            factory.createBrewingRecipe(listOf(ItemStack(Items.LAPIS_LAZULI)), listOf(awkward), mana1, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_brew_mana_1")),
+            factory.createBrewingRecipe(listOf(ItemStack(Items.GLOWSTONE_DUST)), listOf(mana1), mana2, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_brew_mana_2")),
+            factory.createBrewingRecipe(listOf(ItemStack(ModItems.DREAM_PAW.get())), listOf(awkward), dreamer1, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_brew_dreamer_1")),
+            factory.createBrewingRecipe(listOf(ItemStack(Items.REDSTONE)), listOf(dreamer1), dreamerLong, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_brew_dreamer_long")),
+            factory.createBrewingRecipe(listOf(ItemStack(Items.GLOWSTONE_DUST)), listOf(dreamer1), dreamerStrong, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_brew_dreamer_strong")),
+            factory.createBrewingRecipe(listOf(ItemStack(ModItems.WASP_STINGER.get())), listOf(awkward), poison, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_brew_poison_stinger"))
+        )
+        registration.addRecipes(RecipeTypes.BREWING, brews)
     }
 }
