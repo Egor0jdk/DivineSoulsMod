@@ -82,9 +82,5 @@ class OneiriteCrossbowItem(properties: Properties) : ProjectileWeaponItem(proper
         level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.0f, 1.35f)
     }
     override fun shootProjectile(shooter: LivingEntity, projectile: Projectile, index: Int, velocity: Float, inaccuracy: Float, angle: Float, target: LivingEntity?) { projectile.shootFromRotation(shooter, shooter.xRot, shooter.yRot + angle, 0.0f, velocity, inaccuracy) }
-    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltipComponents: MutableList<Component>, tooltipFlag: TooltipFlag) {
-        tooltipComponents.add(Component.translatable("tooltip.divinesouls.oneirite_crossbow").withStyle(ChatFormatting.AQUA))
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
-    }
     override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean = repair.`is`(ModItems.ONEIRITE.get())
 }

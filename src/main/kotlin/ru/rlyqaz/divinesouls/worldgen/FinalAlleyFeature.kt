@@ -6,7 +6,6 @@ import net.minecraft.core.Direction
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.StairBlock
-import net.minecraft.world.level.block.state.properties.Half
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
@@ -19,6 +18,14 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
+    companion object {
+        val CRYSTAL_PYLON_OFFSETS = listOf(
+            BlockPos(0, 14, -23),
+            BlockPos(-20, 14, 12),
+            BlockPos(20, 14, 12)
+        )
+    }
+
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val level: WorldGenLevel = context.level()
         val random = context.random()
@@ -47,9 +54,9 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
         val ore = ModBlocks.ONEIRITE_ORE.get().defaultBlockState()
         val plantGrass = ModBlocks.MIDNIGHT_GRASS.get().defaultBlockState()
         val plantFlower = ModBlocks.MIDNIGHT_FLOWER.get().defaultBlockState()
+        val thornBush = ModBlocks.MIDNIGHT_THORN.get().defaultBlockState()
         val air = Blocks.AIR.defaultBlockState()
 
-        // 1. ЦЕНТРАЛЬНЫЙ ОСТРОВ (R ~ 104 вокруг 0, 0, высота Y = 96)
         val mainRadius = 104.0
         val centerTops = mutableListOf<BlockPos>()
         for (dx in 0..15) {
@@ -62,7 +69,7 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                 if (dist.compareTo(edgeR) == 1) continue
 
                 val norm = (dist / edgeR).coerceIn(0.0, 1.0)
-                val flatZone = (wx in -6..6 && wz in -94..-82) || (dist.compareTo(17.0) != 1) || (wx in -7..7 && wz in 0..108)
+                val flatZone = (wx in -7..7 && wz in -94..108) || (dist.compareTo(32.0) != 1)
                 val hill = if (!flatZone && norm.compareTo(0.42) == 1) (sin(wx * 0.07) * cos(wz * 0.07) * 2.0).toInt() else 0
                 val topY = 96 + hill
                 val bottomJagged = (sin(wx * 0.14) * cos(wz * 0.14) * 2.5 + cos((wx + wz) * 0.09) * 1.8).toInt()
@@ -89,42 +96,77 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
             }
         }
 
-        // 2. ЦЕНТРАЛЬНЫЙ АЛТАРЬ МИРОЗДАНИЯ (4 изогнутых пилона + 9 блоков Reinforced Dreamslate) + АЛЛЕЯ + ВХОДНОЙ ПОРТИК
         for (dx in 0..15) {
             for (dz in 0..15) {
                 val wx = chunkStartX + dx
                 val wz = chunkStartZ + dz
                 val dSq = wx * wx + wz * wz
-                if (dSq.compareTo(144) != 1) {
-                    val isOuter = dSq.compareTo(100) != -1
-                    val isInnerRing = dSq in 36..49
-                    val isCross = wx == 0 || wz == 0
-                    level.setBlock(BlockPos(wx, 96, wz), if (isOuter || isInnerRing || isCross) chiseled else polSlate, 2)
-                    for (dy in 1..14) level.setBlock(BlockPos(wx, 96 + dy, wz), air, 2)
 
-                    // 4 диагональных изогнутых пилона, плотно стоящих на полу (y = 97) и склоняющихся к центру
-                    if (abs(wx) == abs(wz) && abs(wx) in 5..8) {
-                        val step = 8 - abs(wx)
-                        val baseH = 97 + step * 2
-                        for (h in 0..2) {
-                            level.setBlock(BlockPos(wx, baseH + h, wz), if (h == 0 && step == 0) chiseled else pillar, 2)
-                        }
-                        if (abs(wx) == 5) {
-                            level.setBlock(BlockPos(wx, baseH + 3, wz), Blocks.SEA_LANTERN.defaultBlockState(), 2)
-                        }
+                if (dSq.compareTo(784) != 1) {
+                    val isOuterRim = dSq.compareTo(700) != -1
+                    val isMidRing = dSq in 361..400
+                    val isInnerRing = dSq in 64..81
+                    val isCross = (wx == 0 || wz == 0) && dSq.compareTo(64) == 1
+                    val floorState = when {
+                        isOuterRim || isMidRing || isInnerRing || isCross -> chiseled
+                        (abs(wx) == abs(wz) && dSq in 100..650) -> chiseled
+                        else -> polSlate
+                    }
+                    level.setBlock(BlockPos(wx, 96, wz), floorState, 2)
+                    for (dy in 1..20) level.setBlock(BlockPos(wx, 96 + dy, wz), air, 2)
+
+                    if (isOuterRim && (abs(wx) == 19 && abs(wz) == 19)) {
+                        level.setBlock(BlockPos(wx, 97, wz), chiseled, 2)
+                        level.setBlock(BlockPos(wx, 98, wz), pillar, 2)
+                        level.setBlock(BlockPos(wx, 99, wz), Blocks.SEA_LANTERN.defaultBlockState(), 2)
                     }
 
-                    // 9 блоков Reinforced Dreamslate строго под пьедесталом алтаря
                     if (wx in -1..1 && wz in -1..1) {
                         level.setBlock(BlockPos(wx, 97, wz), reinforced, 2)
                     }
                     if (wx == 0 && wz == 0) {
-                        level.setBlock(BlockPos(0, 98, 0), ModBlocks.ALLEY_PORTAL_FRAME.get().defaultBlockState(), 2)
+                        level.setBlock(BlockPos(0, 98, 0), ModBlocks.CREATION_ALTAR.get().defaultBlockState(), 2)
+                    }
+
+                    for (pylon in CRYSTAL_PYLON_OFFSETS) {
+                        val pdx = abs(wx - pylon.x)
+                        val pdz = abs(wz - pylon.z)
+                        if (pdx <= 1 && pdz <= 1) {
+                            val isCore = pdx == 0 && pdz == 0
+                            level.setBlock(BlockPos(wx, 97, wz), chiseled, 2)
+                            if (isCore || pdx + pdz == 1) {
+                                level.setBlock(BlockPos(wx, 98, wz), if (isCore) pillar else bricks, 2)
+                            }
+                            if (isCore) {
+                                for (py in 99..108) {
+                                    level.setBlock(BlockPos(wx, py, wz), if (py % 4 == 0) chiseled else pillar, 2)
+                                }
+                            }
+                            level.setBlock(BlockPos(wx, 109, wz), if (isCore) reinforced else chiseled, 2)
+                        }
                     }
                 }
 
-                // Путеводная аллея с цветочной окантовкой (z = 12..98)
-                if (wx in -3..3 && wz in 12..98) {
+                if (wx in -3..3 && wz in -87..-28) {
+                    val ax = abs(wx)
+                    for (dy in 1..6) level.setBlock(BlockPos(wx, 96 + dy, wz), air, 2)
+                    when {
+                        ax <= 1 -> level.setBlock(BlockPos(wx, 96, wz), if (wx == 0 && wz % 4 == 0) chiseled else polSlate, 2)
+                        ax == 2 -> level.setBlock(BlockPos(wx, 96, wz), chiseled, 2)
+                        ax == 3 -> {
+                            level.setBlock(BlockPos(wx, 96, wz), grass, 2)
+                            if (abs(wz) % 10 == 0) {
+                                level.setBlock(BlockPos(wx, 97, wz), pillar, 2)
+                                level.setBlock(BlockPos(wx, 98, wz), chiseled, 2)
+                                level.setBlock(BlockPos(wx, 99, wz), Blocks.SOUL_LANTERN.defaultBlockState(), 2)
+                            } else if (abs(wz) % 5 == 0 && level.isEmptyBlock(BlockPos(wx, 98, wz))) {
+                                net.minecraft.world.level.block.DoublePlantBlock.placeAt(level, thornBush, BlockPos(wx, 97, wz), 2)
+                            }
+                        }
+                    }
+                }
+
+                if (wx in -3..3 && wz in 28..98) {
                     val ax = abs(wx)
                     for (dy in 1..6) level.setBlock(BlockPos(wx, 96 + dy, wz), air, 2)
                     when {
@@ -136,14 +178,13 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                                 level.setBlock(BlockPos(wx, 97, wz), pillar, 2)
                                 level.setBlock(BlockPos(wx, 98, wz), chiseled, 2)
                                 level.setBlock(BlockPos(wx, 99, wz), Blocks.SOUL_LANTERN.defaultBlockState(), 2)
-                            } else if (wz % 5 == 0) {
-                                level.setBlock(BlockPos(wx, 97, wz), plantFlower, 2)
+                            } else if (wz % 5 == 0 && level.isEmptyBlock(BlockPos(wx, 98, wz))) {
+                                net.minecraft.world.level.block.DoublePlantBlock.placeAt(level, thornBush, BlockPos(wx, 97, wz), 2)
                             }
                         }
                     }
                 }
 
-                // Полукруглая входная площадь перед мостом (z = 99..104)
                 if (wx in -6..6 && wz in 99..104) {
                     val isRim = abs(wx) == 6 || (wz == 99 && abs(wx) >= 3)
                     level.setBlock(BlockPos(wx, 96, wz), if (isRim) chiseled else polSlate, 2)
@@ -162,7 +203,6 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                 val wx = chunkStartX + dx
                 val wz = chunkStartZ + dz
 
-                // Изогнутый арочный мост с противовесами снизу
                 if (wx in -3..3 && wz in 105..122) {
                     val ax = abs(wx)
                     val archLift = when (wz) {
@@ -193,7 +233,6 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                     }
                 }
 
-                // Восьмиугольный Зал Испытаний вокруг (0, 96, 142): радиус 19, скос углов |wx| + |wz - 142| <= 27
                 val rz = wz - 142
                 val ax = abs(wx)
                 val az = abs(rz)
@@ -203,7 +242,6 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                     val isDoorway = (rz == -19 && ax <= 2)
                     val isCenterPedestal = (ax <= 1 && az <= 1)
 
-                    // Слой Reinforced Dreamslate строго под полом зала (y = 95)
                     level.setBlock(BlockPos(wx, 94, wz), bricks, 2)
                     level.setBlock(BlockPos(wx, 95, wz), if (ax <= 18 && az <= 18 && manhattan <= 26) reinforced else bricks, 2)
 
@@ -229,14 +267,12 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                                     else -> level.setBlock(pos, bricks, 2)
                                 }
                             }
-                            // Ажурные сводчатые арки купола над залом (y = 10..11 по осям и диагоналям)
                             dy == 10 && (ax == 0 || az == 0 || ax == az) && manhattan >= 12 -> level.setBlock(pos, chiseled, 2)
                             dy == 11 && (ax == 0 || az == 0) && manhattan in 8..18 -> level.setBlock(pos, pillar, 2)
                             else -> level.setBlock(pos, air, 2)
                         }
                     }
 
-                    // 4 внутренние колонны с лазурным светом и жаровни огня душ
                     if (ax == 10 && az == 10) {
                         for (py in 1..9) level.setBlock(BlockPos(wx, 96 + py, wz), if (py == 1 || py == 9) chiseled else pillar, 2)
                         level.setBlock(BlockPos(wx, 106, wz), Blocks.SEA_LANTERN.defaultBlockState(), 2)
@@ -255,7 +291,7 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
         if (centerTops.isNotEmpty()) {
             val edgeSpots = centerTops.filter {
                 val d = sqrt((it.x * it.x + it.z * it.z).toDouble())
-                val notRoad = !(it.x in -7..7 && it.z.compareTo(8) == 1)
+                val notRoad = !(it.x in -7..7)
                 notRoad && d.compareTo(68.0) == 1 && d.compareTo(96.0) == -1 && (it.x and 15) in 3..12 && (it.z and 15) in 3..12
             }.shuffled()
             var treesPlaced = 0

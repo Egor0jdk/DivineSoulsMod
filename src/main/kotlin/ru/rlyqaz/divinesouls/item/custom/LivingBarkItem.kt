@@ -26,40 +26,6 @@ class LivingBarkItem(properties: Properties) : Item(properties) {
         )
     }
 
-    override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slotId: Int, isSelected: Boolean) {
-        if (level.isClientSide || entity !is Player) return
-
-        // Проверяем раз в 10 тиков, чтобы вообще не нагружать сервер
-        if (entity.tickCount % 10 != 0) return
-        if (entity.inventory.contains { it.`is`(ru.rlyqaz.divinesouls.item.ModItems.MYCELIAL_BARK.get()) }) {
-            entity.getAttribute(Attributes.MOVEMENT_SPEED)?.removeModifier(SPEED_MODIFIER_ID)
-            entity.getAttribute(Attributes.SAFE_FALL_DISTANCE)?.removeModifier(SAFE_FALL_MODIFIER_ID)
-            return
-        }
-
-        val speedAttr = entity.getAttribute(Attributes.MOVEMENT_SPEED)
-        if (speedAttr != null && !speedAttr.hasModifier(SPEED_MODIFIER_ID)) {
-            speedAttr.addTransientModifier(
-                AttributeModifier(
-                    SPEED_MODIFIER_ID,
-                    0.10, // +10% к скорости бега (не стакается от нескольких штук в инвентаре!)
-                    AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                )
-            )
-        }
-
-        val fallAttr = entity.getAttribute(Attributes.SAFE_FALL_DISTANCE)
-        if (fallAttr != null && !fallAttr.hasModifier(SAFE_FALL_MODIFIER_ID)) {
-            fallAttr.addTransientModifier(
-                AttributeModifier(
-                    SAFE_FALL_MODIFIER_ID,
-                    2.5, // +2.5 блока безопасного падения без урона
-                    AttributeModifier.Operation.ADD_VALUE
-                )
-            )
-        }
-    }
-
     override fun appendHoverText(
         stack: ItemStack,
         context: TooltipContext,

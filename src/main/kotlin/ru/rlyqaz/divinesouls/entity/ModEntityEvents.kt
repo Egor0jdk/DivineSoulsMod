@@ -87,6 +87,8 @@ import ru.rlyqaz.divinesouls.entity.client.StarlightWeaverRenderer
 import ru.rlyqaz.divinesouls.entity.client.AstralColossusRenderer
 import ru.rlyqaz.divinesouls.entity.client.EternitySlashRenderer
 import ru.rlyqaz.divinesouls.entity.client.EternityCutRenderer
+import ru.rlyqaz.divinesouls.entity.client.PrimordialOphanimRenderer
+import ru.rlyqaz.divinesouls.entity.client.CreationCrystalRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -167,6 +169,8 @@ object ModEntityEvents {
             event.put(ModEntities.AETHER_DRIFTER.get(), ru.rlyqaz.divinesouls.entity.custom.AetherDrifterEntity.createAttributes().build())
             event.put(ModEntities.STARLIGHT_WEAVER.get(), ru.rlyqaz.divinesouls.entity.custom.StarlightWeaverEntity.createAttributes().build())
             event.put(ModEntities.ASTRAL_COLOSSUS.get(), ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity.createAttributes().build())
+            event.put(ModEntities.PRIMORDIAL_OPHANIM.get(), ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity.createAttributes().build())
+            event.put(ModEntities.CREATION_CRYSTAL.get(), ru.rlyqaz.divinesouls.entity.custom.CreationCrystalEntity.createAttributes().build())
 
         }
 
@@ -246,6 +250,8 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.ASTRAL_COLOSSUS.get(), ::AstralColossusRenderer)
             event.registerEntityRenderer(ModEntities.ETERNITY_SLASH.get(), ::EternitySlashRenderer)
             event.registerEntityRenderer(ModEntities.ETERNITY_CUT.get(), ::EternityCutRenderer)
+            event.registerEntityRenderer(ModEntities.PRIMORDIAL_OPHANIM.get(), ::PrimordialOphanimRenderer)
+            event.registerEntityRenderer(ModEntities.CREATION_CRYSTAL.get(), ::CreationCrystalRenderer)
         }
 
         // 3. 3D-слои моделей

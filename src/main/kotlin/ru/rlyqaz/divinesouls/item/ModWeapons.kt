@@ -19,42 +19,42 @@ object ModWeapons {
 
     // Кристальный меч: 3 (модификатор меча) + 7 (базовый урон материала) = 10 единиц (плюс 1 рука = 11 общего урона!)
     val END_CRYSTAL_SWORD: Supplier<Item> = registerWeapon("end_crystal_sword") {
-        SwordItem(ModItemTier.END_CRYSTAL, Item.Properties().attributes(
+        SwordItem(ModItemTier.END_CRYSTAL, Item.Properties().fireResistant().rarity(Rarity.RARE).attributes(
             SwordItem.createAttributes(ModItemTier.END_CRYSTAL, 3f, -2.4f)
         ))
     }
 
     // Кристальная кирка: Урон 8
     val END_CRYSTAL_PICKAXE: Supplier<Item> = registerWeapon("end_crystal_pickaxe") {
-        PickaxeItem(ModItemTier.END_CRYSTAL, Item.Properties().attributes(
+        PickaxeItem(ModItemTier.END_CRYSTAL, Item.Properties().fireResistant().rarity(Rarity.RARE).attributes(
             PickaxeItem.createAttributes(ModItemTier.END_CRYSTAL, 1f, -2.8f)
         ))
     }
 
     // Кристальный топор: Урон 12
     val END_CRYSTAL_AXE: Supplier<Item> = registerWeapon("end_crystal_axe") {
-        AxeItem(ModItemTier.END_CRYSTAL, Item.Properties().attributes(
+        AxeItem(ModItemTier.END_CRYSTAL, Item.Properties().fireResistant().rarity(Rarity.RARE).attributes(
             AxeItem.createAttributes(ModItemTier.END_CRYSTAL, 5f, -3.0f)
         ))
     }
 
     // Кристальная лопата: Урон 8.5
     val END_CRYSTAL_SHOVEL: Supplier<Item> = registerWeapon("end_crystal_shovel") {
-        ShovelItem(ModItemTier.END_CRYSTAL, Item.Properties().attributes(
+        ShovelItem(ModItemTier.END_CRYSTAL, Item.Properties().fireResistant().rarity(Rarity.RARE).attributes(
             ShovelItem.createAttributes(ModItemTier.END_CRYSTAL, 1.5f, -3.0f)
         ))
     }
 
     // Кристальная мотыга: 1 урон (-7f + 7f + 1 = 1) и 5 скорость атаки (4.0 + 1.0f = 5)
     val END_CRYSTAL_HOE: Supplier<Item> = registerWeapon("end_crystal_hoe") {
-        HoeItem(ModItemTier.END_CRYSTAL, Item.Properties().attributes(
+        HoeItem(ModItemTier.END_CRYSTAL, Item.Properties().fireResistant().rarity(Rarity.RARE).attributes(
             HoeItem.createAttributes(ModItemTier.END_CRYSTAL, -7f, 1.0f)
         ))
     }
 
     // Кристальный щит Энда (для тарана при рывке на Элитрах)
     val END_CRYSTAL_SHIELD: Supplier<Item> = registerWeapon("end_crystal_shield") {
-        object : ShieldItem(Item.Properties().durability(1008).rarity(Rarity.RARE)) {
+        object : ShieldItem(Item.Properties().fireResistant().durability(1008).rarity(Rarity.RARE)) {
             override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean {
                 return repair.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.END_WOOD_PLANKS.get().asItem())
             }
@@ -63,7 +63,7 @@ object ModWeapons {
 
     // Огненный Лук из DivineRPG
     val FIRE_BOW: Supplier<Item> = registerWeapon("fire_bow") {
-        ru.rlyqaz.divinesouls.item.custom.FireBowItem(Item.Properties().durability(584).rarity(net.minecraft.world.item.Rarity.RARE))
+        ru.rlyqaz.divinesouls.item.custom.FireBowItem(Item.Properties().fireResistant().durability(584).rarity(net.minecraft.world.item.Rarity.RARE))
     }
 
     // --- ОРУЖИЕ БОССОВ И МИНИ-БОССОВ ---
@@ -72,7 +72,7 @@ object ModWeapons {
     val WITHER_MACE: Supplier<Item> = registerWeapon("wither_mace") {
         object : SwordItem(
             Tiers.NETHERITE,
-            Item.Properties()
+            Item.Properties().fireResistant()
                 .durability(1200)
                 .rarity(Rarity.EPIC)
                 .attributes(
@@ -151,7 +151,7 @@ object ModWeapons {
     // Световое копьё (из Рога единорога, +1.5 блока дальности атаки и световой выпад на ПКМ)
     val LIGHT_SPEAR: Supplier<Item> = registerWeapon("light_spear") {
         ru.rlyqaz.divinesouls.item.custom.LightSpearItem(
-            Item.Properties()
+            Item.Properties().fireResistant()
                 .durability(650)
                 .rarity(Rarity.RARE)
         )
@@ -178,7 +178,7 @@ object ModWeapons {
     val ENRICHED_ABYSSALITE_SWORD: Supplier<Item> = registerWeapon("enriched_abyssalite_sword") {
         SwordItem(
             ModItemTier.ENRICHED_ABYSSALITE,
-            Item.Properties().fireResistant().attributes(
+            Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(
                 SwordItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 4f, -2.15f)
             )
         )
@@ -187,7 +187,7 @@ object ModWeapons {
     val ENRICHED_ABYSSALITE_PICKAXE: Supplier<Item> = registerWeapon("enriched_abyssalite_pickaxe") {
         PickaxeItem(
             ModItemTier.ENRICHED_ABYSSALITE,
-            Item.Properties().fireResistant().attributes(
+            Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(
                 PickaxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 1.5f, -2.75f)
             )
         )
@@ -196,7 +196,7 @@ object ModWeapons {
     val ENRICHED_ABYSSALITE_AXE: Supplier<Item> = registerWeapon("enriched_abyssalite_axe") {
         AxeItem(
             ModItemTier.ENRICHED_ABYSSALITE,
-            Item.Properties().fireResistant().attributes(
+            Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(
                 AxeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 5.5f, -2.9f)
             )
         )
@@ -205,7 +205,7 @@ object ModWeapons {
     val ENRICHED_ABYSSALITE_SHOVEL: Supplier<Item> = registerWeapon("enriched_abyssalite_shovel") {
         ShovelItem(
             ModItemTier.ENRICHED_ABYSSALITE,
-            Item.Properties().fireResistant().attributes(
+            Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(
                 ShovelItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, 2.0f, -3.0f)
             )
         )
@@ -214,7 +214,7 @@ object ModWeapons {
     val ENRICHED_ABYSSALITE_HOE: Supplier<Item> = registerWeapon("enriched_abyssalite_hoe") {
         HoeItem(
             ModItemTier.ENRICHED_ABYSSALITE,
-            Item.Properties().fireResistant().attributes(
+            Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(
                 HoeItem.createAttributes(ModItemTier.ENRICHED_ABYSSALITE, -11.5f, 1.0f)
             )
         )
@@ -230,7 +230,7 @@ object ModWeapons {
 
     val FLORABYSS_THROWING_KNIFE: Supplier<Item> = registerWeapon("florabyss_throwing_knife") {
         ru.rlyqaz.divinesouls.item.custom.FlorabyssThrowingKnifeItem(
-            Item.Properties().stacksTo(64).rarity(Rarity.RARE)
+            Item.Properties().fireResistant().stacksTo(64).rarity(Rarity.EPIC)
         )
     }
 
@@ -246,22 +246,22 @@ object ModWeapons {
         )
     }
     val ONEIRITE_SWORD: Supplier<Item> = registerWeapon("oneirite_sword") {
-        SwordItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(SwordItem.createAttributes(ModItemTier.ONEIRITE, 5f, -2.05f)))
+        SwordItem(ModItemTier.ONEIRITE, Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(SwordItem.createAttributes(ModItemTier.ONEIRITE, 5f, -2.05f)))
     }
     val ETERNITY_GREATSWORD: Supplier<Item> = registerWeapon("eternity_greatsword") {
-        ru.rlyqaz.divinesouls.item.custom.EternityGreatswordItem(ModItemTier.ONEIRITE, Item.Properties().attributes(ru.rlyqaz.divinesouls.item.custom.EternityGreatswordItem.createGreatswordAttributes()).fireResistant())
+        ru.rlyqaz.divinesouls.item.custom.EternityGreatswordItem(ModItemTier.ONEIRITE, Item.Properties().rarity(Rarity.EPIC).attributes(ru.rlyqaz.divinesouls.item.custom.EternityGreatswordItem.createGreatswordAttributes()).fireResistant())
     }
     val ONEIRITE_PICKAXE: Supplier<Item> = registerWeapon("oneirite_pickaxe") {
-        PickaxeItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(PickaxeItem.createAttributes(ModItemTier.ONEIRITE, 2f, -2.7f)))
+        PickaxeItem(ModItemTier.ONEIRITE, Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(PickaxeItem.createAttributes(ModItemTier.ONEIRITE, 2f, -2.7f)))
     }
     val ONEIRITE_AXE: Supplier<Item> = registerWeapon("oneirite_axe") {
-        AxeItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(AxeItem.createAttributes(ModItemTier.ONEIRITE, 6.5f, -2.85f)))
+        AxeItem(ModItemTier.ONEIRITE, Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(AxeItem.createAttributes(ModItemTier.ONEIRITE, 6.5f, -2.85f)))
     }
     val ONEIRITE_SHOVEL: Supplier<Item> = registerWeapon("oneirite_shovel") {
-        ShovelItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(ShovelItem.createAttributes(ModItemTier.ONEIRITE, 2.5f, -2.95f)))
+        ShovelItem(ModItemTier.ONEIRITE, Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(ShovelItem.createAttributes(ModItemTier.ONEIRITE, 2.5f, -2.95f)))
     }
     val ONEIRITE_HOE: Supplier<Item> = registerWeapon("oneirite_hoe") {
-        HoeItem(ModItemTier.ONEIRITE, Item.Properties().fireResistant().attributes(HoeItem.createAttributes(ModItemTier.ONEIRITE, -15.0f, 1.0f)))
+        HoeItem(ModItemTier.ONEIRITE, Item.Properties().rarity(Rarity.EPIC).fireResistant().attributes(HoeItem.createAttributes(ModItemTier.ONEIRITE, -15.0f, 1.0f)))
     }
     val ONEIRITE_SHIELD: Supplier<Item> = registerWeapon("oneirite_shield") {
         object : ShieldItem(Item.Properties().durability(2800).rarity(Rarity.EPIC).fireResistant()) {

@@ -40,15 +40,6 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
         if (level.isClientSide || entity !is Player) return
         if (entity.tickCount % 10 != 0) return
 
-        val armorAttr = entity.getAttribute(Attributes.ARMOR)
-        if (armorAttr != null) {
-            armorAttr.removeModifier(SculkShellItem.ARMOR_MODIFIER_ID)
-            if (!armorAttr.hasModifier(ARMOR_MODIFIER_ID)) {
-                armorAttr.addTransientModifier(
-                    AttributeModifier(ARMOR_MODIFIER_ID, 3.0, AttributeModifier.Operation.ADD_VALUE)
-                )
-            }
-        }
 
         if (entity.hasEffect(MobEffects.POISON)) {
             entity.removeEffect(MobEffects.POISON)
@@ -91,7 +82,7 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
     @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
     object AegisEffectHandler {
         private fun hasAegis(player: Player): Boolean {
-            return player.inventory.contains { it.`is`(ModItems.BASILISK_AEGIS.get()) }
+            return player.inventory.contains { it.`is`(ModItems.BASILISK_AEGIS.get()) } && !SoulOfCreationItem.hasSoulOfCreation(player)
         }
 
         @SubscribeEvent

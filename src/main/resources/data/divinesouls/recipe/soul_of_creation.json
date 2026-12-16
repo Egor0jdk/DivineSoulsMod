@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ECE",
+    "MDA",
+    "ECE"
+  ],
+  "key": {
+    "E": {
+      "item": "divinesouls:aether"
+    },
+    "C": {
+      "item": "divinesouls:oneirite_cluster"
+    },
+    "M": {
+      "item": "divinesouls:mycelial_bark"
+    },
+    "D": {
+      "item": "divinesouls:divine_soul"
+    },
+    "A": {
+      "item": "divinesouls:basilisk_aegis"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:soul_of_creation"
+  }
+}

@@ -1072,6 +1072,9 @@ object ModBlocks {
                 .noLootTable()
         )
     }
+    val CREATION_ALTAR: Supplier<Block> = registerBlock("creation_altar") {
+        Block(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.GOLD).strength(-1.0f, 3600000.0f).sound(SoundType.AMETHYST).lightLevel { 12 }.noLootTable())
+    }
     val ALLEY_TRIAL_ANCHOR: Supplier<Block> = registerBlock("alley_trial_anchor") {
         ru.rlyqaz.divinesouls.block.custom.AlleyTrialAnchorBlock(
             BlockBehaviour.Properties.of()

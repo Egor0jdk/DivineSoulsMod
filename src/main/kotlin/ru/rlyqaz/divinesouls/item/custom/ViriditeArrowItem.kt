@@ -25,15 +25,4 @@ class ViriditeArrowItem(properties: Properties) : ArrowItem(properties) {
         return arrow
     }
 
-    override fun appendHoverText(
-        stack: ItemStack,
-        context: TooltipContext,
-        tooltipComponents: MutableList<Component>,
-        tooltipFlag: TooltipFlag
-    ) {
-        tooltipComponents.add(
-            Component.translatable("tooltip.divinesouls.viridite_arrow").withStyle(ChatFormatting.GREEN)
-        )
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
-    }
 }

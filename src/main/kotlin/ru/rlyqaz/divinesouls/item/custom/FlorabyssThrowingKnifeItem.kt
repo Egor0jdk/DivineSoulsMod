@@ -36,15 +36,4 @@ class FlorabyssThrowingKnifeItem(properties: Properties) : Item(properties) {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide)
     }
 
-    override fun appendHoverText(
-        stack: ItemStack,
-        context: TooltipContext,
-        tooltipComponents: MutableList<Component>,
-        tooltipFlag: TooltipFlag
-    ) {
-        tooltipComponents.add(
-            Component.translatable("tooltip.divinesouls.florabyss_knife").withStyle(ChatFormatting.DARK_AQUA)
-        )
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
-    }
 }

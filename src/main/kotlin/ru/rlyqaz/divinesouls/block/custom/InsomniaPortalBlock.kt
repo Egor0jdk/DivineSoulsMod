@@ -130,18 +130,21 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
         var closestPortal: BlockPos? = null
         var closestDistSq = Double.MAX_VALUE
 
+        val mutable = BlockPos.MutableBlockPos()
         for (dx in -searchRadius..searchRadius step 2) {
             for (dz in -searchRadius..searchRadius step 2) {
                 val cx = baseX + dx
                 val cz = baseZ + dz
                 val topY = destLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, cx, cz)
-                for (y in (topY - 24).coerceAtLeast(destLevel.minBuildHeight)..(topY + 16).coerceAtMost(destLevel.maxBuildHeight - 1)) {
-                    val check = BlockPos(cx, y, cz)
-                    if (destLevel.getBlockState(check).`is`(portalBlock)) {
-                        val dSq = check.distSqr(BlockPos(baseX, y, baseZ))
+                val minY = (topY - 24).coerceAtLeast(destLevel.minBuildHeight)
+                val maxY = (topY + 16).coerceAtMost(destLevel.maxBuildHeight - 1)
+                for (y in minY..maxY step 3) {
+                    mutable.set(cx, y, cz)
+                    if (destLevel.getBlockState(mutable).`is`(portalBlock)) {
+                        val dSq = (dx * dx + dz * dz).toDouble()
                         if (dSq.compareTo(closestDistSq) == -1) {
                             closestDistSq = dSq
-                            closestPortal = check
+                            closestPortal = mutable.immutable()
                         }
                     }
                 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "divinesouls:block/reinforced_dreamslate",
+    "top": "divinesouls:block/creation_altar_top",
+    "side": "divinesouls:block/creation_altar_side"
+  }
+}

@@ -28,20 +28,6 @@ class SculkShellItem(properties: Properties) : Item(properties) {
         )
     }
 
-    override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slotId: Int, isSelected: Boolean) {
-        if (level.isClientSide || entity !is Player || entity.tickCount % 10 != 0) return
-        if (entity.inventory.contains { it.`is`(ModItems.BASILISK_AEGIS.get()) }) {
-            entity.getAttribute(Attributes.ARMOR)?.removeModifier(ARMOR_MODIFIER_ID)
-            return
-        }
-        val armorAttr = entity.getAttribute(Attributes.ARMOR)
-        if (armorAttr != null && !armorAttr.hasModifier(ARMOR_MODIFIER_ID)) {
-            armorAttr.addTransientModifier(
-                AttributeModifier(ARMOR_MODIFIER_ID, 2.0, AttributeModifier.Operation.ADD_VALUE)
-            )
-        }
-    }
-
     override fun appendHoverText(
         stack: ItemStack,
         context: TooltipContext,

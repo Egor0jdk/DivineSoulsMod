@@ -1,7 +1,6 @@
 package ru.rlyqaz.divinesouls.item.custom
 
 import net.minecraft.ChatFormatting
-import net.minecraft.client.Minecraft
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
@@ -34,40 +33,6 @@ class MycelialBarkItem(properties: Properties) : Item(properties) {
             DivineSoulsMod.MOD_ID,
             "mycelial_bark_safe_fall"
         )
-    }
-
-    override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slotId: Int, isSelected: Boolean) {
-        if (level.isClientSide || entity !is Player) return
-        if (entity.tickCount % 10 != 0) return
-
-        // Если в инвентаре лежит Мицелиевая кора — заменяем бонусы обычной Живой коры на усиленные
-        val speedAttr = entity.getAttribute(Attributes.MOVEMENT_SPEED)
-        if (speedAttr != null) {
-            speedAttr.removeModifier(LivingBarkItem.SPEED_MODIFIER_ID)
-            if (!speedAttr.hasModifier(SPEED_MODIFIER_ID)) {
-                speedAttr.addTransientModifier(
-                    AttributeModifier(
-                        SPEED_MODIFIER_ID,
-                        0.15,
-                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                    )
-                )
-            }
-        }
-
-        val fallAttr = entity.getAttribute(Attributes.SAFE_FALL_DISTANCE)
-        if (fallAttr != null) {
-            fallAttr.removeModifier(LivingBarkItem.SAFE_FALL_MODIFIER_ID)
-            if (!fallAttr.hasModifier(SAFE_FALL_MODIFIER_ID)) {
-                fallAttr.addTransientModifier(
-                    AttributeModifier(
-                        SAFE_FALL_MODIFIER_ID,
-                        4.0,
-                        AttributeModifier.Operation.ADD_VALUE
-                    )
-                )
-            }
-        }
     }
 
     override fun appendHoverText(
@@ -113,8 +78,10 @@ class MycelialBarkItem(properties: Properties) : Item(properties) {
                 sideDashCooldownTicks--
             }
 
-            val options = Minecraft.getInstance().options
-            val hasBark = player.inventory.contains { it.`is`(ModItems.MYCELIAL_BARK.get()) }
+            val mc = net.minecraft.client.Minecraft.getInstance()
+            if (player != mc.player) return
+            val options = mc.options
+            val hasBark = player.inventory.contains { it.`is`(ModItems.MYCELIAL_BARK.get()) } || SoulOfCreationItem.hasSoulOfCreation(player)
 
             if (!hasBark) {
                 wasLeftDown = options.keyLeft.isDown
@@ -150,15 +117,9 @@ class MycelialBarkItem(properties: Properties) : Item(properties) {
         }
 
         private fun performSideDash(player: Player, isRight: Boolean) {
-            val look = player.lookAngle
-            val horizForward = Vec3(look.x, 0.0, look.z)
-            val normForward = if (horizForward.lengthSqr() > 0.0001) horizForward.normalize() else Vec3(0.0, 0.0, 1.0)
-
-            val sideVec = if (isRight) {
-                Vec3(-normForward.z, 0.0, normForward.x)
-            } else {
-                Vec3(normForward.z, 0.0, -normForward.x)
-            }
+            val yawRad = Math.toRadians(player.yRot.toDouble())
+            val sideSign = if (isRight) 1.0 else -1.0
+            val sideVec = Vec3(-kotlin.math.cos(yawRad) * sideSign, 0.0, -kotlin.math.sin(yawRad) * sideSign)
 
             val verticalBoost = if (player.onGround()) 0.14 else 0.06
             player.deltaMovement = Vec3(sideVec.x * 1.05, verticalBoost, sideVec.z * 1.05)

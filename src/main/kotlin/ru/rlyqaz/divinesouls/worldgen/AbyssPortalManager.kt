@@ -51,15 +51,28 @@ object AbyssPortalManager {
         if (player.blockY > 10) return
 
         val playerPos = player.blockPosition()
-
         var foundFrameBlock: BlockPos? = null
-        search@ for (dx in -40..40) {
-            for (dz in -40..40) {
-                for (dy in -14..14) {
-                    val pos = playerPos.offset(dx, dy, dz)
-                    if (level.getBlockState(pos).`is`(Blocks.REINFORCED_DEEPSLATE)) {
-                        foundFrameBlock = pos
-                        break@search
+        val cx0 = playerPos.x shr 4
+        val cz0 = playerPos.z shr 4
+        val mutable = BlockPos.MutableBlockPos()
+        search@ for (dcx in -2..2) {
+            for (dcz in -2..2) {
+                if (!level.hasChunk(cx0 + dcx, cz0 + dcz)) continue
+                val chunk = level.getChunk(cx0 + dcx, cz0 + dcz)
+                for (be in chunk.blockEntities.values) {
+                    if (be !is net.minecraft.world.level.block.entity.SculkShriekerBlockEntity) continue
+                    val bp = be.blockPos
+                    if (bp.distSqr(playerPos).compareTo(44.0 * 44.0) == 1) continue
+                    for (dx in -10..10) {
+                        for (dz in -10..10) {
+                            for (dy in -4..10) {
+                                mutable.set(bp.x + dx, bp.y + dy, bp.z + dz)
+                                if (level.getBlockState(mutable).`is`(Blocks.REINFORCED_DEEPSLATE)) {
+                                    foundFrameBlock = mutable.immutable()
+                                    break@search
+                                }
+                            }
+                        }
                     }
                 }
             }

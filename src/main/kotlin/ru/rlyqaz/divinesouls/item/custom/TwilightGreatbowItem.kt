@@ -51,15 +51,4 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
     override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean =
         repair.`is`(ModItems.ENRICHED_ABYSSALITE_INGOT.get())
 
-    override fun appendHoverText(
-        stack: ItemStack,
-        context: TooltipContext,
-        tooltipComponents: MutableList<Component>,
-        tooltipFlag: TooltipFlag
-    ) {
-        tooltipComponents.add(
-            Component.translatable("tooltip.divinesouls.twilight_greatbow").withStyle(ChatFormatting.LIGHT_PURPLE)
-        )
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
-    }
 }

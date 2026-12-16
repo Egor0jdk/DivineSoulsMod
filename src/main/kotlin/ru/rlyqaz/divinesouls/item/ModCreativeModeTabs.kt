@@ -99,6 +99,7 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.RIGHT_TWIN_SOUL.get())
                 output.accept(ModItems.TWINS_SOUL.get())
                 output.accept(ModItems.DREAMER_SOUL.get())
+                output.accept(ModItems.DIVINE_SOUL.get())
             }
             .build()
     })
@@ -240,6 +241,7 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.AETHER_DRIFTER_SPAWN_EGG.get())
                 output.accept(ModItems.STARLIGHT_WEAVER_SPAWN_EGG.get())
                 output.accept(ModItems.ASTRAL_COLOSSUS_SPAWN_EGG.get())
+                output.accept(ModItems.PRIMORDIAL_OPHANIM_SPAWN_EGG.get())
             }
             .build()
     })
@@ -325,6 +327,7 @@ object ModCreativeModeTabs {
                 output.accept(ModBlocks.REINFORCED_DREAMSLATE.get())
                 output.accept(ModBlocks.DREAM_SEAL_BARRIER.get())
                 output.accept(ModBlocks.ALLEY_TRIAL_ANCHOR.get())
+                output.accept(ModBlocks.CREATION_ALTAR.get())
             }
             .build()
     })

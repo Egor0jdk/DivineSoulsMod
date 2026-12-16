@@ -27,13 +27,13 @@ object ModItems {
 
     // Ядро Визера: Вручную зажигает портал Энда 3х3 после проверки всех 12 глаз (WitherCoreItem)
     val WITHER_CORE: Supplier<Item> = registerItem("wither_core") {
-        WitherCoreItem(Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
+        WitherCoreItem(Item.Properties().fireResistant().stacksTo(1).rarity(Rarity.EPIC))
     }
 
     // --- СЫРЫЕ МАТЕРИАЛЫ И КРАФТ-КОМПОНЕНТЫ ---
     // Кристальный гем Энда: Главный материал для крафта тира брони и инструментов End Crystal
     val END_CRYSTAL_GEM: Supplier<Item> = registerItem("end_crystal_gem") {
-        Item(Item.Properties())
+        Item(Item.Properties().rarity(Rarity.RARE))
     }
 
     // Палка из дерева Края: Основа для кастомных инструментов Ксен-биомов
@@ -43,7 +43,7 @@ object ModItems {
 
     // Душа Вардена (RPG Материал)
     val WARDEN_SOUL: Supplier<Item> = registerItem("warden_soul") {
-        Item(Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC))
+        Item(Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC))
     }
 
     // Древнее Око (Дроп с Древнего Стража)
@@ -63,21 +63,21 @@ object ModItems {
 
     // Эссенция Нижнего Мира (Промежуточный материал)
     val NETHER_ESSENCE: Supplier<Item> = registerItem("nether_essence") {
-        Item(Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE))
+        Item(Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.RARE))
     }
 
     // Артефакт-батарейка (Ядро Адского Пламени)
     val INFERNAL_CORE: Supplier<Item> = registerItem("infernal_core") {
-        Item(Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC))
+        Item(Item.Properties().fireResistant().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC))
     }
 
     // Осколок Души Дракона (из Яйца)
     val DRAGON_SOUL_SHARD: Supplier<Item> = registerItem("dragon_soul_shard") {
-        Item(Item.Properties().stacksTo(4).rarity(net.minecraft.world.item.Rarity.EPIC))
+        Item(Item.Properties().fireResistant().stacksTo(4).rarity(net.minecraft.world.item.Rarity.EPIC))
     }
 
     val BURNING_SOUL: Supplier<Item> = registerItem("burning_soul") {
-        Item(Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON))
+        Item(Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.UNCOMMON))
     }
 
     // Яйцо спавна для Духа Скорби (Светло-серая основа савана, бирюзовые крапинки огня душ!)
@@ -92,19 +92,19 @@ object ModItems {
 
     // Душа полёта остаётся как была
     val SOUL_OF_FLIGHT: java.util.function.Supplier<Item> = registerItem("soul_of_flight") {
-        Item(Item.Properties())
+        Item(Item.Properties().rarity(Rarity.UNCOMMON))
     }
 
     // БАГФИКС: Создаём крылья как кастомный объект ICurioItem, чтобы Curios мгновенно открыл слот на спине!
     val WINGS_OF_WIND: java.util.function.Supplier<Item> = registerItem("wings_of_wind") {
-        object : Item(Item.Properties().stacksTo(1)), top.theillusivec4.curios.api.type.capability.ICurioItem {
+        object : Item(Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)), top.theillusivec4.curios.api.type.capability.ICurioItem {
             // Код Curios автоматически понимает, что этот предмет принадлежит слоту 'back'
         }
     }
 
     // Печать Иссушения (выпадает с Двуглавого Визер-скелета, нужна для крафта блока призыва)
     val WITHER_SEAL: Supplier<Item> = registerItem("wither_seal") {
-        Item(Item.Properties().stacksTo(1).rarity(Rarity.RARE))
+        Item(Item.Properties().fireResistant().stacksTo(1).rarity(Rarity.RARE))
     }
 
     // Иссушённая кость (падает с обычных визер-скелетов с шансом 25%, нужна для Блока Печати)
@@ -186,12 +186,12 @@ object ModItems {
     }
 
     val AWOKEN_WARDEN_SOUL: Supplier<Item> = registerItem("awoken_warden_soul") {
-        Item(Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC))
+        Item(Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC))
     }
 
     // Жало осы — выпадает с Гигантской осы, используется для крафта отравленных стрел
     val WASP_STINGER: Supplier<Item> = registerItem("wasp_stinger") {
-        Item(Item.Properties())
+        Item(Item.Properties().rarity(Rarity.UNCOMMON))
     }
 
     val GIANT_WASP_SPAWN_EGG: Supplier<Item> = registerItem("giant_wasp_spawn_egg") {
@@ -241,7 +241,7 @@ object ModItems {
 
     val LIFE_FRUIT: Supplier<Item> = registerItem("life_fruit") {
         ru.rlyqaz.divinesouls.item.custom.HealthUpgradeItem(
-            Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE),
+            Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.EPIC),
             healthGain = 2.0f,
             maxBonusHealthCap = 20.0f,
             requiredPreviousBonus = 10.0f,
@@ -251,7 +251,7 @@ object ModItems {
 
     val DIVINE_HEART: Supplier<Item> = registerItem("divine_heart") {
         ru.rlyqaz.divinesouls.item.custom.HealthUpgradeItem(
-            Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.EPIC),
+            Item.Properties().fireResistant().stacksTo(16).rarity(net.minecraft.world.item.Rarity.EPIC),
             healthGain = 4.0f,
             maxBonusHealthCap = 40.0f,
             requiredPreviousBonus = 20.0f
@@ -316,7 +316,7 @@ object ModItems {
 
     // Сердце Бездны (финальный активатор портала Древнего города)
     val ABYSSAL_HEART: Supplier<Item> = registerItem("abyssal_heart") {
-        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
+        Item(Item.Properties().fireResistant().stacksTo(1).rarity(Rarity.EPIC))
     }
 
     val SCULK_CRAWLER_SPAWN_EGG: Supplier<Item> = registerItem("sculk_crawler_spawn_egg") {
@@ -636,18 +636,18 @@ object ModItems {
 
     // Механическая душа (100% дроп с Мех-Визера -> призывалка финального босса Бездны)
     val MECHA_SOUL: Supplier<Item> = registerItem("mecha_soul") {
-        Item(Item.Properties().rarity(Rarity.EPIC))
+        Item(Item.Properties().fireResistant().rarity(Rarity.EPIC))
     }
 
     // Расплавленное сердце (дроп с Лавового голема после победы над Мех-Визером)
     val MOLTEN_HEART: Supplier<Item> = registerItem("molten_heart") {
-        Item(Item.Properties().rarity(Rarity.RARE))
+        Item(Item.Properties().fireResistant().rarity(Rarity.RARE))
     }
 
     // Искатель джунглей (Слитки абиссалита по углам + Лианы крестом + Ядро искателя)
     val JUNGLE_LOCATOR: Supplier<Item> = registerItem("jungle_locator") {
         ru.rlyqaz.divinesouls.item.custom.SingleUseLocatorItem(
-            properties = Item.Properties().stacksTo(16).rarity(Rarity.RARE),
+            properties = Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
             tooltipKey = "tooltip.divinesouls.jungle_locator",
             biomeTag = net.minecraft.tags.TagKey.create(
                 net.minecraft.core.registries.Registries.BIOME,
@@ -689,7 +689,7 @@ object ModItems {
     // Эгида василиска (9 чешуй василиска -> иммунитет к яду/иссушению + барьер маны до 25%)
     val BASILISK_AEGIS: Supplier<Item> = registerItem("basilisk_aegis") {
         ru.rlyqaz.divinesouls.item.custom.BasiliskAegisItem(
-            Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
+            Item.Properties().fireResistant().stacksTo(1).rarity(Rarity.EPIC)
         )
     }
 
@@ -724,7 +724,7 @@ object ModItems {
             Item.Properties()
                 .stacksTo(1)
                 .component(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 16)
-                .rarity(Rarity.RARE)
+                .rarity(Rarity.EPIC)
                 .fireResistant()
         )
     }
@@ -741,7 +741,7 @@ object ModItems {
 
     // Душа Серафима (100% трофей с Падшего Серафима -> крафт активатора портала в Insomnia)
     val SERAPH_SOUL: Supplier<Item> = registerItem("seraph_soul") {
-        Item(Item.Properties().rarity(Rarity.EPIC))
+        Item(Item.Properties().fireResistant().rarity(Rarity.EPIC))
     }
 
     // Кузнечный шаблон Обогащённого абиссалита (100% трофей с Падшего Серафима)
@@ -769,7 +769,7 @@ object ModItems {
 
     // Падшая душа (редкий дроп с Падшего апостола в Усопших землях -> центр блока рамки портала Insomnia)
     val FALLEN_SOUL: Supplier<Item> = registerItem("fallen_soul") {
-        Item(Item.Properties().rarity(Rarity.RARE))
+        Item(Item.Properties().fireResistant().rarity(Rarity.RARE))
     }
 
     // Яйцо призыва Падшего апостола
@@ -784,12 +784,12 @@ object ModItems {
 
     // Сгусток Бездны (5 слитков абиссалита + 4 эссенции Бездны -> Ядро Мех-Визера и Ключ полуночника)
     val ABYSSAL_CLOT: Supplier<Item> = registerItem("abyssal_clot") {
-        Item(Item.Properties())
+        Item(Item.Properties().rarity(Rarity.RARE))
     }
 
     // Демонический пепел (дроп с Демонов Незера -> крестом в Пепел душ)
     val DEMONIC_ASH: Supplier<Item> = registerItem("demonic_ash") {
-        Item(Item.Properties())
+        Item(Item.Properties().fireResistant().rarity(Rarity.UNCOMMON))
     }
 
     // Осколок кошмара (дроп с Abyssal Lurker на нижних слоях пещер после Серафима -> крестом в Ключ полуночника)
@@ -799,7 +799,7 @@ object ModItems {
 
     // Ключ полуночника (бесконечный активатор портала в измерение Insomnia)
     val MIDNIGHT_KEY: Supplier<Item> = registerItem("midnight_key") {
-        ru.rlyqaz.divinesouls.item.custom.MidnightKeyItem(Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
+        ru.rlyqaz.divinesouls.item.custom.MidnightKeyItem(Item.Properties().fireResistant().stacksTo(1).rarity(Rarity.EPIC))
     }
 
     // Яйцо призыва Abyssal Lurker
@@ -1043,8 +1043,13 @@ object ModItems {
     val CREATION_HEART: Supplier<Item> = registerItem("creation_heart") {
         Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
     }
+    val DIVINE_SOUL: Supplier<Item> = registerItem("divine_soul") {
+        Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
+    }
     val SOUL_OF_CREATION: Supplier<Item> = registerItem("soul_of_creation") {
-        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+        ru.rlyqaz.divinesouls.item.custom.SoulOfCreationItem(
+            Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+        )
     }
     val PHANTOM_WINGS: Supplier<Item> = registerItem("phantom_wings") {
         object : Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()),
@@ -1099,6 +1104,9 @@ object ModItems {
             0xFDE047,
             Item.Properties()
         )
+    }
+    val PRIMORDIAL_OPHANIM_SPAWN_EGG: Supplier<Item> = registerItem("primordial_ophanim_spawn_egg") {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.PRIMORDIAL_OPHANIM, 0xFDE047, 0x38BDF8, Item.Properties())
     }
 
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)

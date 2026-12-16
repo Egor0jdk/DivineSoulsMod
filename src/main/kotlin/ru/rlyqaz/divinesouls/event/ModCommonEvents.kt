@@ -95,6 +95,21 @@ object ModCommonEvents {
         if (event.from == net.minecraft.world.level.Level.END || event.to == net.minecraft.world.level.Level.END) {
             player.seenCredits = true
         }
+        val pData = player.persistentData
+        if (event.from == ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock.THE_ALLEY_KEY &&
+            pData.getBoolean("divinesouls_pending_final_credits") &&
+            !pData.getBoolean("divinesouls_final_credits_shown")
+        ) {
+            pData.remove("divinesouls_pending_final_credits")
+            pData.putBoolean("divinesouls_final_credits_shown", true)
+            player.seenCredits = true
+            player.connection.send(
+                net.minecraft.network.protocol.game.ClientboundGameEventPacket(
+                    net.minecraft.network.protocol.game.ClientboundGameEventPacket.WIN_GAME,
+                    1.0f
+                )
+            )
+        }
         ru.rlyqaz.divinesouls.network.HardmodeSyncPayload.syncToPlayer(player)
     }
 
