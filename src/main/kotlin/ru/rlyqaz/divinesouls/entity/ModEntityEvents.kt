@@ -89,6 +89,7 @@ import ru.rlyqaz.divinesouls.entity.client.EternitySlashRenderer
 import ru.rlyqaz.divinesouls.entity.client.EternityCutRenderer
 import ru.rlyqaz.divinesouls.entity.client.PrimordialOphanimRenderer
 import ru.rlyqaz.divinesouls.entity.client.CreationCrystalRenderer
+import ru.rlyqaz.divinesouls.entity.client.CelestialPillarRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -252,6 +253,7 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.ETERNITY_CUT.get(), ::EternityCutRenderer)
             event.registerEntityRenderer(ModEntities.PRIMORDIAL_OPHANIM.get(), ::PrimordialOphanimRenderer)
             event.registerEntityRenderer(ModEntities.CREATION_CRYSTAL.get(), ::CreationCrystalRenderer)
+            event.registerEntityRenderer(ModEntities.CELESTIAL_PILLAR.get(), ::CelestialPillarRenderer)
         }
 
         // 3. 3D-слои моделей

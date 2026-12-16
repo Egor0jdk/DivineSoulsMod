@@ -45,8 +45,8 @@ import kotlin.math.sin
 class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Monster(type, level) {
     var arenaCenter: BlockPos? = null
     val crystalUuids = ArrayList<UUID>()
+    val minionUuids = ArrayList<UUID>()
     private var minionsSummoned = false
-    private val pendingPillars = ArrayList<Pair<Vec3, Int>>()
 
     private val bossBar = ServerBossEvent(
         Component.translatable("entity.divinesouls.primordial_ophanim"),
@@ -124,7 +124,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
         crystalUuids.clear()
         for (idx in FinalAlleyFeature.CRYSTAL_PYLON_OFFSETS.indices) {
             val off = FinalAlleyFeature.CRYSTAL_PYLON_OFFSETS[idx]
-            val cPos = center.offset(off.x, off.y + 2, off.z)
+            val cPos = center.offset(off.x, off.y, off.z)
             val crystal = ModEntities.CREATION_CRYSTAL.get().create(serverLevel) ?: continue
             crystal.bossUuid = this.uuid
             crystal.slotIndex = idx
@@ -141,6 +141,13 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
         super.customServerAiStep()
         val serverLevel = level() as? ServerLevel ?: return
         val center = arenaCenter ?: blockPosition().also { arenaCenter = it }
+        target?.takeIf { it.isAlive }?.let { prey ->
+            val desiredYaw = (kotlin.math.atan2(prey.z - z, prey.x - x) * (180.0 / Math.PI)).toFloat() - 90.0f
+            val step = net.minecraft.util.Mth.wrapDegrees(desiredYaw - yBodyRot) * 0.25f
+            yBodyRot += step
+            yHeadRot = yBodyRot
+            yRot = yBodyRot
+        }
 
         var aliveCrystals = 0
         var crystalCurHp = 0.0f
@@ -166,6 +173,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
 
         if (phase == 3 && !minionsSummoned) {
             minionsSummoned = true
+            minionUuids.clear()
             for (angle in listOf(0.0, Math.PI)) {
                 val sx = center.x + cos(angle) * 10.0
                 val sz = center.z + sin(angle) * 10.0
@@ -173,12 +181,14 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
                 if (drifter != null) {
                     drifter.moveTo(sx, (center.y + 2).toDouble(), sz, 0.0f, 0.0f)
                     serverLevel.addFreshEntity(drifter)
+                    minionUuids.add(drifter.uuid)
                 }
             }
             val weaver = ModEntities.STARLIGHT_WEAVER.get().create(serverLevel)
             if (weaver != null) {
                 weaver.moveTo(center.x + 0.5, (center.y + 3).toDouble(), center.z + 10.5, 0.0f, 0.0f)
                 serverLevel.addFreshEntity(weaver)
+                minionUuids.add(weaver.uuid)
             }
         }
 
@@ -196,29 +206,18 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
             }
         }
 
-        val itPillar = pendingPillars.iterator()
-        while (itPillar.hasNext()) {
-            val (posVec, timer) = itPillar.next()
-            if (timer.compareTo(1) == 1) {
-                pendingPillars[pendingPillars.indexOf(posVec to timer)] = posVec to (timer - 1)
-                if (timer % 3 == 0) {
-                    serverLevel.sendParticles(ParticleTypes.END_ROD, posVec.x, posVec.y + 0.3, posVec.z, 6, 0.85, 0.1, 0.85, 0.01)
-                }
-            } else {
-                itPillar.remove()
-                for (dy in 0..16) {
-                    serverLevel.sendParticles(ParticleTypes.END_ROD, posVec.x, posVec.y + dy * 0.8, posVec.z, 5, 0.45, 0.2, 0.45, 0.02)
-                }
-                serverLevel.playSound(null, posVec.x, posVec.y, posVec.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.85f, 1.4f)
-                val box = AABB.ofSize(posVec.add(0.0, 1.5, 0.0), 3.4, 4.0, 3.4)
-                for (victim in serverLevel.getEntitiesOfClass(Player::class.java, box) { it.isAlive && !it.isCreative && !it.isSpectator }) {
-                    victim.hurt(serverLevel.damageSources().indirectMagic(this, this), 17.0f)
-                }
-            }
-        }
+
 
         bossBar.progress = (health / maxHealth).coerceIn(0.0f, 1.0f)
         crystalShieldRatio = if (aliveCrystals != 0) (crystalCurHp / totalCrystalMaxHp).coerceIn(0.0f, 1.0f) else 0.0f
+    }
+
+    fun hasAliveMinions(serverLevel: ServerLevel): Boolean {
+        for (id in minionUuids) {
+            val ent = serverLevel.getEntity(id)
+            if (ent is LivingEntity && ent.isAlive && !ent.isRemoved) return true
+        }
+        return false
     }
 
     override fun startSeenByPlayer(player: ServerPlayer) {
@@ -297,77 +296,171 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
     }
 
     private class OphanimCombatGoal(private val boss: PrimordialOphanimEntity) : Goal() {
-        private var actionCooldown = 45
+        private var actionCooldown = 36
         private var patternIdx = 0
+        private var dashTicks = 0
+        private var dashVec = Vec3.ZERO
+        private var dashHitDone = false
+
         init { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)) }
         override fun canUse(): Boolean = boss.target?.isAlive == true
 
         override fun tick() {
             val prey = boss.target ?: return
             val level = boss.level() as? ServerLevel ?: return
-            boss.lookControl.setLookAt(prey, 40.0f, 40.0f)
+            boss.lookControl.setLookAt(prey, 45.0f, 45.0f)
 
             val ph = boss.phase
-            if (ph != 1) {
-                val center = boss.arenaCenter ?: boss.blockPosition()
-                val orbitAng = boss.tickCount * (if (ph == 3) 0.065 else 0.045)
-                val destX = center.x + 0.5 + cos(orbitAng) * 11.0
-                val destZ = center.z + 0.5 + sin(orbitAng) * 11.0
-                val destY = center.y + 3.2 + sin(boss.tickCount * 0.1) * 0.8
-                boss.deltaMovement = Vec3(destX - boss.x, destY - boss.y, destZ - boss.z).scale(0.11)
+            if (ph == 1) {
+                if (actionCooldown != 0) { actionCooldown--; return }
+                actionCooldown = 55
+                shootHomingFan(level, prey, count = 2, speed = 1.25f, damage = 11.0f)
+                return
             }
+
+            // Активный рывок сквозь игрока со вспышкой света
+            if (dashTicks != 0) {
+                dashTicks--
+                val desiredDir = prey.position().add(0.0, 0.6, 0.0).subtract(boss.position()).let {
+                    if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else dashVec.normalize()
+                }
+                val speed = dashVec.length()
+                dashVec = dashVec.normalize().lerp(desiredDir, 0.12).normalize().scale(speed)
+                boss.deltaMovement = dashVec
+                level.sendParticles(ParticleTypes.END_ROD, boss.x, boss.y + 1.5, boss.z, 6, 0.5, 0.5, 0.5, 0.03)
+                if (!dashHitDone) {
+                    val victims = level.getEntitiesOfClass(Player::class.java, boss.boundingBox.inflate(2.2, 2.5, 2.2)) {
+                        it.isAlive && !it.isCreative && !it.isSpectator
+                    }
+                    if (victims.isNotEmpty()) {
+                        dashHitDone = true
+                        for (v in victims) {
+                            v.hurt(level.damageSources().indirectMagic(boss, boss), if (ph == 3) 22.0f else 18.0f)
+                            v.push(dashVec.x * 1.1, 0.45, dashVec.z * 1.1)
+                            v.hurtMarked = true
+                        }
+                        level.playSound(null, boss.x, boss.y, boss.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.3f, 0.85f)
+                    }
+                }
+                return
+            }
+
+            // Тактическое преследование: держит оптимальную дистанцию 8..13 блоков и парит над игроком
+            val desiredY = prey.y + 3.0 + sin(boss.tickCount * 0.08) * 0.4
+            val dx = prey.x - boss.x
+            val dz = prey.z - boss.z
+            val horizDist = kotlin.math.sqrt(dx * dx + dz * dz)
+            val nx = if (horizDist.compareTo(0.05) == 1) dx / horizDist else 0.0
+            val nz = if (horizDist.compareTo(0.05) == 1) dz / horizDist else 1.0
+            val strafeSign = if ((boss.tickCount / 80) % 2 == 0) 1.0 else -1.0
+            val radialSpeed = when {
+                horizDist.compareTo(15.0) == 1 -> 0.36
+                horizDist.compareTo(6.0) == -1 -> -0.26
+                else -> 0.0
+            }
+            val strafeSpeed = if (ph == 3) 0.28 else 0.20
+            val vy = ((desiredY - boss.y) * 0.12).coerceIn(-0.35, 0.35)
+            boss.deltaMovement = Vec3(
+                nx * radialSpeed - nz * strafeSpeed * strafeSign,
+                vy,
+                nz * radialSpeed + nx * strafeSpeed * strafeSign
+            )
 
             if (actionCooldown != 0) {
                 actionCooldown--
                 return
             }
 
-            if (ph == 1) {
-                actionCooldown = 70
-                shootFan(level, prey, count = 1, speed = 1.05f, damage = 10.0f)
+            val minionsActive = ph == 3 && boss.hasAliveMinions(level)
+            actionCooldown = when {
+                minionsActive -> 68
+                ph == 3 -> 32
+                else -> 46
+            }
+            if (minionsActive) {
+                if (patternIdx % 2 == 0) shootHomingFan(level, prey, count = 2, speed = 1.45f, damage = 12.0f)
+                else summonSkyPillars(level, prey, count = 2)
+                patternIdx++
                 return
             }
-
-            actionCooldown = if (ph == 3) 34 else 46
-            when (patternIdx % 3) {
-                0 -> shootFan(level, prey, count = if (ph == 3) 5 else 3, speed = 1.55f, damage = 14.0f)
-                1 -> summonSkyPillars(level, prey, count = if (ph == 3) 5 else 3)
+            when (patternIdx % 4) {
+                0 -> shootHomingFan(level, prey, count = if (ph == 3) 5 else 3, speed = 1.65f, damage = 15.0f)
+                1 -> startCelestialDash(level, prey, ph)
+                2 -> summonSkyPillars(level, prey, count = if (ph == 3) 5 else 3)
                 else -> {
-                    val center = boss.arenaCenter ?: boss.blockPosition()
-                    val ang = level.random.nextDouble() * Math.PI * 2.0
-                    boss.teleportTo(center.x + 0.5 + cos(ang) * 13.0, (center.y + 3).toDouble(), center.z + 0.5 + sin(ang) * 13.0)
-                    level.playSound(null, boss.x, boss.y, boss.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.2f, 1.2f)
-                    shootFan(level, prey, count = 3, speed = 1.45f, damage = 13.0f)
+                    val behind = prey.lookAngle.let { Vec3(-it.x, 0.0, -it.z) }.let { if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else Vec3(0.0, 0.0, 1.0) }
+                    val side = Vec3(-behind.z, 0.0, behind.x).scale(if (level.random.nextBoolean()) 5.0 else -5.0)
+                    val tp = prey.position().add(behind.scale(9.0)).add(side).add(0.0, 2.5, 0.0)
+                    boss.teleportTo(tp.x, tp.y, tp.z)
+                    level.playSound(null, boss.x, boss.y, boss.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.3f, 1.15f)
+                    fireCrescentNova(level, if (ph == 3) 14 else 10, if (ph == 3) 18.0f else 15.0f)
                 }
             }
             patternIdx++
         }
 
-        private fun shootFan(level: ServerLevel, prey: LivingEntity, count: Int, speed: Float, damage: Float) {
+        private fun startCelestialDash(level: ServerLevel, prey: LivingEntity, ph: Int) {
+            val aim = Vec3(prey.x + prey.deltaMovement.x * 4.0, prey.y + 0.6, prey.z + prey.deltaMovement.z * 4.0)
+            val raw = aim.subtract(boss.position())
+            val clamped = Vec3(raw.x, raw.y.coerceIn(-6.0, 6.0), raw.z)
+            val dir = if (clamped.lengthSqr().compareTo(0.01) == 1) clamped.normalize() else boss.lookAngle
+            dashVec = dir.scale(if (ph == 3) 1.55 else 1.35)
+            dashTicks = 12
+            dashHitDone = false
+            boss.playSound(SoundEvents.BREEZE_JUMP, 1.3f, 0.8f)
+        }
+
+        private fun shootHomingFan(level: ServerLevel, prey: LivingEntity, count: Int, speed: Float, damage: Float) {
             val start = boss.eyePosition
-            val to = prey.getEyePosition(0.5f).subtract(start).normalize()
+            val predicted = prey.getEyePosition(0.5f).add(prey.deltaMovement.scale(7.0))
+            val to = predicted.subtract(start).normalize()
             val right = to.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(1.0, 0.0, 0.0) }
             val half = count / 2
             for (i in -half..half) {
                 if (count % 2 == 0 && i == 0) continue
-                val bolt = OneiriteBoltEntity(level, boss, damage, false)
+                val bolt = OneiriteBoltEntity(level, boss, damage, true)
                 bolt.setPos(start.x, start.y, start.z)
-                bolt.deltaMovement = to.add(right.scale(i * 0.16)).normalize().scale(speed.toDouble())
+                bolt.deltaMovement = to.add(right.scale(i * 0.14)).normalize().scale(speed.toDouble())
                 level.addFreshEntity(bolt)
             }
-            boss.playSound(SoundEvents.BEACON_POWER_SELECT, 1.1f, 1.4f)
+            boss.playSound(SoundEvents.BEACON_POWER_SELECT, 1.2f, 1.35f)
         }
+
+        private fun fireCrescentNova(level: ServerLevel, count: Int, damage: Float) {
+            val start = boss.position().add(0.0, 1.3, 0.0)
+            for (i in 0 until count) {
+                val ang = (Math.PI * 2.0 * i) / count
+                val dx = cos(ang)
+                val dz = sin(ang)
+                val slash = EternitySlashEntity(level, boss, damage)
+                slash.setPos(start.x + dx * 1.4, start.y, start.z + dz * 1.4)
+                slash.shoot(dx, -0.06, dz, 1.45f, 0.0f)
+                level.addFreshEntity(slash)
+            }
+            boss.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4f, 0.75f)
+        }
+
         private fun summonSkyPillars(level: ServerLevel, prey: LivingEntity, count: Int) {
-            val players = level.getEntitiesOfClass(Player::class.java, boss.boundingBox.inflate(44.0)) {
+            val players = level.getEntitiesOfClass(Player::class.java, boss.boundingBox.inflate(46.0)) {
                 it.isAlive && !it.isCreative && !it.isSpectator
             }
             repeat(count) { idx ->
                 val target = if (players.isNotEmpty()) players[idx % players.size] else prey
-                val ox = (level.random.nextDouble() - 0.5) * 6.0
-                val oz = (level.random.nextDouble() - 0.5) * 6.0
-                boss.pendingPillars.add(Vec3(target.x + ox, target.y, target.z + oz) to 20)
+                val lead = target.deltaMovement.scale(8.0)
+                val ox = (level.random.nextDouble() - 0.5) * 4.5
+                val oz = (level.random.nextDouble() - 0.5) * 4.5
+                val px = target.x + lead.x + ox
+                val pz = target.z + lead.z + oz
+                var checkPos = BlockPos.containing(px, target.y + 1.0, pz)
+                val minCheckY = (target.y.toInt() - 24).coerceAtLeast(level.minBuildHeight)
+                while (checkPos.y > minCheckY && !level.getBlockState(checkPos.below()).blocksMotion()) {
+                    checkPos = checkPos.below()
+                }
+                val groundY = if (level.getBlockState(checkPos.below()).blocksMotion()) checkPos.y.toDouble() else target.y
+                val pillar = CelestialPillarEntity(level, boss, px, groundY, pz, 17.0f)
+                level.addFreshEntity(pillar)
             }
-            boss.playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.2f, 1.2f)
+            boss.playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.25f, 1.2f)
         }
     }
 }

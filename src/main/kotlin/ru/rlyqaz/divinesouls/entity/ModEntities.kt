@@ -475,4 +475,9 @@ object ModEntities {
         EntityType.Builder.of({ type, level -> ru.rlyqaz.divinesouls.entity.custom.CreationCrystalEntity(type, level) }, MobCategory.MONSTER)
             .sized(1.4f, 1.8f).fireImmune().clientTrackingRange(16).build("creation_crystal")
     })
+
+    val CELESTIAL_PILLAR: Supplier<EntityType<ru.rlyqaz.divinesouls.entity.custom.CelestialPillarEntity>> = REGISTRY.register("celestial_pillar", Supplier {
+        EntityType.Builder.of({ type, level -> ru.rlyqaz.divinesouls.entity.custom.CelestialPillarEntity(type, level) }, MobCategory.MISC)
+            .sized(2.8f, 16.0f).fireImmune().clientTrackingRange(16).build("celestial_pillar")
+    })
 }

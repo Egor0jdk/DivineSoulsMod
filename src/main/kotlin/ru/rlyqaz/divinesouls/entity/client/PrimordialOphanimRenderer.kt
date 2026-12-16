@@ -40,23 +40,15 @@ class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
         val deathProg = if (entity.customDeathTicks != 0) ((entity.customDeathTicks + partialTick) / 100.0f).coerceIn(0.0f, 1.0f) else 0.0f
         val bob = if (deathProg.compareTo(0.0f) == 1) (deathProg * 1.4f) else (Mth.sin((entity.tickCount + partialTick) * 0.11f) * 0.14f)
 
-        poseStack.pushPose()
-        if (deathProg.compareTo(0.0f) == 1) {
-            val collapse = (1.0f - deathProg * 0.72f).coerceAtLeast(0.25f)
-            poseStack.translate(0.0, 1.75 + bob, 0.0)
-            poseStack.scale(collapse, collapse, collapse)
-            poseStack.translate(0.0, -(1.75 + bob), 0.0)
-        }
         super.render(entity, entityYaw, partialTick, poseStack, buffer, 0xF000F0)
-        poseStack.popPose()
 
         // Лучи вознесения в стиле Эндер-дракона во время смерти
         if (deathProg.compareTo(0.0f) == 1) {
             renderAscensionRays(poseStack, buffer, deathProg)
         }
 
-        // Всевидящее Око строго в центре колец (накаляется и расширяется при смерти)
-        val eyeScale = 0.78f + deathProg * 1.15f
+        // Всевидящее Око строго в центре колец (схлопывается в точку при смерти)
+        val eyeScale = (0.78f * (1.0f - deathProg * 0.94f)).coerceAtLeast(0.04f)
         poseStack.pushPose()
         poseStack.translate(0.0, 1.75 + bob, 0.0)
         poseStack.mulPose(entityRenderDispatcher.cameraOrientation())
@@ -170,8 +162,18 @@ class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
 
         override fun setupAnim(entity: PrimordialOphanimEntity, limbSwing: Float, limbSwingAmount: Float, ageInTicks: Float, netHeadYaw: Float, headPitch: Float) {
             val isDying = entity.customDeathTicks != 0
+            val deathProg = if (isDying) (entity.customDeathTicks / 100.0f).coerceIn(0.0f, 1.0f) else 0.0f
             val bob = if (isDying) 0.0f else (Mth.sin(ageInTicks * 0.11f) * 2.2f)
             val spd = if (isDying) 0.34f else if (entity.phase == 3) 0.095f else 0.055f
+
+            val wheelScale = 1.0f + deathProg * 1.35f
+            val wingScale = (1.0f - deathProg * 0.94f).coerceAtLeast(0.05f)
+
+            for (wh in listOf(wheelA, wheelB, wheelC)) {
+                wh.xScale = wheelScale
+                wh.yScale = wheelScale
+                wh.zScale = wheelScale
+            }
 
             wheelA.y = -4.0f + bob
             wheelA.zRot = ageInTicks * spd
@@ -184,17 +186,23 @@ class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
             wheelC.y = -4.0f + bob
             wheelC.yRot = (Math.PI.toFloat() * 0.35f) + ageInTicks * (spd * 0.85f)
             wheelC.xRot = ageInTicks * (spd * 1.1f)
+
             for (i in wings.indices) {
                 val w = wings[i]
                 val isLeft = i % 2 == 0
                 val tier = i / 2
-                w.y = (-10.0f + tier * 6.0f) + bob
+                w.xScale = wingScale
+                w.yScale = wingScale
+                w.zScale = wingScale
+                w.x = (if (isLeft) -9.0f else 9.0f) * wingScale
+                w.y = (-4.0f + (-6.0f + tier * 6.0f) * wingScale) + bob
                 val flap = Mth.sin(ageInTicks * (if (isDying) 0.32f else 0.13f) + tier * 0.7f) * 0.26f
                 w.yRot = if (isLeft) (0.48f + flap) else (-0.48f - flap)
                 val fanZ = (1 - tier) * 0.42f
                 w.zRot = if (isLeft) fanZ else -fanZ
             }
         }
+
         override fun renderToBuffer(poseStack: PoseStack, buffer: VertexConsumer, packedLight: Int, packedOverlay: Int, color: Int) {
             root.render(poseStack, buffer, packedLight, packedOverlay, color)
         }

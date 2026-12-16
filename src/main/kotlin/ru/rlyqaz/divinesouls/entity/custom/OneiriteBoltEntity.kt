@@ -60,15 +60,18 @@ class OneiriteBoltEntity : ThrowableProjectile {
         val vel = deltaMovement
         val speed = vel.length()
         if (!level().isClientSide && speed.compareTo(0.1) == 1) {
+            val shooterIsEnemy = owner is Enemy
             val forward = vel.normalize()
-            val prey = findTarget(forward, 18.0)
+            val prey = findTarget(forward, if (shooterIsEnemy) 16.0 else 18.0, if (shooterIsEnemy) 0.45 else -0.1)
             if (prey != null) {
                 val desired = prey.getEyePosition(1.0f).subtract(position()).normalize()
-                val steered = forward.lerp(desired, 0.28).normalize()
+                val turnRate = if (shooterIsEnemy) 0.135 else 0.28
+                val steered = forward.lerp(desired, turnRate).normalize()
                 deltaMovement = steered.scale(speed)
             }
         }
-        if (!level().isClientSide && lifeTicks >= 24) {
+        val maxLife = if (owner is Enemy) 48 else 24
+        if (!level().isClientSide && lifeTicks.compareTo(maxLife) != -1) {
             discard()
         }
     }
@@ -86,9 +89,12 @@ class OneiriteBoltEntity : ThrowableProjectile {
         return hit.type == net.minecraft.world.phys.HitResult.Type.MISS
     }
 
-    private fun findTarget(forward: Vec3, radius: Double): LivingEntity? {
+    private fun findTarget(forward: Vec3, radius: Double, minDot: Double): LivingEntity? {
+        val shooterIsEnemy = owner is Enemy
         val candidates = level().getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(radius)) {
-            it != owner && it.isAlive && !it.isSpectator && it is Enemy && canSeeTarget(it)
+            if (it == owner || !it.isAlive || it.isSpectator || !canSeeTarget(it)) false
+            else if (shooterIsEnemy) (it is net.minecraft.world.entity.player.Player && !it.isCreative)
+            else (it is Enemy)
         }
         var best: LivingEntity? = null
         var bestScore = -999.0
@@ -97,7 +103,7 @@ class OneiriteBoltEntity : ThrowableProjectile {
             val dist = to.length()
             if (dist.compareTo(0.2) == -1) continue
             val dot = forward.dot(to.normalize())
-            if (dot.compareTo(-0.1) == 1) {
+            if (dot.compareTo(minDot) == 1) {
                 val score = dot * 2.4 - (dist / (radius + 2.0))
                 if (score.compareTo(bestScore) == 1) { bestScore = score; best = c }
             }
@@ -108,7 +114,7 @@ class OneiriteBoltEntity : ThrowableProjectile {
     override fun onHitEntity(result: EntityHitResult) {
         super.onHitEntity(result)
         val hit = result.entity
-        if (hit == owner) return
+        if (hit == owner || (owner is Enemy && hit is Enemy)) return
         if (!level().isClientSide) {
             triggerImpact(level() as ServerLevel, hit.getEyePosition(0.5f), hit as? LivingEntity)
         }
@@ -129,7 +135,7 @@ class OneiriteBoltEntity : ThrowableProjectile {
             directTarget.invulnerableTime = 0
             directTarget.hurt(damageSources().indirectMagic(this, owner), boltDamage)
         }
-        if (isExplosiveBolt()) {
+        if (isExplosiveBolt() && owner !is Enemy) {
             serverLevel.sendParticles(ParticleTypes.EXPLOSION, hitPos.x, hitPos.y, hitPos.z, 2, 0.25, 0.25, 0.25, 0.0)
             serverLevel.sendParticles(ParticleTypes.DRAGON_BREATH, hitPos.x, hitPos.y, hitPos.z, 24, 0.5, 0.5, 0.5, 0.1)
             serverLevel.sendParticles(ParticleTypes.END_ROD, hitPos.x, hitPos.y, hitPos.z, 16, 0.45, 0.45, 0.45, 0.08)

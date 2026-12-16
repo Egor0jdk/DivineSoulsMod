@@ -18,17 +18,24 @@ import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
+import org.joml.Vector3f
+import java.util.Optional
 import java.util.UUID
 
 class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monster(type, level) {
     var bossUuid: UUID? = null
     var slotIndex: Int = 0
     var homePos: BlockPos? = null
-    private var beamTargetPos: Vec3? = null
 
     companion object {
-        private val DATA_CHARGING: EntityDataAccessor<Boolean> =
-            SynchedEntityData.defineId(CreationCrystalEntity::class.java, EntityDataSerializers.BOOLEAN)
+        private val DATA_BOSS_ID: EntityDataAccessor<Int> =
+            SynchedEntityData.defineId(CreationCrystalEntity::class.java, EntityDataSerializers.INT)
+        private val DATA_BEAM_STATE: EntityDataAccessor<Int> =
+            SynchedEntityData.defineId(CreationCrystalEntity::class.java, EntityDataSerializers.INT)
+        private val DATA_AIM_POS: EntityDataAccessor<Optional<BlockPos>> =
+            SynchedEntityData.defineId(CreationCrystalEntity::class.java, EntityDataSerializers.OPTIONAL_BLOCK_POS)
+        private val DATA_AIM_OFFSET: EntityDataAccessor<Vector3f> =
+            SynchedEntityData.defineId(CreationCrystalEntity::class.java, EntityDataSerializers.VECTOR3)
 
         fun createAttributes(): AttributeSupplier.Builder = createMonsterAttributes()
             .add(Attributes.MAX_HEALTH, 180.0)
@@ -42,13 +49,40 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
         xpReward = 25
     }
 
-    var isChargingBeam: Boolean
-        get() = entityData.get(DATA_CHARGING)
-        set(v) = entityData.set(DATA_CHARGING, v)
+    var syncedBossEntityId: Int
+        get() = entityData.get(DATA_BOSS_ID)
+        set(v) = entityData.set(DATA_BOSS_ID, v)
+
+    // 0 = нет луча по игроку, 1 = тонкий луч прицеливания, 2 = яркий выстрел лучом
+    var beamState: Int
+        get() = entityData.get(DATA_BEAM_STATE)
+        set(v) = entityData.set(DATA_BEAM_STATE, v)
+
+    val isChargingBeam: Boolean
+        get() = beamState != 0
+
+    fun getAimVec(): Vec3? {
+        val base = entityData.get(DATA_AIM_POS).orElse(null) ?: return null
+        val off = entityData.get(DATA_AIM_OFFSET)
+        return Vec3(base.x + off.x.toDouble(), base.y + off.y.toDouble(), base.z + off.z.toDouble())
+    }
+
+    private fun setAimVec(vec: Vec3?) {
+        if (vec == null) {
+            entityData.set(DATA_AIM_POS, Optional.empty())
+        } else {
+            val bp = BlockPos.containing(vec)
+            entityData.set(DATA_AIM_POS, Optional.of(bp))
+            entityData.set(DATA_AIM_OFFSET, Vector3f((vec.x - bp.x).toFloat(), (vec.y - bp.y).toFloat(), (vec.z - bp.z).toFloat()))
+        }
+    }
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
         super.defineSynchedData(builder)
-        builder.define(DATA_CHARGING, false)
+        builder.define(DATA_BOSS_ID, -1)
+        builder.define(DATA_BEAM_STATE, 0)
+        builder.define(DATA_AIM_POS, Optional.empty())
+        builder.define(DATA_AIM_OFFSET, Vector3f())
     }
 
     override fun registerGoals() {}
@@ -68,78 +102,68 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
             if (tickCount.compareTo(40) == 1) discard()
             return
         }
+        if (syncedBossEntityId != boss.id) syncedBossEntityId = boss.id
 
-        // Каждые 20 тиков лечим Офанима на 25 HP и рисуем связующий золотой луч
+        // Лечим Офанима на 25 HP каждую секунду (3D-луч от кристалла к боссу рисуется рендерером постоянно!)
         if (tickCount % 20 == 0 && boss.health.compareTo(boss.maxHealth) == -1) {
             boss.heal(25.0f)
-            drawBeam(serverLevel, position().add(0.0, 0.9, 0.0), boss.position().add(0.0, 1.6, 0.0), true)
         }
 
-        // Синхронизированный 120-тиковый цикл всех 3 кристаллов (адаптирован под мультиплеер)
-        val cycle = (boss.tickCount + slotIndex * 40) % 120
-        val players = serverLevel.getEntitiesOfClass(Player::class.java, boundingBox.inflate(46.0)) {
+        val cycle = (boss.tickCount + slotIndex * 36) % 108
+        val players = serverLevel.getEntitiesOfClass(Player::class.java, boundingBox.inflate(48.0)) {
             it.isAlive && !it.isCreative && !it.isSpectator
         }
         if (players.isEmpty()) {
-            isChargingBeam = false
-            beamTargetPos = null
+            beamState = 0
+            setAimVec(null)
             return
         }
 
-        if (cycle == 10) {
+        if (cycle == 8) {
             val chosen = players[slotIndex % players.size]
-            beamTargetPos = chosen.position().add(0.0, 0.9, 0.0)
-            isChargingBeam = true
-            playSound(SoundEvents.BEACON_ACTIVATE, 1.1f, 1.35f)
-        } else if (cycle in 11..34) {
-            val aim = beamTargetPos ?: return
-            if (cycle % 2 == 0) drawBeam(serverLevel, position().add(0.0, 0.9, 0.0), aim, false)
-        } else if (cycle == 35) {
-            val aim = beamTargetPos
-            isChargingBeam = false
-            beamTargetPos = null
+            val lead = chosen.deltaMovement.scale(8.0)
+            val aimPoint = chosen.position().add(lead.x, 0.9, lead.z)
+            setAimVec(aimPoint)
+            beamState = 1
+            playSound(SoundEvents.BEACON_ACTIVATE, 1.1f, 1.4f)
+        } else if (cycle == 32) {
+            val aim = getAimVec()
+            beamState = 2
             if (aim != null) fireChargedBeam(serverLevel, aim)
-        } else if (cycle == 75) {
+        } else if (cycle == 40) {
+            beamState = 0
+            setAimVec(null)
+        } else if (cycle == 68) {
             fireMultiplayerOrbVolley(serverLevel, players)
         }
     }
 
-    private fun drawBeam(level: ServerLevel, from: Vec3, to: Vec3, isHeal: Boolean) {
-        val dist = from.distanceTo(to)
-        val steps = (dist * 2.5).toInt().coerceIn(4, 60)
-        for (i in 1..steps) {
-            val p = from.lerp(to, i.toDouble() / steps)
-            level.sendParticles(if (isHeal) ParticleTypes.END_ROD else ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 1, 0.0, 0.0, 0.0, 0.0)
-        }
-    }
-
     private fun fireChargedBeam(level: ServerLevel, targetPoint: Vec3) {
-        val start = position().add(0.0, 0.9, 0.0)
+        val start = position().add(0.0, 1.1, 0.0)
         val dir = targetPoint.subtract(start).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(0.0, -1.0, 0.0) }
-        val end = start.add(dir.scale(38.0))
-        for (i in 1..76) {
-            val p = start.lerp(end, i / 76.0)
-            level.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 2, 0.08, 0.08, 0.08, 0.0)
-        }
-        level.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.9f, 1.55f)
-        val hitPlayers = level.getEntitiesOfClass(Player::class.java, boundingBox.inflate(40.0)) {
-            it.isAlive && !it.isCreative && !it.isSpectator && it.boundingBox.inflate(0.75).clip(start, end).isPresent
+        val end = start.add(dir.scale(42.0))
+        setAimVec(end)
+        level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 18, 0.35, 0.35, 0.35, 0.06)
+        level.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.9f, 1.6f)
+        val hitPlayers = level.getEntitiesOfClass(Player::class.java, boundingBox.inflate(44.0)) {
+            it.isAlive && !it.isCreative && !it.isSpectator && it.boundingBox.inflate(0.85).clip(start, end).isPresent
         }
         for (hp in hitPlayers) hp.hurt(level.damageSources().indirectMagic(this, this), 18.0f)
     }
 
     private fun fireMultiplayerOrbVolley(level: ServerLevel, players: List<Player>) {
-        val start = position().add(0.0, 0.9, 0.0)
+        val start = position().add(0.0, 1.1, 0.0)
         for (idx in players.indices) {
             if (players.size > 1 && idx % 3 != slotIndex) continue
             val target = players[idx]
-            val to = target.getEyePosition(0.5f).subtract(start).normalize()
-            val bolt = OneiriteBoltEntity(level, this, 11.0f, false)
+            val predicted = target.getEyePosition(0.5f).add(target.deltaMovement.scale(6.0))
+            val to = predicted.subtract(start).normalize()
+            val bolt = OneiriteBoltEntity(level, this, 12.0f, true)
             bolt.setPos(start.x, start.y, start.z)
-            bolt.deltaMovement = to.scale(1.35)
+            bolt.deltaMovement = to.scale(1.45)
             level.addFreshEntity(bolt)
         }
-        playSound(SoundEvents.BEACON_POWER_SELECT, 0.9f, 1.6f)
+        playSound(SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.55f)
     }
 
     override fun push(x: Double, y: Double, z: Double) {}
