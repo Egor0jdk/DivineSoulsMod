@@ -264,7 +264,6 @@ object ModBlocks {
                 .sound(SoundType.AMETHYST_CLUSTER)
                 .lightLevel { 9 }
                 .noOcclusion()
-                .noCollission()
         ) {
             private val SHAPE: VoxelShape = box(3.0, 0.0, 3.0, 13.0, 13.0, 13.0)
 

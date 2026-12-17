@@ -28,10 +28,11 @@ class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFea
         val dirtState = ModBlocks.MIDNIGHT_DIRT.get().defaultBlockState()
         val dryGrass = ModBlocks.MIDNIGHT_GRASS.get().defaultBlockState()
         val charredBush = ModBlocks.CHARRED_BUSH.get().defaultBlockState()
+        val thornBush = ModBlocks.MIDNIGHT_THORN.get().defaultBlockState()
 
         val surfaceSpots = mutableListOf<BlockPos>()
 
-        // 1. Сухая выветренная поверхность: вкрапления сланца/булыжника, редкая сухая трава и обугленные кусты
+        // 1. Сухая выветренная поверхность: сланцево-булыжные плеши, минимум обычной травы и сухие кусты
         for (dx in 0..15) {
             for (dz in 0..15) {
                 val wx = chunkStartX + dx
@@ -48,12 +49,49 @@ class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFea
                             level.setBlock(ground, cobbleState, 2)
                         } else {
                             val plantRoll = random.nextFloat()
-                            if (plantRoll.compareTo(0.12f) == -1) {
+                            if (plantRoll.compareTo(0.035f) == -1) {
                                 level.setBlock(ground.above(), dryGrass, 2)
-                            } else if (plantRoll.compareTo(0.16f) == -1) {
+                            } else if (plantRoll.compareTo(0.075f) == -1) {
                                 level.setBlock(ground.above(), charredBush, 2)
                             }
                         }
+                    }
+                }
+            }
+        }
+
+        // 1.5. Густые заросли колючего терновника (MIDNIGHT_THORN) и обугленных кустов (CHARRED_BUSH)
+        if (surfaceSpots.isNotEmpty()) {
+            surfaceSpots.shuffle()
+            // Заросли колючего терновника (1-2 кластера на чанк)
+            val thornClusters = if (random.nextFloat().compareTo(0.65f) == -1) 1 + random.nextInt(2) else 0
+            for (c in 0 until thornClusters) {
+                val center = surfaceSpots[(c * 7) % surfaceSpots.size]
+                val lx = center.x and 15
+                val lz = center.z and 15
+                if (lx !in 3..12 || lz !in 3..12) continue
+                repeat(5 + random.nextInt(5)) {
+                    val tx = center.x + random.nextInt(5) - 2
+                    val tz = center.z + random.nextInt(5) - 2
+                    val gPos = BlockPos(tx, center.y, tz)
+                    if (level.getBlockState(gPos).`is`(grassBlock) && level.isEmptyBlock(gPos.above()) && level.isEmptyBlock(gPos.above(2))) {
+                        net.minecraft.world.level.block.DoublePlantBlock.placeAt(level, thornBush, gPos.above(), 2)
+                    }
+                }
+            }
+            // Заросли обугленных сухих кустов (1-2 кластера на чанк)
+            val charredClusters = if (random.nextFloat().compareTo(0.75f) == -1) 1 + random.nextInt(2) else 0
+            for (c in 0 until charredClusters) {
+                val center = surfaceSpots[(c * 11 + 3) % surfaceSpots.size]
+                val lx = center.x and 15
+                val lz = center.z and 15
+                if (lx !in 3..12 || lz !in 3..12) continue
+                repeat(6 + random.nextInt(6)) {
+                    val bx = center.x + random.nextInt(5) - 2
+                    val bz = center.z + random.nextInt(5) - 2
+                    val gPos = BlockPos(bx, center.y, bz)
+                    if (level.getBlockState(gPos).`is`(grassBlock) && level.isEmptyBlock(gPos.above())) {
+                        level.setBlock(gPos.above(), charredBush, 2)
                     }
                 }
             }

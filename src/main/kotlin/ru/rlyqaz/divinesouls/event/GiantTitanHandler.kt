@@ -120,6 +120,25 @@ object GiantTitanHandler {
         val spawnPos = BlockPos(sx, sy, sz)
         if (!level.getBlockState(spawnPos.below()).isSolidRender(level, spawnPos.below())) return
 
+        val biome = level.getBiome(spawnPos)
+        if (biome.`is`(net.minecraft.tags.BiomeTags.IS_FOREST) ||
+            biome.`is`(net.minecraft.tags.BiomeTags.IS_JUNGLE) ||
+            biome.`is`(net.minecraft.tags.BiomeTags.IS_TAIGA)
+        ) return
+
+        // Проверяем свободное пространство 9x12x9 без деревьев, листвы и стен, чтобы Гигант мог свободно ходить
+        for (ox in -4..4) {
+            for (oz in -4..4) {
+                for (oy in 0..11) {
+                    val st = level.getBlockState(spawnPos.offset(ox, oy, oz))
+                    if (st.`is`(net.minecraft.tags.BlockTags.LOGS) ||
+                        st.`is`(net.minecraft.tags.BlockTags.LEAVES) ||
+                        (oy >= 2 && st.blocksMotion())
+                    ) return
+                }
+            }
+        }
+
         val giant = EntityType.GIANT.create(level) ?: return
         giant.moveTo(sx + 0.5, sy.toDouble(), sz + 0.5, rand.nextFloat() * 360.0f, 0.0f)
         EventHooks.finalizeMobSpawn(giant, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.NATURAL, null)

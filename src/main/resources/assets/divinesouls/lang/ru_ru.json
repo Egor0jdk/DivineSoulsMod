@@ -116,7 +116,7 @@
   "item.divinesouls.abyssal_clot": "Сгусток Бездны",
   "item.divinesouls.demonic_ash": "Демонический пепел",
   "item.divinesouls.nightmare_shard": "Осколок кошмара",
-  "item.divinesouls.midnight_key": "Ключ полуночника",
+  "item.divinesouls.midnight_key": "Часы полночи",
   "block.divinesouls.soul_ash": "Пепел душ",
   "block.divinesouls.insomnia_portal": "Портал в Инсомнию",
   "block.divinesouls.midnight_stone": "Полуночный камень",
@@ -425,5 +425,6 @@
   "item.divinesouls.primordial_ophanim_spawn_egg": "Яйцо призыва Первозданного Офанима",
   "bossbar.divinesouls.creation_crystals": "Кристаллы Мироздания",
   "block.divinesouls.creation_altar": "Алтарь Мироздания",
-  "message.divinesouls.creation_altar_dormant": "Алтарь дышит первозданным светом, ожидая Сердце Мироздания..."
+  "message.divinesouls.creation_altar_dormant": "Алтарь дышит первозданным светом, ожидая Сердце Мироздания...",
+  "tooltip.divinesouls.elytra_1": "Дают 5 сек. быстрого подъёма и рывок вперёд (W+W)"
 }

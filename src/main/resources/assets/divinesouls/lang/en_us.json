@@ -116,7 +116,7 @@
   "item.divinesouls.abyssal_clot": "Abyssal Clot",
   "item.divinesouls.demonic_ash": "Demonic Ash",
   "item.divinesouls.nightmare_shard": "Nightmare Shard",
-  "item.divinesouls.midnight_key": "Midnight Key",
+  "item.divinesouls.midnight_key": "Midnight Clock",
   "block.divinesouls.soul_ash": "Soul Ash",
   "block.divinesouls.insomnia_portal": "Insomnia Portal",
   "block.divinesouls.midnight_stone": "Midnight Stone",
@@ -425,5 +425,6 @@
   "item.divinesouls.primordial_ophanim_spawn_egg": "Primordial Ophanim Spawn Egg",
   "bossbar.divinesouls.creation_crystals": "Creation Crystals",
   "block.divinesouls.creation_altar": "Altar of Creation",
-  "message.divinesouls.creation_altar_dormant": "The altar hums with primordial light, awaiting the Heart of Creation..."
+  "message.divinesouls.creation_altar_dormant": "The altar hums with primordial light, awaiting the Heart of Creation...",
+  "tooltip.divinesouls.elytra_1": "Grants 5s of rapid ascent and forward dash (W+W)"
 }

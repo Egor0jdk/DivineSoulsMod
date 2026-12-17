@@ -291,10 +291,29 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
         if (centerTops.isNotEmpty()) {
             val edgeSpots = centerTops.filter {
                 val d = sqrt((it.x * it.x + it.z * it.z).toDouble())
-                val notRoad = !(it.x in -7..7)
-                notRoad && d.compareTo(68.0) == 1 && d.compareTo(96.0) == -1 && (it.x and 15) in 3..12 && (it.z and 15) in 3..12
+                val notRoad = !(it.x in -13..13)
+                notRoad && d.compareTo(68.0) == 1 && d.compareTo(95.0) == -1 && (it.x and 15) in 3..12 && (it.z and 15) in 3..12
             }.shuffled()
-            var treesPlaced = 0
+
+            var giantPlaced = false
+            if (random.nextFloat().compareTo(0.18f) == -1) {
+                for (spot in edgeSpots) {
+                    val d = sqrt((spot.x * spot.x + spot.z * spot.z).toDouble())
+                    val lx = spot.x and 15
+                    val lz = spot.z and 15
+                    if (d.compareTo(74.0) != 1 || d.compareTo(91.0) != -1 || lx !in 4..10 || lz !in 4..10) continue
+                    val baseAir = spot.above()
+                    if (level.isEmptyBlock(baseAir) && level.isEmptyBlock(baseAir.east()) &&
+                        level.isEmptyBlock(baseAir.south()) && level.isEmptyBlock(baseAir.east().south()) &&
+                        InsomniaFeature.growGiantMidnightTree(level, baseAir, random, natural = false)
+                    ) {
+                        giantPlaced = true
+                        break
+                    }
+                }
+            }
+
+            var treesPlaced = if (giantPlaced) 1 else 0
             for (spot in edgeSpots) {
                 if (treesPlaced >= 2) break
                 val baseAir = spot.above()
@@ -304,8 +323,9 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
             }
             if (random.nextFloat().compareTo(0.42f) == -1) {
                 for (spot in centerTops.shuffled()) {
+                    if (abs(spot.x) <= 14) continue
                     val distFromCenter = sqrt((spot.x * spot.x + spot.z * spot.z).toDouble())
-                    if (distFromCenter.compareTo(86.0) != 1) continue
+                    if (distFromCenter.compareTo(88.0) != 1) continue
                     val lx = spot.x and 15
                     val lz = spot.z and 15
                     if (lx !in 2..13 || lz !in 2..13) continue

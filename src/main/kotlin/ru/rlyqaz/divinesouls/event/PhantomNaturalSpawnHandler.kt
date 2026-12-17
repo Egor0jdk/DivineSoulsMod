@@ -1,6 +1,5 @@
 package ru.rlyqaz.divinesouls.event
 
-import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.Difficulty
 import net.minecraft.world.entity.EntityType
@@ -9,6 +8,7 @@ import net.minecraft.world.entity.monster.Phantom
 import net.minecraft.world.level.Level
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
+import net.neoforged.neoforge.event.EventHooks
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
@@ -21,32 +21,29 @@ object PhantomNaturalSpawnHandler {
         if (level.dimension() != Level.OVERWORLD) return
         if (level.difficulty == Difficulty.PEACEFUL) return
         if (!level.isNight) return
-        if (level.gameTime % 240L != 0L) return
+        if (level.gameTime % 1200L != 0L) return
 
         val players = level.players()
         if (players.isEmpty()) return
         val targetPlayer = players[level.random.nextInt(players.size)]
-        if (targetPlayer.isSpectator) return
+        if (targetPlayer.isSpectator || targetPlayer.isCreative) return
 
         val playerPos = targetPlayer.blockPosition()
         if (!level.canSeeSky(playerPos.above())) return
-        if (level.random.nextFloat().compareTo(0.22f) != -1) return
+        if (level.random.nextFloat().compareTo(0.12f) != -1) return
 
-        val existing = level.getEntitiesOfClass(Phantom::class.java, targetPlayer.boundingBox.inflate(64.0))
+        val existing = level.getEntitiesOfClass(Phantom::class.java, targetPlayer.boundingBox.inflate(96.0))
         if (existing.isNotEmpty()) return
 
-        val count = 1 + level.random.nextInt(2)
-        repeat(count) {
-            val ox = level.random.nextInt(25) - 12
-            val oz = level.random.nextInt(25) - 12
-            val oy = 18 + level.random.nextInt(9)
-            val spawnPos = playerPos.offset(ox, oy, oz)
-            if (!level.isEmptyBlock(spawnPos) || !level.isEmptyBlock(spawnPos.above())) return@repeat
+        val ox = level.random.nextInt(25) - 12
+        val oz = level.random.nextInt(25) - 12
+        val oy = 22 + level.random.nextInt(11)
+        val spawnPos = playerPos.offset(ox, oy, oz)
+        if (!level.canSeeSky(spawnPos) || !level.isEmptyBlock(spawnPos) || !level.isEmptyBlock(spawnPos.above())) return
 
-            val phantom = EntityType.PHANTOM.create(level) ?: return@repeat
-            phantom.moveTo(spawnPos.x + 0.5, spawnPos.y.toDouble(), spawnPos.z + 0.5, level.random.nextFloat() * 360.0f, 0.0f)
-            phantom.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.NATURAL, null)
-            level.addFreshEntity(phantom)
-        }
+        val phantom = EntityType.PHANTOM.create(level) ?: return
+        phantom.moveTo(spawnPos.x + 0.5, spawnPos.y.toDouble(), spawnPos.z + 0.5, level.random.nextFloat() * 360.0f, 0.0f)
+        EventHooks.finalizeMobSpawn(phantom, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.NATURAL, null)
+        level.addFreshEntity(phantom)
     }
 }

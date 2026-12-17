@@ -83,6 +83,16 @@ object WingsFlightHandler {
         private var dashCooldownTicks = 0
 
         @SubscribeEvent
+        fun onElytraTooltip(event: net.neoforged.neoforge.event.entity.player.ItemTooltipEvent) {
+            if (event.itemStack.`is`(Items.ELYTRA)) {
+                event.toolTip.add(
+                    net.minecraft.network.chat.Component.translatable("tooltip.divinesouls.elytra_1")
+                        .withStyle(net.minecraft.ChatFormatting.AQUA)
+                )
+            }
+        }
+
+        @SubscribeEvent
         fun onClientPlayerTick(event: PlayerTickEvent.Post) {
             val player = event.entity
             if (!player.level().isClientSide) return

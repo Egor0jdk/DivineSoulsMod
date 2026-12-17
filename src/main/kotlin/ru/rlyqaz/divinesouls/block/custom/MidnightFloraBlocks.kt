@@ -171,9 +171,37 @@ class MidnightSaplingBlock(properties: Properties) : BushBlock(properties), Bone
     override fun mayPlaceOn(state: BlockState, level: BlockGetter, pos: BlockPos): Boolean =
         state.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.MIDNIGHT_DIRT.get()) || state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) || state.`is`(ModBlocks.GREAT_SOIL.get())
 
+    private fun findGiantSaplingOrigin(level: LevelReader, pos: BlockPos): BlockPos? {
+        for (ox in -1..0) {
+            for (oz in -1..0) {
+                val origin = pos.offset(ox, 0, oz)
+                var allFour = true
+                for (dx in 0..1) {
+                    for (dz in 0..1) {
+                        if (!level.getBlockState(origin.offset(dx, 0, dz)).`is`(this)) {
+                            allFour = false
+                            break
+                        }
+                    }
+                    if (!allFour) break
+                }
+                if (allFour) return origin
+            }
+        }
+        return null
+    }
+
+    private fun tryGrowTree(level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        val giantOrigin = findGiantSaplingOrigin(level, pos)
+        if (giantOrigin != null) {
+            if (InsomniaFeature.growGiantMidnightTree(level, giantOrigin, random, natural = false)) return
+        }
+        InsomniaFeature.growMidnightTree(level, pos, random, natural = false)
+    }
+
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         if (random.nextInt(7) == 0) {
-            InsomniaFeature.growMidnightTree(level, pos, random)
+            tryGrowTree(level, pos, random)
         }
     }
 
@@ -182,7 +210,7 @@ class MidnightSaplingBlock(properties: Properties) : BushBlock(properties), Bone
         random.nextFloat().compareTo(0.45f) == -1
 
     override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
-        InsomniaFeature.growMidnightTree(level, pos, random)
+        tryGrowTree(level, pos, random)
     }
 }
 
@@ -192,6 +220,14 @@ class LifeFruitPodBlock(properties: Properties) : Block(properties) {
     }
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
+
+    override fun getCloneItemStack(
+        state: BlockState,
+        target: net.minecraft.world.phys.HitResult,
+        level: LevelReader,
+        pos: BlockPos,
+        player: net.minecraft.world.entity.player.Player
+    ): net.minecraft.world.item.ItemStack = net.minecraft.world.item.ItemStack(ru.rlyqaz.divinesouls.item.ModItems.LIFE_FRUIT.get())
 
     override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos): Boolean =
         level.getBlockState(pos.above()).`is`(ModBlocks.MIDNIGHT_LEAVES.get())
