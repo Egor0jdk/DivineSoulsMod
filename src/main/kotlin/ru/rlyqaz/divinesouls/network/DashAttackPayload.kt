@@ -28,17 +28,33 @@ object DashAttackPayload : CustomPacketPayload {
             if (!player.isUsingItem) return@enqueueWork
 
             val usedItem = player.useItem.item
+            val isVanillaShield = usedItem == net.minecraft.world.item.Items.SHIELD
             val isCrystalShield = usedItem == ModWeapons.END_CRYSTAL_SHIELD.get()
             val isEnrichedShield = usedItem == ModWeapons.ENRICHED_ABYSSALITE_SHIELD.get()
             val isOneiriteShield = usedItem == ModWeapons.ONEIRITE_SHIELD.get()
-            if (!isCrystalShield && !isEnrichedShield && !isOneiriteShield) return@enqueueWork
+            if (!isVanillaShield && !isCrystalShield && !isEnrichedShield && !isOneiriteShield) return@enqueueWork
             val nowTick = level.gameTime
             if (nowTick - player.persistentData.getLong("DivineSoulsLastShieldDash") < 25L) return@enqueueWork
             player.persistentData.putLong("DivineSoulsLastShieldDash", nowTick)
 
-            val dashDamage = when { isOneiriteShield -> 22.5f; isEnrichedShield -> 16.5f; else -> 6.0f }
-            val knockbackStrength = if (isOneiriteShield) 1.4 else if (isEnrichedShield) 1.15 else 0.8
-            val reach = if (isOneiriteShield) 2.4 else if (isEnrichedShield) 2.1 else 1.75
+            val dashDamage = when {
+                isOneiriteShield -> 22.5f
+                isEnrichedShield -> 16.5f
+                isCrystalShield -> 6.0f
+                else -> 3.0f
+            }
+            val knockbackStrength = when {
+                isOneiriteShield -> 1.4
+                isEnrichedShield -> 1.15
+                isCrystalShield -> 0.8
+                else -> 0.55
+            }
+            val reach = when {
+                isOneiriteShield -> 2.4
+                isEnrichedShield -> 2.1
+                isCrystalShield -> 1.75
+                else -> 1.5
+            }
 
             val lookVec = player.lookAngle
             val searchBox = player.boundingBox.expandTowards(lookVec.scale(reach)).inflate(0.75)

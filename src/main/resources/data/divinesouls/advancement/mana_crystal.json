@@ -16,17 +16,8 @@
     "hidden": false
   },
   "criteria": {
-    "c": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "divinesouls:mana_crystal"
-            ]
-          }
-        ]
-      }
+    "capped": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

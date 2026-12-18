@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:sculk_flower"
+    "divinesouls:sculk_flower",
+    "divinesouls:midnight_flower"
   ]
 }

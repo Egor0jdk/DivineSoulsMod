@@ -91,6 +91,17 @@ class HealthUpgradeItem(
             val newBonus = (data.bonusHealth + healthGain).coerceAtMost(maxBonusHealthCap)
             player.setData(ModAttachments.MANA.get(), data.copy(bonusHealth = newBonus))
             ManaManager.applyBonusHealth(player)
+            val hpAdvId = when {
+                newBonus >= 40.0f -> "divine_heart"
+                newBonus >= 20.0f -> "life_fruit"
+                newBonus >= 10.0f -> "life_crystal"
+                else -> null
+            }
+            if (hpAdvId != null) {
+                player.server.advancements.get(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ru.rlyqaz.divinesouls.DivineSoulsMod.MOD_ID, hpAdvId)
+                )?.let { player.advancements.award(it, "capped") }
+            }
             player.heal(healthGain)
 
             if (isEdibleFruit) {
@@ -171,6 +182,16 @@ class ManaUpgradeItem(
             val newMana = (data.mana + manaGain).coerceAtMost(newMax)
             player.setData(ModAttachments.MANA.get(), data.copy(mana = newMana, maxMana = newMax))
             ManaManager.syncToClient(player)
+            val manaAdvId = when {
+                newMax >= 200 -> "astral_star"
+                newMax >= 150 -> "mana_crystal"
+                else -> null
+            }
+            if (manaAdvId != null) {
+                player.server.advancements.get(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ru.rlyqaz.divinesouls.DivineSoulsMod.MOD_ID, manaAdvId)
+                )?.let { player.advancements.award(it, "capped") }
+            }
 
             level.playSound(
                 null, player.x, player.y, player.z,

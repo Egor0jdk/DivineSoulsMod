@@ -119,19 +119,76 @@ object EndCityDragonHeadGuarantee {
                 if (foundHead) break
             }
 
-            if (!foundHead && chests.isNotEmpty()) {
-                val chosenChest = chests[level.random.nextInt(chests.size)]
-                chosenChest.unpackLootTable(null)
-                var targetSlot = 0
-                for (slot in 0 until chosenChest.containerSize) {
-                    if (chosenChest.getItem(slot).isEmpty) {
-                        targetSlot = slot
-                        break
+            if (!foundHead) {
+                if (chests.isNotEmpty()) {
+                    val chosenChest = chests[level.random.nextInt(chests.size)]
+                    chosenChest.unpackLootTable(null)
+                    var targetSlot = 0
+                    for (slot in 0 until chosenChest.containerSize) {
+                        if (chosenChest.getItem(slot).isEmpty) {
+                            targetSlot = slot
+                            break
+                        }
+                    }
+                    chosenChest.setItem(targetSlot, ItemStack(Items.DRAGON_HEAD, 1))
+                    chosenChest.setChanged()
+                    DivineSoulsMod.LOGGER.info("Divine Souls: Added guaranteed Dragon Head to random chest at ${chosenChest.blockPos}")
+                } else {
+                    var placedPos: BlockPos? = null
+                    var outdoorFallback: BlockPos? = null
+                    val cx = (task.minX + task.maxX) / 2
+                    val cz = (task.minZ + task.maxZ) / 2
+                    for (r in 0..14) {
+                        for (dx in -r..r) {
+                            for (dz in -r..r) {
+                                val tx = cx + dx
+                                val tz = cz + dz
+                                if (tx !in task.minX..task.maxX || tz !in task.minZ..task.maxZ) continue
+                                for (ty in task.maxY downTo task.minY) {
+                                    val floorPos = BlockPos(tx, ty - 1, tz)
+                                    val spot = BlockPos(tx, ty, tz)
+                                    val floorState = level.getBlockState(floorPos)
+                                    if (!floorState.isAir && floorState.fluidState.isEmpty &&
+                                        floorState.isFaceSturdy(level, floorPos, net.minecraft.core.Direction.UP) &&
+                                        level.getBlockState(spot).isAir && level.getBlockState(spot.above()).isAir
+                                    ) {
+                                        val hasRoof = (2..10).any { dy -> !level.getBlockState(spot.above(dy)).isAir }
+                                        if (hasRoof) {
+                                            placedPos = spot
+                                            break
+                                        } else if (outdoorFallback == null) {
+                                            outdoorFallback = spot
+                                        }
+                                    }
+                                }
+                                if (placedPos != null) break
+                            }
+                            if (placedPos != null) break
+                        }
+                        if (placedPos != null) break
+                    }
+                    if (placedPos != null) {
+                        level.setBlock(placedPos, Blocks.CHEST.defaultBlockState(), 3)
+                        val be = level.getBlockEntity(placedPos)
+                        if (be is ChestBlockEntity) {
+                            be.setItem(13, ItemStack(Items.DRAGON_HEAD, 1))
+                            if (level.random.nextFloat() < 0.65f) {
+                                be.setItem(11, ItemStack(ru.rlyqaz.divinesouls.item.ModItems.END_CRYSTAL_GEM.get(), 1 + level.random.nextInt(3)))
+                            }
+                            if (level.random.nextFloat() < 0.50f) {
+                                be.setItem(15, ItemStack(Items.END_ROD, 1 + level.random.nextInt(3)))
+                            }
+                            be.setChanged()
+                            DivineSoulsMod.LOGGER.info("Divine Souls: Spawned indoor fallback chest with Dragon Head at $placedPos")
+                        }
+                    } else if (outdoorFallback != null) {
+                        val rot = level.random.nextInt(16)
+                        val headState = Blocks.DRAGON_HEAD.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.SkullBlock.ROTATION, rot)
+                        level.setBlock(outdoorFallback, headState, 3)
+                        DivineSoulsMod.LOGGER.info("Divine Souls: Placed fallback Dragon Head block at $outdoorFallback")
                     }
                 }
-                chosenChest.setItem(targetSlot, ItemStack(Items.DRAGON_HEAD, 1))
-                chosenChest.setChanged()
-                DivineSoulsMod.LOGGER.info("Divine Souls: Added guaranteed Dragon Head to random chest at ${chosenChest.blockPos}")
             }
 
             saved.markProcessed(task.origin)

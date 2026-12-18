@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:abyssal_ingot",
+    "divinesouls:viridite_ingot",
+    "divinesouls:florabyss_alloy",
+    "divinesouls:somnite_ingot",
+    "divinesouls:enriched_abyssalite_ingot",
+    "divinesouls:oneirite"
+  ]
+}
