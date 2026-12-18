@@ -81,7 +81,7 @@ class AstralColossusRenderer(context: EntityRendererProvider.Context) :
             val walk = Mth.cos(limbSwing * 0.60f) * 1.0f * limbSwingAmount
             rightLeg.xRot = -walk; leftLeg.xRot = walk
             val smash = Mth.sin(attackTime * Math.PI.toFloat())
-            if (smash.compareTo(0.01f) == 1) { rightArm.xRot = -2.1f * smash; leftArm.xRot = -2.1f * smash }
+            if (smash > 0.01f) { rightArm.xRot = -2.1f * smash; leftArm.xRot = -2.1f * smash }
             else { rightArm.xRot = walk * 0.75f; leftArm.xRot = -walk * 0.75f }
         }
 

@@ -149,7 +149,7 @@ object TwilightTwinsCoordinator {
         val totalCur = self.health.coerceAtLeast(0.0f) + partnerCurHp
         val ratio = (totalCur / totalMax).coerceIn(0.0f, 1.0f)
 
-        if (ratio.compareTo(0.5f) != 1) {
+        if (ratio <= 0.5f) {
             if (self is TwilightTwinAxeEntity && !self.isPhaseTwo()) self.enterPhaseTwo(level)
             if (self is TwilightTwinBowEntity && !self.isPhaseTwo()) self.enterPhaseTwo(level)
             if (partner is TwilightTwinAxeEntity && !partner.isPhaseTwo()) partner.enterPhaseTwo(level)
@@ -186,7 +186,7 @@ object TwilightTwinsCoordinator {
         level.addFreshEntity(ItemEntity(level, deadTwin.x - 0.35, deadTwin.y + 1.1, deadTwin.z, ItemStack(ModItems.LEFT_TWIN_SOUL.get(), 1)))
         level.addFreshEntity(ItemEntity(level, deadTwin.x + 0.35, deadTwin.y + 1.1, deadTwin.z, ItemStack(ModItems.RIGHT_TWIN_SOUL.get(), 1)))
 
-        if (deadTwin.random.nextFloat().compareTo(0.38f) == -1) {
+        if (deadTwin.random.nextFloat() < 0.38f) {
             level.addFreshEntity(ItemEntity(level, deadTwin.x, deadTwin.y + 1.25, deadTwin.z, ItemStack(ModWeapons.TWILIGHT_GREATBOW.get(), 1)))
         }
     }
@@ -254,7 +254,7 @@ object TwilightTwinsCoordinator {
                 }
             }
             bar.name = title
-            bar.progress = if (maxHp.compareTo(0.0f) == 1) (curHp / maxHp).coerceIn(0.0f, 1.0f) else 0.0f
+            bar.progress = if (maxHp > 0.0f) (curHp / maxHp).coerceIn(0.0f, 1.0f) else 0.0f
             if (!bar.players.contains(player)) {
                 bar.addPlayer(player)
             }

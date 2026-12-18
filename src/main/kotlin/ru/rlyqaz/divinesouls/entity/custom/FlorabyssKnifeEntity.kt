@@ -45,7 +45,7 @@ class FlorabyssKnifeEntity : ThrowableItemProjectile {
 
         val currentVel = deltaMovement
         val speed = currentVel.length()
-        if (speed.compareTo(0.25) == 1) {
+        if (speed > 0.25) {
             val forward = currentVel.normalize()
             val searchBox = boundingBox.inflate(11.0)
             val candidates = level().getEntitiesOfClass(LivingEntity::class.java, searchBox) { entity ->
@@ -56,11 +56,11 @@ class FlorabyssKnifeEntity : ThrowableItemProjectile {
             for (candidate in candidates) {
                 val toTarget = candidate.getEyePosition(1.0f).subtract(position())
                 val dist = toTarget.length()
-                if (dist.compareTo(0.3) == -1) continue
+                if (dist < 0.3) continue
                 val dot = forward.dot(toTarget.normalize())
-                if (dot.compareTo(0.55) == 1) {
+                if (dot > 0.55) {
                     val score = dot * 2.2 - (dist / 13.0)
-                    if (score.compareTo(bestScore) == 1) {
+                    if (score > bestScore) {
                         bestScore = score
                         bestTarget = candidate
                     }

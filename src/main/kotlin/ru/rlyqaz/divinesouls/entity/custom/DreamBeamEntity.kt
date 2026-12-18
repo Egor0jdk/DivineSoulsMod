@@ -97,7 +97,7 @@ class DreamBeamEntity(
 
         private fun resolveGroundY(level: ServerLevel, px: Double, pz: Double, fallback: Double): Double {
             val surfY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(px), Mth.floor(pz)).toDouble()
-            return if (surfY.compareTo(20.0) == 1) surfY else fallback
+            return if (surfY > 20.0) surfY else fallback
         }
     }
 
@@ -119,7 +119,7 @@ class DreamBeamEntity(
 
         val serverLevel = level() as ServerLevel
 
-        if (orbitRadius.compareTo(0.01) == 1) {
+        if (orbitRadius > 0.01) {
             orbitAngle += orbitSpeed
             val nx = orbitCenterX + cos(orbitAngle) * orbitRadius
             val nz = orbitCenterZ + sin(orbitAngle) * orbitRadius
@@ -165,7 +165,7 @@ class DreamBeamEntity(
         }
     }
 
-    override fun shouldRenderAtSqrDistance(distance: Double): Boolean = distance.compareTo(128.0 * 128.0) == -1
+    override fun shouldRenderAtSqrDistance(distance: Double): Boolean = distance < 128.0 * 128.0
 
     override fun readAdditionalSaveData(compound: CompoundTag) {
         if (compound.hasUUID("OwnerUuid")) ownerUuid = compound.getUUID("OwnerUuid")

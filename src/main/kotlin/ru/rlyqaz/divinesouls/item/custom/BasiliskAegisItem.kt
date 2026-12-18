@@ -107,7 +107,7 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
         fun onPlayerDamaged(event: LivingDamageEvent.Pre) {
             val player = event.entity as? ServerPlayer ?: return
             val incomingDamage = event.originalDamage
-            if (incomingDamage.compareTo(0.5f) != 1) return
+            if (incomingDamage <= 0.5f) return
             if (!hasAegis(player)) return
 
             val src = event.source
@@ -121,11 +121,11 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
 
             val manaData = player.getData(ModAttachments.MANA.get())
             var manaAbsorbed = 0.0f
-            if (manaData.mana > 0 && manaData.maxMana > 0 && remainingAfterBase.compareTo(0.2f) == 1) {
+            if (manaData.mana > 0 && manaData.maxMana > 0 && remainingAfterBase > 0.2f) {
                 val manaRatio = (manaData.mana.toFloat() / manaData.maxMana.toFloat()).coerceIn(0.0f, 1.0f)
                 val maxRatio = if (isMagicOrSonic) 0.20f else 0.30f
                 manaAbsorbed = remainingAfterBase * (maxRatio * manaRatio)
-                if (manaAbsorbed.compareTo(0.1f) == 1) {
+                if (manaAbsorbed > 0.1f) {
                     val manaCost = (manaAbsorbed * 3.0f).toInt().coerceIn(3, 12)
                     val actualSpent = minOf(manaData.mana, manaCost)
                     player.setData(
@@ -139,10 +139,10 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
             }
 
             val totalAbsorbed = baseMagicReduction + manaAbsorbed
-            if (totalAbsorbed.compareTo(0.1f) != 1) return
+            if (totalAbsorbed <= 0.1f) return
 
             event.newDamage = (incomingDamage - totalAbsorbed).coerceAtLeast(0.0f)
-            if (manaAbsorbed.compareTo(0.1f) == 1) {
+            if (manaAbsorbed > 0.1f) {
                 val level = player.serverLevel()
                 level.playSound(
                     null, player.x, player.y, player.z,

@@ -33,7 +33,7 @@ class EternitySlashEntity : Projectile {
     override fun tick() {
         super.tick()
         lifeTicks++
-        if (lifeTicks.compareTo(28) == 1) { discard(); return }
+        if (lifeTicks > 28) { discard(); return }
 
         val motion = deltaMovement
         val horiz = sqrt(motion.x * motion.x + motion.z * motion.z)

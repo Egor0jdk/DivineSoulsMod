@@ -243,7 +243,7 @@ object SculkInfectionManager {
 
                     // 6. До 3 блоков земли под дёрном -> Ванильный блок скалка (minecraft:sculk)
                     if (state.`is`(Blocks.DIRT) || state.`is`(Blocks.COARSE_DIRT) || state.`is`(Blocks.ROOTED_DIRT)) {
-                        if (dirtConvertedCount.compareTo(3) == -1) {
+                        if (dirtConvertedCount < 3) {
                             chunk.setBlockState(mutablePos, Blocks.SCULK.defaultBlockState(), false)
                             level.chunkSource.blockChanged(mutablePos.immutable())
                             dirtConvertedCount++

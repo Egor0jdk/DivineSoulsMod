@@ -48,7 +48,7 @@ class IceShardEntity : ThrowableItemProjectile {
     override fun tick() {
         super.tick()
 
-        if (tickCount.compareTo(maxLifeTicks) != -1) {
+        if (tickCount >= maxLifeTicks) {
             if (!level().isClientSide) {
                 level().broadcastEntityEvent(this, 3)
                 discard()

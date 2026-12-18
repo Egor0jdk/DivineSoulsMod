@@ -64,7 +64,7 @@ class NightmareSpitterEntity(
             random: RandomSource
         ): Boolean {
             if (level.difficulty == Difficulty.PEACEFUL) return false
-            if (pos.y.compareTo(60) == -1 || !level.getBlockState(pos).isAir) return false
+            if (pos.y < 60 || !level.getBlockState(pos).isAir) return false
             var hasGroundBelow = false
             for (dy in 1..4) {
                 val below = level.getBlockState(pos.below(dy))
@@ -81,7 +81,7 @@ class NightmareSpitterEntity(
                 NightmareSpitterEntity::class.java,
                 AABB(pos).inflate(44.0)
             )
-            return nearby.size.compareTo(3) == -1
+            return nearby.size < 3
         }
     }
 
@@ -144,17 +144,17 @@ class NightmareSpitterEntity(
 
             val distSq = spitter.distanceToSqr(target)
             // Кайтинг как у лучника: если игрок подходит ближе 8 блоков (64.0) — отлетает назад, не отворачиваясь!
-            if (distSq.compareTo(64.0) == -1) {
+            if (distSq < 64.0) {
                 val away = spitter.position().subtract(target.position())
                 val horiz = Vec3(away.x, 0.0, away.z)
-                val norm = if (horiz.lengthSqr().compareTo(0.01) == 1) horiz.normalize() else spitter.lookAngle.scale(-1.0)
+                val norm = if (horiz.lengthSqr() > 0.01) horiz.normalize() else spitter.lookAngle.scale(-1.0)
                 spitter.moveControl.setWantedPosition(
                     spitter.x + norm.x * 8.5,
                     target.y + 2.3,
                     spitter.z + norm.z * 8.5,
                     1.55
                 )
-            } else if (distSq.compareTo(225.0) == 1) {
+            } else if (distSq > 225.0) {
                 spitter.moveControl.setWantedPosition(target.x, target.y + 1.8, target.z, 1.35)
             }
 
@@ -169,7 +169,7 @@ class NightmareSpitterEntity(
                 return
             }
 
-            if (distSq.compareTo(625.0) != 1 && spitter.sensing.hasLineOfSight(target)) {
+            if (distSq <= 625.0 && spitter.sensing.hasLineOfSight(target)) {
                 spitCooldown = 38
                 val glob = NightmareSpitEntity(serverLevel, spitter, 13.0f)
                 val sx = spitter.x

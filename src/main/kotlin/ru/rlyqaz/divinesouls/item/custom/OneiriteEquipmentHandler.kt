@@ -50,20 +50,20 @@ object OneiriteEquipmentHandler {
         val left = menu.getSlot(0).item
         val base = menu.getSlot(1).item
         val right = menu.getSlot(2).item
-        if (!base.isDamaged || base.maxDamage.compareTo(0) != 1) return 0
+        if (!base.isDamaged || base.maxDamage <= 0) return 0
         val step = (base.maxDamage / 4).coerceAtLeast(1)
         val neededPairs = ((base.damageValue + step - 1) / step).coerceAtLeast(1)
         val availablePairs = minOf(left.count, right.count)
         val maxByItems = minOf(neededPairs, availablePairs)
-        if (maxByItems.compareTo(0) != 1) return 0
+        if (maxByItems <= 0) return 0
         if (player.isCreative) return maxByItems
         val affordablePairs = player.experienceLevel / 2
-        return if (affordablePairs.compareTo(1) != -1) minOf(maxByItems, affordablePairs) else maxByItems
+        return if (affordablePairs >= 1) minOf(maxByItems, affordablePairs) else maxByItems
     }
 
     fun getRepairXpCost(menu: SmithingMenu, player: Player): Int {
         val pairs = getRepairPairsUsed(menu, player)
-        return if (pairs.compareTo(0) == 1) pairs * 2 else 0
+        return if (pairs > 0) pairs * 2 else 0
     }
 
     fun getRepairedCopy(baseStack: ItemStack, pairs: Int): ItemStack {
@@ -87,7 +87,7 @@ object OneiriteEquipmentHandler {
             val base = menu.getSlot(1).item
             val pairs = getRepairPairsUsed(menu, player)
             val cost = pairs * 2
-            if (pairs.compareTo(0) == 1 && (player.isCreative || player.experienceLevel.compareTo(cost) != -1)) {
+            if (pairs > 0 && (player.isCreative || player.experienceLevel >= cost)) {
                 val repaired = getRepairedCopy(base, pairs)
                 if (!ItemStack.matches(resultSlot.item, repaired)) {
                     resultSlot.set(repaired)
@@ -150,7 +150,7 @@ object OneiriteEquipmentHandler {
         override fun mayPickup(player: Player): Boolean {
             if (isSmithingRepairRecipe(menu)) {
                 val cost = getRepairXpCost(menu, player)
-                return player.isCreative || player.experienceLevel.compareTo(cost) != -1
+                return player.isCreative || player.experienceLevel >= cost
             }
             return delegate.mayPickup(player)
         }
@@ -185,8 +185,8 @@ object OneiriteEquipmentHandler {
         if (level.isClientSide || target !is LivingEntity) return
         if (!player.mainHandItem.`is`(ModWeapons.ONEIRITE_SWORD.get())) return
         val attackStrength = player.getAttackStrengthScale(0.5f)
-        if (attackStrength.compareTo(0.5f) == -1) return
-        if (player.random.nextFloat().compareTo(0.62f * attackStrength) == -1) {
+        if (attackStrength < 0.5f) return
+        if (player.random.nextFloat() < 0.62f * attackStrength) {
             val serverLevel = level as ServerLevel
             target.hurt(serverLevel.damageSources().indirectMagic(player, player), 17.5f * attackStrength)
             serverLevel.playSound(null, target.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.15f, 1.55f)

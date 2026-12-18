@@ -51,9 +51,9 @@ object ManaHudOverlay {
             guiGraphics.blit(STAR_EMPTY, x, y, 0f, 0f, 9, 9, 9, 9)
 
             val diff = data.mana - starThreshold
-            if (diff.compareTo(10) != -1) {
+            if (diff >= 10) {
                 guiGraphics.blit(STAR_FULL, x, y, 0f, 0f, 9, 9, 9, 9)
-            } else if (diff.compareTo(5) != -1) {
+            } else if (diff >= 5) {
                 guiGraphics.blit(STAR_HALF, x, y, 0f, 0f, 9, 9, 9, 9)
             }
         }

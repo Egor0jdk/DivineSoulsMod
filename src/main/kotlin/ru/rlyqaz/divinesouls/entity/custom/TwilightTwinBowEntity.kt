@@ -140,7 +140,7 @@ class TwilightTwinBowEntity(
             TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, this, partnerUuid, target)
         }
         val anchor = arenaCenter
-        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5).compareTo(34.0 * 34.0) == 1) {
+        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5) > 34.0 * 34.0) {
             teleportTo(anchor.x + 4.5, (anchor.y + 1).toDouble(), anchor.z + 0.5)
         }
     }
@@ -253,7 +253,7 @@ class TwilightTwinBowEntity(
                 twin.yBodyRot = faceYaw
                 twin.yHeadRot = faceYaw
                 val away = Vec3(twin.x - target.x, 0.0, twin.z - target.z)
-                if (away.lengthSqr().compareTo(0.01) == 1 && distSq.compareTo(225.0) == -1) {
+                if (away.lengthSqr() > 0.01 && distSq < 225.0) {
                     val backDir = away.normalize()
                     val stepX = twin.x + backDir.x * 1.4
                     val stepZ = twin.z + backDir.z * 1.4
@@ -277,13 +277,13 @@ class TwilightTwinBowEntity(
             } else {
                 0.0
             }
-            val nearEdge = anchor != null && distFromCenterSq.compareTo(maxArenaRadius * maxArenaRadius) == 1
-            if (distSq.compareTo(49.0) == -1 && dodgeCooldown == 0 && twin.onGround() && !nearEdge) {
+            val nearEdge = anchor != null && distFromCenterSq > maxArenaRadius * maxArenaRadius
+            if (distSq < 49.0 && dodgeCooldown == 0 && twin.onGround() && !nearEdge) {
                 dodgeCooldown = if (p2) 45 else 65
                 strafeSign = -strafeSign
                 val away = twin.position().subtract(target.position())
                 val horiz = Vec3(away.x, 0.0, away.z).let {
-                    if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else twin.lookAngle.scale(-1.0)
+                    if (it.lengthSqr() > 0.01) it.normalize() else twin.lookAngle.scale(-1.0)
                 }
                 val side = Vec3(-horiz.z * strafeSign, 0.0, horiz.x * strafeSign)
                 val jumpVec = Vec3(horiz.x * 0.72 + side.x * 0.65, 0.42, horiz.z * 0.72 + side.z * 0.65)
@@ -297,13 +297,13 @@ class TwilightTwinBowEntity(
                 val tangent = Vec3(-toCenter.z * strafeSign, 0.0, toCenter.x * strafeSign)
                 val safeDest = twin.position().add(toCenter.scale(8.0)).add(tangent.scale(5.0))
                 twin.navigation.moveTo(safeDest.x, twin.y, safeDest.z, if (p2) 1.35 else 1.2)
-            } else if (distSq.compareTo(100.0) == -1) {
+            } else if (distSq < 100.0) {
                 val away = Vec3(twin.x - target.x, 0.0, twin.z - target.z).normalize()
                 val side = Vec3(-away.z * strafeSign, 0.0, away.x * strafeSign)
                 var dest = twin.position().add(away.scale(5.5)).add(side.scale(4.5))
                 if (anchor != null) {
                     val fromCenter = Vec3(dest.x - (anchor.x + 0.5), 0.0, dest.z - (anchor.z + 0.5))
-                    if (fromCenter.length().compareTo(maxArenaRadius) == 1) {
+                    if (fromCenter.length() > maxArenaRadius) {
                         dest = Vec3(anchor.x + 0.5, twin.y, anchor.z + 0.5).add(fromCenter.normalize().scale(maxArenaRadius - 2.0))
                     }
                 }
@@ -316,7 +316,7 @@ class TwilightTwinBowEntity(
                 } else {
                     twin.navigation.moveTo(dest.x, twin.y, dest.z, if (p2) 1.3 else 1.15)
                 }
-            } else if (distSq.compareTo(484.0) == 1) {
+            } else if (distSq > 484.0) {
                 twin.navigation.moveTo(target, if (p2) 1.3 else 1.15)
             } else {
                 val toTarget = Vec3(target.x - twin.x, 0.0, target.z - twin.z).normalize()
@@ -328,7 +328,7 @@ class TwilightTwinBowEntity(
                     twin.navigation.moveTo(dest.x, twin.y, dest.z, if (p2) 1.2 else 1.05)
                 }
             }
-            if (shootCooldown == 0 && distSq.compareTo(1225.0) != 1 && twin.sensing.hasLineOfSight(target)) {
+            if (shootCooldown == 0 && distSq <= 1225.0 && twin.sensing.hasLineOfSight(target)) {
                 drawTicks = if (p2) 13 else 17
                 twin.setDrawingBow(true)
                 twin.playSound(SoundEvents.CROSSBOW_LOADING_START.value(), 1.1f, 0.8f)

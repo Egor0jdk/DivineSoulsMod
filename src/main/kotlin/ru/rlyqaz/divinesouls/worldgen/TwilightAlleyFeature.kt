@@ -35,9 +35,9 @@ class TwilightAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<Non
                             treeCandidates.add(ground)
                         }
                         val roll = random.nextFloat()
-                        if (roll.compareTo(0.16f) == -1) {
+                        if (roll < 0.16f) {
                             level.setBlock(ground.above(), shortGrass, 2)
-                        } else if (roll.compareTo(0.20f) == -1) {
+                        } else if (roll < 0.20f) {
                             level.setBlock(ground.above(), flower, 2)
                         }
                     }
@@ -47,7 +47,7 @@ class TwilightAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<Non
 
         // 1. Сначала сажаем редкие деревья Полуночника (~1 дерево на 3-4 чанка)
         val treeSpots = mutableListOf<BlockPos>()
-        if (treeCandidates.isNotEmpty() && random.nextFloat().compareTo(0.28f) == -1) {
+        if (treeCandidates.isNotEmpty() && random.nextFloat() < 0.28f) {
             val treeBase = treeCandidates[random.nextInt(treeCandidates.size)]
             if (InsomniaFeature.growMidnightTree(level, treeBase.above(), random)) {
                 treeSpots.add(treeBase)
@@ -55,10 +55,10 @@ class TwilightAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<Non
         }
 
         // 2. Затем создаём крупные замкнутые озёра в Сумеречной аллее (шанс 52%, без деревьев и травы в воде)
-        if (treeCandidates.isNotEmpty() && random.nextFloat().compareTo(0.52f) == -1) {
+        if (treeCandidates.isNotEmpty() && random.nextFloat() < 0.52f) {
             val center = treeCandidates[random.nextInt(treeCandidates.size)]
             val radius = 5 + random.nextInt(4)
-            val nearTree = treeSpots.any { it.distSqr(center).compareTo((radius + 4) * (radius + 4)) != 1 }
+            val nearTree = treeSpots.any { it.distSqr(center) <= (radius + 4) * (radius + 4) }
             var closedBasin = !nearTree
             if (closedBasin) {
                 for (dx in -(radius + 1)..(radius + 1)) {
@@ -86,9 +86,9 @@ class TwilightAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<Non
                         val effR = (radius + wobble).coerceAtLeast(3.5)
                         val dSq = (dx * dx + dz * dz).toDouble()
                         val topP = center.offset(dx, 0, dz)
-                        if (dSq.compareTo(effR * effR) == 1) {
+                        if (dSq > effR * effR) {
                             // Береговой обод: выравниваем на 1 блок выше воды, чтобы озеро не утопало в яме и не протекало
-                            if (dSq.compareTo((effR + 1.3) * (effR + 1.3)) != 1 && level.isEmptyBlock(topP)) {
+                            if (dSq <= (effR + 1.3) * (effR + 1.3) && level.isEmptyBlock(topP)) {
                                 level.setBlock(topP, grassState, 2)
                             }
                             continue
@@ -99,13 +99,13 @@ class TwilightAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<Non
                         level.scheduleTick(topP, net.minecraft.world.level.material.Fluids.WATER, 0)
                         val innerR = (effR - 1.6).coerceAtLeast(1.5)
                         val coreR = (effR - 3.0).coerceAtLeast(0.0)
-                        if (dSq.compareTo(coreR * coreR) != 1 && level.getBlockState(topP.below(3)).isSolidRender(level, topP.below(3))) {
+                        if (dSq <= coreR * coreR && level.getBlockState(topP.below(3)).isSolidRender(level, topP.below(3))) {
                             level.setBlock(topP.below(), waterState, 2)
                             level.setBlock(topP.below(2), waterState, 2)
                             level.scheduleTick(topP.below(), net.minecraft.world.level.material.Fluids.WATER, 0)
                             level.scheduleTick(topP.below(2), net.minecraft.world.level.material.Fluids.WATER, 0)
                             level.setBlock(topP.below(3), slateState, 2)
-                        } else if (dSq.compareTo(innerR * innerR) != 1 && level.getBlockState(topP.below(2)).isSolidRender(level, topP.below(2))) {
+                        } else if (dSq <= innerR * innerR && level.getBlockState(topP.below(2)).isSolidRender(level, topP.below(2))) {
                             level.setBlock(topP.below(), waterState, 2)
                             level.scheduleTick(topP.below(), net.minecraft.world.level.material.Fluids.WATER, 0)
                             level.setBlock(topP.below(2), slateState, 2)

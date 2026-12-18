@@ -47,7 +47,7 @@ class DreamerCallItem(properties: Properties) : Item(properties) {
         val start = Vec3(player.x, player.eyeY - 0.15, player.z)
         val rawDir = Vec3(targetPos.x + 0.5 - start.x, 0.0, targetPos.z + 0.5 - start.z)
         val dist = rawDir.length()
-        val dir = if (dist.compareTo(0.01) == 1) rawDir.normalize() else player.lookAngle
+        val dir = if (dist > 0.01) rawDir.normalize() else player.lookAngle
 
         // Выпускаем длинный путеводный луч снов на 24 блока в сторону Катакомб Сновидца
         for (step in 1..48) {
@@ -64,9 +64,9 @@ class DreamerCallItem(properties: Properties) : Item(properties) {
 
         // Высота тона перезвона зависит от близости к структуре
         val pitch = when {
-            dist.compareTo(60.0) == -1 -> 1.55f
-            dist.compareTo(180.0) == -1 -> 1.25f
-            dist.compareTo(400.0) == -1 -> 0.95f
+            dist < 60.0 -> 1.55f
+            dist < 180.0 -> 1.25f
+            dist < 400.0 -> 0.95f
             else -> 0.72f
         }
         serverLevel.playSound(null, player.x, player.y, player.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.1f, pitch)

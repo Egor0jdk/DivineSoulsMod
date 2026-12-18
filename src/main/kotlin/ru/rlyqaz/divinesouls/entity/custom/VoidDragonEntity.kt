@@ -68,16 +68,16 @@ class VoidDragonEntity(
 
             // 2. Только на дальних островах (дальше 300 блоков от центра 0, 0)
             val distSq = pos.x.toDouble() * pos.x.toDouble() + pos.z.toDouble() * pos.z.toDouble()
-            if (distSq.compareTo(300.0 * 300.0) == -1) return false
+            if (distSq < 300.0 * 300.0) return false
 
             // 3. Не застреваем в блоках и не спавнимся над самой бездной слишком низко
-            if (pos.y.compareTo(45) == -1 || !level.getBlockState(pos).isAir) return false
+            if (pos.y < 45 || !level.getBlockState(pos).isAir) return false
 
             val nearby = level.getEntitiesOfClass(
                 VoidDragonEntity::class.java,
                 AABB(pos).inflate(48.0)
             )
-            return nearby.size.compareTo(2) == -1
+            return nearby.size < 2
         }
     }
 
@@ -235,8 +235,8 @@ class VoidDragonEntity(
                 val toTarget = leadPos.subtract(dragon.position())
 
                 // Первые 20 тиков мягко доводим по дуге, в последние 6 тиков начинаем выравнивать нос горизонтально!
-                if (swoopTicks.compareTo(21) == -1) {
-                    if (toTarget.lengthSqr().compareTo(0.01) == 1) {
+                if (swoopTicks < 21) {
+                    if (toTarget.lengthSqr() > 0.01) {
                         diveDirection = diveDirection.lerp(toTarget.normalize(), 0.26).normalize()
                     }
                 } else {
@@ -252,7 +252,7 @@ class VoidDragonEntity(
 
                 val hitFloor = dragon.onGround() || dragon.verticalCollision ||
                         !dragon.level().getBlockState(dragon.blockPosition().below()).isAir
-                if (dragon.horizontalCollision || hitFloor || swoopTicks.compareTo(28) == 1) {
+                if (dragon.horizontalCollision || hitFloor || swoopTicks > 28) {
                     startForwardClimb(target)
                 }
                 return
@@ -292,7 +292,7 @@ class VoidDragonEntity(
 
             if (breathCooldown != 0) {
                 breathCooldown--
-            } else if (dragon.sensing.hasLineOfSight(target) && dragon.distanceToSqr(target).compareTo(196.0) == -1) {
+            } else if (dragon.sensing.hasLineOfSight(target) && dragon.distanceToSqr(target) < 196.0) {
                 breathTicks = 30
                 breathCooldown = 115 + dragon.random.nextInt(30)
                 breathDir = Vec3(target.x - dragon.x, target.getY(0.5) - (dragon.eyeY - 0.1), target.z - dragon.z).normalize()
@@ -306,7 +306,7 @@ class VoidDragonEntity(
                 isSwooping = true
                 swoopTicks = 0
                 val toTarget = Vec3(target.x - dragon.x, (target.y + 0.5) - dragon.y, target.z - dragon.z)
-                diveDirection = if (toTarget.lengthSqr().compareTo(0.01) == 1) toTarget.normalize() else dragon.lookAngle
+                diveDirection = if (toTarget.lengthSqr() > 0.01) toTarget.normalize() else dragon.lookAngle
                 dragon.playSound(SoundEvents.ENDER_DRAGON_GROWL, 0.75f, 1.5f)
             }
         }
@@ -317,7 +317,7 @@ class VoidDragonEntity(
             swoopCooldown = 65 + dragon.random.nextInt(30)
 
             val horiz = Vec3(diveDirection.x, 0.0, diveDirection.z)
-            val forward = if (horiz.lengthSqr().compareTo(0.001) == 1) horiz.normalize() else dragon.lookAngle
+            val forward = if (horiz.lengthSqr() > 0.001) horiz.normalize() else dragon.lookAngle
             climbDirection = forward
             climbTicks = 12
 
@@ -365,10 +365,10 @@ class VoidDragonEntity(
             for (victim in candidates) {
                 val toVictim = victim.position().add(0.0, victim.bbHeight * 0.5, 0.0).subtract(mouthPos)
                 val dist = toVictim.length()
-                if (dist.compareTo(maxRange) == 1 || dist.compareTo(0.2) == -1) continue
+                if (dist > maxRange || dist < 0.2) continue
 
                 val alignment = toVictim.normalize().dot(dir)
-                if (alignment.compareTo(0.92) == 1) {
+                if (alignment > 0.92) {
                     victim.hurt(level.damageSources().indirectMagic(dragon, dragon), 3.0f)
                     victim.addEffect(MobEffectInstance(MobEffects.DARKNESS, 40, 0), dragon)
                 }
@@ -400,7 +400,7 @@ class VoidDragonEntity(
                 repathTimer--
             }
 
-            if (repathTimer == 0 || dragon.position().distanceToSqr(waypoint).compareTo(9.0) == -1 || dragon.horizontalCollision) {
+            if (repathTimer == 0 || dragon.position().distanceToSqr(waypoint) < 9.0 || dragon.horizontalCollision) {
                 pickNewWaypoint()
             }
 
@@ -420,8 +420,8 @@ class VoidDragonEntity(
                     candX.toInt(),
                     candZ.toInt()
                 )
-                if (groundY.compareTo(10) == 1 || attempt == 3) {
-                    val baseY = if (groundY.compareTo(10) == 1) groundY.toDouble() else 66.0
+                if (groundY > 10 || attempt == 3) {
+                    val baseY = if (groundY > 10) groundY.toDouble() else 66.0
                     val desiredY = baseY + 7.0 + dragon.random.nextDouble() * 9.0
                     waypoint = Vec3(candX, desiredY, candZ)
                     return

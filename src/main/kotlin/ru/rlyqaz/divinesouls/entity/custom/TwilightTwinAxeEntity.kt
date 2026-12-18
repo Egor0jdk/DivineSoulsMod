@@ -135,7 +135,7 @@ class TwilightTwinAxeEntity(
             TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, this, partnerUuid, target)
         }
         val anchor = arenaCenter
-        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5).compareTo(34.0 * 34.0) == 1) {
+        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5) > 34.0 * 34.0) {
             teleportTo(anchor.x - 3.5, (anchor.y + 1).toDouble(), anchor.z + 0.5)
         }
     }
@@ -275,7 +275,7 @@ class TwilightTwinAxeEntity(
             }
             twin.lookControl.setLookAt(target, 35.0f, 35.0f)
             val distSq = twin.distanceToSqr(target)
-            if (distSq.compareTo(11.5) != 1) {
+            if (distSq <= 11.5) {
                 twin.navigation.stop()
                 if (meleeCooldown == 0) {
                     meleeCooldown = if (p2) 15 else 20
@@ -285,12 +285,12 @@ class TwilightTwinAxeEntity(
             } else {
                 twin.navigation.moveTo(target, if (p2) 1.35 else 1.18)
             }
-            if (dashCooldown == 0 && distSq.compareTo(25.0) != -1 && distSq.compareTo(324.0) != 1 && twin.sensing.hasLineOfSight(target)) {
+            if (dashCooldown == 0 && distSq >= 25.0 && distSq <= 324.0 && twin.sensing.hasLineOfSight(target)) {
                 dashCooldown = if (p2) 65 else 95
                 dashTicks = 10
                 hitInDash = false
                 val toTarget = Vec3(target.x - twin.x, 0.0, target.z - twin.z)
-                dashDir = if (toTarget.lengthSqr().compareTo(0.01) == 1) toTarget.normalize() else twin.lookAngle
+                dashDir = if (toTarget.lengthSqr() > 0.01) toTarget.normalize() else twin.lookAngle
                 twin.playSound(SoundEvents.RAVAGER_ROAR, 1.1f, 0.85f)
 // Командная синергия: при рывке Багрового брат-лучник сразу готовит поддерживающий залп!
                 val partnerBow = twin.partnerUuid?.let { level.getEntity(it) as? TwilightTwinBowEntity }
@@ -299,12 +299,12 @@ class TwilightTwinAxeEntity(
                 }
                 return
             }
-            val targetElevated = (target.y - twin.y).compareTo(1.8) != -1
+            val targetElevated = (target.y - twin.y) >= 1.8
             if (targetElevated && slamCooldown != 0) {
                 slamCooldown--
             }
             val maxSlamDistSq = if (targetElevated) 400.0 else 256.0
-            if (slamCooldown == 0 && distSq.compareTo(maxSlamDistSq) != 1 && twin.onGround()) {
+            if (slamCooldown == 0 && distSq <= maxSlamDistSq && twin.onGround()) {
                 slamCooldown = if (p2) 90 else 120
                 windupTicks = 14
                 twin.setSlamWindup(windupTicks)
@@ -325,7 +325,7 @@ class TwilightTwinAxeEntity(
             }
 
             val baseDir = Vec3(target.x - twin.x, 0.0, target.z - twin.z).let {
-                if (it.lengthSqr().compareTo(0.04) == 1) it.normalize()
+                if (it.lengthSqr() > 0.04) it.normalize()
                 else Vec3(twin.lookAngle.x, 0.0, twin.lookAngle.z).normalize()
             }
             val forwardLength = if (p2) 22 else 18
@@ -336,7 +336,7 @@ class TwilightTwinAxeEntity(
             val ringBox = twin.boundingBox.inflate(ringRadius, 3.0, ringRadius)
             level.getEntitiesOfClass(LivingEntity::class.java, ringBox) {
                 TwilightTwinsCoordinator.isValidTwinTarget(it) &&
-                    it.distanceToSqr(twin).compareTo(ringRadius * ringRadius) != 1
+                    it.distanceToSqr(twin) <= ringRadius * ringRadius
             }.forEach { hitTargets.add(it) }
 
             // Длинный тройной разлом вперёд с подъёмом по рельефу до +9 блоков вверх
@@ -376,7 +376,7 @@ class TwilightTwinAxeEntity(
             for (h in hitTargets) {
                 h.hurt(twin.damageSources().indirectMagic(twin, twin), if (p2) 14.0f else 10.5f)
                 val push = Vec3(h.x - twin.x, 0.0, h.z - twin.z).let {
-                    if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else baseDir
+                    if (it.lengthSqr() > 0.01) it.normalize() else baseDir
                 }
                 h.push(push.x * 0.95, 0.48, push.z * 0.95)
                 h.hurtMarked = true

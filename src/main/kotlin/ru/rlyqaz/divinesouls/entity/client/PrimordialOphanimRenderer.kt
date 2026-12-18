@@ -38,12 +38,12 @@ class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
 
     override fun render(entity: PrimordialOphanimEntity, entityYaw: Float, partialTick: Float, poseStack: PoseStack, buffer: MultiBufferSource, packedLight: Int) {
         val deathProg = if (entity.customDeathTicks != 0) ((entity.customDeathTicks + partialTick) / 100.0f).coerceIn(0.0f, 1.0f) else 0.0f
-        val bob = if (deathProg.compareTo(0.0f) == 1) (deathProg * 1.4f) else (Mth.sin((entity.tickCount + partialTick) * 0.11f) * 0.14f)
+        val bob = if (deathProg > 0.0f) (deathProg * 1.4f) else (Mth.sin((entity.tickCount + partialTick) * 0.11f) * 0.14f)
 
         super.render(entity, entityYaw, partialTick, poseStack, buffer, 0xF000F0)
 
         // Лучи вознесения в стиле Эндер-дракона во время смерти
-        if (deathProg.compareTo(0.0f) == 1) {
+        if (deathProg > 0.0f) {
             renderAscensionRays(poseStack, buffer, deathProg)
         }
 
@@ -62,7 +62,7 @@ class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
     }
 
     private fun renderAscensionRays(poseStack: PoseStack, buffer: MultiBufferSource, progress: Float) {
-        val fade = if (progress.compareTo(0.8f) == 1) ((progress - 0.8f) / 0.2f) else 0.0f
+        val fade = if (progress > 0.8f) ((progress - 0.8f) / 0.2f) else 0.0f
         val alpha = ((1.0f - fade) * 235.0f).toInt().coerceIn(0, 255)
         val rayCount = ((progress + progress * progress) * 0.5f * 45.0f).toInt().coerceIn(4, 45)
         val rand = RandomSource.create(777L)

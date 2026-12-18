@@ -70,7 +70,7 @@ class SpiderNestFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                         val ny = (dy - lobe.cy) / lobe.ry
                         val nz = (dz - lobe.cz) / lobe.rz
                         val d = nx * nx + ny * ny + nz * nz
-                        if (d.compareTo(minNormDist) == -1) {
+                        if (d < minNormDist) {
                             minNormDist = d
                         }
                     }
@@ -83,9 +83,9 @@ class SpiderNestFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                     val currentState = level.getBlockState(targetPos)
                     if (currentState.`is`(Blocks.BEDROCK) || currentState.hasBlockEntity()) continue
 
-                    if (finalDist.compareTo(0.82) == -1) {
+                    if (finalDist < 0.82) {
                         level.setBlock(targetPos, Blocks.CAVE_AIR.defaultBlockState(), 2)
-                    } else if (finalDist.compareTo(1.22) == -1) {
+                    } else if (finalDist < 1.22) {
                         val wallBlock = when (random.nextInt(6)) {
                             0, 1 -> Blocks.MOSSY_COBBLESTONE.defaultBlockState()
                             2 -> Blocks.COBBLED_DEEPSLATE.defaultBlockState()
@@ -112,15 +112,15 @@ class SpiderNestFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                             level.getBlockState(pos.east()).isSolidRender(level, pos.east()) ||
                             level.getBlockState(pos.west()).isSolidRender(level, pos.west())
 
-                    if (touchesCeiling && random.nextFloat().compareTo(0.55f) == -1) {
+                    if (touchesCeiling && random.nextFloat() < 0.55f) {
                         level.setBlock(pos, Blocks.COBWEB.defaultBlockState(), 2)
                         // Тянем прядь паутины вниз на 1–2 блока от потолка
-                        if (level.getBlockState(pos.below()).isAir && random.nextFloat().compareTo(0.5f) == -1) {
+                        if (level.getBlockState(pos.below()).isAir && random.nextFloat() < 0.5f) {
                             level.setBlock(pos.below(), Blocks.COBWEB.defaultBlockState(), 2)
                         }
-                    } else if (touchesWall && random.nextFloat().compareTo(0.42f) == -1) {
+                    } else if (touchesWall && random.nextFloat() < 0.42f) {
                         level.setBlock(pos, Blocks.COBWEB.defaultBlockState(), 2)
-                    } else if (random.nextFloat().compareTo(0.06f) == -1) {
+                    } else if (random.nextFloat() < 0.06f) {
                         level.setBlock(pos, Blocks.COBWEB.defaultBlockState(), 2)
                     }
                 }

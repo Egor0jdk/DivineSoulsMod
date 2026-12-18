@@ -149,7 +149,7 @@ object WingsFlightHandler {
                 if (remaining != 0) {
                     player.deltaMovement = Vec3(motion.x, tier.liftSpeed, motion.z)
                     flightTicksMap[uuid] = remaining - 1
-                } else if (motion.y.compareTo(-0.08) == -1) {
+                } else if (motion.y < -0.08) {
                     player.deltaMovement = Vec3(motion.x, -0.08, motion.z)
                 }
             }

@@ -22,7 +22,7 @@ class CelestialPillarRenderer(context: EntityRendererProvider.Context) : EntityR
 
     override fun render(entity: CelestialPillarEntity, entityYaw: Float, partialTick: Float, poseStack: PoseStack, buffer: MultiBufferSource, packedLight: Int) {
         val age = entity.pillarAge + partialTick
-        val isStrike = age.compareTo(18.0f) != -1
+        val isStrike = age >= 18.0f
 
         val radius = if (!isStrike) {
             0.12f + (age / 18.0f) * 0.14f

@@ -36,15 +36,15 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
         val randomState = context.randomState()
 
         val groundY = gen.getFirstOccupiedHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-        if (groundY.compareTo(64) == -1 || groundY.compareTo(114) == 1) return Optional.empty()
+        if (groundY < 64 || groundY > 114) return Optional.empty()
 
         // Проверяем 4 стороны на расстоянии 10 блоков, чтобы огромный гребень стоял целиком на острове, а не висел над пропастью
         val y1 = gen.getFirstOccupiedHeight(bx + 8, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
         val y2 = gen.getFirstOccupiedHeight(bx - 8, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
         val y3 = gen.getFirstOccupiedHeight(bx, bz + 8, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
         val y4 = gen.getFirstOccupiedHeight(bx, bz - 8, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-        if (abs(y1 - groundY).compareTo(4) == 1 || abs(y2 - groundY).compareTo(4) == 1 ||
-            abs(y3 - groundY).compareTo(4) == 1 || abs(y4 - groundY).compareTo(4) == 1
+        if (abs(y1 - groundY) > 4 || abs(y2 - groundY) > 4 ||
+            abs(y3 - groundY) > 4 || abs(y4 - groundY) > 4
         ) {
             return Optional.empty()
         }
@@ -155,10 +155,10 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
                     val s = rx * dirX + rz * dirZ
                     val w = rx * sideX + rz * sideZ
 
-                    if (s.compareTo((-backLen).toDouble()) == -1 || s.compareTo(overhangLen.toDouble()) == 1) continue
+                    if (s < (-backLen).toDouble() || s > overhangLen.toDouble()) continue
 
                     // Плавное сужение ширины спереди и сзади (никаких обрубленных торцов!)
-                    val endTaper = if (s.compareTo(0.0) != 1) {
+                    val endTaper = if (s <= 0.0) {
                         val tBack = ((s + backLen) / backLen.toDouble()).coerceIn(0.0, 1.0)
                         kotlin.math.sin(tBack * Math.PI * 0.5)
                     } else {
@@ -167,7 +167,7 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
                     }
 
                     val localHalfW = halfWidth * (0.45 + 0.55 * endTaper)
-                    if (abs(w).compareTo(localHalfW) == 1) continue
+                    if (abs(w) > localHalfW) continue
 
                     // Косинусный колокол по ширине w -> края плавно сходят в ноль без вертикальных стенок!
                     val wNorm = (w / localHalfW).coerceIn(-1.0, 1.0)
@@ -175,7 +175,7 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
 
                     val rawTop: Double
                     val rawBot: Double
-                    if (s.compareTo(0.0) != 1) {
+                    if (s <= 0.0) {
                         val t = ((s + backLen) / backLen.toDouble()).coerceIn(0.0, 1.0)
                         val smooth = t * t * (2.0 - t)
                         rawTop = smooth * maxHeight * wBell
@@ -191,7 +191,7 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
 
                     val topOffset = rawTop.toInt()
                     val botOffset = rawBot.toInt()
-                    if (topOffset.compareTo(botOffset) == -1) continue
+                    if (topOffset < botOffset) continue
 
                     // Ищем реальную высоту земли под этой точкой острова
                     var baseGroundY = center.y
@@ -204,23 +204,23 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
                             break
                         }
                     }
-                    if (!foundGround && s.compareTo(0.0) != 1) continue
+                    if (!foundGround && s <= 0.0) continue
 
                     // Врастаем на 3 блока вглубь грунта, чтобы на склонах не было висящих срезов
-                    val startY = if (s.compareTo(0.0) != 1) (baseGroundY - 3) else (center.y + botOffset)
-                    val endY = (if (s.compareTo(0.0) != 1) baseGroundY else center.y) + topOffset
-                    if (endY.compareTo(startY) == -1) continue
+                    val startY = if (s <= 0.0) (baseGroundY - 3) else (center.y + botOffset)
+                    val endY = (if (s <= 0.0) baseGroundY else center.y) + topOffset
+                    if (endY < startY) continue
 
                     for (y in startY..endY) {
                         val pos = BlockPos(wx, y, wz)
-                        if (!level.isEmptyBlock(pos) && y.compareTo(baseGroundY) == 1) continue
+                        if (!level.isEmptyBlock(pos) && y > baseGroundY) continue
 
                         val depthFromTop = endY - y
-                        val isFrontTip = s.compareTo(overhangLen * 0.55) == 1
+                        val isFrontTip = s > overhangLen * 0.55
                         val surfacePatch = if (depthFromTop == 0 && !isFrontTip) random.nextFloat() else 1.0f
                         val block = when {
-                            depthFromTop == 0 && !isFrontTip && surfacePatch.compareTo(0.14f) == -1 -> slateState
-                            depthFromTop == 0 && !isFrontTip && surfacePatch.compareTo(0.22f) == -1 -> cobbleState
+                            depthFromTop == 0 && !isFrontTip && surfacePatch < 0.14f -> slateState
+                            depthFromTop == 0 && !isFrontTip && surfacePatch < 0.22f -> cobbleState
                             depthFromTop == 0 && !isFrontTip -> grassState
                             depthFromTop in 1..2 && !isFrontTip -> dirtState
                             (wx * 3 + y * 5 + wz * 7) % 5 == 0 -> slateState
@@ -228,13 +228,13 @@ class OverhangRidgeStructure(settings: StructureSettings) : Structure(settings) 
                             else -> stoneState
                         }
                         level.setBlock(pos, block, 2)
-                        if (depthFromTop == 0 && !isFrontTip && surfacePatch.compareTo(0.22f) != -1) {
+                        if (depthFromTop == 0 && !isFrontTip && surfacePatch >= 0.22f) {
                             val abovePos = pos.above()
                             if (level.isEmptyBlock(abovePos)) {
                                 val plantRoll = random.nextFloat()
-                                if (plantRoll.compareTo(0.12f) == -1) {
+                                if (plantRoll < 0.12f) {
                                     level.setBlock(abovePos, dryGrass, 2)
-                                } else if (plantRoll.compareTo(0.16f) == -1) {
+                                } else if (plantRoll < 0.16f) {
                                     level.setBlock(abovePos, charredBush, 2)
                                 }
                             }

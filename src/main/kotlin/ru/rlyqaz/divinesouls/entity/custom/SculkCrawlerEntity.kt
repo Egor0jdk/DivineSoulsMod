@@ -83,7 +83,7 @@ class SculkCrawlerEntity(
             if (!level.getBlockState(pos).isAir) return false
 
             if (inDeepDark) {
-                if (level.getMaxLocalRawBrightness(pos).compareTo(7) == 1) return false
+                if (level.getMaxLocalRawBrightness(pos) > 7) return false
             }
 
             // Жёсткий лимит: не больше 2 ползунов в радиусе 42 блоков
@@ -91,7 +91,7 @@ class SculkCrawlerEntity(
                 SculkCrawlerEntity::class.java,
                 AABB(pos).inflate(42.0)
             )
-            return nearby.size.compareTo(2) == -1
+            return nearby.size < 2
         }
     }
 
@@ -134,7 +134,7 @@ class SculkCrawlerEntity(
             }
         } else {
             val currentTarget = target
-            if (currentTarget is Player && currentTarget.isCrouching && distanceToSqr(currentTarget).compareTo(36.0) == 1) {
+            if (currentTarget is Player && currentTarget.isCrouching && distanceToSqr(currentTarget) > 36.0) {
                 if (memoryTicks != 0) {
                     memoryTicks--
                 } else {
@@ -159,7 +159,7 @@ class SculkCrawlerEntity(
         val entities = level.getEntitiesOfClass(LivingEntity::class.java, box) { isValidSculkPrey(it) }
         for (e in entities) {
             if (e.isCrouching && e.onGround()) continue
-            val isMoving = e.deltaMovement.horizontalDistanceSqr().compareTo(0.002) == 1 || !e.onGround()
+            val isMoving = e.deltaMovement.horizontalDistanceSqr() > 0.002 || !e.onGround()
             if (isMoving) return e
         }
         return null
@@ -178,7 +178,7 @@ class SculkCrawlerEntity(
 
         val pulseRadius = 13.5
         val detected = level.getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(pulseRadius)) { e ->
-            isValidSculkPrey(e) && hasLineOfSight(e) && distanceToSqr(e).compareTo(pulseRadius * pulseRadius) != 1
+            isValidSculkPrey(e) && hasLineOfSight(e) && distanceToSqr(e) <= pulseRadius * pulseRadius
         }.minByOrNull { distanceToSqr(it) }
 
         if (detected != null) {

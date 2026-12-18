@@ -48,20 +48,20 @@ class JungleSpiderEntity(
             if (level.difficulty == Difficulty.PEACEFUL) return false
 
             // 1. Строго под землёй (не видит неба и ниже Y = 78)
-            if (level.canSeeSky(pos) || pos.y.compareTo(78) == 1) return false
+            if (level.canSeeSky(pos) || pos.y > 78) return false
 
             // 2. В глубоких сланцевых пещерах (ниже Y = -5) спавнимся в 5 раз реже,
             // чтобы основной спавн шёл именно в верхних пещерах под джунглями!
-            if (pos.y.compareTo(-5) == -1 && random.nextInt(5) != 0) return false
+            if (pos.y < -5 && random.nextInt(5) != 0) return false
 
             // 3. Проверка темноты пещер
-            if (level.getMaxLocalRawBrightness(pos).compareTo(7) == 1) return false
+            if (level.getMaxLocalRawBrightness(pos) > 7) return false
 
             val nearby = level.getEntitiesOfClass(
                 JungleSpiderEntity::class.java,
                 AABB(pos).inflate(28.0)
             )
-            return nearby.size.compareTo(4) == -1
+            return nearby.size < 4
         }
     }
 
@@ -77,7 +77,7 @@ class JungleSpiderEntity(
                 entity.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0), this)
 
                 // С шансом 35% опутывает ноги цели паутиной, если блок свободен
-                if (!level().isClientSide && random.nextFloat().compareTo(0.35f) == -1) {
+                if (!level().isClientSide && random.nextFloat() < 0.35f) {
                     val feetPos = entity.blockPosition()
                     if (level().getBlockState(feetPos).isAir) {
                         level().setBlock(feetPos, Blocks.COBWEB.defaultBlockState(), 3)

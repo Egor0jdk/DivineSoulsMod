@@ -108,8 +108,8 @@ class ForestEntModel(root: ModelPart) : EntityModel<ForestEntEntity>() {
         val slamTime = entity.slamAnimTicks.toFloat()
         var slamArmAngle = 0.0f
         var slamBodyLean = 0.0f
-        if (slamTime.compareTo(0.0f) == 1) {
-            if (slamTime.compareTo(6.0f) == 1) {
+        if (slamTime > 0.0f) {
+            if (slamTime > 6.0f) {
                 // Фаза 1 (тики 16 -> 6): замах рук вверх над головой
                 val windUp = ((20.0f - slamTime) / 14.0f).coerceIn(0.0f, 1.0f)
                 slamArmAngle = -2.4f * Mth.sin(windUp * (Math.PI.toFloat() / 2.0f))

@@ -78,7 +78,7 @@ class CreationCrystalRenderer(context: EntityRendererProvider.Context) :
     private fun renderThinBeaconLaser(poseStack: PoseStack, buffer: MultiBufferSource, from: Vec3, to: Vec3, isFiring: Boolean, time: Float) {
         val diff = to.subtract(from)
         val dist = diff.length().toFloat()
-        if (dist.compareTo(0.2f) != 1) return
+        if (dist <= 0.2f) return
         val horiz = sqrt(diff.x * diff.x + diff.z * diff.z)
         val yaw = (atan2(diff.x, diff.z) * (180.0 / Math.PI)).toFloat()
         val pitch = (atan2(diff.y, horiz) * (180.0 / Math.PI)).toFloat()

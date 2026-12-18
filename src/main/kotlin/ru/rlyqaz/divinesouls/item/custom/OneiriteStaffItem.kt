@@ -29,7 +29,7 @@ class OneiriteStaffItem(properties: Properties) : BaseMagicStaffItem(properties,
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag))
 
         val look = player.lookAngle.normalize()
-        val right = look.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(1.0, 0.0, 0.0) }
+        val right = look.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr() > 0.001) it.normalize() else Vec3(1.0, 0.0, 0.0) }
         val up = right.cross(look).normalize()
         val roll = serverLevel.random.nextDouble() * Math.PI * 2.0
         val pairAxis = right.scale(kotlin.math.cos(roll)).add(up.scale(kotlin.math.sin(roll)))

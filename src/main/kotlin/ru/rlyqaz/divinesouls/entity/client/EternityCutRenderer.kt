@@ -21,7 +21,7 @@ class EternityCutRenderer(context: EntityRendererProvider.Context) : EntityRende
     override fun render(entity: EternityCutEntity, entityYaw: Float, partialTick: Float, poseStack: PoseStack, buffer: MultiBufferSource, packedLight: Int) {
         val progress = ((entity.tickCount + partialTick) / EternityCutEntity.MAX_LIFE.toFloat()).coerceIn(0.0f, 1.0f)
         val alpha = ((1.0f - progress * progress) * 255.0f).toInt().coerceIn(0, 255)
-        if (alpha.compareTo(5) == -1) return
+        if (alpha < 5) return
 
         poseStack.pushPose()
         poseStack.mulPose(entityRenderDispatcher.cameraOrientation())

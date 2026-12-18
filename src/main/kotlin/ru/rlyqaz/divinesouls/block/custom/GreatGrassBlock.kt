@@ -24,7 +24,7 @@ class GreatGrassBlock(properties: Properties) : Block(properties), BonemealableB
             if (aboveState.`is`(Blocks.SNOW) && aboveState.getValue(SnowLayerBlock.LAYERS) == 1) return true
             if (aboveState.fluidState.amount == 8) return false
             val lightBlocked = LightEngine.getLightBlockInto(level, state, pos, aboveState, abovePos, Direction.UP, aboveState.getLightBlock(level, abovePos))
-            return lightBlocked.compareTo(level.maxLightLevel) == -1
+            return lightBlocked < level.maxLightLevel
         }
         private fun canPropagate(state: BlockState, level: LevelReader, pos: BlockPos): Boolean =
             canBeGrass(state, level, pos) && !level.getFluidState(pos.above()).`is`(FluidTags.WATER)
@@ -39,7 +39,7 @@ class GreatGrassBlock(properties: Properties) : Block(properties), BonemealableB
             return
         }
         if (!level.isAreaLoaded(pos, 3)) return
-        if (level.getMaxLocalRawBrightness(pos.above()).compareTo(4) != -1) {
+        if (level.getMaxLocalRawBrightness(pos.above()) >= 4) {
             val defaultGrass = this.defaultBlockState()
             repeat(4) {
                 val targetPos = pos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1)
@@ -62,7 +62,7 @@ class GreatGrassBlock(properties: Properties) : Block(properties), BonemealableB
             var targetPos = aboveStart
             val steps = attempt / 16
             var step = 0
-            while (step.compareTo(steps) == -1) {
+            while (step < steps) {
                 targetPos = targetPos.offset(random.nextInt(3) - 1, (random.nextInt(3) - 1) * random.nextInt(3) / 2, random.nextInt(3) - 1)
                 if (!level.getBlockState(targetPos.below()).`is`(this) || level.getBlockState(targetPos).isCollisionShapeFullBlock(level, targetPos)) continue@outer
                 step++
@@ -71,7 +71,7 @@ class GreatGrassBlock(properties: Properties) : Block(properties), BonemealableB
                 val roll = random.nextInt(18)
                 if (roll == 0 && level.getBlockState(targetPos.above()).isAir) DoublePlantBlock.placeAt(level, thornState, targetPos, 3)
                 else {
-                    val plant = if (roll.compareTo(2) != 1) flowerState else grassState
+                    val plant = if (roll <= 2) flowerState else grassState
                     if (plant.canSurvive(level, targetPos)) level.setBlock(targetPos, plant, 3)
                 }
             }

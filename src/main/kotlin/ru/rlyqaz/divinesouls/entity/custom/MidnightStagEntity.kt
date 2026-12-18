@@ -61,7 +61,7 @@ class MidnightStagEntity(
                 MidnightStagEntity::class.java,
                 AABB(pos).inflate(48.0)
             )
-            return nearby.size.compareTo(6) == -1
+            return nearby.size < 6
         }
     }
 

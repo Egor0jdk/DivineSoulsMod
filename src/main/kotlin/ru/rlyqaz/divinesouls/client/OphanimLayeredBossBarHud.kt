@@ -58,7 +58,7 @@ object OphanimLayeredBossBarHud {
         lastBarX = -1
         lastBarY = -1
 
-        if (x == -1 || ratio.compareTo(0.001f) != 1) return
+        if (x == -1 || ratio <= 0.001f) return
         val fillWidth = (ratio * 182.0f).toInt().coerceIn(0, 182)
         if (fillWidth == 0) return
 

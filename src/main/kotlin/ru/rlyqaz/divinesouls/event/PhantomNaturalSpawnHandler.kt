@@ -30,7 +30,7 @@ object PhantomNaturalSpawnHandler {
 
         val playerPos = targetPlayer.blockPosition()
         if (!level.canSeeSky(playerPos.above())) return
-        if (level.random.nextFloat().compareTo(0.12f) != -1) return
+        if (level.random.nextFloat() >= 0.12f) return
 
         val existing = level.getEntitiesOfClass(Phantom::class.java, targetPlayer.boundingBox.inflate(96.0))
         if (existing.isNotEmpty()) return

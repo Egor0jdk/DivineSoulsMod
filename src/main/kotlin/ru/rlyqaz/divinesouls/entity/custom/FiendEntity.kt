@@ -62,7 +62,7 @@ class FiendEntity(
             random: RandomSource
         ): Boolean {
             if (level.difficulty == Difficulty.PEACEFUL) return false
-            if (pos.y.compareTo(60) == -1 || !level.getBlockState(pos).isAir) return false
+            if (pos.y < 60 || !level.getBlockState(pos).isAir) return false
             val below = level.getBlockState(pos.below())
             if (!below.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) && !below.`is`(ModBlocks.MIDNIGHT_STONE.get())) {
                 return false
@@ -143,7 +143,7 @@ class FiendEntity(
                 return false
             }
             val distSq = fiend.distanceToSqr(t)
-            return distSq.compareTo(25.0) != -1 && distSq.compareTo(225.0) != 1 && fiend.sensing.hasLineOfSight(t)
+            return distSq >= 25.0 && distSq <= 225.0 && fiend.sensing.hasLineOfSight(t)
         }
 
         override fun start() {
@@ -151,7 +151,7 @@ class FiendEntity(
             val dx = target.x + target.deltaMovement.x * 4.0 - fiend.x
             val dz = target.z + target.deltaMovement.z * 4.0 - fiend.z
             val horiz = Vec3(dx, 0.0, dz)
-            if (horiz.lengthSqr().compareTo(0.01) == 1) {
+            if (horiz.lengthSqr() > 0.01) {
                 val dir = horiz.normalize()
                 fiend.deltaMovement = Vec3(dir.x * 0.95, 0.42, dir.z * 0.95)
                 val yaw = (Mth.atan2(dir.z, dir.x) * (180.0 / Math.PI)).toFloat() - 90.0f

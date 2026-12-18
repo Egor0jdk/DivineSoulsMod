@@ -184,9 +184,9 @@ class FallenApostleEntity(
             apostle.lookControl.setLookAt(target, 35.0f, 35.0f)
             val distSq = apostle.distanceToSqr(target)
 
-            if (distSq.compareTo(100.0) == 1) {
+            if (distSq > 100.0) {
                 apostle.moveControl.setWantedPosition(target.x, target.y + 1.8, target.z, 1.35)
-            } else if (distSq.compareTo(20.0) == -1) {
+            } else if (distSq < 20.0) {
                 val away = apostle.position().subtract(target.position()).normalize()
                 apostle.moveControl.setWantedPosition(apostle.x + away.x * 5.0, target.y + 2.0, apostle.z + away.z * 5.0, 1.25)
             }
@@ -197,16 +197,16 @@ class FallenApostleEntity(
                 apostle.doHurtTarget(target)
             }
 
-            if (dashCooldown == 0 && distSq.compareTo(25.0) != -1 && distSq.compareTo(256.0) != 1) {
+            if (dashCooldown == 0 && distSq >= 25.0 && distSq <= 256.0) {
                 dashCooldown = 105
                 dashTicks = 9
                 hitInDash = false
                 val toTarget = Vec3(target.x - apostle.x, (target.y + 0.3) - apostle.y, target.z - apostle.z)
-                dashDir = if (toTarget.lengthSqr().compareTo(0.01) == 1) toTarget.normalize() else apostle.lookAngle
+                dashDir = if (toTarget.lengthSqr() > 0.01) toTarget.normalize() else apostle.lookAngle
                 apostle.playSound(SoundEvents.BLAZE_SHOOT, 1.1f, 0.7f)
             }
 
-            if (volleyCooldown == 0 && distSq.compareTo(576.0) != 1 && apostle.sensing.hasLineOfSight(target)) {
+            if (volleyCooldown == 0 && distSq <= 576.0 && apostle.sensing.hasLineOfSight(target)) {
                 volleyCooldown = 60
                 castSoulTwinVolley(serverLevel, target)
             }

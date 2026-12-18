@@ -27,7 +27,7 @@ object ManaManager {
         attr.removeModifier(HEALTH_MODIFIER_ID)
 
         val bonus = player.getData(ModAttachments.MANA.get()).bonusHealth
-        if (bonus.compareTo(0.0f) == 1) {
+        if (bonus > 0.0f) {
             attr.addPermanentModifier(
                 AttributeModifier(
                     HEALTH_MODIFIER_ID,
@@ -35,7 +35,7 @@ object ManaManager {
                     AttributeModifier.Operation.ADD_VALUE
                 )
             )
-            if (player.health.compareTo(player.maxHealth) == 1) {
+            if (player.health > player.maxHealth) {
                 player.health = player.maxHealth
             }
         }
@@ -44,7 +44,7 @@ object ManaManager {
     fun tryConsumeMana(player: Player, amount: Int): Boolean {
         if (player.abilities.instabuild) return true
         val data = player.getData(ModAttachments.MANA.get())
-        if (data.mana.compareTo(amount) == -1) return false
+        if (data.mana < amount) return false
 
         val updated = data.copy(mana = data.mana - amount, regenDelayTicks = 30)
         player.setData(ModAttachments.MANA.get(), updated)
@@ -72,7 +72,7 @@ object ManaManager {
         applyBonusHealth(player)
         if (player.persistentData.contains("DivineSoulsSavedHealth")) {
             val savedHp = player.persistentData.getFloat("DivineSoulsSavedHealth")
-            if (savedHp.compareTo(0.0f) == 1) player.health = savedHp.coerceAtMost(player.maxHealth)
+            if (savedHp > 0.0f) player.health = savedHp.coerceAtMost(player.maxHealth)
         }
         syncToClient(player)
     }
@@ -119,8 +119,8 @@ object ManaManager {
             return
         }
 
-        if (data.mana.compareTo(data.maxMana) == -1) {
-            val isStandingStill = player.deltaMovement.horizontalDistanceSqr().compareTo(0.002) == -1
+        if (data.mana < data.maxMana) {
+            val isStandingStill = player.deltaMovement.horizontalDistanceSqr() < 0.002
             val interval = if (isStandingStill) 3 else 5
 
             if (player.tickCount % interval == 0) {

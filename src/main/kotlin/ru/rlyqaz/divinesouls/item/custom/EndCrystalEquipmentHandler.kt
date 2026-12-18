@@ -18,9 +18,9 @@ object EndCrystalEquipmentHandler {
         if (!level.isClientSide && target is LivingEntity) {
             if (player.mainHandItem.`is`(ModWeapons.END_CRYSTAL_SWORD.get())) {
                 val attackStrength = player.getAttackStrengthScale(0.5f)
-                if (attackStrength.compareTo(0.5f) == -1) return
+                if (attackStrength < 0.5f) return
                 val procChance = 0.35f * attackStrength
-                if (player.random.nextFloat().compareTo(procChance) == -1) {
+                if (player.random.nextFloat() < procChance) {
                     val serverLevel = level as ServerLevel
                     val pos = target.blockPosition()
                     val bonusDamage = 5.5f * attackStrength

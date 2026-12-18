@@ -162,7 +162,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
 
         val nextPhase = when {
             aliveCrystals != 0 -> 1
-            health.compareTo(maxHealth * 0.5f) == 1 -> 2
+            health > maxHealth * 0.5f -> 2
             else -> 3
         }
         if (nextPhase != phase) {
@@ -200,7 +200,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
                 it.isAlive && !it.isCreative && !it.isSpectator
             }
             for (pl in tooClose) {
-                val push = pl.position().subtract(position()).let { if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else Vec3(0.0, 0.0, 1.0) }
+                val push = pl.position().subtract(position()).let { if (it.lengthSqr() > 0.01) it.normalize() else Vec3(0.0, 0.0, 1.0) }
                 pl.push(push.x * 1.15, 0.35, push.z * 1.15)
                 pl.hurtMarked = true
             }
@@ -264,7 +264,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
             bolt.setVisualOnly(true)
             serverLevel.addFreshEntity(bolt)
         }
-        if (next.compareTo(100) != -1) {
+        if (next >= 100) {
             serverLevel.sendParticles(ParticleTypes.END_ROD, x, y + 1.75, z, 120, 2.2, 2.2, 2.2, 0.18)
             serverLevel.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5f, 0.95f)
             serverLevel.addFreshEntity(ItemEntity(serverLevel, x - 0.4, y + 1.4, z, ItemStack(ModItems.DIVINE_SOUL.get(), 1)))
@@ -322,7 +322,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
             if (dashTicks != 0) {
                 dashTicks--
                 val desiredDir = prey.position().add(0.0, 0.6, 0.0).subtract(boss.position()).let {
-                    if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else dashVec.normalize()
+                    if (it.lengthSqr() > 0.01) it.normalize() else dashVec.normalize()
                 }
                 val speed = dashVec.length()
                 dashVec = dashVec.normalize().lerp(desiredDir, 0.12).normalize().scale(speed)
@@ -350,12 +350,12 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
             val dx = prey.x - boss.x
             val dz = prey.z - boss.z
             val horizDist = kotlin.math.sqrt(dx * dx + dz * dz)
-            val nx = if (horizDist.compareTo(0.05) == 1) dx / horizDist else 0.0
-            val nz = if (horizDist.compareTo(0.05) == 1) dz / horizDist else 1.0
+            val nx = if (horizDist > 0.05) dx / horizDist else 0.0
+            val nz = if (horizDist > 0.05) dz / horizDist else 1.0
             val strafeSign = if ((boss.tickCount / 80) % 2 == 0) 1.0 else -1.0
             val radialSpeed = when {
-                horizDist.compareTo(15.0) == 1 -> 0.36
-                horizDist.compareTo(6.0) == -1 -> -0.26
+                horizDist > 15.0 -> 0.36
+                horizDist < 6.0 -> -0.26
                 else -> 0.0
             }
             val strafeSpeed = if (ph == 3) 0.28 else 0.20
@@ -388,7 +388,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
                 1 -> startCelestialDash(level, prey, ph)
                 2 -> summonSkyPillars(level, prey, count = if (ph == 3) 5 else 3)
                 else -> {
-                    val behind = prey.lookAngle.let { Vec3(-it.x, 0.0, -it.z) }.let { if (it.lengthSqr().compareTo(0.01) == 1) it.normalize() else Vec3(0.0, 0.0, 1.0) }
+                    val behind = prey.lookAngle.let { Vec3(-it.x, 0.0, -it.z) }.let { if (it.lengthSqr() > 0.01) it.normalize() else Vec3(0.0, 0.0, 1.0) }
                     val side = Vec3(-behind.z, 0.0, behind.x).scale(if (level.random.nextBoolean()) 5.0 else -5.0)
                     val tp = prey.position().add(behind.scale(9.0)).add(side).add(0.0, 2.5, 0.0)
                     boss.teleportTo(tp.x, tp.y, tp.z)
@@ -403,7 +403,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
             val aim = Vec3(prey.x + prey.deltaMovement.x * 4.0, prey.y + 0.6, prey.z + prey.deltaMovement.z * 4.0)
             val raw = aim.subtract(boss.position())
             val clamped = Vec3(raw.x, raw.y.coerceIn(-6.0, 6.0), raw.z)
-            val dir = if (clamped.lengthSqr().compareTo(0.01) == 1) clamped.normalize() else boss.lookAngle
+            val dir = if (clamped.lengthSqr() > 0.01) clamped.normalize() else boss.lookAngle
             dashVec = dir.scale(if (ph == 3) 1.55 else 1.35)
             dashTicks = 12
             dashHitDone = false
@@ -414,7 +414,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
             val start = boss.eyePosition
             val predicted = prey.getEyePosition(0.5f).add(prey.deltaMovement.scale(7.0))
             val to = predicted.subtract(start).normalize()
-            val right = to.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(1.0, 0.0, 0.0) }
+            val right = to.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr() > 0.001) it.normalize() else Vec3(1.0, 0.0, 0.0) }
             val half = count / 2
             for (i in -half..half) {
                 if (count % 2 == 0 && i == 0) continue

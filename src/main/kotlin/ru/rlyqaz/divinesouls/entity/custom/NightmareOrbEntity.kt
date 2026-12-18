@@ -73,7 +73,7 @@ class NightmareOrbEntity : ThrowableProjectile {
 
         val vel = deltaMovement
         val speed = vel.length()
-        if (speed.compareTo(0.15) == 1) {
+        if (speed > 0.15) {
             val forward = vel.normalize()
             val best = findBestTarget(forward, 15.0, 0.25)
             if (best != null) {
@@ -136,11 +136,11 @@ class NightmareOrbEntity : ThrowableProjectile {
         for (c in candidates) {
             val to = c.getEyePosition(1.0f).subtract(position())
             val dist = to.length()
-            if (dist.compareTo(0.25) == -1) continue
+            if (dist < 0.25) continue
             val dot = referenceDir.dot(to.normalize())
-            if (dot.compareTo(minDot) == 1) {
+            if (dot > minDot) {
                 val score = dot * 2.2 - (dist / (radius + 2.0))
-                if (score.compareTo(bestScore) == 1) {
+                if (score > bestScore) {
                     bestScore = score
                     best = c
                 }

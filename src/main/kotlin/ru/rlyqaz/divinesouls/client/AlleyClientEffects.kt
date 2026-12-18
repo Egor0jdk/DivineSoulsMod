@@ -5,8 +5,11 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.ReceivingLevelScreen
 import net.minecraft.client.renderer.DimensionSpecialEffects
 import net.minecraft.client.renderer.FogRenderer
+import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.phys.Vec3
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
@@ -23,13 +26,22 @@ import ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock
 
 object AlleyClientEffects {
     private val PORTAL_TEXTURE = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "textures/block/alley_portal.png")
+    private val ALLEY_ISLANDS_KEY: ResourceKey<Biome> = ResourceKey.create(
+        Registries.BIOME,
+        ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "alley_islands")
+    )
+
+    @Volatile private var curR = 0.46f
+    @Volatile private var curG = 0.56f
+    @Volatile private var curB = 0.78f
 
     @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = [Dist.CLIENT])
     object ModBusEvents {
         @SubscribeEvent
         fun onRegisterDimensionEffects(event: RegisterDimensionSpecialEffectsEvent) {
             val effects = object : DimensionSpecialEffects(220.0f, true, SkyType.NORMAL, false, false) {
-                override fun getBrightnessDependentFogColor(fogColor: Vec3, brightness: Float): Vec3 = Vec3(0.46, 0.56, 0.78)
+                override fun getBrightnessDependentFogColor(fogColor: Vec3, brightness: Float): Vec3 =
+                    Vec3(curR.toDouble(), curG.toDouble(), curB.toDouble())
                 override fun isFoggyAt(x: Int, y: Int): Boolean = false
             }
             event.register(ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "the_alley"), effects)
@@ -41,7 +53,12 @@ object AlleyClientEffects {
         private var alleyTransitionActive = false
 
         @SubscribeEvent
-        fun onLogout(@Suppress("UNUSED_PARAMETER") event: ClientPlayerNetworkEvent.LoggingOut) { alleyTransitionActive = false }
+        fun onLogout(@Suppress("UNUSED_PARAMETER") event: ClientPlayerNetworkEvent.LoggingOut) {
+            alleyTransitionActive = false
+            curR = 0.46f
+            curG = 0.56f
+            curB = 0.78f
+        }
 
         @SubscribeEvent
         fun onTick(@Suppress("UNUSED_PARAMETER") event: ClientTickEvent.Post) {
@@ -53,6 +70,17 @@ object AlleyClientEffects {
                 level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.ALLEY_PORTAL.get())
             if (inAlley || inPortal) alleyTransitionActive = true
             else if (mc.screen == null) alleyTransitionActive = false
+
+            if (inAlley) {
+                val biome = level.getBiome(player.blockPosition())
+                val isOuterIslands = biome.`is`(ALLEY_ISLANDS_KEY)
+                val targetR = if (isOuterIslands) 0.05f else 0.46f
+                val targetG = if (isOuterIslands) 0.04f else 0.56f
+                val targetB = if (isOuterIslands) 0.11f else 0.78f
+                curR += (targetR - curR) * 0.06f
+                curG += (targetG - curG) * 0.06f
+                curB += (targetB - curB) * 0.06f
+            }
         }
 
         @SubscribeEvent
@@ -69,7 +97,9 @@ object AlleyClientEffects {
         fun onFogColor(event: ViewportEvent.ComputeFogColor) {
             val level = Minecraft.getInstance().level ?: return
             if (level.dimension() != AlleyPortalBlock.THE_ALLEY_KEY) return
-            event.red = 0.46f; event.green = 0.56f; event.blue = 0.78f
+            event.red = curR
+            event.green = curG
+            event.blue = curB
         }
 
         @SubscribeEvent

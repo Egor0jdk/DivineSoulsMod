@@ -74,7 +74,7 @@ class UnicornEntity(
             val endLevel = serverLevel.server.getLevel(Level.END)
             if (endLevel?.dragonFight?.hasPreviouslyKilledDragon() != true) return false
 
-            if (!level.canSeeSky(pos) || level.getRawBrightness(pos, 0).compareTo(9) == -1) return false
+            if (!level.canSeeSky(pos) || level.getRawBrightness(pos, 0) < 9) return false
             if (!level.getBlockState(pos.below()).`is`(Blocks.GRASS_BLOCK)) return false
 
             val nearby = level.getEntitiesOfClass(

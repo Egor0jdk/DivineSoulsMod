@@ -75,13 +75,13 @@ class SomniHopperEntity(
             pos: BlockPos,
             random: RandomSource
         ): Boolean {
-            if (pos.y.compareTo(60) == -1 || !level.getBlockState(pos).isAir) return false
+            if (pos.y < 60 || !level.getBlockState(pos).isAir) return false
             if (!level.getBlockState(pos.below()).`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get())) return false
             val nearby = level.getEntitiesOfClass(
                 SomniHopperEntity::class.java,
                 AABB(pos).inflate(48.0)
             )
-            return nearby.size.compareTo(6) == -1
+            return nearby.size < 6
         }
     }
 
@@ -113,7 +113,7 @@ class SomniHopperEntity(
             // После удара тушканчик делает ловкий боковой отскок, чтобы не стоять на месте!
             val away = position().subtract(entity.position())
             val horiz = Vec3(away.x, 0.0, away.z)
-            val norm = if (horiz.lengthSqr().compareTo(0.01) == 1) horiz.normalize() else lookAngle.scale(-1.0)
+            val norm = if (horiz.lengthSqr() > 0.01) horiz.normalize() else lookAngle.scale(-1.0)
             val sideSign = if (random.nextBoolean()) 1.0 else -1.0
             val side = Vec3(-norm.z * sideSign, 0.0, norm.x * sideSign)
             deltaMovement = Vec3(
@@ -129,7 +129,7 @@ class SomniHopperEntity(
     override fun aiStep() {
         super.aiStep()
         val motion = deltaMovement
-        if (!onGround() && !isInWater && motion.y.compareTo(-0.14) == -1) {
+        if (!onGround() && !isInWater && motion.y < -0.14) {
             deltaMovement = motion.multiply(1.03, 0.62, 1.03)
             fallDistance = 0.0f
             if (!level().isClientSide) isGliding = true
@@ -139,7 +139,7 @@ class SomniHopperEntity(
 
         if (!level().isClientSide) {
             updatePersistentAnger(level() as ServerLevel, true)
-            if (onGround() && deltaMovement.horizontalDistanceSqr().compareTo(0.004) == 1) {
+            if (onGround() && deltaMovement.horizontalDistanceSqr() > 0.004) {
                 if (hopTimer != 0) {
                     hopTimer--
                 } else {
@@ -208,7 +208,7 @@ class SomniHopperEntity(
                 return false
             }
             val distSq = hopper.distanceToSqr(t)
-            return distSq.compareTo(5.0) != -1 && distSq.compareTo(110.0) != 1 && hopper.sensing.hasLineOfSight(t)
+            return distSq >= 5.0 && distSq <= 110.0 && hopper.sensing.hasLineOfSight(t)
         }
 
         override fun start() {
@@ -217,10 +217,10 @@ class SomniHopperEntity(
             val leadX = target.x + target.deltaMovement.x * 5.5 - hopper.x
             val leadZ = target.z + target.deltaMovement.z * 5.5 - hopper.z
             val horiz = Vec3(leadX, 0.0, leadZ)
-            if (horiz.lengthSqr().compareTo(0.01) == 1) {
+            if (horiz.lengthSqr() > 0.01) {
                 val dir = horiz.normalize()
                 val speed = 0.72
-                val jumpY = if (target.y.compareTo(hopper.y + 0.6) == 1) 0.56 else 0.44
+                val jumpY = if (target.y > hopper.y + 0.6) 0.56 else 0.44
                 hopper.deltaMovement = Vec3(dir.x * speed, jumpY, dir.z * speed)
                 val yaw = (Mth.atan2(dir.z, dir.x) * (180.0 / Math.PI)).toFloat() - 90.0f
                 hopper.yRot = yaw

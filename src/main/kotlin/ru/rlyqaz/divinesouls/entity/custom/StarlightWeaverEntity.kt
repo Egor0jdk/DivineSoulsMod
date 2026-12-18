@@ -46,7 +46,7 @@ class StarlightWeaverEntity(type: EntityType<out Monster>, level: Level) : Monst
     override fun aiStep() {
         super.aiStep()
         fallDistance = 0.0f
-        if (deltaMovement.y.compareTo(-0.08) == -1) deltaMovement = Vec3(deltaMovement.x, -0.08, deltaMovement.z)
+        if (deltaMovement.y < -0.08) deltaMovement = Vec3(deltaMovement.x, -0.08, deltaMovement.z)
         if (level().isClientSide && random.nextInt(2) == 0) level().addParticle(ParticleTypes.END_ROD, getRandomX(0.7), randomY, getRandomZ(0.7), 0.0, 0.03, 0.0)
     }
 
@@ -54,7 +54,7 @@ class StarlightWeaverEntity(type: EntityType<out Monster>, level: Level) : Monst
         val serverLevel = level() as? ServerLevel ?: return
         val start = eyePosition.add(0.0, 0.2, 0.0)
         val toPrey = prey.getEyePosition(0.5f).subtract(start).normalize()
-        val right = toPrey.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(1.0, 0.0, 0.0) }
+        val right = toPrey.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr() > 0.001) it.normalize() else Vec3(1.0, 0.0, 0.0) }
         for (side in floatArrayOf(-1.0f, 1.0f)) {
             val bolt = OneiriteBoltEntity(serverLevel, this, 8.5f, false)
             val spawnPos = start.add(right.scale(side * 0.45))
@@ -74,14 +74,14 @@ class StarlightWeaverEntity(type: EntityType<out Monster>, level: Level) : Monst
             weaver.lookControl.setLookAt(prey, 30.0f, 30.0f)
             val distSq = weaver.distanceToSqr(prey)
             val canSee = weaver.hasLineOfSight(prey)
-            if (distSq.compareTo(64.0) == -1 && canSee) {
+            if (distSq < 64.0 && canSee) {
                 val away = weaver.position().subtract(prey.position()).normalize().scale(0.28)
                 weaver.navigation.stop()
                 weaver.deltaMovement = Vec3(away.x, weaver.deltaMovement.y, away.z)
-            } else if (distSq.compareTo(289.0) == 1 || !canSee) weaver.navigation.moveTo(prey, 1.1)
+            } else if (distSq > 289.0 || !canSee) weaver.navigation.moveTo(prey, 1.1)
             else weaver.navigation.stop()
-            if (cooldown.compareTo(0) == 1) cooldown--
-            if (cooldown == 0 && canSee && distSq.compareTo(484.0) != 1) { cooldown = 44; weaver.castStarlightVolley(prey) }
+            if (cooldown > 0) cooldown--
+            if (cooldown == 0 && canSee && distSq <= 484.0) { cooldown = 44; weaver.castStarlightVolley(prey) }
         }
     }
 

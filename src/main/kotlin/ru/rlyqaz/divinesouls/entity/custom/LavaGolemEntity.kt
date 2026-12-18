@@ -94,7 +94,7 @@ class LavaGolemEntity(
                 LavaGolemEntity::class.java,
                 AABB(pos).inflate(48.0)
             )
-            return nearby.size.compareTo(2) == -1
+            return nearby.size < 2
         }
     }
 

@@ -207,7 +207,7 @@ class MidnightSaplingBlock(properties: Properties) : BushBlock(properties), Bone
 
     override fun isValidBonemealTarget(level: LevelReader, pos: BlockPos, state: BlockState): Boolean = true
     override fun isBonemealSuccess(level: Level, random: RandomSource, pos: BlockPos, state: BlockState): Boolean =
-        random.nextFloat().compareTo(0.45f) == -1
+        random.nextFloat() < 0.45f
 
     override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
         tryGrowTree(level, pos, random)

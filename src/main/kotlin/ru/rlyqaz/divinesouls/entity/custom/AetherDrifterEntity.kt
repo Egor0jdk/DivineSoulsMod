@@ -51,11 +51,11 @@ class AetherDrifterEntity(type: EntityType<out Monster>, level: Level) : Monster
             return
         }
         fallDistance = 0.0f
-        if (dashCooldown.compareTo(0) == 1) dashCooldown--
+        if (dashCooldown > 0) dashCooldown--
         val prey = target
         if (prey != null && prey.isAlive && dashCooldown == 0 && hasLineOfSight(prey)) {
             val distSq = distanceToSqr(prey)
-            if (distSq.compareTo(16.0) == 1 && distSq.compareTo(144.0) == -1) {
+            if (distSq > 16.0 && distSq < 144.0) {
                 dashCooldown = 55
                 deltaMovement = prey.position().subtract(position()).normalize().scale(1.15).add(0.0, 0.25, 0.0)
                 playSound(SoundEvents.ENDERMAN_TELEPORT, 0.75f, 1.55f)

@@ -35,9 +35,9 @@ class SkyIslandStructure(settings: StructureSettings) : Structure(settings) {
         val randomState = context.randomState()
 
         val groundY = gen.getFirstOccupiedHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-        if (groundY.compareTo(60) == -1 || groundY.compareTo(118) == 1) return Optional.empty()
+        if (groundY < 60 || groundY > 118) return Optional.empty()
 
-        val isLarge = context.random().nextFloat().compareTo(0.45f) == -1
+        val isLarge = context.random().nextFloat() < 0.45f
         val radius = if (isLarge) (10 + context.random().nextInt(4)) else (5 + context.random().nextInt(3))
         val coneDepth = if (isLarge) (10 + context.random().nextInt(5)) else (6 + context.random().nextInt(3))
         val skyY = (groundY + 22 + context.random().nextInt(14)).coerceAtMost(146)
@@ -126,7 +126,7 @@ class SkyIslandStructure(settings: StructureSettings) : Structure(settings) {
                             0.14 * cos(angle * 5.0 - shapeSeed * 0.07)
                     val dist = sqrt(ox * ox + oz * oz)
                     val localR = radius * wobble
-                    if (dist.compareTo(localR) == 1) continue
+                    if (dist > localR) continue
 
                     val norm = (dist / localR).coerceIn(0.0, 1.0)
                     // Главный конус + вторичные свисающие пики-сталактиты снизу
@@ -136,7 +136,7 @@ class SkyIslandStructure(settings: StructureSettings) : Structure(settings) {
 
                     // Плавный естественный рельеф верхушки острова
                     val hillWave = sin(wx * 0.28 + shapeSeed * 0.3) * cos(wz * 0.28 + shapeSeed * 0.2)
-                    val topOffset = if (norm.compareTo(0.75) == -1) {
+                    val topOffset = if (norm < 0.75) {
                         ((1.0 - norm) * (1.5 + hillWave * 1.4)).toInt().coerceIn(0, 3)
                     } else {
                         0
@@ -148,10 +148,10 @@ class SkyIslandStructure(settings: StructureSettings) : Structure(settings) {
 
                         val depthFromTop = topOffset - dy
                         val block = when {
-                            depthFromTop == 0 -> if (random.nextFloat().compareTo(0.15f) == -1) slateState else grassState
+                            depthFromTop == 0 -> if (random.nextFloat() < 0.15f) slateState else grassState
                             depthFromTop in 1..2 -> dirtState
-                            dy.compareTo(coneBottom + 1) != 1 && random.nextFloat().compareTo(0.35f) == -1 -> cobbleState
-                            random.nextFloat().compareTo(0.05f) == -1 -> somniteOre
+                            dy <= coneBottom + 1 && random.nextFloat() < 0.35f -> cobbleState
+                            random.nextFloat() < 0.05f -> somniteOre
                             (wx * 3 + dy * 5 + wz * 7) % 4 == 0 -> slateState
                             else -> stoneState
                         }
@@ -161,9 +161,9 @@ class SkyIslandStructure(settings: StructureSettings) : Structure(settings) {
                     val aboveTop = BlockPos(wx, center.y + topOffset + 1, wz)
                     if (level.getBlockState(aboveTop.below()).`is`(grassBlock) && level.isEmptyBlock(aboveTop)) {
                         val rPlant = random.nextFloat()
-                        if (rPlant.compareTo(0.13f) == -1) {
+                        if (rPlant < 0.13f) {
                             level.setBlock(aboveTop, dryGrass, 2)
-                        } else if (rPlant.compareTo(0.16f) == -1) {
+                        } else if (rPlant < 0.16f) {
                             level.setBlock(aboveTop, charredBush, 2)
                         }
                     }

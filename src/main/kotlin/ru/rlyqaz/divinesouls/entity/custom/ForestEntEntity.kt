@@ -162,7 +162,7 @@ class ForestEntEntity(
     override fun tick() {
         super.tick()
 
-        if (isAwake && wakeTicks.compareTo(24) == -1) {
+        if (isAwake && wakeTicks < 24) {
             wakeTicks++
         }
 
@@ -190,7 +190,7 @@ class ForestEntEntity(
                 if (currentTarget != null && currentTarget.isAlive && slamAnimTicks == 0) {
                     if (rootSlamCooldown != 0) {
                         rootSlamCooldown--
-                    } else if (distanceToSqr(currentTarget).compareTo(22.0) == -1) {
+                    } else if (distanceToSqr(currentTarget) < 22.0) {
                         // Запускаем замах (20 тиков) и сразу уводим атаку на перезарядку (90 тиков)
                         slamAnimTicks = 20
                         rootSlamCooldown = 90

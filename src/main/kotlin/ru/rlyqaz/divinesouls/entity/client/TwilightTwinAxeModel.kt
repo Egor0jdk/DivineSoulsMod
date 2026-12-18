@@ -236,7 +236,7 @@ class TwilightTwinAxeModel(private val rootPart: ModelPart) :
         leftArm.yRot = 0.72f
         leftArm.zRot = -0.35f
         animateWalk(WALK_ANIM, limbSwing, limbSwingAmount, 1.8f, 2.2f)
-        val isSwingingNow = attackTime.compareTo(0.0f) == 1
+        val isSwingingNow = attackTime > 0.0f
         if (isSwingingNow && !wasSwinging) {
             attackState.start(entity.tickCount)
         }

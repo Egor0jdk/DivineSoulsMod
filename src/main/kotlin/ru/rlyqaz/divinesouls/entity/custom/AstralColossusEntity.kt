@@ -48,9 +48,9 @@ class AstralColossusEntity(type: EntityType<out Monster>, level: Level) : Monste
     override fun aiStep() {
         super.aiStep()
         if (level().isClientSide) return
-        if (slamCooldown.compareTo(0) == 1) slamCooldown--
+        if (slamCooldown > 0) slamCooldown--
         val prey = target
-        if (prey != null && prey.isAlive && slamCooldown == 0 && distanceToSqr(prey).compareTo(20.0) != 1) {
+        if (prey != null && prey.isAlive && slamCooldown == 0 && distanceToSqr(prey) <= 20.0) {
             slamCooldown = 70
             val serverLevel = level() as ServerLevel
             playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.3f, 0.75f)
@@ -62,7 +62,7 @@ class AstralColossusEntity(type: EntityType<out Monster>, level: Level) : Monste
             for (victim in nearby) {
                 victim.hurt(damageSources().mobAttack(this), 13.0f)
                 val push = victim.position().subtract(position()).let {
-                    if (it.lengthSqr().compareTo(0.001) == 1) it.normalize().scale(0.95) else Vec3(0.0, 0.4, 0.0)
+                    if (it.lengthSqr() > 0.001) it.normalize().scale(0.95) else Vec3(0.0, 0.4, 0.0)
                 }
                 victim.push(push.x, 0.55, push.z)
                 victim.hurtMarked = true

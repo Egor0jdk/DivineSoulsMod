@@ -70,7 +70,7 @@ class AbyssalLurkerEntity(
                 AbyssalLurkerEntity::class.java,
                 net.minecraft.world.phys.AABB(pos).inflate(48.0)
             )
-            return nearby.size.compareTo(3) == -1
+            return nearby.size < 3
         }
     }
 

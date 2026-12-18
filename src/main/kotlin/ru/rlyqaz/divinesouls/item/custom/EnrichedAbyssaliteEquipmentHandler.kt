@@ -21,8 +21,8 @@ object EnrichedAbyssaliteEquipmentHandler {
         if (level.isClientSide || target !is LivingEntity) return
         if (!player.mainHandItem.`is`(ModWeapons.ENRICHED_ABYSSALITE_SWORD.get())) return
         val attackStrength = player.getAttackStrengthScale(0.5f)
-        if (attackStrength.compareTo(0.5f) == -1) return
-        if (player.random.nextFloat().compareTo(0.55f * attackStrength) == -1) {
+        if (attackStrength < 0.5f) return
+        if (player.random.nextFloat() < 0.55f * attackStrength) {
             val serverLevel = level as ServerLevel
             target.hurt(serverLevel.damageSources().indirectMagic(player, player), 12.5f * attackStrength)
             serverLevel.playSound(null, target.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.1f, 1.35f)

@@ -121,6 +121,7 @@ object DivineSoulsMod {
         NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.event.EndAuraHandler)
         NeoForge.EVENT_BUS.register(this)
         ru.rlyqaz.divinesouls.worldgen.structure.ModStructures.register(modEventBus)
+        ru.rlyqaz.divinesouls.worldgen.AlleyBiomeSource.register(modEventBus)
 
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient) {
             modEventBus.addListener(ru.rlyqaz.divinesouls.mana.ManaHudOverlay::registerGuiLayer)

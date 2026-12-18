@@ -75,7 +75,7 @@ class SwampSpiritEntity(
                 SwampSpiritEntity::class.java,
                 net.minecraft.world.phys.AABB(pos).inflate(24.0)
             )
-            return nearbySpirits.size.compareTo(3) == -1
+            return nearbySpirits.size < 3
         }
     }
 

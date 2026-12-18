@@ -110,7 +110,7 @@ class SoulOfCreationItem(properties: Properties) : Item(properties) {
         fun onPlayerDamaged(event: LivingDamageEvent.Pre) {
             val player = event.entity as? ServerPlayer ?: return
             val incoming = event.originalDamage
-            if (incoming.compareTo(0.5f) != 1 || !hasSoulOfCreation(player)) return
+            if (incoming <= 0.5f || !hasSoulOfCreation(player)) return
 
             val src = event.source
             val isMagicOrSonic = src.`is`(DamageTypes.SONIC_BOOM) ||
@@ -122,11 +122,11 @@ class SoulOfCreationItem(properties: Properties) : Item(properties) {
 
             val manaData = player.getData(ModAttachments.MANA.get())
             var manaAbsorbed = 0.0f
-            if (manaData.mana.compareTo(0) == 1 && manaData.maxMana.compareTo(0) == 1 && remaining.compareTo(0.2f) == 1) {
+            if (manaData.mana > 0 && manaData.maxMana > 0 && remaining > 0.2f) {
                 val manaRatio = (manaData.mana.toFloat() / manaData.maxMana.toFloat()).coerceIn(0.0f, 1.0f)
                 val maxRatio = if (isMagicOrSonic) 0.25f else 0.35f
                 manaAbsorbed = remaining * (maxRatio * manaRatio)
-                if (manaAbsorbed.compareTo(0.1f) == 1) {
+                if (manaAbsorbed > 0.1f) {
                     val manaCost = (manaAbsorbed * 2.5f).toInt().coerceIn(2, 10)
                     val spent = minOf(manaData.mana, manaCost)
                     player.setData(ModAttachments.MANA.get(), manaData.copy(mana = manaData.mana - spent, regenDelayTicks = 25))
@@ -137,10 +137,10 @@ class SoulOfCreationItem(properties: Properties) : Item(properties) {
             }
 
             val totalAbsorbed = baseReduction + manaAbsorbed
-            if (totalAbsorbed.compareTo(0.1f) != 1) return
+            if (totalAbsorbed <= 0.1f) return
             event.newDamage = (incoming - totalAbsorbed).coerceAtLeast(0.0f)
 
-            if (manaAbsorbed.compareTo(0.1f) == 1) {
+            if (manaAbsorbed > 0.1f) {
                 val level = player.serverLevel()
                 level.playSound(null, player.x, player.y, player.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.75f, 1.55f)
                 level.sendParticles(ParticleTypes.END_ROD, player.x, player.getY(0.5), player.z, 8, 0.45, 0.5, 0.45, 0.05)

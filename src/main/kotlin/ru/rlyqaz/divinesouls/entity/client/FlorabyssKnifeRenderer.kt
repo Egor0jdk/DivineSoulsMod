@@ -26,12 +26,12 @@ class FlorabyssKnifeRenderer(context: EntityRendererProvider.Context) : EntityRe
     ) {
         poseStack.pushPose()
         val vel = entity.deltaMovement
-        val yaw = if (vel.horizontalDistanceSqr().compareTo(1.0E-5) == 1) {
+        val yaw = if (vel.horizontalDistanceSqr() > 1.0E-5) {
             (Mth.atan2(vel.x, vel.z) * (180.0 / Math.PI)).toFloat()
         } else {
             Mth.lerp(partialTicks, entity.yRotO, entity.yRot)
         }
-        val pitch = if (vel.lengthSqr().compareTo(1.0E-5) == 1) {
+        val pitch = if (vel.lengthSqr() > 1.0E-5) {
             (Mth.atan2(vel.y, vel.horizontalDistance()) * (180.0 / Math.PI)).toFloat()
         } else {
             Mth.lerp(partialTicks, entity.xRotO, entity.xRot)

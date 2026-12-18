@@ -49,7 +49,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                         val norm = (dx.toDouble() / rx) * (dx.toDouble() / rx) +
                                 (dy.toDouble() / ry) * (dy.toDouble() / ry) +
                                 (dz.toDouble() / rz) * (dz.toDouble() / rz)
-                        if (norm.compareTo(1.0) != 1) {
+                        if (norm <= 1.0) {
                             val p = BlockPos(vx + dx, vy + dy, vz + dz)
                             if (level.getBlockState(p).`is`(midnightStone)) {
                                 level.setBlock(p, slateState, 2)
@@ -61,7 +61,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
         }
 
         // 2. Редкие поверхностные выходы породы (шанс 45% на 1 небольшой выход на чанк)
-        if (random.nextFloat().compareTo(0.45f) == -1) {
+        if (random.nextFloat() < 0.45f) {
             val sx = chunkStartX + 3 + random.nextInt(10)
             val sz = chunkStartZ + 3 + random.nextInt(10)
             var foundTop: BlockPos? = null
@@ -82,7 +82,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                             val norm = (dx.toDouble() / rx) * (dx.toDouble() / rx) +
                                     (dy.toDouble() / ry) * (dy.toDouble() / ry) +
                                     (dz.toDouble() / rz) * (dz.toDouble() / rz)
-                            if (norm.compareTo(1.0) != 1) {
+                            if (norm <= 1.0) {
                                 val p = foundTop.offset(dx, dy, dz)
                                 val st = level.getBlockState(p)
                                 if (st.`is`(grassBlock) || st.`is`(midnightDirt) || st.`is`(midnightStone)) {
@@ -108,11 +108,11 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                     if (level.getBlockState(ground).`is`(grassBlock) && level.isEmptyBlock(ground.above())) {
                         surfaceSpots.add(ground)
                         val roll = random.nextFloat()
-                        if (roll.compareTo(0.24f) == -1) {
+                        if (roll < 0.24f) {
                             level.setBlock(ground.above(), grassPlant, 2)
-                        } else if (roll.compareTo(0.275f) == -1) {
+                        } else if (roll < 0.275f) {
                             level.setBlock(ground.above(), flower, 2)
-                        } else if (roll.compareTo(0.293f) == -1 && level.isEmptyBlock(ground.above(2))) {
+                        } else if (roll < 0.293f && level.isEmptyBlock(ground.above(2))) {
                             DoublePlantBlock.placeAt(level, thorn, ground.above(), 2)
                         }
                     }
@@ -121,10 +121,10 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
         }
 
         // 4. Деревья Полуночника (обычные + гигантские 2x2 деревья)
-        if (surfaceSpots.isNotEmpty() && random.nextFloat().compareTo(0.82f) == -1) {
+        if (surfaceSpots.isNotEmpty() && random.nextFloat() < 0.82f) {
             surfaceSpots.shuffle()
 
-            if (random.nextFloat().compareTo(0.32f) == -1) {
+            if (random.nextFloat() < 0.32f) {
                 for (spot in surfaceSpots) {
                     val lx = spot.x and 15
                     val lz = spot.z and 15
@@ -173,7 +173,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
         val waterDirs = listOf(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)
 
         // а) Полноценное природное озеро на поляне (радиус 4..6 блоков, глубина 2-3 блока)
-        if (surfaceSpots.isNotEmpty() && random.nextFloat().compareTo(0.34f) == -1) {
+        if (surfaceSpots.isNotEmpty() && random.nextFloat() < 0.34f) {
             val center = surfaceSpots[random.nextInt(surfaceSpots.size)]
             val lx = center.x and 15
             val lz = center.z and 15
@@ -199,7 +199,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                             val wobble = kotlin.math.sin(dx * 0.7 + phase) * 0.65 + kotlin.math.cos(dz * 0.7 - phase) * 0.65
                             val effR = (radius + wobble).coerceAtLeast(2.5)
                             val distSq = dx * dx + dz * dz
-                            if (distSq.toDouble().compareTo(effR * effR) == 1) continue
+                            if (distSq.toDouble() > effR * effR) continue
                             val topP = center.offset(dx, 0, dz)
                             val curSt = level.getBlockState(topP)
                             if (curSt.`is`(ModBlocks.MIDNIGHT_LOG.get()) || level.getBlockState(topP.above()).`is`(ModBlocks.MIDNIGHT_LOG.get())) continue
@@ -215,13 +215,13 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                                 level.scheduleTick(topP, Fluids.WATER, 0)
                                 val innerR = (effR - 1.4).coerceAtLeast(1.0)
                                 val coreR = (effR - 2.6).coerceAtLeast(0.0)
-                                if (distSq.toDouble().compareTo(coreR * coreR) != 1 && level.getBlockState(topP.below(3)).isSolidRender(level, topP.below(3))) {
+                                if (distSq.toDouble() <= coreR * coreR && level.getBlockState(topP.below(3)).isSolidRender(level, topP.below(3))) {
                                     level.setBlock(topP.below(), waterState, 2)
                                     level.setBlock(topP.below(2), waterState, 2)
                                     level.scheduleTick(topP.below(), Fluids.WATER, 0)
                                     level.scheduleTick(topP.below(2), Fluids.WATER, 0)
                                     level.setBlock(topP.below(3), slateState, 2)
-                                } else if (distSq.toDouble().compareTo(innerR * innerR) != 1 && level.getBlockState(topP.below(2)).isSolidRender(level, topP.below(2))) {
+                                } else if (distSq.toDouble() <= innerR * innerR && level.getBlockState(topP.below(2)).isSolidRender(level, topP.below(2))) {
                                     level.setBlock(topP.below(), waterState, 2)
                                     level.scheduleTick(topP.below(), Fluids.WATER, 0)
                                     level.setBlock(topP.below(2), slateState, 2)
@@ -236,7 +236,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
         }
 
         // б) Водопад с края острова в пустоту (шанс 48% на чанк)
-        if (surfaceSpots.isNotEmpty() && random.nextFloat().compareTo(0.48f) == -1) {
+        if (surfaceSpots.isNotEmpty() && random.nextFloat() < 0.48f) {
             surfaceSpots.shuffle()
             for (spot in surfaceSpots) {
                 val lx = spot.x and 15
@@ -353,7 +353,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                 Pair(0, -1), Pair(1, -1), Pair(0, 2), Pair(1, 2)
             )
             for ((rx, rz) in rootOffsets) {
-                if (random.nextFloat().compareTo(0.68f) == 1) continue
+                if (random.nextFloat() > 0.68f) continue
                 val rootH = 1 + random.nextInt(3)
                 for (ry in 0 until rootH) {
                     val rp = pos.offset(rx, ry, rz)
@@ -387,7 +387,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
                 }
                 for (dx in -rad..rad) {
                     for (dz in -rad..rad) {
-                        if (dx * dx + dz * dz in ((rad - 1) * (rad - 1))..(rad * rad) && random.nextFloat().compareTo(0.35f) == -1) {
+                        if (dx * dx + dz * dz in ((rad - 1) * (rad - 1))..(rad * rad) && random.nextFloat() < 0.35f) {
                             val hangLen = 1 + random.nextInt(2)
                             for (hy in 1..hangLen) {
                                 val hp = pos.offset(cx + dx, cy - hy, cz + dz)
@@ -427,7 +427,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
             placeLeafBlob(1, height - 1, 1, rad = 4, heightLayers = 4)
 
             val fruitChance = if (natural) 0.38f else 0.08f
-            if (bottomLeaves.isNotEmpty() && random.nextFloat().compareTo(fruitChance) == -1) {
+            if (bottomLeaves.isNotEmpty() && random.nextFloat() < fruitChance) {
                 bottomLeaves.shuffle()
                 val podState = ModBlocks.LIFE_FRUIT_POD.get().defaultBlockState()
                 val maxPods = 1
@@ -485,7 +485,7 @@ class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeat
 
             // У натуральных деревьев шанс 12%, у выращенных из саженца — редкие 4% (строго 1 плод на крону)
             val fruitChance = if (natural) 0.12f else 0.04f
-            if (bottomLeaves.isNotEmpty() && random.nextFloat().compareTo(fruitChance) == -1) {
+            if (bottomLeaves.isNotEmpty() && random.nextFloat() < fruitChance) {
                 bottomLeaves.shuffle()
                 val podState = ModBlocks.LIFE_FRUIT_POD.get().defaultBlockState()
                 for (leafPos in bottomLeaves) {

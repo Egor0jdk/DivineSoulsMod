@@ -43,15 +43,15 @@ class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFea
                     if (level.getBlockState(ground).`is`(grassBlock) && level.isEmptyBlock(ground.above())) {
                         surfaceSpots.add(ground)
                         val patchRoll = random.nextFloat()
-                        if (patchRoll.compareTo(0.14f) == -1) {
+                        if (patchRoll < 0.14f) {
                             level.setBlock(ground, slateState, 2)
-                        } else if (patchRoll.compareTo(0.22f) == -1) {
+                        } else if (patchRoll < 0.22f) {
                             level.setBlock(ground, cobbleState, 2)
                         } else {
                             val plantRoll = random.nextFloat()
-                            if (plantRoll.compareTo(0.035f) == -1) {
+                            if (plantRoll < 0.035f) {
                                 level.setBlock(ground.above(), dryGrass, 2)
-                            } else if (plantRoll.compareTo(0.075f) == -1) {
+                            } else if (plantRoll < 0.075f) {
                                 level.setBlock(ground.above(), charredBush, 2)
                             }
                         }
@@ -64,7 +64,7 @@ class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFea
         if (surfaceSpots.isNotEmpty()) {
             surfaceSpots.shuffle()
             // Заросли колючего терновника (1-2 кластера на чанк)
-            val thornClusters = if (random.nextFloat().compareTo(0.65f) == -1) 1 + random.nextInt(2) else 0
+            val thornClusters = if (random.nextFloat() < 0.65f) 1 + random.nextInt(2) else 0
             for (c in 0 until thornClusters) {
                 val center = surfaceSpots[(c * 7) % surfaceSpots.size]
                 val lx = center.x and 15
@@ -80,7 +80,7 @@ class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFea
                 }
             }
             // Заросли обугленных сухих кустов (1-2 кластера на чанк)
-            val charredClusters = if (random.nextFloat().compareTo(0.75f) == -1) 1 + random.nextInt(2) else 0
+            val charredClusters = if (random.nextFloat() < 0.75f) 1 + random.nextInt(2) else 0
             for (c in 0 until charredClusters) {
                 val center = surfaceSpots[(c * 11 + 3) % surfaceSpots.size]
                 val lx = center.x and 15
@@ -98,7 +98,7 @@ class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFea
         }
 
         // 2. Редкие низкие кусты (одно бревно Полуночника, покрытое листвой, как в джунглях)
-        if (surfaceSpots.isNotEmpty() && random.nextFloat().compareTo(0.22f) == -1) {
+        if (surfaceSpots.isNotEmpty() && random.nextFloat() < 0.22f) {
             val spot = surfaceSpots[random.nextInt(surfaceSpots.size)]
             val lx = spot.x and 15
             val lz = spot.z and 15
@@ -114,7 +114,7 @@ class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFea
                             for (oz in -r..r) {
                                 if (ox == 0 && oz == 0 && dy == 0) continue
                                 val distSq = ox * ox + oz * oz
-                                if (distSq.compareTo(r * r) == 1) continue
+                                if (distSq > r * r) continue
                                 if (distSq == r * r && random.nextBoolean()) continue
                                 val lp = basePos.offset(ox, dy, oz)
                                 if (level.isEmptyBlock(lp)) {

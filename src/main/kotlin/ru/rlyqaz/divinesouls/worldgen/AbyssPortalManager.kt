@@ -62,7 +62,7 @@ object AbyssPortalManager {
                 for (be in chunk.blockEntities.values) {
                     if (be !is net.minecraft.world.level.block.entity.SculkShriekerBlockEntity) continue
                     val bp = be.blockPos
-                    if (bp.distSqr(playerPos).compareTo(44.0 * 44.0) == 1) continue
+                    if (bp.distSqr(playerPos) > 44.0 * 44.0) continue
                     for (dx in -10..10) {
                         for (dz in -10..10) {
                             for (dy in -4..10) {
@@ -277,26 +277,26 @@ object AbyssPortalManager {
                 if (!isInsidePortalSpace(level, seedAir)) continue
 
                 var minH = 0
-                while (minH.compareTo(-24) == 1 && isInsidePortalSpace(level, seedAir.relative(stepDir, minH - 1))) {
+                while (minH > -24 && isInsidePortalSpace(level, seedAir.relative(stepDir, minH - 1))) {
                     minH--
                 }
                 var maxH = 0
-                while (maxH.compareTo(24) == -1 && isInsidePortalSpace(level, seedAir.relative(stepDir, maxH + 1))) {
+                while (maxH < 24 && isInsidePortalSpace(level, seedAir.relative(stepDir, maxH + 1))) {
                     maxH++
                 }
 
                 var minY = 0
-                while (minY.compareTo(-14) == 1 && isInsidePortalSpace(level, seedAir.above(minY - 1))) {
+                while (minY > -14 && isInsidePortalSpace(level, seedAir.above(minY - 1))) {
                     minY--
                 }
                 var maxY = 0
-                while (maxY.compareTo(14) == -1 && isInsidePortalSpace(level, seedAir.above(maxY + 1))) {
+                while (maxY < 14 && isInsidePortalSpace(level, seedAir.above(maxY + 1))) {
                     maxY++
                 }
 
                 val width = maxH - minH + 1
                 val height = maxY - minY + 1
-                if (width.compareTo(3) == -1 || height.compareTo(3) == -1 || width.compareTo(24) == 1 || height.compareTo(14) == 1) {
+                if (width < 3 || height < 3 || width > 24 || height > 14) {
                     continue
                 }
 

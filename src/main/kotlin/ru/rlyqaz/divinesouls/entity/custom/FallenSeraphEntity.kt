@@ -131,9 +131,9 @@ class FallenSeraphEntity(
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         if (startupTicks > 0) return false
         val ok = super.hurt(source, amount)
-        if (ok && !level().isClientSide && isAlive && dodgeCooldown == 0 && random.nextFloat().compareTo(0.35f) == -1) {
+        if (ok && !level().isClientSide && isAlive && dodgeCooldown == 0 && random.nextFloat() < 0.35f) {
             val attacker = source.entity as? LivingEntity
-            if (attacker != null && distanceToSqr(attacker).compareTo(36.0) == -1) {
+            if (attacker != null && distanceToSqr(attacker) < 36.0) {
                 dodgeCooldown = 55
                 val away = position().subtract(attacker.position())
                 val side = Vec3(-away.z, 0.0, away.x).normalize().scale(if (random.nextBoolean()) 1.25 else -1.25)
@@ -160,7 +160,7 @@ class FallenSeraphEntity(
             return
         }
 
-        if (!isPhaseTwo() && health.compareTo(maxHealth * 0.5f) != 1) {
+        if (!isPhaseTwo() && health <= maxHealth * 0.5f) {
             entityData.set(PHASE_TWO, true)
             triggerPhaseTwoTransition(serverLevel)
         }
@@ -376,7 +376,7 @@ class FallenSeraphEntity(
             val anchor = seraph.altarAnchorPos
             if (anchor != null) {
                 val anchorCenter = Vec3(anchor.x + 0.5, anchor.y + 3.5, anchor.z + 0.5)
-                if (seraph.position().distanceToSqr(anchorCenter).compareTo(25.0 * 25.0) == 1) {
+                if (seraph.position().distanceToSqr(anchorCenter) > 25.0 * 25.0) {
                     seraph.moveControl.setWantedPosition(anchorCenter.x, anchorCenter.y, anchorCenter.z, 1.65)
                     return
                 }
@@ -389,27 +389,27 @@ class FallenSeraphEntity(
             val orbitY = target.y + 2.4 + Mth.sin(seraph.tickCount * 0.12f) * 0.7
             seraph.moveControl.setWantedPosition(orbitX, orbitY, orbitZ, if (p2) 1.55 else 1.3)
 
-            if (fanCooldown == 0 && distSq.compareTo(900.0) != 1) {
+            if (fanCooldown == 0 && distSq <= 900.0) {
                 fanCooldown = if (p2) 36 else 52
                 castFanVolley(level, target, if (p2) 7 else 5, p2)
             }
 
-            if (ringCooldown == 0 && distSq.compareTo(225.0) != 1) {
+            if (ringCooldown == 0 && distSq <= 225.0) {
                 ringCooldown = if (p2) 70 else 100
                 castRingNova(level, p2)
             }
 
-            if (dashCooldown == 0 && distSq.compareTo(25.0) != -1 && distSq.compareTo(400.0) != 1) {
+            if (dashCooldown == 0 && distSq >= 25.0 && distSq <= 400.0) {
                 dashesLeft = if (p2) 2 else 1
                 dashCooldown = if (p2) 75 else 105
                 dashTicks = 10
                 hitInDash = false
                 val toTarget = Vec3(target.x - seraph.x, (target.y + 0.35) - seraph.y, target.z - seraph.z)
-                dashDir = if (toTarget.lengthSqr().compareTo(0.01) == 1) toTarget.normalize() else seraph.lookAngle
+                dashDir = if (toTarget.lengthSqr() > 0.01) toTarget.normalize() else seraph.lookAngle
                 seraph.playSound(SoundEvents.BLAZE_SHOOT, 1.5f, 0.55f)
             }
 
-            if (smiteCooldown == 0 && distSq.compareTo(900.0) != 1) {
+            if (smiteCooldown == 0 && distSq <= 900.0) {
                 smiteCooldown = if (p2) 65 else 95
                 seraph.pendingStrikes.add(target.position() to 22)
                 if (p2) {

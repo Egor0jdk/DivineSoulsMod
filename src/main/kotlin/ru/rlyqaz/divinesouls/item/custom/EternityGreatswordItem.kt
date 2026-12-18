@@ -49,7 +49,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
         val result = super.hurtEnemy(stack, target, attacker)
         val serverLevel = attacker.level() as? ServerLevel ?: return result
         val strength = (attacker as? Player)?.getAttackStrengthScale(0.5f) ?: 1.0f
-        if (strength.compareTo(0.65f) != -1 && serverLevel.random.nextFloat().compareTo(0.55f) == -1) {
+        if (strength >= 0.65f && serverLevel.random.nextFloat() < 0.55f) {
             spawnRandomizedDimensionalCut(serverLevel, attacker, target)
         }
         return result
@@ -57,7 +57,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
 
     private fun spawnRandomizedDimensionalCut(level: ServerLevel, attacker: LivingEntity, target: LivingEntity) {
         val toAttacker = attacker.eyePosition.subtract(target.position().add(0.0, target.bbHeight * 0.5, 0.0)).let {
-            if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else attacker.lookAngle.scale(-1.0)
+            if (it.lengthSqr() > 0.001) it.normalize() else attacker.lookAngle.scale(-1.0)
         }
         val surfaceOffset = target.bbWidth * 0.5 + 0.22
         val center = target.position().add(0.0, target.bbHeight * 0.55, 0.0).add(toAttacker.scale(surfaceOffset))
@@ -84,7 +84,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
 
             val serverLevel = level as ServerLevel
             val look = player.lookAngle.normalize()
-            val right = look.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(1.0, 0.0, 0.0) }
+            val right = look.cross(Vec3(0.0, 1.0, 0.0)).let { if (it.lengthSqr() > 0.001) it.normalize() else Vec3(1.0, 0.0, 0.0) }
             val isRightHand = (hand == InteractionHand.MAIN_HAND && player.mainArm == HumanoidArm.RIGHT) || (hand == InteractionHand.OFF_HAND && player.mainArm == HumanoidArm.LEFT)
             val handSide = if (isRightHand) 1.0 else -1.0
 

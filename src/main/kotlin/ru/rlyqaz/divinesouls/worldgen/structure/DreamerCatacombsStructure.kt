@@ -39,7 +39,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
         val ha = context.heightAccessor()
         val rs = context.randomState()
         val topY = gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ha, rs)
-        if (topY.compareTo(70) == -1 || topY.compareTo(104) == 1) return Optional.empty()
+        if (topY < 70 || topY > 104) return Optional.empty()
 
         val probes = listOf(
             -20 to 0, 20 to 0, 0 to -20, 0 to 26,
@@ -47,7 +47,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
         )
         for ((ox, oz) in probes) {
             val py = gen.getBaseHeight(x + ox, z + oz, Heightmap.Types.WORLD_SURFACE_WG, ha, rs)
-            if (py.compareTo(topY - 3) == -1 || py.compareTo(topY + 4) == 1) {
+            if (py < topY - 3 || py > topY + 4) {
                 return Optional.empty()
             }
         }
@@ -107,9 +107,9 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             for (dx in -radius..radius) {
                 for (dz in -radius..radius) {
                     val distSq = dx * dx + dz * dz
-                    if (distSq.compareTo(radius * radius) == 1) continue
+                    if (distSq > radius * radius) continue
                     for (depth in 1..4) put(center.offset(dx, -depth, dz), if (depth == 1) slate else bricks)
-                    val isRim = distSq.compareTo((radius - 2) * (radius - 2)) != -1
+                    val isRim = distSq >= (radius - 2) * (radius - 2)
                     val isCross = dx == 0 || dz == 0
                     put(center.offset(dx, 0, dz), if (isRim || isCross) chiseled else slate)
                     for (y in 1..15) put(center.offset(dx, y, dz), air)

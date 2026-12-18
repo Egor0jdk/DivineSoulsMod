@@ -20,7 +20,7 @@ class NightmareStaffItem(properties: Properties) : BaseMagicStaffItem(properties
         val serverLevel = level as? ServerLevel ?: return
         val forward = player.lookAngle
         val horizForward = Vec3(forward.x, 0.0, forward.z).let {
-            if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(0.0, 0.0, 1.0)
+            if (it.lengthSqr() > 0.001) it.normalize() else Vec3(0.0, 0.0, 1.0)
         }
         val right = Vec3(-horizForward.z, 0.0, horizForward.x)
 

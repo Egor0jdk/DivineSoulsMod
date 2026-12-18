@@ -231,7 +231,7 @@ class DreamerEntity(
             return
         }
 
-        if (!isPhaseTwo() && health.compareTo(maxHealth * 0.5f) != 1) {
+        if (!isPhaseTwo() && health <= maxHealth * 0.5f) {
             entityData.set(PHASE_TWO, true)
             dispelAllIllusions(serverLevel)
             serverLevel.playSound(null, x, y, z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.8f, 0.75f)
@@ -241,7 +241,7 @@ class DreamerEntity(
         val anchor = arenaCenter
         if (anchor != null) {
             val centerVec = Vec3(anchor.x + 0.5, anchor.y + 3.0, anchor.z + 0.5)
-            if (position().distanceToSqr(centerVec).compareTo(22.0 * 22.0) == 1) {
+            if (position().distanceToSqr(centerVec) > 22.0 * 22.0) {
                 teleportTo(centerVec.x, centerVec.y, centerVec.z)
             }
         }
@@ -406,7 +406,7 @@ class DreamerEntity(
 
             val distSq = boss.distanceToSqr(target)
 
-            if (!illusion && repulseCooldown == 0 && distSq.compareTo(5.76) != 1) {
+            if (!illusion && repulseCooldown == 0 && distSq <= 5.76) {
                 repulseCooldown = if (p2) 115 else 145
                 performAstralRepulse(level, target, p2)
                 return
@@ -425,7 +425,7 @@ class DreamerEntity(
             val anchor = boss.arenaCenter
             if (anchor != null) {
                 val fromCenter = Vec3(destX - (anchor.x + 0.5), 0.0, destZ - (anchor.z + 0.5))
-                if (fromCenter.length().compareTo(17.0) == 1) {
+                if (fromCenter.length() > 17.0) {
                     val clamped = fromCenter.normalize().scale(15.0)
                     destX = anchor.x + 0.5 + clamped.x
                     destZ = anchor.z + 0.5 + clamped.z
@@ -434,13 +434,13 @@ class DreamerEntity(
             val destY = target.y + 2.4 + Mth.sin(boss.tickCount * 0.10f) * 0.5
             boss.moveControl.setWantedPosition(destX, destY, destZ, if (p2) 1.45 else 1.25)
 
-            if (!illusion && mirageCooldown == 0 && distSq.compareTo(1024.0) != 1) {
+            if (!illusion && mirageCooldown == 0 && distSq <= 1024.0) {
                 mirageCooldown = if (p2) 250 else 310
                 summonMirageCircle(level, target, if (p2) 3 else 2)
                 return
             }
 
-            if (!illusion && p2 && shiftCooldown == 0 && distSq.compareTo(784.0) != 1) {
+            if (!illusion && p2 && shiftCooldown == 0 && distSq <= 784.0) {
                 shiftCooldown = 175
                 shiftCastTicks = 14
                 boss.entityData.set(CASTING_SHIFT, true)
@@ -448,7 +448,7 @@ class DreamerEntity(
                 return
             }
 
-            if (orbitalCooldown == 0 && distSq.compareTo(1024.0) != 1) {
+            if (orbitalCooldown == 0 && distSq <= 1024.0) {
                 if (illusion) {
                     orbitalCooldown = 55
                     spawnDreamOrbitals(level, target, 1, 7.5f)
@@ -472,7 +472,7 @@ class DreamerEntity(
             val dmg = if (p2) 13.0f else 10.0f
             for (victim in nearby) {
                 val pushDir = Vec3(victim.x - boss.x, 0.0, victim.z - boss.z).let {
-                    if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(0.0, 0.0, 1.0)
+                    if (it.lengthSqr() > 0.001) it.normalize() else Vec3(0.0, 0.0, 1.0)
                 }
                 victim.invulnerableTime = 0
                 victim.hurt(boss.damageSources().indirectMagic(boss, boss), dmg)
@@ -481,7 +481,7 @@ class DreamerEntity(
             }
 
             val away = Vec3(boss.x - target.x, 0.0, boss.z - target.z).let {
-                if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(0.0, 0.0, -1.0)
+                if (it.lengthSqr() > 0.001) it.normalize() else Vec3(0.0, 0.0, -1.0)
             }
             boss.deltaMovement = Vec3(away.x * 0.95, 0.25, away.z * 0.95)
         }
@@ -521,7 +521,7 @@ class DreamerEntity(
 
         private fun spawnDreamOrbitals(level: ServerLevel, target: LivingEntity, count: Int, damage: Float) {
             val toTarget = Vec3(target.x - boss.x, 0.0, target.z - boss.z).let {
-                if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(0.0, 0.0, 1.0)
+                if (it.lengthSqr() > 0.001) it.normalize() else Vec3(0.0, 0.0, 1.0)
             }
             val right = Vec3(-toTarget.z, 0.0, toTarget.x)
             for (i in 0 until count) {
@@ -546,7 +546,7 @@ class DreamerEntity(
             val cx = target.x + target.deltaMovement.x * 5.0
             val cz = target.z + target.deltaMovement.z * 5.0
             val surfY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(cx), Mth.floor(cz)).toDouble()
-            val groundY = if (surfY.compareTo(20.0) == 1) surfY else (boss.arenaCenter?.y?.plus(1)?.toDouble() ?: target.y)
+            val groundY = if (surfY > 20.0) surfY else (boss.arenaCenter?.y?.plus(1)?.toDouble() ?: target.y)
 
             DreamBeamEntity.spawnAt(level, boss, cx, groundY, cz, delayTicks = 24, damage = 14.5f)
 

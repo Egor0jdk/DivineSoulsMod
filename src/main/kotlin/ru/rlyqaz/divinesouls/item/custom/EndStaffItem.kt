@@ -20,7 +20,7 @@ class EndStaffItem(properties: Properties) : BaseMagicStaffItem(
     properties = properties,
     manaCost = 50,
     cooldownTicks = 35,
-    repairItem = ModItems.END_CRYSTAL_GEM
+    repairItem = { net.minecraft.world.item.Items.END_CRYSTAL }
 ) {
 
     companion object {
@@ -65,7 +65,7 @@ class EndStaffItem(properties: Properties) : BaseMagicStaffItem(
         )
 
         var directTarget: LivingEntity? = null
-        if (entityHit != null && startPos.distanceToSqr(entityHit.location).compareTo(maxDistSq) == -1) {
+        if (entityHit != null && startPos.distanceToSqr(entityHit.location) < maxDistSq) {
             actualEnd = entityHit.location
             directTarget = entityHit.entity as? LivingEntity
         }
@@ -109,7 +109,7 @@ class EndStaffItem(properties: Properties) : BaseMagicStaffItem(
 
         val splashBox = AABB.ofSize(actualEnd, SPLASH_RADIUS * 2.0, SPLASH_RADIUS * 2.0, SPLASH_RADIUS * 2.0)
         val nearbyEntities = serverLevel.getEntitiesOfClass(LivingEntity::class.java, splashBox) { entity ->
-            entity != player && entity.isAlive && entity.position().distanceToSqr(actualEnd).compareTo(SPLASH_RADIUS * SPLASH_RADIUS) != 1
+            entity != player && entity.isAlive && entity.position().distanceToSqr(actualEnd) <= SPLASH_RADIUS * SPLASH_RADIUS
         }
 
         for (target in nearbyEntities) {
@@ -143,8 +143,4 @@ class EndStaffItem(properties: Properties) : BaseMagicStaffItem(
         )
     }
 
-    override fun isValidRepairItem(
-        toRepair: net.minecraft.world.item.ItemStack,
-        repair: net.minecraft.world.item.ItemStack
-    ): Boolean = repair.`is`(net.minecraft.world.item.Items.END_CRYSTAL)
 }

@@ -39,7 +39,7 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
                         val norm = (dx.toDouble() / rx) * (dx.toDouble() / rx) +
                                 (dy.toDouble() / ry) * (dy.toDouble() / ry) +
                                 (dz.toDouble() / rz) * (dz.toDouble() / rz)
-                        if (norm.compareTo(1.0) != 1) {
+                        if (norm <= 1.0) {
                             val p = BlockPos(vx + dx, vy + dy, vz + dz)
                             if (level.getBlockState(p).`is`(ModBlocks.ABYSSAL_STONE.get())) {
                                 level.setBlock(p, tuffState, 2)
@@ -67,15 +67,15 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
                         val tipPos = ceilingPos.below(dy)
                         if (!level.isEmptyBlock(tipPos)) break
                         val progress = dy.toDouble() / length.toDouble()
-                        val blockToUse = if (random.nextFloat().compareTo(0.25f) == -1) tuffState else stoneState
+                        val blockToUse = if (random.nextFloat() < 0.25f) tuffState else stoneState
                         level.setBlock(tipPos, blockToUse, 2)
 
                         // Утолщение у основания сталактита
-                        if (progress.compareTo(0.45) == -1) {
+                        if (progress < 0.45) {
                             val arms = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1)
                             for ((ox, oz) in arms) {
                                 val sidePos = tipPos.offset(ox, 0, oz)
-                                if (level.isEmptyBlock(sidePos) && random.nextFloat().compareTo(0.75f) == -1) {
+                                if (level.isEmptyBlock(sidePos) && random.nextFloat() < 0.75f) {
                                     level.setBlock(sidePos, blockToUse, 2)
                                 }
                             }
@@ -110,7 +110,7 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
         }
 
         // 4. Грибные рощи Бездны (широкие поляны Мицелия Бездны + 3..6 гигантских грибов + малые грибы)
-        if (random.nextFloat().compareTo(0.38f) == -1) {
+        if (random.nextFloat() < 0.38f) {
             val gx = chunkStartX + 4 + random.nextInt(8)
             val gz = chunkStartZ + 4 + random.nextInt(8)
             val scanY = 50 + random.nextInt(160)
@@ -143,7 +143,7 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
                                 level.setBlock(check, myceliumState, 2)
                                 myceliumSpots.add(check)
 
-                                if (random.nextFloat().compareTo(0.24f) == -1) {
+                                if (random.nextFloat() < 0.24f) {
                                     level.setBlock(check.above(), smallMushroomState, 2)
                                 }
                                 break

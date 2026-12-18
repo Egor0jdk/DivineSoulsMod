@@ -41,7 +41,7 @@ class NightmareSpitEntity : ThrowableProjectile {
         if (!level().isClientSide) {
             val vel = deltaMovement
             val speed = vel.length()
-            if (speed.compareTo(0.1) == 1 && lifeTicks in 2..46) {
+            if (speed > 0.1 && lifeTicks in 2..46) {
                 val forward = vel.normalize()
                 val target = findHomingPlayer(forward)
                 if (target != null) {
@@ -81,11 +81,11 @@ class NightmareSpitEntity : ThrowableProjectile {
         for (p in players) {
             val to = p.getEyePosition(1.0f).subtract(position())
             val dist = to.length()
-            if (dist.compareTo(0.4) == -1) continue
+            if (dist < 0.4) continue
             val dot = forward.dot(to.normalize())
-            if (dot.compareTo(0.05) == 1) {
+            if (dot > 0.05) {
                 val score = dot * 2.0 - (dist / 26.0)
-                if (score.compareTo(bestScore) == 1) {
+                if (score > bestScore) {
                     bestScore = score
                     best = p
                 }
@@ -101,7 +101,7 @@ class NightmareSpitEntity : ThrowableProjectile {
         if (target == owner || target is NightmareSpitterEntity) return
         if (target.hurt(damageSources().indirectMagic(this, owner), spitDamage)) {
             val push = deltaMovement
-            if (push.lengthSqr().compareTo(0.001) == 1) {
+            if (push.lengthSqr() > 0.001) {
                 val n = push.normalize()
                 target.push(n.x * 0.75, 0.28, n.z * 0.75)
                 target.hurtMarked = true

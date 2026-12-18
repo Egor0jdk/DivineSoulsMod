@@ -38,7 +38,7 @@ class HealthUpgradeItem(
         val stack = player.getItemInHand(hand)
         val data = player.getData(ModAttachments.MANA.get())
 
-        if (requiredPreviousBonus.compareTo(0.0f) == 1 && data.bonusHealth.compareTo(requiredPreviousBonus) == -1) {
+        if (requiredPreviousBonus > 0.0f && data.bonusHealth < requiredPreviousBonus) {
             if (!level.isClientSide) {
                 val reqHearts = ((20.0f + requiredPreviousBonus) / 2.0f).toInt()
                 player.displayClientMessage(
@@ -50,7 +50,7 @@ class HealthUpgradeItem(
             return InteractionResultHolder.fail(stack)
         }
 
-        if (data.bonusHealth.compareTo(maxBonusHealthCap) != -1) {
+        if (data.bonusHealth >= maxBonusHealthCap) {
             if (!level.isClientSide) {
                 player.displayClientMessage(
                     Component.translatable("message.divinesouls.upgrade_max_reached")
@@ -78,7 +78,7 @@ class HealthUpgradeItem(
     ): ItemStack {
         if (isEdibleFruit && livingEntity is Player) {
             val data = livingEntity.getData(ModAttachments.MANA.get())
-            if (data.bonusHealth.compareTo(maxBonusHealthCap) == -1) {
+            if (data.bonusHealth < maxBonusHealthCap) {
                 applyHealthUpgrade(level, livingEntity, stack)
             }
         }
@@ -144,7 +144,7 @@ class ManaUpgradeItem(
         val data = player.getData(ModAttachments.MANA.get())
 
         // Запрещаем перепрыгивать прошлый тир Маны
-        if (requiredPreviousMana != 0 && data.maxMana.compareTo(requiredPreviousMana) == -1) {
+        if (requiredPreviousMana != 0 && data.maxMana < requiredPreviousMana) {
             if (!level.isClientSide) {
                 player.displayClientMessage(
                     Component.translatable("message.divinesouls.mana_tier_locked", requiredPreviousMana)
@@ -155,7 +155,7 @@ class ManaUpgradeItem(
             return InteractionResultHolder.fail(stack)
         }
 
-        if (data.maxMana.compareTo(maxManaCap) != -1) {
+        if (data.maxMana >= maxManaCap) {
             if (!level.isClientSide) {
                 player.displayClientMessage(
                     Component.translatable("message.divinesouls.upgrade_max_reached")

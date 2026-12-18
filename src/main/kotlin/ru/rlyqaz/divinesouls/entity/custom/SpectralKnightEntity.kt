@@ -77,7 +77,7 @@ class SpectralKnightEntity(
             val serverLevel = level.level
             // Спавнится в Insomnia только после победы над Сумеречными Близнецами!
             if (!TwinsDefeatedSavedData.get(serverLevel).isTwinsDefeated) return false
-            if (pos.y.compareTo(60) == -1 || !level.getBlockState(pos).isAir) return false
+            if (pos.y < 60 || !level.getBlockState(pos).isAir) return false
             val below = level.getBlockState(pos.below())
             if (!below.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) &&
                 !below.`is`(ModBlocks.MIDNIGHT_STONE.get()) &&
@@ -90,7 +90,7 @@ class SpectralKnightEntity(
                 SpectralKnightEntity::class.java,
                 AABB(pos).inflate(52.0)
             )
-            return nearby.size.compareTo(2) == -1
+            return nearby.size < 2
         }
     }
 
@@ -141,7 +141,7 @@ class SpectralKnightEntity(
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         val ok = super.hurt(source, amount)
-        if (ok && !level().isClientSide && isAlive && blinkCooldown == 0 && random.nextFloat().compareTo(0.45f) == -1) {
+        if (ok && !level().isClientSide && isAlive && blinkCooldown == 0 && random.nextFloat() < 0.45f) {
             val attacker = source.entity as? LivingEntity ?: target
             if (attacker != null) {
                 blinkToFlank(level() as ServerLevel, attacker)
@@ -227,7 +227,7 @@ class SpectralKnightEntity(
             knight.lookControl.setLookAt(target, 35.0f, 35.0f)
             val distSq = knight.distanceToSqr(target)
 
-            if (distSq.compareTo(9.0) != 1) {
+            if (distSq <= 9.0) {
                 knight.navigation.stop()
                 if (meleeCooldown == 0) {
                     meleeCooldown = 18
@@ -237,9 +237,9 @@ class SpectralKnightEntity(
             } else {
                 knight.navigation.moveTo(target, 1.24)
             }
-            if (dashCooldown == 0 && distSq.compareTo(20.0) != -1 && distSq.compareTo(225.0) != 1 && knight.sensing.hasLineOfSight(target)) {
+            if (dashCooldown == 0 && distSq >= 20.0 && distSq <= 225.0 && knight.sensing.hasLineOfSight(target)) {
                 val toTarget = Vec3(target.x - knight.x, 0.0, target.z - knight.z)
-                if (toTarget.lengthSqr().compareTo(0.01) == 1) {
+                if (toTarget.lengthSqr() > 0.01) {
                     dashDir = toTarget.normalize()
                     dashTicks = 8
                     hitInDash = false

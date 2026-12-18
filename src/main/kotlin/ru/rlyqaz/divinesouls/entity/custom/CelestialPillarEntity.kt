@@ -60,7 +60,7 @@ class CelestialPillarEntity(type: EntityType<out Entity>, level: Level) : Entity
                     v.hurt(serverLevel.damageSources().indirectMagic(this, ownerEnt), damageAmount)
                 }
             }
-            if (next.compareTo(27) != -1) {
+            if (next >= 27) {
                 discard()
             }
         }

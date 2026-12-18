@@ -115,9 +115,9 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
     private fun computePortalExitYaw(destAxis: Direction.Axis, currentYaw: Float): Float {
         val norm = net.minecraft.util.Mth.wrapDegrees(currentYaw)
         return if (destAxis == Direction.Axis.X) {
-            if (kotlin.math.abs(norm).compareTo(90.0f) == 1) 180.0f else 0.0f
+            if (kotlin.math.abs(norm) > 90.0f) 180.0f else 0.0f
         } else {
-            if (norm.compareTo(0.0f) == 1) 90.0f else -90.0f
+            if (norm > 0.0f) 90.0f else -90.0f
         }
     }
 
@@ -142,7 +142,7 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
                     mutable.set(cx, y, cz)
                     if (destLevel.getBlockState(mutable).`is`(portalBlock)) {
                         val dSq = (dx * dx + dz * dz).toDouble()
-                        if (dSq.compareTo(closestDistSq) == -1) {
+                        if (dSq < closestDistSq) {
                             closestDistSq = dSq
                             closestPortal = mutable.immutable()
                         }
@@ -162,27 +162,24 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
         val frameBase = findSolidIslandSpot(destLevel, baseX, baseZ)
         val frameState = ModBlocks.SOUL_ASH.get().defaultBlockState()
         val portalState = portalBlock.defaultBlockState().setValue(AXIS, Direction.Axis.X)
-        val bridgeState = if (destLevel.dimension() == INSOMNIA_KEY) {
-            ModBlocks.ASHEN_TURF.get().defaultBlockState()
-        } else {
-            Blocks.OBSIDIAN.defaultBlockState()
-        }
-
-        // 1. Расчищаем только сам габарит рамки (X: -1..2) + 1 блок спереди/сзади (Z: -1..1), чтобы не задохнуться
-        for (px in -1..2) {
+        // 1. Расчищаем только проход перед/за проёмом (X: 0..1, Z: -1..1), не ломая соседний рельеф по бокам рамки
+        for (px in 0..1) {
             for (pz in -1..1) {
-                for (py in 1..4) {
-                    destLevel.setBlockAndUpdate(frameBase.offset(px, py, pz), Blocks.AIR.defaultBlockState())
+                for (py in 1..3) {
+                    val clearPos = frameBase.offset(px, py, pz)
+                    if (!destLevel.getBlockState(clearPos).isAir) {
+                        destLevel.setBlockAndUpdate(clearPos, Blocks.AIR.defaultBlockState())
+                    }
                 }
             }
         }
 
-        // 2. Мини-мостик как у портала в Незер: ставим 2 блока спереди и 2 сзади ТОЛЬКО там, где под ногами пустота!
+        // 2. Мини-ступеньки из Пепла душ (как обсидиановые края у портала в Незер) — ТОЛЬКО если под ногами пустота/жидкость!
         for (px in 0..1) {
             for (pz in listOf(-1, 1)) {
                 val stepPos = frameBase.offset(px, 0, pz)
                 if (!destLevel.getBlockState(stepPos).isSolidRender(destLevel, stepPos)) {
-                    destLevel.setBlockAndUpdate(stepPos, bridgeState)
+                    destLevel.setBlockAndUpdate(stepPos, frameState)
                 }
             }
         }
@@ -214,7 +211,7 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
                     val sz = originZ + dz
                     level.getChunk(sx shr 4, sz shr 4)
                     val topY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sx, sz)
-                    if (topY.compareTo(level.minBuildHeight + 12) == -1) continue
+                    if (topY < level.minBuildHeight + 12) continue
 
                     val groundPos = BlockPos(sx, topY - 1, sz)
                     val groundState = level.getBlockState(groundPos)
@@ -329,7 +326,7 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
                     val check = bl.relative(rightDir, w).above(h)
                     val state = level.getBlockState(check)
                     if (!isEmpty(state)) {
-                        return if (isFrame(state) && h.compareTo(3) != -1 && hasTopFrame(h)) h else 0
+                        return if (isFrame(state) && h >= 3 && hasTopFrame(h)) h else 0
                     }
                     if (state.`is`(ModBlocks.INSOMNIA_PORTAL.get())) {
                         numPortalBlocks++

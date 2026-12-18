@@ -61,7 +61,7 @@ class OneiriteBoltRenderer(context: EntityRendererProvider.Context) :
         val points = ArrayList<Vec3>(entity.trailHistory.size + 1)
         points.add(headPos)
         points.addAll(entity.trailHistory)
-        if (points.size.compareTo(2) == -1) return
+        if (points.size < 2) return
 
         val camPos = Minecraft.getInstance().gameRenderer.mainCamera.position
         val total = (points.size - 1).toFloat()
@@ -71,7 +71,7 @@ class OneiriteBoltRenderer(context: EntityRendererProvider.Context) :
             val t1 = (i + 1).toFloat() / total
             val alpha0 = ((1.0f - t0) * (1.0f - t0) * 245.0f).toInt().coerceIn(0, 255)
             val alpha1 = ((1.0f - t1) * (1.0f - t1) * 245.0f).toInt().coerceIn(0, 255)
-            if (alpha0.compareTo(2) != 1 && alpha1.compareTo(2) != 1) break
+            if (alpha0 <= 2 && alpha1 <= 2) break
 
             val w0 = (if (explosive) 0.24f else 0.17f) * (1.0f - t0 * 0.85f)
             val w1 = (if (explosive) 0.24f else 0.17f) * (1.0f - t1 * 0.85f)
@@ -79,11 +79,11 @@ class OneiriteBoltRenderer(context: EntityRendererProvider.Context) :
             val p0 = points[i].subtract(headPos)
             val p1 = points[i + 1].subtract(headPos)
             val seg = p1.subtract(p0)
-            if (seg.lengthSqr().compareTo(1e-6) == -1) continue
+            if (seg.lengthSqr() < 1e-6) continue
 
             val toCam = camPos.subtract(points[i])
             val side = seg.cross(toCam).let {
-                if (it.lengthSqr().compareTo(1e-6) == 1) it.normalize() else Vec3(0.0, 1.0, 0.0)
+                if (it.lengthSqr() > 1e-6) it.normalize() else Vec3(0.0, 1.0, 0.0)
             }
 
             val a0 = p0.add(side.scale(w0.toDouble()))

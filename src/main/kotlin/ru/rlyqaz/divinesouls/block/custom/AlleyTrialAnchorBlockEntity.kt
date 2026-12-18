@@ -40,7 +40,7 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
     fun isWaveRunning(): Boolean = waveActive
 
     fun startNextWave(level: ServerLevel, pos: BlockPos, state: BlockState) {
-        val nextWave = if (currentWave.compareTo(4) != -1) 1 else currentWave + 1
+        val nextWave = if (currentWave >= 4) 1 else currentWave + 1
         currentWave = nextWave
         waveActive = true
         trackedMobs.clear()
@@ -56,7 +56,7 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
     private fun spawnWaveGuardians(level: ServerLevel, center: BlockPos, wave: Int) {
         val drifters = 2 + wave
         val weavers = 1 + wave
-        val colossi = if (wave.compareTo(3) != -1) wave - 2 else 0
+        val colossi = if (wave >= 3) wave - 2 else 0
 
         fun spawnAtOffset(entity: LivingEntity?, index: Int, total: Int) {
             if (entity == null) return
@@ -130,7 +130,7 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
                 val ent = level.getEntity(iter.next())
                 if (ent == null || !ent.isAlive || ent.isRemoved) iter.remove()
             }
-            val playersNear = level.players().filter { it.isAlive && !it.isSpectator && it.blockPosition().distSqr(pos).compareTo(42.0 * 42.0) != 1 }
+            val playersNear = level.players().filter { it.isAlive && !it.isSpectator && it.blockPosition().distSqr(pos) <= 42.0 * 42.0 }
             for (p in ArrayList(be.bossBar.players)) if (p !in playersNear) be.bossBar.removePlayer(p)
             for (p in playersNear) if (p !in be.bossBar.players) be.bossBar.addPlayer(p)
 
@@ -145,7 +145,7 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
                 be.bossBar.removeAllPlayers()
                 level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.2f, 1.25f)
                 level.sendParticles(ParticleTypes.END_ROD, pos.x + 0.5, pos.y + 1.5, pos.z + 0.5, 35, 1.0, 0.8, 1.0, 0.08)
-                if (be.currentWave.compareTo(4) != -1) {
+                if (be.currentWave >= 4) {
                     be.currentWave = 0
                     level.setBlock(pos, state.setValue(AlleyTrialAnchorBlock.CHARGES, 0), 3)
                     level.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.3f, 1.0f)

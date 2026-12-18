@@ -49,21 +49,21 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
         val randomState = context.randomState()
 
         val groundY = gen.getFirstOccupiedHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-        if (groundY.compareTo(63) == -1 || groundY.compareTo(115) == 1) return Optional.empty()
+        if (groundY < 63 || groundY > 115) return Optional.empty()
 
         val y1 = gen.getFirstOccupiedHeight(bx + 4, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
         val y2 = gen.getFirstOccupiedHeight(bx - 4, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
         val y3 = gen.getFirstOccupiedHeight(bx, bz + 4, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
         val y4 = gen.getFirstOccupiedHeight(bx, bz - 4, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-        if (abs(y1 - groundY).compareTo(2) == 1 || abs(y2 - groundY).compareTo(2) == 1 ||
-            abs(y3 - groundY).compareTo(2) == 1 || abs(y4 - groundY).compareTo(2) == 1
+        if (abs(y1 - groundY) > 2 || abs(y2 - groundY) > 2 ||
+            abs(y3 - groundY) > 2 || abs(y4 - groundY) > 2
         ) {
             return Optional.empty()
         }
 
         val center = BlockPos(bx, groundY, bz)
         val facing = Direction.Plane.HORIZONTAL.getRandomDirection(context.random())
-        val giant = context.random().nextFloat().compareTo(0.22f) == -1
+        val giant = context.random().nextFloat() < 0.22f
 
         return Optional.of(
             GenerationStub(center) { builder: StructurePiecesBuilder ->
@@ -151,17 +151,17 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
                     val floorPos = BlockPos(wx, surfY, wz)
                     val roll = random.nextFloat()
                     val floorBlock = when {
-                        abs(dx) <= 2 && abs(dz) <= 2 -> if (random.nextFloat().compareTo(0.35f) == -1) crackedBricks else midnightBricks
-                        roll.compareTo(0.28f) == -1 -> midnightGrass
-                        roll.compareTo(0.56f) == -1 -> midnightStone
-                        roll.compareTo(0.72f) == -1 -> crackedBricks
-                        roll.compareTo(0.84f) == -1 -> ashState
-                        roll.compareTo(0.92f) == -1 -> magmaState
+                        abs(dx) <= 2 && abs(dz) <= 2 -> if (random.nextFloat() < 0.35f) crackedBricks else midnightBricks
+                        roll < 0.28f -> midnightGrass
+                        roll < 0.56f -> midnightStone
+                        roll < 0.72f -> crackedBricks
+                        roll < 0.84f -> ashState
+                        roll < 0.92f -> magmaState
                         else -> midnightBricks
                     }
                     level.setBlock(floorPos, floorBlock, 2)
 
-                    if (abs(dx) <= 2 && abs(dz) <= 2 && surfY.compareTo(center.y) == -1) {
+                    if (abs(dx) <= 2 && abs(dz) <= 2 && surfY < center.y) {
                         for (fy in (surfY + 1)..center.y) {
                             level.setBlock(BlockPos(wx, fy, wz), midnightBricks, 2)
                         }
@@ -173,7 +173,7 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
                         }
                     }
 
-                    if ((abs(dx) > 2 || abs(dz) > 2) && random.nextFloat().compareTo(0.14f) == -1) {
+                    if ((abs(dx) > 2 || abs(dz) > 2) && random.nextFloat() < 0.14f) {
                         val decorPos = BlockPos(wx, surfY + 1, wz)
                         if (level.isEmptyBlock(decorPos)) {
                             val decor = when (random.nextInt(4)) {
@@ -194,10 +194,10 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
             val frameH = if (giant) 7 else 5
             val leftColBreak = frameH - 1 - random.nextInt(if (giant) 3 else 2)
             val rightColBreak = frameH - 1 - random.nextInt(if (giant) 3 else 2)
-            val hasTopLintels = random.nextFloat().compareTo(if (giant) 0.55f else 0.35f) == -1
+            val hasTopLintels = random.nextFloat() < if (giant) 0.55f else 0.35f
 
             fun pickPortalFrameBlock() =
-                if (random.nextFloat().compareTo(0.18f) == -1) soulAshState else ashState
+                if (random.nextFloat() < 0.18f) soulAshState else ashState
 
             for (w in -halfW..(halfW + 1)) {
                 val isLeftPillar = (w == -halfW)
@@ -207,8 +207,8 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
                     val isTop = (h == frameH - 1)
                     if (!isLeftPillar && !isRightPillar && !isBottom && !isTop) continue
 
-                    if ((isLeftPillar || isRightPillar) && (isBottom || isTop) && random.nextFloat().compareTo(0.45f) == -1) continue
-                    if (isTop && (!hasTopLintels || random.nextFloat().compareTo(0.45f) == -1)) continue
+                    if ((isLeftPillar || isRightPillar) && (isBottom || isTop) && random.nextFloat() < 0.45f) continue
+                    if (isTop && (!hasTopLintels || random.nextFloat() < 0.45f)) continue
                     if (isLeftPillar && h > leftColBreak) continue
                     if (isRightPillar && h > rightColBreak) continue
 

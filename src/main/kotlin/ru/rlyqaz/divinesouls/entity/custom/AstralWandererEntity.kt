@@ -102,7 +102,7 @@ class AstralWandererEntity(
                 AstralWandererEntity::class.java,
                 AABB(pos).inflate(44.0)
             )
-            return nearby.size.compareTo(2) == -1
+            return nearby.size < 2
         }
     }
     override fun createNavigation(level: Level): PathNavigation {
@@ -148,7 +148,7 @@ class AstralWandererEntity(
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         val hurtSuccess = super.hurt(source, amount)
-        if (hurtSuccess && !level().isClientSide && isAlive && teleportCooldown == 0 && random.nextFloat().compareTo(0.55f) == -1) {
+        if (hurtSuccess && !level().isClientSide && isAlive && teleportCooldown == 0 && random.nextFloat() < 0.55f) {
             val attacker = source.entity as? LivingEntity ?: target
             if (attacker != null) {
                 blinkBehindTarget(attacker)
@@ -210,15 +210,15 @@ class AstralWandererEntity(
             val distSq = wanderer.distanceToSqr(target)
 
             // Если игрок далеко (> 15 блоков) и телепорт свободен — мгновенный блинк ближе на огневую дистанцию!
-            if (distSq.compareTo(225.0) == 1 && wanderer.teleportCooldown == 0 && wanderer.sensing.hasLineOfSight(target)) {
+            if (distSq > 225.0 && wanderer.teleportCooldown == 0 && wanderer.sensing.hasLineOfSight(target)) {
                 wanderer.blinkBehindTarget(target)
                 return
             }
 
             // Быстрое сближение на скорости 1.75 или отлёт, если игрок подошёл вплотную
-            if (distSq.compareTo(144.0) == 1) {
+            if (distSq > 144.0) {
                 wanderer.moveControl.setWantedPosition(target.x, target.y + 2.0, target.z, 1.75)
-            } else if (distSq.compareTo(25.0) == -1) {
+            } else if (distSq < 25.0) {
                 val away = wanderer.position().subtract(target.position()).normalize()
                 wanderer.moveControl.setWantedPosition(
                     wanderer.x + away.x * 6.0,
@@ -234,7 +234,7 @@ class AstralWandererEntity(
             }
 
             // Стреляем астральным лучом уже с 22 блоков (484.0)
-            if (distSq.compareTo(484.0) != 1 && wanderer.sensing.hasLineOfSight(target)) {
+            if (distSq <= 484.0 && wanderer.sensing.hasLineOfSight(target)) {
                 attackCooldown = 45
                 fireAstralBeam(serverLevel, target)
             }

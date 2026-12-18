@@ -59,7 +59,7 @@ class OneiriteBoltEntity : ThrowableProjectile {
         lifeTicks++
         val vel = deltaMovement
         val speed = vel.length()
-        if (!level().isClientSide && speed.compareTo(0.1) == 1) {
+        if (!level().isClientSide && speed > 0.1) {
             val shooterIsEnemy = owner is Enemy
             val forward = vel.normalize()
             val prey = findTarget(forward, if (shooterIsEnemy) 16.0 else 18.0, if (shooterIsEnemy) 0.45 else -0.1)
@@ -71,7 +71,7 @@ class OneiriteBoltEntity : ThrowableProjectile {
             }
         }
         val maxLife = if (owner is Enemy) 48 else 24
-        if (!level().isClientSide && lifeTicks.compareTo(maxLife) != -1) {
+        if (!level().isClientSide && lifeTicks >= maxLife) {
             discard()
         }
     }
@@ -101,11 +101,11 @@ class OneiriteBoltEntity : ThrowableProjectile {
         for (c in candidates) {
             val to = c.getEyePosition(1.0f).subtract(position())
             val dist = to.length()
-            if (dist.compareTo(0.2) == -1) continue
+            if (dist < 0.2) continue
             val dot = forward.dot(to.normalize())
-            if (dot.compareTo(minDot) == 1) {
+            if (dot > minDot) {
                 val score = dot * 2.4 - (dist / (radius + 2.0))
-                if (score.compareTo(bestScore) == 1) { bestScore = score; best = c }
+                if (score > bestScore) { bestScore = score; best = c }
             }
         }
         return best
@@ -141,12 +141,12 @@ class OneiriteBoltEntity : ThrowableProjectile {
             serverLevel.sendParticles(ParticleTypes.END_ROD, hitPos.x, hitPos.y, hitPos.z, 16, 0.45, 0.45, 0.45, 0.08)
             serverLevel.playSound(null, hitPos.x, hitPos.y, hitPos.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.55f, 1.3f)
             val nearby = serverLevel.getEntitiesOfClass(LivingEntity::class.java, AABB.ofSize(hitPos, 5.6, 5.6, 5.6)) {
-                it != owner && it.isAlive && it.position().distanceToSqr(hitPos).compareTo(2.8 * 2.8) != 1
+                it != owner && it.isAlive && it.position().distanceToSqr(hitPos) <= 2.8 * 2.8
             }
             for (victim in nearby) {
                 victim.invulnerableTime = 0
                 victim.hurt(damageSources().indirectMagic(this, owner), if (victim == directTarget) 5.5f else 8.5f)
-                val push = victim.position().subtract(hitPos).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize().scale(0.5) else Vec3(0.0, 0.2, 0.0) }
+                val push = victim.position().subtract(hitPos).let { if (it.lengthSqr() > 0.001) it.normalize().scale(0.5) else Vec3(0.0, 0.2, 0.0) }
                 victim.push(push.x, 0.25, push.z)
             }
         } else {

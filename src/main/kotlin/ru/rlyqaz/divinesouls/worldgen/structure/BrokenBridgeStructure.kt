@@ -40,7 +40,7 @@ class BrokenBridgeStructure(settings: StructureSettings) : Structure(settings) {
         val randomState = context.randomState()
 
         val bankTopY = gen.getFirstOccupiedHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-        if (bankTopY.compareTo(64) == -1 || bankTopY.compareTo(116) == 1) return Optional.empty()
+        if (bankTopY < 64 || bankTopY > 116) return Optional.empty()
 
         val directions = listOf(Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST)
         val rotations = mapOf(
@@ -55,15 +55,15 @@ class BrokenBridgeStructure(settings: StructureSettings) : Structure(settings) {
             val backY = gen.getFirstOccupiedHeight(bx - dir.stepX * 3, bz - dir.stepZ * 3, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
             val leftY = gen.getFirstOccupiedHeight(bx - side.stepX * 2, bz - side.stepZ * 2, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
             val rightY = gen.getFirstOccupiedHeight(bx + side.stepX * 2, bz + side.stepZ * 2, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-            if (kotlin.math.abs(backY - bankTopY).compareTo(1) == 1 ||
-                kotlin.math.abs(leftY - bankTopY).compareTo(1) == 1 ||
-                kotlin.math.abs(rightY - bankTopY).compareTo(1) == 1
+            if (kotlin.math.abs(backY - bankTopY) > 1 ||
+                kotlin.math.abs(leftY - bankTopY) > 1 ||
+                kotlin.math.abs(rightY - bankTopY) > 1
             ) continue
 
             val f1 = gen.getFirstOccupiedHeight(bx + dir.stepX * 4, bz + dir.stepZ * 4, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
             val f2 = gen.getFirstOccupiedHeight(bx + dir.stepX * 13, bz + dir.stepZ * 13, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
             val f3 = gen.getFirstOccupiedHeight(bx + dir.stepX * 23, bz + dir.stepZ * 23, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-            if (f1.compareTo(bankTopY - 18) != -1 || f2.compareTo(bankTopY - 18) != -1 || f3.compareTo(bankTopY - 18) != -1) continue
+            if (f1 >= bankTopY - 18 || f2 >= bankTopY - 18 || f3 >= bankTopY - 18) continue
 
             val rot = rotations[dir] ?: Rotation.NONE
             val templateId = TEMPLATES[context.random().nextInt(TEMPLATES.size)]

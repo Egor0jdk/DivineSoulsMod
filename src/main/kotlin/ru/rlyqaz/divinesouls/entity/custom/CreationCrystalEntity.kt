@@ -99,13 +99,13 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
         val serverLevel = level() as? ServerLevel ?: return
         val boss = bossUuid?.let { serverLevel.getEntity(it) as? PrimordialOphanimEntity }
         if (boss == null || !boss.isAlive || boss.isRemoved) {
-            if (tickCount.compareTo(40) == 1) discard()
+            if (tickCount > 40) discard()
             return
         }
         if (syncedBossEntityId != boss.id) syncedBossEntityId = boss.id
 
         // Лечим Офанима на 25 HP каждую секунду (3D-луч от кристалла к боссу рисуется рендерером постоянно!)
-        if (tickCount % 20 == 0 && boss.health.compareTo(boss.maxHealth) == -1) {
+        if (tickCount % 20 == 0 && boss.health < boss.maxHealth) {
             boss.heal(25.0f)
         }
 
@@ -140,7 +140,7 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
 
     private fun fireChargedBeam(level: ServerLevel, targetPoint: Vec3) {
         val start = position().add(0.0, 1.1, 0.0)
-        val dir = targetPoint.subtract(start).let { if (it.lengthSqr().compareTo(0.001) == 1) it.normalize() else Vec3(0.0, -1.0, 0.0) }
+        val dir = targetPoint.subtract(start).let { if (it.lengthSqr() > 0.001) it.normalize() else Vec3(0.0, -1.0, 0.0) }
         val end = start.add(dir.scale(42.0))
         setAimVec(end)
         level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 18, 0.35, 0.35, 0.35, 0.06)

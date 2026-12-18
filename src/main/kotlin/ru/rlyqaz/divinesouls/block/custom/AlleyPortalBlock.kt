@@ -110,9 +110,9 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
     private fun computePortalExitYaw(destAxis: Direction.Axis, currentYaw: Float): Float {
         val norm = net.minecraft.util.Mth.wrapDegrees(currentYaw)
         return if (destAxis == Direction.Axis.X) {
-            if (kotlin.math.abs(norm).compareTo(90.0f) == 1) 180.0f else 0.0f
+            if (kotlin.math.abs(norm) > 90.0f) 180.0f else 0.0f
         } else {
-            if (norm.compareTo(0.0f) == 1) 90.0f else -90.0f
+            if (norm > 0.0f) 90.0f else -90.0f
         }
     }
 
@@ -199,9 +199,9 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
 
         init {
             var cur = pos
-            while (cur.y.compareTo(level.minBuildHeight) == 1 && isEmpty(level.getBlockState(cur.below()))) cur = cur.below()
+            while (cur.y > level.minBuildHeight && isEmpty(level.getBlockState(cur.below()))) cur = cur.below()
             val distToLeft = getDistanceUntilEdgeAboveFrame(cur, rightDir.opposite) - 1
-            if (distToLeft.compareTo(0) != -1) {
+            if (distToLeft >= 0) {
                 val bl = cur.relative(rightDir.opposite, distToLeft)
                 val w = getDistanceUntilEdgeAboveFrame(bl, rightDir)
                 if (w in 2..21) { bottomLeft = bl; width = w; height = calculatePortalHeight() }
@@ -224,7 +224,7 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
                 for (w in 0 until width) {
                     val check = bl.relative(rightDir, w).above(h)
                     val state = level.getBlockState(check)
-                    if (!isEmpty(state)) return if (isFrame(state) && h.compareTo(3) != -1 && hasTopFrame(h)) h else 0
+                    if (!isEmpty(state)) return if (isFrame(state) && h >= 3 && hasTopFrame(h)) h else 0
                     if (state.`is`(ModBlocks.ALLEY_PORTAL.get())) numPortalBlocks++
                 }
                 if (!isFrame(level.getBlockState(bl.relative(rightDir.opposite).above(h))) || !isFrame(level.getBlockState(bl.relative(rightDir, width).above(h)))) return 0

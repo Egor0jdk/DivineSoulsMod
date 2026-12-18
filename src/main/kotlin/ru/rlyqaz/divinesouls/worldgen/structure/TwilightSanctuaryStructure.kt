@@ -139,7 +139,7 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                     val dx = wx - center.x
                     val dz = wz - center.z
                     val dist = sqrt((dx * dx + dz * dz).toDouble())
-                    if (dist.compareTo(CLEAR_RADIUS.toDouble()) == 1) continue
+                    if (dist > CLEAR_RADIUS.toDouble()) continue
 
                     // Едва заметная органическая шероховатость кромки (+/- 1.5 блока), чтобы круг выглядел живым
                     val angle = atan2(dz.toDouble(), dx.toDouble())
@@ -148,7 +148,7 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                     val topSurfaceY = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, wx, wz).coerceAtMost(140)
 
                     // Расчищаем только реальные блоки выше арены (вместо сканирования пустого неба до 125)
-                    if (topSurfaceY.compareTo(center.y) == 1) {
+                    if (topSurfaceY > center.y) {
                         for (ay in (center.y + 1)..topSurfaceY) {
                             val p = BlockPos(wx, ay, wz)
                             if (!level.getBlockState(p).isAir) {
@@ -157,9 +157,9 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                         }
                     }
 
-                    if (dist.compareTo(edgeR) == 1) {
+                    if (dist > edgeR) {
                         // В кольце пустоты чистим только если в этой колонке реально есть остров
-                        if (topSurfaceY.compareTo(48) == 1) {
+                        if (topSurfaceY > 48) {
                             for (by in minOf(topSurfaceY, center.y) downTo 48) {
                                 val p = BlockPos(wx, by, wz)
                                 if (!level.getBlockState(p).isAir) {
@@ -185,7 +185,7 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                         val block = when {
                             dy == 0 -> grassState
                             dy in 1..2 -> dirtState
-                            dy.compareTo(coneDepth - 1) != -1 && (wx + wz) % 3 == 0 -> cobbleState
+                            dy >= coneDepth - 1 && (wx + wz) % 3 == 0 -> cobbleState
                             (wx * 3 + dy * 5 + wz * 7) % 4 == 0 -> slateState
                             else -> stoneState
                         }
@@ -194,12 +194,12 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
 
                     // Редкие травинки и цветы на красной траве вне центральной площади и дорожек
                     val onPath = (abs(dx) <= 3 || abs(dz) <= 3)
-                    val onPlaza = dist.compareTo(14.0) != 1
-                    if (!onPath && !onPlaza && norm.compareTo(0.95) == -1) {
+                    val onPlaza = dist <= 14.0
+                    if (!onPath && !onPlaza && norm < 0.95) {
                         val rPlant = random.nextFloat()
-                        if (rPlant.compareTo(0.09f) == -1) {
+                        if (rPlant < 0.09f) {
                             level.setBlock(BlockPos(wx, center.y + 1, wz), shortGrass, 2)
-                        } else if (rPlant.compareTo(0.115f) == -1) {
+                        } else if (rPlant < 0.115f) {
                             level.setBlock(BlockPos(wx, center.y + 1, wz), flower, 2)
                         }
                     }
@@ -210,7 +210,7 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
             for (dx in -12..12) {
                 for (dz in -12..12) {
                     val distSq = dx * dx + dz * dz
-                    if (distSq.compareTo(144) == 1) continue
+                    if (distSq > 144) continue
 
                     val wx = center.x + dx
                     val wz = center.z + dz
@@ -218,11 +218,11 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
 
                     val floorPos = BlockPos(wx, center.y, wz)
                     // 4-связный периметр круга: блок считается краем, если сам внутри R<=12, а хотя бы один ортогональный сосед снаружи R>12
-                    val nOut = (dx * dx + (dz - 1) * (dz - 1)).compareTo(144) == 1
-                    val sOut = (dx * dx + (dz + 1) * (dz + 1)).compareTo(144) == 1
-                    val wOut = ((dx - 1) * (dx - 1) + dz * dz).compareTo(144) == 1
-                    val eOut = ((dx + 1) * (dx + 1) + dz * dz).compareTo(144) == 1
-                    val isRim = (nOut || sOut || wOut || eOut) && abs(dx).compareTo(2) == 1 && abs(dz).compareTo(2) == 1
+                    val nOut = (dx * dx + (dz - 1) * (dz - 1)) > 144
+                    val sOut = (dx * dx + (dz + 1) * (dz + 1)) > 144
+                    val wOut = ((dx - 1) * (dx - 1) + dz * dz) > 144
+                    val eOut = ((dx + 1) * (dx + 1) + dz * dz) > 144
+                    val isRim = (nOut || sOut || wOut || eOut) && abs(dx) > 2 && abs(dz) > 2
                     level.setBlock(floorPos, if (isRim) polishedSlate else pickFloor(dx, dz), 2)
 
                     if (isRim) {
@@ -248,37 +248,63 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                 }
             }
 
-            // 3. 8 арочных колонн по периметру открытого Святилища
-            val archOffsets = listOf(
-                Pair(-10, -4), Pair(-10, 4),
-                Pair(10, -4), Pair(10, 4),
-                Pair(-4, -10), Pair(4, -10),
-                Pair(-4, 10), Pair(4, 10)
-            )
-            for ((px, pz) in archOffsets) {
+            // 3. Двухъярусная 12-колонная аркада с верхним каменным кольцом и висящими фонарями
+            val soulLantern = Blocks.SOUL_LANTERN.defaultBlockState()
+            val chainState = Blocks.CHAIN.defaultBlockState()
+            for (i in 0 until 12) {
+                val ang = (i / 12.0) * Math.PI * 2.0
+                val px = kotlin.math.round(kotlin.math.cos(ang) * 12.0).toInt()
+                val pz = kotlin.math.round(kotlin.math.sin(ang) * 12.0).toInt()
+                if (abs(px) <= 2 || abs(pz) <= 2) continue
                 val base = center.offset(px, 1, pz)
                 setIfInside(base, chiseledBricks)
-                for (h in 1..4) {
+                for (h in 1..6) {
                     setIfInside(base.above(h), pillarY)
                 }
-                setIfInside(base.above(5), chiseledBricks)
-                setIfInside(base.above(6), slabBot)
+                setIfInside(base.above(7), chiseledBricks)
+                setIfInside(base.above(8), wall)
             }
-
+            // Верхнее кольцевое перекрытие аркады (R = 11..13, y = 8) с балюстрадой и фонарями душ
+            for (dx in -13..13) {
+                for (dz in -13..13) {
+                    val dSq = dx * dx + dz * dz
+                    if (dSq in 121..169) {
+                        val isEntranceSpan = (abs(dx) <= 2 || abs(dz) <= 2)
+                        val ringPos = center.offset(dx, 8, dz)
+                        setIfInside(ringPos, if (isEntranceSpan) slabTop else chiseledBricks)
+                        if (!isEntranceSpan && dSq >= 145) {
+                            setIfInside(ringPos.above(), wall)
+                        }
+                        if (!isEntranceSpan && dSq in 121..130 && (abs(dx) == 8 && abs(dz) == 8)) {
+                            setIfInside(ringPos.below(), chainState)
+                            setIfInside(ringPos.below(2), soulLantern)
+                        }
+                    }
+                }
+            }
+            // 4 парадных портала-арки по сторонам света с пылающими жаровнями
             val portals = listOf(
-                Triple(Direction.NORTH, -10, 0),
-                Triple(Direction.SOUTH, 10, 0),
-                Triple(Direction.WEST, 0, -10),
-                Triple(Direction.EAST, 0, 10)
+                Triple(Direction.NORTH, -12, 0),
+                Triple(Direction.SOUTH, 12, 0),
+                Triple(Direction.WEST, 0, -12),
+                Triple(Direction.EAST, 0, 12)
             )
             for ((dir, ox, oz) in portals) {
                 val side = dir.clockWise
-                val archCenter = center.offset(ox, 6, oz)
+                val archCenter = center.offset(ox, 8, oz)
+                for (sideSign in listOf(-3, 3)) {
+                    val jamb = center.offset(ox, 1, oz).relative(side, sideSign)
+                    setIfInside(jamb, chiseledBricks)
+                    for (h in 1..7) setIfInside(jamb.above(h), pillarY)
+                    setIfInside(jamb.above(8), chiseledBricks)
+                    setIfInside(jamb.above(9), lanternState)
+                }
                 for (w in -3..3) {
                     setIfInside(archCenter.relative(side, w), if (w == 0) chiseledBricks else slabTop)
                 }
-                setIfInside(archCenter.above(1), lanternState)
-                setIfInside(archCenter.above(2), slabBot)
+                setIfInside(archCenter.above(1), chiseledBricks)
+                setIfInside(archCenter.above(2), lanternState)
+                setIfInside(archCenter.above(3), slabBot)
             }
 
             // 4. Постамент в центре и Алтарь Близнецов
@@ -295,6 +321,50 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
             }
             setIfInside(center.above(2), chiseledBricks)
             setIfInside(center.above(3), altarState)
+
+            // 4.5. Четыре угловых ритуальных обелиска на лужайках вокруг Святилища (+/-26, +/-26)
+            val soulAsh = ModBlocks.SOUL_ASH.get().defaultBlockState()
+            val soulFire = Blocks.SOUL_FIRE.defaultBlockState()
+            for (sx in listOf(-26, 26)) {
+                for (sz in listOf(-26, 26)) {
+                    val obCenter = center.offset(sx, 0, sz)
+                    for (ox in -3..3) {
+                        for (oz in -3..3) {
+                            if (abs(ox) + abs(oz) > 4) continue
+                            val floorP = obCenter.offset(ox, 0, oz)
+                            setIfInside(floorP, if (abs(ox) <= 1 && abs(oz) <= 1) chiseledBricks else polishedSlate)
+                            if (abs(ox) == 2 && abs(oz) == 2) {
+                                setIfInside(floorP.above(1), soulAsh)
+                                setIfInside(floorP.above(2), soulFire)
+                            }
+                        }
+                    }
+                    for (h in 1..7) {
+                        setIfInside(obCenter.above(h), if (h == 1 || h == 7) chiseledBricks else pillarY)
+                    }
+                    setIfInside(obCenter.above(8), lanternState)
+                    setIfInside(obCenter.above(9), wall)
+                }
+            }
+
+            // Соединяем все секции ограды (MIDNIGHT_BRICK_WALL) на верхнем ярусе ротонды и обелисков
+            for (dx in -28..28) {
+                for (dz in -28..28) {
+                    for (wy in listOf(9, 10)) {
+                        val wPos = center.offset(dx, wy, dz)
+                        if (!box.isInside(wPos)) continue
+                        val cur = level.getBlockState(wPos)
+                        if (cur.`is`(ModBlocks.MIDNIGHT_BRICK_WALL.get())) {
+                            var updated = cur
+                            for (dir in Direction.Plane.HORIZONTAL) {
+                                val neighborPos = wPos.relative(dir)
+                                updated = updated.updateShape(dir, level.getBlockState(neighborPos), level, wPos, neighborPos)
+                            }
+                            level.setBlock(wPos, updated, 2)
+                        }
+                    }
+                }
+            }
 
             // 5. 4 прямые вымощенные аллеи-дорожки от Святилища до самого края круглого острова (12..52 блока)
             val cardinalDirs = listOf(Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST)

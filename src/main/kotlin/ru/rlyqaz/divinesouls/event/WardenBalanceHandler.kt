@@ -135,7 +135,7 @@ object WardenBalanceHandler {
                         }
                     }
                     val distanceSq = player.distanceToSqr(warden)
-                    if (player.isAlive && distanceSq.compareTo(32.0 * 32.0) != 1) {
+                    if (player.isAlive && distanceSq <= 32.0 * 32.0) {
                         bossEvent.addPlayer(player)
                     } else {
                         bossEvent.removePlayer(player)

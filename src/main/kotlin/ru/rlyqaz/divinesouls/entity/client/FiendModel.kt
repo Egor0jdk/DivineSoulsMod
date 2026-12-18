@@ -115,7 +115,7 @@ class FiendModel(root: ModelPart) : EntityModel<FiendEntity>() {
         rightLeg.xRot = -walk
 
         val swingProgress = this.attackTime
-        if (swingProgress.compareTo(0.0f) == 1) {
+        if (swingProgress > 0.0f) {
             val slash = Mth.sin(swingProgress * Math.PI.toFloat()) * 1.65f
             rightArm.xRot = -0.45f - slash
             leftArm.xRot = -0.45f - slash * 0.7f

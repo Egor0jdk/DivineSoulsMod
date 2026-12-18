@@ -37,7 +37,7 @@ class EternityCutEntity : Entity {
 
     override fun tick() {
         super.tick()
-        if (tickCount.compareTo(MAX_LIFE) == 1) {
+        if (tickCount > MAX_LIFE) {
             discard()
         }
     }

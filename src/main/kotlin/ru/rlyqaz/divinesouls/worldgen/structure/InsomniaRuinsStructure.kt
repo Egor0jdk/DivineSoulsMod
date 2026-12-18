@@ -50,7 +50,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
         val randomState = context.randomState()
 
         val groundY = gen.getFirstOccupiedHeight(bx, bz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-        if (groundY.compareTo(62) == -1 || groundY.compareTo(118) == 1) return Optional.empty()
+        if (groundY < 62 || groundY > 118) return Optional.empty()
 
         val probes = listOf(
             Pair(6, 0), Pair(-6, 0), Pair(0, 6), Pair(0, -6),
@@ -58,7 +58,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
         )
         for ((ox, oz) in probes) {
             val py = gen.getFirstOccupiedHeight(bx + ox, bz + oz, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState)
-            if (abs(py - groundY).compareTo(4) == 1) return Optional.empty()
+            if (abs(py - groundY) > 4) return Optional.empty()
         }
 
         val variant = context.random().nextInt(3)
@@ -150,8 +150,8 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                 val roll = r.nextFloat()
                 val crackChance = if (isDeadGloom) 0.55f else 0.35f
                 return when {
-                    roll.compareTo(crackChance) == -1 -> cracked
-                    roll.compareTo(crackChance + 0.14f) == -1 -> polishedSlate
+                    roll < crackChance -> cracked
+                    roll < crackChance + 0.14f -> polishedSlate
                     else -> bricks
                 }
             }
@@ -192,7 +192,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                     for (lx in -4..4) {
                         for (lz in -5..5) {
                             if (abs(lx) == 4 && abs(lz) == 5) continue
-                            if (random.nextFloat().compareTo(0.84f) == -1) anchorFoundation(lx, lz, 0)
+                            if (random.nextFloat() < 0.84f) anchorFoundation(lx, lz, 0)
                         }
                     }
                     val cols = listOf(Pair(-3, -4), Pair(3, -4), Pair(-3, 0), Pair(3, 0), Pair(-3, 4), Pair(3, 4))
@@ -202,7 +202,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                         for (y in 2..h) put(cx, y, cz, pillarY)
                         if (h == 5) {
                             put(cx, 6, cz, chiseled)
-                            put(cx + (if (cx.compareTo(0) == -1) 1 else -1), 6, cz, slabTop)
+                            put(cx + (if (cx < 0) 1 else -1), 6, cz, slabTop)
                         } else if (random.nextBoolean()) {
                             put(cx, h + 1, cz, wall)
                         }
@@ -227,7 +227,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                                 if (abs(lx) != maxR && abs(lz) != maxR) continue
                                 if (lz == -maxR && lx == 0 && y in 1..3) continue
                                 val surviveChance = (1.05f - y * 0.08f).coerceAtLeast(0.28f)
-                                if (random.nextFloat().compareTo(surviveChance) == -1) {
+                                if (random.nextFloat() < surviveChance) {
                                     val isCorner = abs(lx) == maxR && abs(lz) == maxR
                                     put(lx, y, lz, if (isCorner) pillarY else pickStone(random))
                                 }
@@ -240,7 +240,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                 else -> {
                     for (lx in -6..6) {
                         for (lz in -2..2) {
-                            if (random.nextFloat().compareTo(0.85f) == -1) anchorFoundation(lx, lz, 0)
+                            if (random.nextFloat() < 0.85f) anchorFoundation(lx, lz, 0)
                         }
                     }
                     for (px in listOf(-4, 4)) {
@@ -250,7 +250,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                                 put(px + ox, 1, oz, polishedSlate)
                                 val h = 4 + random.nextInt(2)
                                 for (y in 2..h) {
-                                    if (abs(ox) == 1 && abs(oz) == 1 && y.compareTo(3) == 1) continue
+                                    if (abs(ox) == 1 && abs(oz) == 1 && y > 3) continue
                                     put(px + ox, y, oz, if (ox == 0 && oz == 0) pillarY else pickStone(random))
                                 }
                             }
@@ -260,7 +260,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                         if (abs(lx) == 1 && random.nextBoolean()) continue
                         for (lz in -1..1) {
                             put(lx, 5, lz, if (lz == 0) chiseled else slabTop)
-                            if (abs(lz) == 1 && random.nextFloat().compareTo(0.45f) == -1) put(lx, 6, lz, wall)
+                            if (abs(lz) == 1 && random.nextFloat() < 0.45f) put(lx, 6, lz, wall)
                         }
                     }
                     placeLootChest(-4, 2, 0, Direction.EAST)
@@ -269,7 +269,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
 
             for (lx in -6..6) {
                 for (lz in -6..6) {
-                    if (random.nextFloat().compareTo(0.22f) != -1) continue
+                    if (random.nextFloat() >= 0.22f) continue
                     val colPos = toWorld(lx, 0, lz)
                     if (!box.isInside(colPos)) continue
                     var ground: BlockPos? = null
@@ -289,11 +289,11 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                     val above = ground.above()
                     if (!level.isEmptyBlock(above)) continue
                     if (isDeadGloom) {
-                        if (random.nextFloat().compareTo(0.55f) == -1) level.setBlock(above, soulAsh, 2)
-                        else if (random.nextFloat().compareTo(0.25f) == -1) level.setBlock(above, charredLog, 2)
+                        if (random.nextFloat() < 0.55f) level.setBlock(above, soulAsh, 2)
+                        else if (random.nextFloat() < 0.25f) level.setBlock(above, charredLog, 2)
                         else level.setBlock(above, slabBot, 2)
                     } else if (!isAlley) {
-                        if (random.nextFloat().compareTo(0.45f) == -1) level.setBlock(above, leaves, 2)
+                        if (random.nextFloat() < 0.45f) level.setBlock(above, leaves, 2)
                         else level.setBlock(above, slabBot, 2)
                     } else {
                         level.setBlock(above, slabBot, 2)

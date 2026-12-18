@@ -91,7 +91,7 @@ class DeepslateArmadilloEntity(
                 DeepslateArmadilloEntity::class.java,
                 AABB(pos).inflate(40.0)
             )
-            return nearby.size.compareTo(3) == -1
+            return nearby.size < 3
         }
     }
 
@@ -231,7 +231,7 @@ class DeepslateArmadilloEntity(
                     serverLevel.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.HOSTILE, 1.1f, 0.75f)
                 }
 
-                val hitWall = mob.horizontalCollision && mob.deltaMovement.horizontalDistanceSqr().compareTo(0.03) == -1
+                val hitWall = mob.horizontalCollision && mob.deltaMovement.horizontalDistanceSqr() < 0.03
                 if (chargeTicks == 0 || hitInCharge || hitWall) {
                     chargeTicks = 0
                     mob.isCharging = false
@@ -243,7 +243,7 @@ class DeepslateArmadilloEntity(
             mob.lookControl.setLookAt(target, 35.0f, 35.0f)
             val distSq = mob.distanceToSqr(target)
 // Если вплотную — кусает/бьёт головой
-            if (distSq.compareTo(5.5) != 1) {
+            if (distSq <= 5.5) {
                 mob.navigation.stop()
                 if (biteCooldown == 0) {
                     biteCooldown = 20
@@ -252,9 +252,9 @@ class DeepslateArmadilloEntity(
                 return
             }
 // На средней дистанции (4..14 блоков) — стремительный разгон!
-            if (chargeCooldown == 0 && distSq.compareTo(14.0) != -1 && distSq.compareTo(196.0) != 1 && mob.sensing.hasLineOfSight(target)) {
+            if (chargeCooldown == 0 && distSq >= 14.0 && distSq <= 196.0 && mob.sensing.hasLineOfSight(target)) {
                 val toTarget = Vec3(target.x - mob.x, 0.0, target.z - mob.z)
-                if (toTarget.lengthSqr().compareTo(0.01) == 1) {
+                if (toTarget.lengthSqr() > 0.01) {
                     chargeDir = toTarget.normalize()
                     chargeTicks = 18
                     hitInCharge = false

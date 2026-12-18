@@ -106,7 +106,7 @@ object DivineSoulsClient {
                         net.minecraft.world.level.Level.END -> {
                             val distCenterSq = holder.x * holder.x + holder.z * holder.z
                             val cachedGateway = AshenAltarClientCache.nearestEndGateway
-                            if (distCenterSq.compareTo(250.0 * 250.0) != -1 && cachedGateway != null) {
+                            if (distCenterSq >= 250.0 * 250.0 && cachedGateway != null) {
                                 (cachedGateway.x + 0.5) to (cachedGateway.z + 0.5)
                             } else null
                         }

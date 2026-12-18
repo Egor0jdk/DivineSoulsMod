@@ -21,7 +21,7 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
         fun getGreatbowPower(chargeTicks: Int): Float {
             var f = chargeTicks.toFloat() / DRAW_TICKS
             f = (f * f + f * 2.0f) / 3.0f
-            if (f.compareTo(1.0f) == 1) f = 1.0f
+            if (f > 1.0f) f = 1.0f
             return f
         }
     }
@@ -33,7 +33,7 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
 
         val chargeTicks = getUseDuration(stack, entity) - timeLeft
         val power = getGreatbowPower(chargeTicks)
-        if (power.compareTo(0.15f) == -1) return
+        if (power < 0.15f) return
 
         val ammoList = draw(stack, projectileStack, entity)
         if (level is ServerLevel && ammoList.isNotEmpty()) {
