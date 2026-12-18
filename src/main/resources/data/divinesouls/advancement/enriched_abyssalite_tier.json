@@ -1,0 +1,50 @@
+{
+  "parent": "divinesouls:enter_insomnia",
+  "display": {
+    "icon": {
+      "id": "divinesouls:enriched_abyssalite_sword"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.enriched_abyssalite_tier.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.enriched_abyssalite_tier.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sw": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:enriched_abyssalite_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "ch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:enriched_abyssalite_chestplate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sw",
+      "ch"
+    ]
+  ]
+}

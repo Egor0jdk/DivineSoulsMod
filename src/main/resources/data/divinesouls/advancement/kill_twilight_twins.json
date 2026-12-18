@@ -1,0 +1,35 @@
+{
+  "parent": "divinesouls:enter_insomnia",
+  "display": {
+    "icon": {
+      "id": "divinesouls:twins_soul"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.kill_twilight_twins.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.kill_twilight_twins.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:twins_soul"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 450
+  }
+}

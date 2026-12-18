@@ -1,0 +1,35 @@
+{
+  "parent": "divinesouls:wither_core",
+  "display": {
+    "icon": {
+      "id": "divinesouls:awoken_warden_soul"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.kill_awoken_warden.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.kill_awoken_warden.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:awoken_warden_soul"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

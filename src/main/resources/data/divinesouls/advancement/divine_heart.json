@@ -1,0 +1,35 @@
+{
+  "parent": "divinesouls:life_fruit",
+  "display": {
+    "icon": {
+      "id": "divinesouls:divine_heart"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.divine_heart.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.divine_heart.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:divine_heart"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

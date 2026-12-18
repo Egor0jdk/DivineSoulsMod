@@ -1,0 +1,53 @@
+{
+  "parent": "divinesouls:enter_alley",
+  "display": {
+    "icon": {
+      "id": "divinesouls:oneirite_sword"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.oneirite_eternity.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.oneirite_eternity.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:oneirite_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:oneirite_chestplate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 400
+  },
+  "requirements": [
+    [
+      "s",
+      "c"
+    ]
+  ]
+}

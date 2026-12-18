@@ -1,0 +1,34 @@
+{
+  "parent": "divinesouls:ancient_rune",
+  "display": {
+    "icon": {
+      "id": "divinesouls:wither_seal"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.nether_twins.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.nether_twins.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "divinesouls:twin_wither_skeleton"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

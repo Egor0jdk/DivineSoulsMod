@@ -140,6 +140,7 @@ class MycelialBarkItem(properties: Properties) : Item(properties) {
                 SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS,
                 0.75f, 1.45f, false
             )
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(ru.rlyqaz.divinesouls.network.SideDashPayload)
         }
     }
 }

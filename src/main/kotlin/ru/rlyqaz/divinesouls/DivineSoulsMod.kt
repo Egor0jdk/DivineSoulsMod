@@ -159,6 +159,11 @@ object DivineSoulsMod {
                 ru.rlyqaz.divinesouls.network.DashAttackPayload.STREAM_CODEC,
                 ru.rlyqaz.divinesouls.network.DashAttackPayload::handleServer
             )
+        registrar.playToServer(
+            ru.rlyqaz.divinesouls.network.SideDashPayload.TYPE,
+            ru.rlyqaz.divinesouls.network.SideDashPayload.STREAM_CODEC,
+            ru.rlyqaz.divinesouls.network.SideDashPayload::handleServer
+        )
             registrar.playToClient(
                 ru.rlyqaz.divinesouls.mana.ManaSyncPayload.TYPE,
                 ru.rlyqaz.divinesouls.mana.ManaSyncPayload.STREAM_CODEC,

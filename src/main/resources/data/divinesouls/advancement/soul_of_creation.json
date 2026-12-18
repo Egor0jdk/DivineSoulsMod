@@ -1,0 +1,35 @@
+{
+  "parent": "divinesouls:kill_ophanim",
+  "display": {
+    "icon": {
+      "id": "divinesouls:soul_of_creation"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.soul_of_creation.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.soul_of_creation.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:soul_of_creation"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

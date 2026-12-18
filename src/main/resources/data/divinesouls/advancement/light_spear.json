@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:end_crystal_tier",
+  "display": {
+    "icon": {
+      "id": "divinesouls:light_spear"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.light_spear.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.light_spear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:light_spear"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

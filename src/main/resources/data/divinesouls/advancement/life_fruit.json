@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:life_crystal",
+  "display": {
+    "icon": {
+      "id": "divinesouls:life_fruit"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.life_fruit.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.life_fruit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:life_fruit"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

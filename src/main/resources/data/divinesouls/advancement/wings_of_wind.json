@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:ancient_rune",
+  "display": {
+    "icon": {
+      "id": "divinesouls:wings_of_wind"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.wings_of_wind.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.wings_of_wind.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:wings_of_wind"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

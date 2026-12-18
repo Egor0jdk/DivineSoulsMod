@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:kill_mecha_wither",
+  "display": {
+    "icon": {
+      "id": "divinesouls:basilisk_aegis"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.basilisk_aegis.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.basilisk_aegis.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:basilisk_aegis"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

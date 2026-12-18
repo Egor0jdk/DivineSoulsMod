@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:wither_core",
+  "display": {
+    "icon": {
+      "id": "divinesouls:sculk_shell"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.sculk_shell.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.sculk_shell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:sculk_shell"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:kill_wither",
+  "display": {
+    "icon": {
+      "id": "divinesouls:wither_core"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.wither_core.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.wither_core.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:wither_core"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

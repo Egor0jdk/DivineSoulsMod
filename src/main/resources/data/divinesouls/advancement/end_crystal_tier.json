@@ -1,0 +1,50 @@
+{
+  "parent": "divinesouls:wither_core",
+  "display": {
+    "icon": {
+      "id": "divinesouls:end_crystal_sword"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.end_crystal_tier.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.end_crystal_tier.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:end_crystal_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:end_crystal_chestplate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "s",
+      "c"
+    ]
+  ]
+}

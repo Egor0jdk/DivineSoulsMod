@@ -1,0 +1,50 @@
+{
+  "parent": "divinesouls:kill_mecha_wither",
+  "display": {
+    "icon": {
+      "id": "divinesouls:florabyss_crossbow"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.florabyss_arsenal.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.florabyss_arsenal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:florabyss_crossbow"
+            ]
+          }
+        ]
+      }
+    },
+    "ax": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:viridite_battleaxe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cb",
+      "ax"
+    ]
+  ]
+}

@@ -1,8 +1,7 @@
 {
-  "parent": "minecraft:adventure/root",
+  "parent": "divinesouls:root",
   "display": {
     "icon": {
-      "count": 1,
       "id": "divinesouls:warden_soul"
     },
     "title": {
@@ -11,12 +10,10 @@
     "description": {
       "translate": "advancements.divinesouls.kill_warden.description"
     },
-    "frame": "challenge",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false,
-    "x": 7.5,
-    "y": 2.5
+    "hidden": false
   },
   "criteria": {
     "killed_warden_gatekeeper": {
@@ -32,11 +29,24 @@
           }
         ]
       }
+    },
+    "has_soul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:warden_soul"
+            ]
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
-      "killed_warden_gatekeeper"
+      "killed_warden_gatekeeper",
+      "has_soul"
     ]
   ]
 }

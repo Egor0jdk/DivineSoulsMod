@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:wings_of_wind",
+  "display": {
+    "icon": {
+      "id": "divinesouls:phantom_wings"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.phantom_wings.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.phantom_wings.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:phantom_wings"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:kill_warden_gatekeeper",
+  "display": {
+    "icon": {
+      "id": "divinesouls:ancient_rune"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.ancient_rune.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.ancient_rune.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:ancient_rune"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

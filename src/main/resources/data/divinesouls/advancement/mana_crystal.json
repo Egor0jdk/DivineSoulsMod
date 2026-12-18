@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:life_crystal",
+  "display": {
+    "icon": {
+      "id": "divinesouls:mana_crystal"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.mana_crystal.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.mana_crystal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:mana_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

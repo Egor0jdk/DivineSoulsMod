@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:mana_crystal",
+  "display": {
+    "icon": {
+      "id": "divinesouls:astral_star"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.astral_star.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.astral_star.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:astral_star"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

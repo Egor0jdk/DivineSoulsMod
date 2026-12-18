@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "divinesouls:end_crystal_gem"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.root.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.root.description"
+    },
+    "background": "divinesouls:textures/block/abyssal_stone.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

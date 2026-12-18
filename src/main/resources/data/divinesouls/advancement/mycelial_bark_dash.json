@@ -1,0 +1,23 @@
+{
+  "parent": "divinesouls:enter_abyss",
+  "display": {
+    "icon": {
+      "id": "divinesouls:mycelial_bark"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.mycelial_bark_dash.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.mycelial_bark_dash.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dashed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

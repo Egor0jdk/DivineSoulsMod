@@ -1,0 +1,26 @@
+{
+  "parent": "divinesouls:kill_awoken_warden",
+  "display": {
+    "icon": {
+      "id": "divinesouls:abyssal_heart"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.enter_abyss.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.enter_abyss.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "divinesouls:the_abyss"
+      }
+    }
+  }
+}

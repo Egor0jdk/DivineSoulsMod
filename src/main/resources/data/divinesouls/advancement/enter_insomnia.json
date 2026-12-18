@@ -1,0 +1,26 @@
+{
+  "parent": "divinesouls:kill_fallen_seraph",
+  "display": {
+    "icon": {
+      "id": "divinesouls:midnight_key"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.enter_insomnia.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.enter_insomnia.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "divinesouls:insomnia"
+      }
+    }
+  }
+}

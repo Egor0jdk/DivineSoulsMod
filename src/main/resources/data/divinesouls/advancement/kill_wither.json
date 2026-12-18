@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:nether/summon_wither",
+  "parent": "divinesouls:nether_twins",
   "display": {
     "icon": {
       "id": "minecraft:nether_star"
@@ -14,9 +14,6 @@
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
-  },
-  "rewards": {
-    "experience": 100
   },
   "criteria": {
     "killed_wither": {
@@ -33,5 +30,8 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }
