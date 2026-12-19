@@ -401,6 +401,7 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.COOKED_RAY_MEAT.get())
                 output.accept(ModItems.RAW_MIDNIGHT_VENISON.get())
                 output.accept(ModItems.COOKED_MIDNIGHT_VENISON.get())
+                output.accept(ModItems.ABYSSAL_STEW.get())
 
                 // Обычные зелья маны (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(

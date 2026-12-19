@@ -1,20 +1,23 @@
 package ru.rlyqaz.divinesouls.item.custom
 
-import net.minecraft.ChatFormatting
-import net.minecraft.network.chat.Component
+import net.minecraft.core.Holder
+import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.stats.Stats
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.item.BowItem
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.enchantment.Enchantment
+import net.minecraft.world.item.enchantment.EnchantmentHelper
+import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 
-/** TwilightGreatbowItem — Сумеречный великий лук с повышенной начальной скоростью стрел */
+/** TwilightGreatbowItem — Сумеречный великий лук с вертикальным залпом (2 стрелы / 3 с Тройным выстрелом) */
 class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
     companion object {
         const val DRAW_TICKS = 26.0f
@@ -22,25 +25,37 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
         fun getGreatbowPower(chargeTicks: Int): Float {
             var f = chargeTicks.toFloat() / DRAW_TICKS
             f = (f * f + f * 2.0f) / 3.0f
-            if (f > 1.0f) f = 1.0f
+            if (f >= 1.0f) f = 1.0f
             return f
         }
+    }
+
+    private fun hasMultishot(level: Level, stack: ItemStack): Boolean {
+        val reg = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+        val holder = reg.getHolder(Enchantments.MULTISHOT).orElse(null) ?: return false
+        return EnchantmentHelper.getItemEnchantmentLevel(holder, stack) != 0
+    }
+
+    override fun supportsEnchantment(stack: ItemStack, enchantment: Holder<Enchantment>): Boolean {
+        if (enchantment.`is`(Enchantments.MULTISHOT)) return true
+        return super.supportsEnchantment(stack, enchantment)
     }
 
     override fun releaseUsing(stack: ItemStack, level: Level, entity: LivingEntity, timeLeft: Int) {
         if (entity !is Player) return
         val projectileStack = entity.getProjectile(stack)
         if (projectileStack.isEmpty) return
-
         val chargeTicks = getUseDuration(stack, entity) - timeLeft
         val power = getGreatbowPower(chargeTicks)
-        if (power < 0.15f) return
+        if (!(power >= 0.15f)) return
 
         val ammoList = draw(stack, projectileStack, entity)
         if (level is ServerLevel && ammoList.isNotEmpty()) {
-            shoot(level, entity, entity.usedItemHand, stack, ammoList, power * 5.4f, 0.5f, power == 1.0f, null)
+            val baseArrow = ammoList.first()
+            val arrowCount = if (hasMultishot(level, stack)) 3 else 2
+            val volley = List(arrowCount) { baseArrow.copy() }
+            shoot(level, entity, entity.usedItemHand, stack, volley, power * 5.4f, 0.45f, power == 1.0f, null)
         }
-
         level.playSound(
             null, entity.x, entity.y, entity.z,
             SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS,
@@ -49,7 +64,20 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
         entity.awardStat(Stats.ITEM_USED.get(this))
     }
 
+    override fun shootProjectile(shooter: LivingEntity, projectile: Projectile, index: Int, velocity: Float, inaccuracy: Float, angle: Float, target: LivingEntity?) {
+        val multi = hasMultishot(shooter.level(), shooter.useItem)
+        val pitchOffset = if (multi) {
+            when (index % 3) {
+                0 -> -3.6f
+                1 -> 0.0f
+                else -> 3.6f
+            }
+        } else {
+            if (index % 2 == 0) -2.0f else 2.0f
+        }
+        projectile.shootFromRotation(shooter, shooter.xRot + pitchOffset, shooter.yRot, 0.0f, velocity, inaccuracy)
+    }
+
     override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean =
         repair.`is`(ModItems.ENRICHED_ABYSSALITE_INGOT.get())
-
 }

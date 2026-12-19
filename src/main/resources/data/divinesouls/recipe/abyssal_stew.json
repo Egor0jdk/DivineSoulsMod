@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "divinesouls:abyssal_mushroom"
+    },
+    {
+      "item": "divinesouls:abyssal_spore"
+    },
+    {
+      "item": "divinesouls:living_mycelium"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "divinesouls:abyssal_stew"
+  }
+}

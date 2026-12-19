@@ -522,5 +522,6 @@
   "block.divinesouls.midnight_door": "Полуночная дверь",
   "block.divinesouls.midnight_trapdoor": "Полуночный люк",
   "block.divinesouls.midnight_pressure_plate": "Полуночная нажимная плита",
-  "block.divinesouls.midnight_button": "Полуночная кнопка"
+  "block.divinesouls.midnight_button": "Полуночная кнопка",
+  "item.divinesouls.abyssal_stew": "Загадочное рагу Бездны"
 }

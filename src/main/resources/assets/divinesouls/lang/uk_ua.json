@@ -522,5 +522,6 @@
   "block.divinesouls.midnight_door": "Опівнічні двері",
   "block.divinesouls.midnight_trapdoor": "Опівнічний люк",
   "block.divinesouls.midnight_pressure_plate": "Опівнічна натискна плита",
-  "block.divinesouls.midnight_button": "Опівнічна кнопка"
+  "block.divinesouls.midnight_button": "Опівнічна кнопка",
+  "item.divinesouls.abyssal_stew": "Загадкове рагу Безодні"
 }

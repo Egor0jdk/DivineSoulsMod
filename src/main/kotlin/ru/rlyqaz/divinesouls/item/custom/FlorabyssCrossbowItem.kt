@@ -1,9 +1,7 @@
 package ru.rlyqaz.divinesouls.item.custom
 
-import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponents
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -15,17 +13,16 @@ import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.item.ArrowItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.ProjectileWeaponItem
-import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.UseAnim
 import net.minecraft.world.item.component.ChargedProjectiles
 import net.minecraft.world.item.component.CustomData
+import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.function.Predicate
 
-/** FlorabyssCrossbowItem — Арбалет Флорабис с поддержкой магазинной стрельбы из обоймы */
+/** FlorabyssCrossbowItem — Арбалет Флорабис с поддержкой магазинной стрельбы и чар арбалета */
 class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(properties) {
-
     companion object {
         const val SINGLE_CHARGE_TICKS = 28
         const val MAGAZINE_CYCLE_TICKS = 14
@@ -46,7 +43,6 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
                 return offhand
             }
             if (offhand.item is ArrowItem) return ItemStack.EMPTY
-
             for (stack in player.inventory.items) {
                 if (stack.`is`(ModItems.FLORABYSS_MAGAZINE.get()) && FlorabyssMagazineItem.getAmmo(stack) >= 1) {
                     return stack
@@ -55,21 +51,44 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             }
             return ItemStack.EMPTY
         }
+
+        fun expandWithMultishot(level: Level, shooter: LivingEntity, weapon: ItemStack, baseArrow: ItemStack): List<ItemStack> {
+            val count = if (level is ServerLevel) {
+                EnchantmentHelper.processProjectileCount(level, weapon, shooter, 1)
+            } else 1
+            return List(count.coerceAtLeast(1)) { baseArrow.copyWithCount(1) }
+        }
     }
 
-    @Deprecated("Deprecated in Java")
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun getAllSupportedProjectiles(): Predicate<ItemStack> = ARROW_OR_FIREWORK
 
     override fun getDefaultProjectileRange(): Int = 8
+
+    override fun getEnchantmentValue(): Int = 12
 
     override fun getUseDuration(stack: ItemStack, entity: LivingEntity): Int = 72000
 
     override fun getUseAnimation(stack: ItemStack): UseAnim = UseAnim.NONE
 
+    private fun getQuickChargeLevel(level: Level, stack: ItemStack): Int {
+        val reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+        val holder = reg.getHolder(net.minecraft.world.item.enchantment.Enchantments.QUICK_CHARGE).orElse(null) ?: return 0
+        return EnchantmentHelper.getItemEnchantmentLevel(holder, stack)
+    }
+
+    private fun getSingleChargeTicks(player: Player, stack: ItemStack): Int {
+        val qc = getQuickChargeLevel(player.level(), stack)
+        return (SINGLE_CHARGE_TICKS - qc * 5).coerceAtLeast(6)
+    }
+
+    private fun getMagazineCycleTicks(player: Player, stack: ItemStack): Int {
+        val qc = getQuickChargeLevel(player.level(), stack)
+        return (MAGAZINE_CYCLE_TICKS - qc * 2).coerceAtLeast(5)
+    }
+
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
         val stack = player.getItemInHand(hand)
-
-        // 1. Если арбалет уже заряжен одиночной стрелой — выстреливаем при нажатии ПКМ!
         val charged = stack.get(DataComponents.CHARGED_PROJECTILES)
         if (charged != null && !charged.isEmpty) {
             val toFire = charged.items.map { it.copy() }
@@ -82,15 +101,12 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             }
             return InteractionResultHolder.consume(stack)
         }
-
-        // 2. Проверяем наличие обоймы или одиночных стрел для начала взвода
         val hasMag = !findPreferredLoadedMagazine(player).isEmpty
         if (hasMag || !player.getProjectile(stack).isEmpty) {
             setMagazineFlag(stack, hasMag)
             player.startUsingItem(hand)
             return InteractionResultHolder.consume(stack)
         }
-
         return InteractionResultHolder.fail(stack)
     }
 
@@ -98,7 +114,6 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         val player = livingEntity as? Player ?: return
         val usedTicks = getUseDuration(stack, player) - remainingUseDuration
 
-        // Режим 1: Очередь из Обоймы Флорабис (каждые 14 тиков при зажатой кнопке)
         if (isUsingMagazine(stack)) {
             val mag = findPreferredLoadedMagazine(player)
             if (mag.isEmpty) {
@@ -106,15 +121,16 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
                 player.stopUsingItem()
                 return
             }
-
-            if (usedTicks >= MAGAZINE_CYCLE_TICKS && usedTicks % MAGAZINE_CYCLE_TICKS == 0) {
+            val cycleTicks = getMagazineCycleTicks(player, stack)
+            if (usedTicks >= cycleTicks && usedTicks % cycleTicks == 0) {
                 val shotArrow = if (player.abilities.instabuild) {
                     FlorabyssMagazineItem.getStoredArrowStack(mag)
                 } else {
                     FlorabyssMagazineItem.consumeOne(mag)
                 }
                 if (!shotArrow.isEmpty) {
-                    fireProjectiles(level, player, player.usedItemHand, stack, listOf(shotArrow))
+                    val volley = expandWithMultishot(level, player, stack, shotArrow)
+                    fireProjectiles(level, player, player.usedItemHand, stack, volley)
                     if (findPreferredLoadedMagazine(player).isEmpty) {
                         setMagazineFlag(stack, false)
                         player.stopUsingItem()
@@ -124,16 +140,14 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             return
         }
 
-        // Режим 2: Взвод одиночной стрелы (100% точный цикл ванильного арбалета!):
-        // На 28-м тике (по окончании анимации натяжения) стрела сразу защёлкивается в арбалете,
-        // и пока игрок держит кнопку — арбалет стоит в стойке у плеча с заряженной стрелой!
         if (isCharged(stack)) return
-
+        val chargeTicks = getSingleChargeTicks(player, stack)
+        val midTick = (chargeTicks * 0.55f).toInt().coerceAtLeast(2)
         if (usedTicks == 1) {
             level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_LOADING_START.value(), SoundSource.PLAYERS, 1.0f, 0.85f)
-        } else if (usedTicks == 16) {
+        } else if (usedTicks == midTick) {
             level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), SoundSource.PLAYERS, 1.0f, 0.85f)
-        } else if (usedTicks == SINGLE_CHARGE_TICKS) {
+        } else if (usedTicks >= chargeTicks) {
             val ammoStack = player.getProjectile(stack)
             if (!ammoStack.isEmpty) {
                 val singleShot = ammoStack.copyWithCount(1)
@@ -141,7 +155,8 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
                     ammoStack.shrink(1)
                     if (ammoStack.isEmpty) player.inventory.removeItem(ammoStack)
                 }
-                stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(listOf(singleShot)))
+                val volley = expandWithMultishot(level, player, stack, singleShot)
+                stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(volley))
                 level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 1.0f, 0.85f)
             }
         }
@@ -151,8 +166,6 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         if (isUsingMagazine(stack)) {
             setMagazineFlag(stack, false)
         }
-        // Когда игрок отпускает ПКМ — isUsing становится false, и арбалет с заряженной стрелой
-        // автоматически вытягивается горизонтально перед собой, ожидая нажатия ПКМ для выстрела!
     }
 
     private fun setMagazineFlag(stack: ItemStack, active: Boolean) {
@@ -172,9 +185,5 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         projectile.shootFromRotation(shooter, shooter.xRot, shooter.yRot + angle, 0.0f, velocity, inaccuracy)
     }
 
-
-    override fun isValidRepairItem(
-        toRepair: net.minecraft.world.item.ItemStack,
-        repair: net.minecraft.world.item.ItemStack
-    ): Boolean = repair.`is`(ModItems.FLORABYSS_ALLOY.get())
+    override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean = repair.`is`(ModItems.FLORABYSS_ALLOY.get())
 }

@@ -522,5 +522,6 @@
   "block.divinesouls.midnight_door": "Mitternachtstür",
   "block.divinesouls.midnight_trapdoor": "Mitternachtsfalltür",
   "block.divinesouls.midnight_pressure_plate": "Mitternachtsdruckplatte",
-  "block.divinesouls.midnight_button": "Mitternachtsknopf"
+  "block.divinesouls.midnight_button": "Mitternachtsknopf",
+  "item.divinesouls.abyssal_stew": "Seltsamer Abgrund-Eintopf"
 }

@@ -889,6 +889,24 @@ object ModItems {
             )
         )
     }
+    val ABYSSAL_STEW: Supplier<Item> = registerItem("abyssal_stew") {
+        Item(
+            Item.Properties()
+                .stacksTo(1)
+                .rarity(Rarity.UNCOMMON)
+                .food(
+                    net.minecraft.world.food.FoodProperties.Builder()
+                        .nutrition(8)
+                        .saturationModifier(0.8f)
+                        .usingConvertsTo(net.minecraft.world.item.Items.BOWL)
+                        .effect({ net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 1200, 0) }, 1.0f)
+                        .effect({ net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 160, 0) }, 1.0f)
+                        .alwaysEdible()
+                        .build()
+                )
+        )
+    }
+
     val MIDNIGHT_STAG_SPAWN_EGG: Supplier<Item> = registerItem("midnight_stag_spawn_egg") {
         net.neoforged.neoforge.common.DeferredSpawnEggItem(
             ModEntities.MIDNIGHT_STAG,
