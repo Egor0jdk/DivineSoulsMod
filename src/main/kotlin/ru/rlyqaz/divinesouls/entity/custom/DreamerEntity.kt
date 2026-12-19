@@ -95,7 +95,7 @@ class DreamerEntity(
     private val bossEvent = ServerBossEvent(
         Component.translatable("entity.divinesouls.dreamer"),
         BossEvent.BossBarColor.PURPLE,
-        BossEvent.BossBarOverlay.NOTCHED_10
+        BossEvent.BossBarOverlay.PROGRESS
     )
 
     init {

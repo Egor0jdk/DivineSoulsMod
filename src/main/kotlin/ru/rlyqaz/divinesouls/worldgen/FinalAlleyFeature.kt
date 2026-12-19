@@ -392,6 +392,36 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
             }
         }
 
+        // 3.35. Перерасчёт соединений всех оград (MIDNIGHT_BRICK_WALL) в окнах и на куполе Зала Испытаний
+        for (dx in 0..15) {
+            for (dz in 0..15) {
+                val wx = chunkStartX + dx
+                val wz = chunkStartZ + dz
+                if (wx !in -21..21 || wz !in 120..164) continue
+                for (wy in 97..117) {
+                    val wPos = BlockPos(wx, wy, wz)
+                    val cur = level.getBlockState(wPos)
+                    if (cur.`is`(ModBlocks.MIDNIGHT_BRICK_WALL.get())) {
+                        var upd = cur
+                        for (dir in Direction.Plane.HORIZONTAL) {
+                            val np = wPos.relative(dir)
+                            val nState = level.getBlockState(np)
+                            upd = upd.updateShape(dir, nState, level, wPos, np)
+                            if (nState.`is`(ModBlocks.MIDNIGHT_BRICK_WALL.get())) {
+                                val nUpd = nState.updateShape(dir.opposite, upd, level, np, wPos)
+                                if (nUpd != nState) {
+                                    level.setBlock(np, nUpd, 2)
+                                }
+                            }
+                        }
+                        if (upd != cur) {
+                            level.setBlock(wPos, upd, 2)
+                        }
+                    }
+                }
+            }
+        }
+
         if (centerTops.isNotEmpty()) {
             val edgeSpots = centerTops.filter {
                 val d = sqrt((it.x * it.x + it.z * it.z).toDouble())

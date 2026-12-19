@@ -65,6 +65,9 @@ class IceElementalEntity(
             // 1. Строго под открытым небом — ни одной пещеры!
             if (!level.canSeeSky(pos)) return false
 
+            // 1.5. Не спавнимся внутри деревень, чтобы не мешать жителям
+            if (level.level.isVillage(pos)) return false
+
             // 2. Спавнимся только у поверхности (в 1–2 блоках над снегом, льдом или землёй)
             val nearSurface = !level.getBlockState(pos.below()).isAir || !level.getBlockState(pos.below(2)).isAir
             if (!nearSurface) return false
