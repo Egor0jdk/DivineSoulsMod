@@ -38,6 +38,7 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import java.util.EnumSet
 
+/** NetherDemonEntity — Логика и ИИ сущности — Демон Незера (крылатый демон пост-Серафима) */
 class NetherDemonEntity(
     entityType: EntityType<NetherDemonEntity>,
     level: Level

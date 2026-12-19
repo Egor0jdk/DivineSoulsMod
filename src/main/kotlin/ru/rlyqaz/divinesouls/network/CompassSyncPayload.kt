@@ -23,7 +23,8 @@ import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
-data class CompassSyncPayload(
+data /** CompassSyncPayload — Сетевая синхронизация координат для компасов */
+class CompassSyncPayload(
     val hasCity: Boolean,
     val cityX: Int,
     val cityZ: Int,

@@ -11,6 +11,7 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** EnrichedAbyssaliteEquipmentHandler — Бонусный урон пламенем душ меча из Обогащённого абиссалита */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object EnrichedAbyssaliteEquipmentHandler {
     @SubscribeEvent

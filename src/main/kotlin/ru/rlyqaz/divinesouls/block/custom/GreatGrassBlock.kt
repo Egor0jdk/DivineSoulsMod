@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.lighting.LightEngine
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** GreatGrassBlock — Величественный дёрн островов Финальной Аллеи */
 class GreatGrassBlock(properties: Properties) : Block(properties), BonemealableBlock {
     companion object {
         private fun canBeGrass(state: BlockState, level: LevelReader, pos: BlockPos): Boolean {

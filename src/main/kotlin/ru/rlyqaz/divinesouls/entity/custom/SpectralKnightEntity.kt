@@ -43,6 +43,7 @@ import java.util.EnumSet
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** SpectralKnightEntity — Призрачный рыцарь (дух воина пост-Близнецов в Инсомнии) */
 class SpectralKnightEntity(
     entityType: EntityType<out Monster>,
     level: Level

@@ -42,6 +42,7 @@ import ru.rlyqaz.divinesouls.item.ModWeapons
 import java.util.EnumSet
 import java.util.UUID
 
+/** TwilightTwinBowEntity — Лазурный Близнец с великим луком (босс Сумеречной аллеи) */
 class TwilightTwinBowEntity(
     entityType: EntityType<TwilightTwinBowEntity>,
     level: Level

@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.entity.custom.CelestialPillarEntity
 
+/** CelestialPillarRenderer — Рендерер — Небесный луч (атака Первозданного Офанима) */
 class CelestialPillarRenderer(context: EntityRendererProvider.Context) : EntityRenderer<CelestialPillarEntity>(context) {
     companion object {
         private val BEAM_TEX = ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png")

@@ -9,6 +9,7 @@ import ru.rlyqaz.divinesouls.block.custom.DreamChestBlockEntity
 import ru.rlyqaz.divinesouls.block.custom.AlleyTrialAnchorBlockEntity
 import java.util.function.Supplier
 
+/** ModBlockEntities — Регистратор сущностей блоков (BlockEntityType) */
 object ModBlockEntities {
     val REGISTRY: DeferredRegister<BlockEntityType<*>> =
         DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, DivineSoulsMod.MOD_ID)

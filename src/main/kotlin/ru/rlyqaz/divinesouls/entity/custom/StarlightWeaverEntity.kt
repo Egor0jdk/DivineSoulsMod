@@ -22,6 +22,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 import java.util.EnumSet
 
+/** StarlightWeaverEntity — Звёздный ткач (дальнобойный маг Зала испытаний) */
 class StarlightWeaverEntity(type: EntityType<out Monster>, level: Level) : Monster(type, level) {
 
     companion object {

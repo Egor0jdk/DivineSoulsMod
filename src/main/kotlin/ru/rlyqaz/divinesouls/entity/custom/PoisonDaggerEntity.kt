@@ -14,6 +14,7 @@ import net.minecraft.world.phys.HitResult
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** PoisonDaggerEntity — Метательный отравленный кинжал в полёте */
 class PoisonDaggerEntity : ThrowableItemProjectile {
 
     constructor(entityType: EntityType<out PoisonDaggerEntity>, level: Level) : super(entityType, level)

@@ -14,6 +14,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** DashAttackPayload — Серверная обработка таранного удара щитом при воздушном рывке */
 object DashAttackPayload : CustomPacketPayload {
     val TYPE = CustomPacketPayload.Type<DashAttackPayload>(
         ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "dash_attack")

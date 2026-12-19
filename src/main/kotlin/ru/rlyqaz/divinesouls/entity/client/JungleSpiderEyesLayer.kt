@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.layers.EyesLayer
 import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.entity.custom.JungleSpiderEntity
 
+/** JungleSpiderEyesLayer — Слой светящихся глаз Джунглевого паука */
 class JungleSpiderEyesLayer(
     parent: RenderLayerParent<JungleSpiderEntity, SpiderModel<JungleSpiderEntity>>
 ) : EyesLayer<JungleSpiderEntity, SpiderModel<JungleSpiderEntity>>(parent) {

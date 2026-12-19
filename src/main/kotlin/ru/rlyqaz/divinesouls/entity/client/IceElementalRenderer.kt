@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.IceElementalEntity
 
+/** IceElementalRenderer — Рендерер — Ледяной элементаль */
 class IceElementalRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<IceElementalEntity, IceElementalModel<IceElementalEntity>>(
         context,

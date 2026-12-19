@@ -35,6 +35,7 @@ import net.minecraft.world.phys.AABB
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** LavaGolemEntity — Логика и ИИ сущности — Лавовый голем (гигант Незера в Хардмоде) */
 class LavaGolemEntity(
     entityType: EntityType<out Monster>,
     level: Level

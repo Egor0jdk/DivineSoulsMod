@@ -7,6 +7,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.GiantWaspEntity
 import net.minecraft.world.phys.Vec3
 
+/** GiantWaspRenderer — Рендерер — Гигантская оса */
 class GiantWaspRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<GiantWaspEntity, GiantWaspModel<GiantWaspEntity>>(
         context,

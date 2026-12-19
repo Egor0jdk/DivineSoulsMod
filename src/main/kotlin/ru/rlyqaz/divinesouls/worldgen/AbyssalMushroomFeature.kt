@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import kotlin.math.abs
 
+/** AbyssalMushroomFeature — Генератор гигантских грибов Бездны */
 class AbyssalMushroomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
 
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {

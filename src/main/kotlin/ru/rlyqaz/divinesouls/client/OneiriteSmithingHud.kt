@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.custom.OneiriteEquipmentHandler
 
+/** OneiriteSmithingHud — Отображение стоимости опыта при ремонте Онейритовой брони на столе кузнеца */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
 object OneiriteSmithingHud {
     @SubscribeEvent

@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.VoidDragonEntity
 
+/** VoidDragonRenderer — Рендерер — Дракон Пустоты (летающий дракон внешних островов Энда) */
 class VoidDragonRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<VoidDragonEntity, VoidDragonModel>(
         context,

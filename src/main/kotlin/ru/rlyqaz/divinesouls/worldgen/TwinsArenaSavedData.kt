@@ -9,6 +9,7 @@ import net.minecraft.nbt.Tag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.saveddata.SavedData
 
+/** TwinsArenaSavedData — Учёт крепостей Незера со сгенерированными аренами Близнецов */
 class TwinsArenaSavedData : SavedData() {
 
     private val generatedFortresses = HashSet<Long>()

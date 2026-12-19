@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.LavaGolemEntity
 
+/** LavaGolemModel — 3D-модель и анимации — Лавовый голем (гигант Незера в Хардмоде) */
 class LavaGolemModel(root: ModelPart) : EntityModel<LavaGolemEntity>() {
 
     companion object {

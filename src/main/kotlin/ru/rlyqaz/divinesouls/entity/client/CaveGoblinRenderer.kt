@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.CaveGoblinEntity
 
+/** CaveGoblinRenderer — Рендерер — Пещерный гоблин с шипастой дубинкой */
 class CaveGoblinRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<CaveGoblinEntity, CaveGoblinModel<CaveGoblinEntity>>(
         context,

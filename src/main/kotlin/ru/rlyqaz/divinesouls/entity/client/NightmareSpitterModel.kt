@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
 
+/** NightmareSpitterModel — 3D-модель и анимации — Кошмарный плевун */
 class NightmareSpitterModel(root: ModelPart) : EntityModel<NightmareSpitterEntity>() {
     companion object {
         val LAYER_LOCATION: ModelLayerLocation = ModelLayerLocation(

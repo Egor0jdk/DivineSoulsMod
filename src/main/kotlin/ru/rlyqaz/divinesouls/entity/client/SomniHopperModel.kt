@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
 
+/** SomniHopperModel — 3D-модель и анимации — Сомни-прыгун (планирующий тушканчик Инсомнии) */
 class SomniHopperModel(root: ModelPart) : EntityModel<SomniHopperEntity>() {
     companion object {
         val LAYER_LOCATION: ModelLayerLocation = ModelLayerLocation(

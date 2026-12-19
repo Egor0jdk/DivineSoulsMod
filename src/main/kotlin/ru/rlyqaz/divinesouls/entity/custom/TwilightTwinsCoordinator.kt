@@ -29,6 +29,7 @@ import ru.rlyqaz.divinesouls.item.ModWeapons
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
+/** TwilightTwinsCoordinator — Координатор парного боя, фазы ярости и общего боссбара Сумеречных Близнецов */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object TwilightTwinsCoordinator {
     private val playerBars = ConcurrentHashMap<UUID, ServerBossEvent>()

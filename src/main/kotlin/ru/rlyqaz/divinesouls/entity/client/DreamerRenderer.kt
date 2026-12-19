@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
 
+/** DreamerRenderer — Рендерер — Сновидец (босс Катакомб Снов) */
 class DreamerRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<DreamerEntity, DreamerModel>(
         context,

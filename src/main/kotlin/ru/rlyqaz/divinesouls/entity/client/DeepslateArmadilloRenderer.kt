@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
 
+/** DeepslateArmadilloRenderer — Рендерер — Глубинносланцевый броненосец (таранный моб Хардмода) */
 class DeepslateArmadilloRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<DeepslateArmadilloEntity, DeepslateArmadilloModel>(
         context,

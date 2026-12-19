@@ -24,6 +24,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.phys.AABB
 
+/** PurpurGuardianEntity — Пурпуровый страж (защитник Эндер-дракона и городов Энда) */
 class PurpurGuardianEntity(
     entityType: EntityType<out Monster>,
     level: Level

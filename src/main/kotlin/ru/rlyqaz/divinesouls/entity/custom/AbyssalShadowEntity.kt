@@ -33,6 +33,7 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.sound.ModSounds
 
+/** AbyssalShadowEntity — Логика и ИИ сущности — Тень Бездны (призрак нижних глубин) */
 class AbyssalShadowEntity(
     entityType: EntityType<AbyssalShadowEntity>,
     level: Level

@@ -13,7 +13,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.client.HallowBiomeTintHandler
 
-data class HardmodeSyncPayload(
+data /** HardmodeSyncPayload — Сетевая синхронизация статуса Хардмода с клиентом */
+class HardmodeSyncPayload(
     val hardmodeUnlocked: Boolean
 ) : CustomPacketPayload {
 

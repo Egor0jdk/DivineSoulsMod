@@ -16,6 +16,7 @@ import net.minecraft.world.phys.AABB
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import java.util.UUID
 
+/** CelestialPillarEntity — Логика и ИИ сущности — Небесный луч (атака Первозданного Офанима) */
 class CelestialPillarEntity(type: EntityType<out Entity>, level: Level) : Entity(type, level) {
     var ownerUuid: UUID? = null
     var damageAmount: Float = 17.0f

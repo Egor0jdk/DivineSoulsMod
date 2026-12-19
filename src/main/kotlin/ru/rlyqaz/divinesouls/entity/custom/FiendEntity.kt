@@ -34,6 +34,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import java.util.EnumSet
 
+/** FiendEntity — Логика и ИИ сущности — Изверг (хищник Выветренных пустошей Инсомнии) */
 class FiendEntity(
     entityType: EntityType<out Monster>,
     level: Level

@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.neoforged.neoforge.network.handling.IPayloadContext
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** SideDashPayload — Сетевой пакет фиксации бокового рывка для достижения */
 object SideDashPayload : CustomPacketPayload {
     val TYPE = CustomPacketPayload.Type<SideDashPayload>(
         ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "side_dash_adv")

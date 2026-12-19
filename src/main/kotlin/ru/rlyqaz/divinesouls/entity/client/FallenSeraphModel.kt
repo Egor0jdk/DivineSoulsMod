@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
 
+/** FallenSeraphModel — 3D-модель и анимации — Падший Серафим (босс Усопших земель) */
 class FallenSeraphModel(root: ModelPart) :
     EntityModel<FallenSeraphEntity>(RenderType::entityCutoutNoCull) {
 

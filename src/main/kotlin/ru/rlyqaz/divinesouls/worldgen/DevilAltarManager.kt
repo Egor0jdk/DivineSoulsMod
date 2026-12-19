@@ -35,6 +35,7 @@ import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.network.CompassSyncPayload
 import kotlin.math.abs
 
+/** DevilAltarManager — Возведение Алтаря Дьявола и ритуал призыва Падшего Серафима */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object DevilAltarManager {
 

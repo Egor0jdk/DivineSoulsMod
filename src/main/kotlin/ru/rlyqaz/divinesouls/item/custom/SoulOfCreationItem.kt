@@ -28,6 +28,7 @@ import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.mana.ManaManager
 import ru.rlyqaz.divinesouls.mana.ModAttachments
 
+/** SoulOfCreationItem — Душа Мироздания (финальный объединённый талисман со всеми бонусами) */
 class SoulOfCreationItem(properties: Properties) : Item(properties) {
     companion object {
         val ARMOR_MODIFIER_ID: ResourceLocation = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "soul_of_creation_armor")

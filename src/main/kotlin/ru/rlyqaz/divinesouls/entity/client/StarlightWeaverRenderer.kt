@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.StarlightWeaverEntity
 
+/** StarlightWeaverRenderer — Рендерер — Звёздный ткач (маг Зала испытаний Финальной Аллеи) */
 class StarlightWeaverRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<StarlightWeaverEntity, StarlightWeaverRenderer.WeaverModel>(context, WeaverModel(), 0.5f) {
 

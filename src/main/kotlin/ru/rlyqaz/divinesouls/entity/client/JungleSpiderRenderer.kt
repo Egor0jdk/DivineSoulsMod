@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.JungleSpiderEntity
 
+/** JungleSpiderRenderer — Рендерер — Джунглевый пещерный паук */
 class JungleSpiderRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<JungleSpiderEntity, SpiderModel<JungleSpiderEntity>>(
         context,

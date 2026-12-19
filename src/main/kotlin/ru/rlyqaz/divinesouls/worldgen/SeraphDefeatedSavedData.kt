@@ -14,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.event.RegisterCommandsEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** SeraphDefeatedSavedData — Сохранение прогресса победы над Падшим Серафимом */
 class SeraphDefeatedSavedData : SavedData() {
     var isSeraphDefeated: Boolean = false
         private set

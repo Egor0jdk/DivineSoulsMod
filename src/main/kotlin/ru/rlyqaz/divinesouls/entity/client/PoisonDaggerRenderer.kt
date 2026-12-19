@@ -13,6 +13,7 @@ import net.minecraft.util.Mth
 import net.minecraft.world.item.ItemDisplayContext
 import ru.rlyqaz.divinesouls.entity.custom.PoisonDaggerEntity
 
+/** PoisonDaggerRenderer — Рендерер — Отравленный метательный кинжал */
 class PoisonDaggerRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<PoisonDaggerEntity>(context) {
 

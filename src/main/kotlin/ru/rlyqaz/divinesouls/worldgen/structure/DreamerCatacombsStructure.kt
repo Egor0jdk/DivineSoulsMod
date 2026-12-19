@@ -25,6 +25,7 @@ import ru.rlyqaz.divinesouls.block.custom.DreamChestBlock
 import ru.rlyqaz.divinesouls.block.custom.DreamChestBlockEntity
 import java.util.Optional
 
+/** DreamerCatacombsStructure — Структура Катакомб Сновидца с ареной, лабиринтом, сундуками и вратами Аллеи */
 class DreamerCatacombsStructure(settings: StructureSettings) : Structure(settings) {
     companion object {
         val CODEC: MapCodec<DreamerCatacombsStructure> = simpleCodec(::DreamerCatacombsStructure)

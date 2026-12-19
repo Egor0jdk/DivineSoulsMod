@@ -14,6 +14,7 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.entity.ModEntities
 
+/** NightmareSpitEntity — Снаряд сгустка кошмара (выстрел Кошмарного плевуна) */
 class NightmareSpitEntity : ThrowableProjectile {
     var spitDamage: Float = 8.5f
     private var lifeTicks = 0

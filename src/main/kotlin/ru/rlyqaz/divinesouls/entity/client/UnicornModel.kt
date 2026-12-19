@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.UnicornEntity
 
+/** UnicornModel — 3D-модель и анимации — Единорог (ночной скакун Хардмода) */
 class UnicornModel(root: ModelPart) : EntityModel<UnicornEntity>() {
 
     companion object {

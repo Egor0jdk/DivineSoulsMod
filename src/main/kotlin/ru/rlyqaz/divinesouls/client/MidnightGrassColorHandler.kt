@@ -9,6 +9,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** MidnightGrassColorHandler — Обработчик биомного оттенка полуночной травы */
 @Suppress("unused")
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = [Dist.CLIENT])
 object MidnightGrassColorHandler {

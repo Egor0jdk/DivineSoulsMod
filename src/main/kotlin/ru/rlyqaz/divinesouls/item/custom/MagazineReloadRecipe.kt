@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.function.Supplier
 
+/** MagazineReloadRecipe — Кастомный рецепт снаряжения Обоймы Флорабис на верстаке */
 class MagazineReloadRecipe(category: CraftingBookCategory) : CustomRecipe(category) {
 
     companion object {

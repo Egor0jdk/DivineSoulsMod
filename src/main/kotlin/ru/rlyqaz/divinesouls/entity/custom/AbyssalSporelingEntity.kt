@@ -31,6 +31,7 @@ import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.phys.AABB
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** AbyssalSporelingEntity — Логика и ИИ сущности — Споровик Бездны (грибной моб с облаком спор) */
 class AbyssalSporelingEntity(
     entityType: EntityType<AbyssalSporelingEntity>,
     level: Level

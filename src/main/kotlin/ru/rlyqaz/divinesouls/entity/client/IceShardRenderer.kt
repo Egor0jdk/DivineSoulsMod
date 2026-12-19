@@ -14,6 +14,7 @@ import net.minecraft.util.Mth
 import net.minecraft.world.item.ItemDisplayContext
 import ru.rlyqaz.divinesouls.entity.custom.IceShardEntity
 
+/** IceShardRenderer — Рендерер — Ледяной осколок (снаряд Ледяного элементаля и Посоха инея) */
 class IceShardRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<IceShardEntity>(context) {
 

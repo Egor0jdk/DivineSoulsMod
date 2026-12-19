@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AstralWandererEntity
 
+/** AstralWandererModel — 3D-модель и анимации — Астральный странник (ночной дух Хардмода) */
 class AstralWandererModel(root: ModelPart) :
     EntityModel<AstralWandererEntity>(RenderType::entityTranslucent) {
 

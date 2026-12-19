@@ -38,6 +38,7 @@ import java.util.EnumSet
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** AbyssalRayEntity — Логика и ИИ сущности — Парящий скат Бездны */
 class AbyssalRayEntity(
     entityType: EntityType<AbyssalRayEntity>,
     level: Level

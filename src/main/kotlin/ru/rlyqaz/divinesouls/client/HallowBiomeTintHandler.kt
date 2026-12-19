@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** HallowBiomeTintHandler — Окрашивание травы и листвы в Хардмоде (эффект Освящения) */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = [Dist.CLIENT])
 object HallowBiomeTintHandler {
 

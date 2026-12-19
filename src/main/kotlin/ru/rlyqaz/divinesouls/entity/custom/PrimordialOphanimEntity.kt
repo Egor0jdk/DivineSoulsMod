@@ -42,6 +42,7 @@ import java.util.UUID
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** PrimordialOphanimEntity — Первозданный Офаним (финальный босс Финальной Аллеи) */
 class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Monster(type, level) {
     var arenaCenter: BlockPos? = null
     val crystalUuids = ArrayList<UUID>()

@@ -18,12 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.function.Supplier
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: ModBlocks (Блоки Ксен-биомов и Кристальная руда)
- * ====================================================================
- */
+/** ModBlocks — Регистратор всех блоков и строительных наборов мода */
 object ModBlocks {
     private val REGISTRY: DeferredRegister.Blocks = DivineSoulsMod.BLOCKS
 

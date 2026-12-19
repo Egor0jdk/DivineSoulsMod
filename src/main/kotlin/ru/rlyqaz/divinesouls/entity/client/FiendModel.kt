@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.FiendEntity
 
+/** FiendModel — 3D-модель и анимации — Изверг (хищник Выветренных пустошей Инсомнии) */
 class FiendModel(root: ModelPart) : EntityModel<FiendEntity>() {
     companion object {
         val LAYER_LOCATION: ModelLayerLocation = ModelLayerLocation(

@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.PurpurGuardianEntity
 
+/** PurpurGuardianRenderer — Рендерер — Пурпуровый страж городов Энда */
 class PurpurGuardianRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<PurpurGuardianEntity, PurpurGuardianModel>(
         context,

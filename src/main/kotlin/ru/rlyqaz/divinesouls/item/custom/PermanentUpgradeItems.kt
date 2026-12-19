@@ -1,5 +1,7 @@
 package ru.rlyqaz.divinesouls.item.custom
 
+
+/** PermanentUpgradeItems — Постоянные улучшения здоровья (до 30 сердец) и маны (до 200 ед.) */
 import net.minecraft.ChatFormatting
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.chat.Component

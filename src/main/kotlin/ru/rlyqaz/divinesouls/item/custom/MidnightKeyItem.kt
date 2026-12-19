@@ -8,6 +8,7 @@ import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.block.custom.InsomniaPortalBlock
 
+/** MidnightKeyItem — Часы полуночи для активации портала в Инсомнию */
 class MidnightKeyItem(properties: Properties) : Item(properties) {
 
     override fun useOn(context: UseOnContext): InteractionResult {

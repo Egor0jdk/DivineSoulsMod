@@ -24,6 +24,7 @@ import ru.rlyqaz.divinesouls.item.custom.TwilightGreatbowItem
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry
 import kotlin.math.atan2
 
+/** DivineSoulsClient — Клиентская регистрация моделей, предикатов оружия и рендеров Curios */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = [Dist.CLIENT])
 object DivineSoulsClient {
 

@@ -1,5 +1,7 @@
 package ru.rlyqaz.divinesouls.block.custom
 
+
+/** SculkSurfaceBlocks — Скалковый дёрн, древесина и растения заражённых лесов */
 import com.mojang.serialization.MapCodec
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel

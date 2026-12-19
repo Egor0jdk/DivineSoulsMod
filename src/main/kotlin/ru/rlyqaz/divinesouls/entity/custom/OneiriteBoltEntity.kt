@@ -19,6 +19,7 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.entity.ModEntities
 
+/** OneiriteBoltEntity — Самонаводящийся астральный луч Посоха Онейрита и Звёздного ткача */
 class OneiriteBoltEntity : ThrowableProjectile {
     var boltDamage: Float = 13.5f
     var explosive: Boolean = false

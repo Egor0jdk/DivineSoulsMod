@@ -13,6 +13,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.EnumMap
 import java.util.function.Supplier
 
+/** ModArmorMaterials — Материалы и защитные характеристики брони */
 object ModArmorMaterials {
     val REGISTRY: DeferredRegister<ArmorMaterial> = DeferredRegister.create(Registries.ARMOR_MATERIAL, DivineSoulsMod.MOD_ID)
 

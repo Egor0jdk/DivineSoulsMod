@@ -29,6 +29,7 @@ import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.phys.AABB
 import ru.rlyqaz.divinesouls.worldgen.SculkInfectionManager
 
+/** SculkStalkerEntity — Скалковый охотник (акустический хищник заражённых лесов) */
 class SculkStalkerEntity(
     entityType: EntityType<out Monster>,
     level: Level

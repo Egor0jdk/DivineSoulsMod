@@ -24,6 +24,7 @@ import net.minecraft.world.phys.BlockHitResult
 import ru.rlyqaz.divinesouls.block.ModBlockEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** AlleyTrialAnchorBlock — Блок Якоря испытаний в Зале испытаний Финальной Аллеи */
 class AlleyTrialAnchorBlock(properties: Properties) : BaseEntityBlock(properties) {
     companion object {
         val CODEC: MapCodec<AlleyTrialAnchorBlock> = simpleCodec(::AlleyTrialAnchorBlock)

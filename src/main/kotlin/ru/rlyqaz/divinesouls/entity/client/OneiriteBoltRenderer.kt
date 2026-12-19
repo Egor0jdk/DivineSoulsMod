@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3
 import org.joml.Matrix4f
 import ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity
 
+/** OneiriteBoltRenderer — Рендерер — Самонаводящийся астральный луч Посоха Онейрита */
 class OneiriteBoltRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<OneiriteBoltEntity>(context) {
 

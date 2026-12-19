@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AstralWandererEntity
 
+/** AstralWandererRenderer — Рендерер — Астральный странник (ночной дух Хардмода) */
 class AstralWandererRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AstralWandererEntity, AstralWandererModel>(
         context,

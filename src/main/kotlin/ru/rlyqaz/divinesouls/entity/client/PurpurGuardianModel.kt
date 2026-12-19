@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.PurpurGuardianEntity
 
+/** PurpurGuardianModel — 3D-модель и анимации — Пурпуровый страж городов Энда */
 class PurpurGuardianModel(root: ModelPart) : EntityModel<PurpurGuardianEntity>() {
 
     companion object {

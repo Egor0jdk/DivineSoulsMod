@@ -12,6 +12,7 @@ import net.minecraft.util.Mth
 import net.minecraft.world.entity.monster.Monster
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** SorrowWraithModel — 3D-модель и анимации — Призрак скорби */
 class SorrowWraithModel<T : Monster>(rootPart: ModelPart) : EntityModel<T>() {
 
     private val root: ModelPart = rootPart.getChild("root")

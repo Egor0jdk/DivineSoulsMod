@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.GiantWaspEntity
 
+/** GiantWaspModel — 3D-модель и анимации — Гигантская оса */
 class GiantWaspModel<T : GiantWaspEntity>(root: ModelPart) :
     EntityModel<T>(RenderType::entityCutoutNoCull) {
 

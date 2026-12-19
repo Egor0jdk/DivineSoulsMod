@@ -20,6 +20,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import top.theillusivec4.curios.api.SlotContext
 import top.theillusivec4.curios.api.client.ICurioRenderer
 
+/** WingsCurioRenderer — 3D-рендерер крыльев и элитр в слоте спины Curios */
 class WingsCurioRenderer(textureName: String, isVanillaTexture: Boolean = false) : ICurioRenderer {
 
     private val texture = ResourceLocation.fromNamespaceAndPath(

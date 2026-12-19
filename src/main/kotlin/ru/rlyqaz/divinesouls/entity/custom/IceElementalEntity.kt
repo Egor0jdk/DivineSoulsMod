@@ -35,6 +35,7 @@ import net.minecraft.world.phys.AABB
 import java.util.EnumSet
 import kotlin.math.sqrt
 
+/** IceElementalEntity — Логика и ИИ сущности — Ледяной элементаль */
 class IceElementalEntity(
     entityType: EntityType<out Monster>,
     level: Level

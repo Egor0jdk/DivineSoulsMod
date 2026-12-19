@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 
+/** ForestEntEntity — Логика и ИИ сущности — Лесной энт (маскирующийся под дуб страж леса) */
 class ForestEntEntity(
     entityType: EntityType<out Monster>,
     level: Level

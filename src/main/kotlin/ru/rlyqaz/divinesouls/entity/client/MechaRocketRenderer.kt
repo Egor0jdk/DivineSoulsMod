@@ -11,6 +11,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.MechaRocketEntity
 
+/** MechaRocketRenderer — Рендерер — Самонаводящаяся ракета Мех-Визера */
 class MechaRocketRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<MechaRocketEntity>(context) {
 

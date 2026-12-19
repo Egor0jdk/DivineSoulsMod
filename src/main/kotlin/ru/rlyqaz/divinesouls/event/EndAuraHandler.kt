@@ -10,14 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import kotlin.math.sqrt
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: EndAuraHandler (Аура Пустоты Дальних Островов)
- * ЛОГИКА: Наносит урон и слепоту игроку, если он пытается сбежать
- *         на дальние острова Края до убийства Эндер-Дракона.
- * ====================================================================
- */
+/** EndAuraHandler — Аура Пустоты (запрет выхода на внешние острова Энда до победы над Драконом) */
 object EndAuraHandler {
 
     @SubscribeEvent

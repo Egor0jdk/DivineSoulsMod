@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity
 
+/** AstralColossusRenderer — Рендерер — Астральный колосс (тяжёлый страж Зала испытаний) */
 class AstralColossusRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AstralColossusEntity, AstralColossusRenderer.ColossusModel>(context, ColossusModel(), 0.95f) {
 

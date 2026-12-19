@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.function.Predicate
 
+/** FireBowItem — Огненный лук, стреляющий зарядами адского пламени */
 class FireBowItem(properties: Properties) : BowItem(properties) {
 
     override fun getAllSupportedProjectiles(): Predicate<ItemStack> {

@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** CaveGoblinEntity — Логика и ИИ сущности — Пещерный гоблин с шипастой дубинкой */
 class CaveGoblinEntity(
     entityType: EntityType<out Monster>,
     level: Level

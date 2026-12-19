@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Blocks
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 
+/** EndPlatformModifier — Автоматическая постройка обсидианового моста от платформы спавна в Энде */
 object EndPlatformModifier {
 
     @SubscribeEvent

@@ -31,10 +31,10 @@
 * **Minecraft:** `1.21.1`
 * **Mod Loader:** `NeoForge`
 * **Required Dependencies:**
-  * [Kotlin for Forge](https://curseforge.com)
-  * [Curios API](https://curseforge.com) — required for equipping custom Wings in the back slot.
+  * [Kotlin for Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge)
+  * [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) — required for equipping custom Wings in the back slot.
 * **Recommended / Optional:**
-  * [Just Enough Items (JEI)](https://curseforge.com) — includes native recipe integration for anvil alloy forging and magazine loading.
+  * [Just Enough Items (JEI)](https://www.curseforge.com/minecraft/mc-mods/jei) — includes native recipe integration for anvil alloy forging and magazine loading.
 
 ---
 

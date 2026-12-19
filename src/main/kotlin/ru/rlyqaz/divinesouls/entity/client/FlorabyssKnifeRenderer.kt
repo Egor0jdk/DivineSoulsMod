@@ -13,6 +13,7 @@ import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.item.ItemDisplayContext
 import ru.rlyqaz.divinesouls.entity.custom.FlorabyssKnifeEntity
 
+/** FlorabyssKnifeRenderer — Рендерер — Самонаводящийся клинок Флорабис */
 class FlorabyssKnifeRenderer(context: EntityRendererProvider.Context) : EntityRenderer<FlorabyssKnifeEntity>(context) {
     private val itemRenderer: ItemRenderer = context.itemRenderer
 

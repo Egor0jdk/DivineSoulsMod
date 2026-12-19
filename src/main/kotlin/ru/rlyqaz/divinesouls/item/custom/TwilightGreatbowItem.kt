@@ -14,6 +14,7 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** TwilightGreatbowItem — Сумеречный великий лук с повышенной начальной скоростью стрел */
 class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
     companion object {
         const val DRAW_TICKS = 26.0f

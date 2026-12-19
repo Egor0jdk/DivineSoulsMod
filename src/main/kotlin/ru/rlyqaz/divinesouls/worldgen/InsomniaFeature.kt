@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import kotlin.math.abs
 
+/** InsomniaFeature — Генерация лесов Полуночника, озёр, водопадов и руды сомнита в Инсомнии */
 class InsomniaFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val level: WorldGenLevel = context.level()

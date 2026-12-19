@@ -17,6 +17,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AetherDrifterEntity
 
+/** AetherDrifterRenderer — Рендерер — Эфирный скиталец (крылатый мечник Финальной Аллеи) */
 class AetherDrifterRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AetherDrifterEntity, AetherDrifterRenderer.DrifterModel>(context, DrifterModel(), 0.5f) {
 

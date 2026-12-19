@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalRayEntity
 
+/** AbyssalRayModel — 3D-модель и анимации — Парящий скат Бездны */
 class AbyssalRayModel(root: ModelPart) : EntityModel<AbyssalRayEntity>() {
 
     companion object {

@@ -37,6 +37,7 @@ import java.util.EnumSet
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** AstralWandererEntity — Логика и ИИ сущности — Астральный странник (ночной дух Хардмода) */
 class AstralWandererEntity(
     entityType: EntityType<out Monster>,
     level: Level

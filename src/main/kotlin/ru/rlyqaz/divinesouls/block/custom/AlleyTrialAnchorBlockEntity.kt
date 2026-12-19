@@ -25,6 +25,7 @@ import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.UUID
 
+/** AlleyTrialAnchorBlockEntity — Логика 4 боевых волн и боссбара Якоря испытаний */
 class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
     BlockEntity(ModBlockEntities.ALLEY_TRIAL_ANCHOR_BE.get(), pos, state) {
 

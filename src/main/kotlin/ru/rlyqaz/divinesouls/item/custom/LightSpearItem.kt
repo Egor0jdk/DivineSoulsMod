@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** LightSpearItem — Световое копьё с дальним выпадом на ПКМ */
 class LightSpearItem(properties: Properties) : SwordItem(
     Tiers.DIAMOND,
     properties.attributes(createSpearAttributes())

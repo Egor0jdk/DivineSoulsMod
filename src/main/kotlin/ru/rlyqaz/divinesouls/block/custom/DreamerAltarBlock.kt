@@ -22,6 +22,7 @@ import net.minecraft.world.phys.BlockHitResult
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** DreamerAltarBlock — Алтарь Сновидца для призыва босса в Катакомбах */
 class DreamerAltarBlock(properties: Properties) : Block(properties) {
 
     override fun useWithoutItem(

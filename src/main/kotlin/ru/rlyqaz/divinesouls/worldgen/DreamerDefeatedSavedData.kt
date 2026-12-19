@@ -14,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.event.RegisterCommandsEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** DreamerDefeatedSavedData — Сохранение прогресса победы над Сновидцем и разблокировка сундуков снов */
 class DreamerDefeatedSavedData : SavedData() {
     var isDreamerDefeated: Boolean = false
         private set

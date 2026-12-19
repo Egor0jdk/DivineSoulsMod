@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SwampSpiritEntity
 
+/** SwampSpiritModel — 3D-модель и анимации — Болотный дух */
 class SwampSpiritModel<T : SwampSpiritEntity>(root: ModelPart) :
     EntityModel<T>(RenderType::entityTranslucent) {
 

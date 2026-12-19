@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
 
+/** NetherDemonModel — 3D-модель и анимации — Демон Незера (крылатый демон пост-Серафима) */
 class NetherDemonModel(root: ModelPart) :
     EntityModel<NetherDemonEntity>(RenderType::entityCutoutNoCull) {
 

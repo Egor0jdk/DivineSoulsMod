@@ -16,6 +16,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.function.Supplier
 import java.util.stream.Stream
 
+/** AlleyBiomeSource — Источник биомов Финальной Аллеи (центральный остров и внешние острова) */
 class AlleyBiomeSource(
     private val centralBiome: Holder<Biome>,
     private val outerBiome: Holder<Biome>

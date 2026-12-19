@@ -31,6 +31,7 @@ import ru.rlyqaz.divinesouls.sound.ModSounds
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** EternityGreatswordItem — Двуручный меч Вечности (пространственные разрезы и энергетический серп) */
 class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tier, properties) {
     companion object {
         const val MANA_COST = 45
@@ -94,6 +95,9 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
             slash.shoot(look.x, look.y, look.z, 1.65f, 0.0f)
             serverLevel.addFreshEntity(slash)
 
+            if (!serverPlayer.isCreative && stack.isDamageableItem) {
+                stack.hurtAndBreak(1, serverPlayer, LivingEntity.getSlotForHand(hand))
+            }
             serverLevel.playSound(null, player.x, player.y, player.z, ModSounds.END_STAFF_SHOOT.get(), SoundSource.PLAYERS, 1.15f, 1.25f)
             player.cooldowns.addCooldown(this, COOLDOWN_TICKS)
         }
@@ -108,5 +112,5 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
     }
 
-    override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean = repair.`is`(ModItems.ONEIRITE.get())
+    override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean = repair.`is`(ModItems.ONEIRITE_CLUSTER.get())
 }

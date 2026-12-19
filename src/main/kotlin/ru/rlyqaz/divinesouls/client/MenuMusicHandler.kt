@@ -16,6 +16,7 @@ import ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock
 import ru.rlyqaz.divinesouls.block.custom.InsomniaPortalBlock
 import ru.rlyqaz.divinesouls.sound.ModSounds
 
+/** MenuMusicHandler — Управление кастомным саундтреком в главном меню и измерениях */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
 object MenuMusicHandler {
     private val DEAD_GLOOM_KEY: ResourceKey<Biome> = ResourceKey.create(

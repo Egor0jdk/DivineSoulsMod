@@ -9,6 +9,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** LifeCrystalFeature — Генерация кластеров Кристаллов жизни на островах Энда */
 class LifeCrystalFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
 
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {

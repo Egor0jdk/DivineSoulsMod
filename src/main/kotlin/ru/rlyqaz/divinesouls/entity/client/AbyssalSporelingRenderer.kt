@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalSporelingEntity
 
+/** AbyssalSporelingRenderer — Рендерер — Споровик Бездны (грибной моб с облаком спор) */
 class AbyssalSporelingRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AbyssalSporelingEntity, AbyssalSporelingModel>(
         context,

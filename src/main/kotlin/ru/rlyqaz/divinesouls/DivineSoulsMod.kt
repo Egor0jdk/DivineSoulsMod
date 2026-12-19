@@ -25,12 +25,7 @@ import ru.rlyqaz.divinesouls.worldgen.EndTreeFeature
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 import java.util.function.Supplier
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * ГЛАВНЫЙ КЛАСС: DivineSoulsMod (Центральное ядро)
- * ====================================================================
- */
+/** DivineSoulsMod — Главный класс и центральное ядро инициализации мода */
 @Mod(DivineSoulsMod.MOD_ID)
 object DivineSoulsMod {
     const val MOD_ID = "divinesouls"

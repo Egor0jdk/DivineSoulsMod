@@ -12,6 +12,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.EternitySlashEntity
 
+/** EternitySlashRenderer — Рендерер — Пронзающий энергетический серп Двуручного меча Вечности */
 class EternitySlashRenderer(context: EntityRendererProvider.Context) : EntityRenderer<EternitySlashEntity>(context) {
     companion object {
         private val TEXTURE = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "textures/entity/eternity_slash.png")

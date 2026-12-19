@@ -16,6 +16,7 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** EndStaffItem — Посох Края (энергетический луч со взрывом на конце) */
 class EndStaffItem(properties: Properties) : BaseMagicStaffItem(
     properties = properties,
     manaCost = 50,

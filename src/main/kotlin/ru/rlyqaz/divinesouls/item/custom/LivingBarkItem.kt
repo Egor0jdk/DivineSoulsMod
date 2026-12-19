@@ -13,6 +13,7 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** LivingBarkItem — Живая кора (пассивный бонус к скорости и высоте безопасного падения) */
 class LivingBarkItem(properties: Properties) : Item(properties) {
 
     companion object {

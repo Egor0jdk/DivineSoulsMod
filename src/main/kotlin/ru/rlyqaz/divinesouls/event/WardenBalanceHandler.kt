@@ -22,6 +22,7 @@ import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
+/** WardenBalanceHandler — Балансировка Вардена (До-Хардмод / Хардмод), его боссбар и дроп пробуждённой души */
 object WardenBalanceHandler {
 
     private val activeBossEvents = ConcurrentHashMap<UUID, ServerBossEvent>()

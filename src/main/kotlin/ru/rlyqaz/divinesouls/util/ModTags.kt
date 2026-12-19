@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** ModTags — Кастомные теги блоков и предметов мода */
 object ModTags {
 
     object Blocks {

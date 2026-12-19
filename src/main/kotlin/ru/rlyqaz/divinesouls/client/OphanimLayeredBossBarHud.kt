@@ -14,6 +14,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity
 
+/** OphanimLayeredBossBarHud — Двухслойный боссбар Первозданного Офанима (HP + щит кристаллов) */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
 object OphanimLayeredBossBarHud {
     private val PINK_PROGRESS = ResourceLocation.withDefaultNamespace("boss_bar/pink_progress")

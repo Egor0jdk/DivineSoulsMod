@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
 
+/** DreamerModel — 3D-модель и анимации — Сновидец (босс Катакомб Снов) */
 class DreamerModel(root: ModelPart) :
     EntityModel<DreamerEntity>(RenderType::entityCutoutNoCull) {
 

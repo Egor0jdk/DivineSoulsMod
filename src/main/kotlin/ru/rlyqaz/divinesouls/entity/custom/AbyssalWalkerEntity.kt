@@ -31,6 +31,7 @@ import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.phys.AABB
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** AbyssalWalkerEntity — Логика и ИИ сущности — Грибной скиталец (мицелиевый моб Бездны) */
 class AbyssalWalkerEntity(
     entityType: EntityType<AbyssalWalkerEntity>,
     level: Level

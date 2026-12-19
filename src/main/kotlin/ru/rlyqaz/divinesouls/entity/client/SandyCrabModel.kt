@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 
+/** SandyCrabModel — 3D-модель и анимации — Песчаный краб (зарывающийся в песок обитатель пляжей) */
 class SandyCrabModel(root: ModelPart) : EntityModel<SandyCrabEntity>() {
 
     companion object {

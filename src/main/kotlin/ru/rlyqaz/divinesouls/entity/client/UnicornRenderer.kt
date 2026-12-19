@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.UnicornEntity
 
+/** UnicornRenderer — Рендерер — Единорог (ночной скакун Хардмода) */
 class UnicornRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<UnicornEntity, UnicornModel>(
         context,

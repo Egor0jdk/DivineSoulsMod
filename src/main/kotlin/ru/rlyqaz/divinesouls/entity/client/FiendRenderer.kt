@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.FiendEntity
 
+/** FiendRenderer — Рендерер — Изверг (хищник Выветренных пустошей Инсомнии) */
 class FiendRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<FiendEntity, FiendModel>(
         context,

@@ -30,6 +30,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.level.block.state.BlockState
 
+/** GiantWaspEntity — Логика и ИИ сущности — Гигантская оса */
 class GiantWaspEntity(
     entityType: EntityType<out Monster>,
     level: Level

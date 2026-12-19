@@ -12,6 +12,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import java.util.function.Supplier
 
+/** ModCreativeModeTabs — Регистратор творческих вкладок инвентаря мода */
 object ModCreativeModeTabs {
     private val REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, DivineSoulsMod.MOD_ID)
 

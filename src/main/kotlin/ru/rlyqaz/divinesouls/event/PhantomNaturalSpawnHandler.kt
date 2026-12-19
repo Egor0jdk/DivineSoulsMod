@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.EventHooks
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** PhantomNaturalSpawnHandler — Естественный ночной спавн Фантомов в Верхнем мире */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object PhantomNaturalSpawnHandler {
 

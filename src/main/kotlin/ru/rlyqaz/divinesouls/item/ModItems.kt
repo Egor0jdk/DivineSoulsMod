@@ -10,12 +10,7 @@ import ru.rlyqaz.divinesouls.item.custom.WitherCoreItem
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import java.util.function.Supplier
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: ModItems (Ресурсы и Активаторы прогресса)
- * ====================================================================
- */
+/** ModItems — Регистратор ресурсов, реликвий, локаторов, душ и яиц призыва */
 object ModItems {
     private val REGISTRY: DeferredRegister.Items = DivineSoulsMod.ITEMS
 

@@ -13,12 +13,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent
 import net.neoforged.neoforge.event.level.BlockEvent
 import ru.rlyqaz.divinesouls.item.ModItems
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: ModCommonEvents (Сборник общих игровых механик и дропа)
- * ====================================================================
- */
+/** ModCommonEvents — Общие игровые механики, дроп душ, перенос зачарований и активация Хардмода */
 object ModCommonEvents {
 
     // 1. СБАЛАНСИРОВАННЫЙ ДРОП ДУШИ ПОЛЁТА С ГАСТОВ
@@ -201,10 +196,47 @@ object ModCommonEvents {
         }
     }
 
-    // 7. СОХРАНЕНИЕ ЗАЧАРОВАНИЙ ПРИ ПЕРЕКОВКЕ НЕЗЕРИТОВЫХ ИНСТРУМЕНТОВ В ИНСТРУМЕНТЫ САМОЦВЕТА ЭНДА
+    // 7. СОХРАНЕНИЕ И СЛИЯНИЕ ЗАЧАРОВАНИЙ ПРИ КРАФТЕ УЛУЧШЕННОГО СНАРЯЖЕНИЯ
     @SubscribeEvent
     fun onEndCrystalToolCrafted(event: net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent) {
         val crafted = event.crafting
+        if (crafted.item == ru.rlyqaz.divinesouls.item.ModWeapons.ONEIRITE_STAFF.get()) {
+            val matrix = event.inventory
+            val merged = net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(
+                net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY
+            )
+            var hasAnyEnchant = false
+            var savedName: net.minecraft.network.chat.Component? = null
+            for (slot in 0 until matrix.containerSize) {
+                val ingredient = matrix.getItem(slot)
+                if (ingredient.`is`(ru.rlyqaz.divinesouls.item.ModWeapons.END_STAFF.get()) ||
+                    ingredient.`is`(ru.rlyqaz.divinesouls.item.ModWeapons.NIGHTMARE_STAFF.get())
+                ) {
+                    val enchants = ingredient.get(net.minecraft.core.component.DataComponents.ENCHANTMENTS)
+                    if (enchants != null && !enchants.isEmpty) {
+                        for (entry in enchants.entrySet()) {
+                            val holder = entry.key
+                            val lvl = entry.intValue
+                            val curLvl = merged.getLevel(holder)
+                            if (lvl > curLvl) {
+                                merged.set(holder, lvl)
+                            }
+                            hasAnyEnchant = true
+                        }
+                    }
+                    if (savedName == null) {
+                        savedName = ingredient.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME)
+                    }
+                }
+            }
+            if (hasAnyEnchant) {
+                crafted.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS, merged.toImmutable())
+            }
+            if (savedName != null) {
+                crafted.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, savedName)
+            }
+            return
+        }
         val requiredNetherite = when (crafted.item) {
             ru.rlyqaz.divinesouls.item.ModWeapons.END_CRYSTAL_SWORD.get() -> net.minecraft.world.item.Items.NETHERITE_SWORD
             ru.rlyqaz.divinesouls.item.ModWeapons.END_CRYSTAL_PICKAXE.get() -> net.minecraft.world.item.Items.NETHERITE_PICKAXE

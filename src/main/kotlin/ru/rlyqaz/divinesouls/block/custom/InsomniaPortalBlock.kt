@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** InsomniaPortalBlock — Блок портала в измерение Инсомния (Insomnia) */
 class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
 
     companion object {

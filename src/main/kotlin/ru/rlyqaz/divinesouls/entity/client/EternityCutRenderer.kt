@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.EternityCutEntity
 
+/** EternityCutRenderer — Рендерер — Пространственный разрез Двуручного меча Вечности */
 class EternityCutRenderer(context: EntityRendererProvider.Context) : EntityRenderer<EternityCutEntity>(context) {
     companion object {
         private val TEXTURE = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "textures/entity/eternity_cut.png")

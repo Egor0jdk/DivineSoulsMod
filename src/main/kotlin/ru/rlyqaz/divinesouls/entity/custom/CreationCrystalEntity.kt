@@ -22,6 +22,7 @@ import org.joml.Vector3f
 import java.util.Optional
 import java.util.UUID
 
+/** CreationCrystalEntity — Логика и ИИ сущности — Кристалл Мироздания (связанный кристалл Офанима) */
 class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monster(type, level) {
     var bossUuid: UUID? = null
     var slotIndex: Int = 0

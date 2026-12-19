@@ -21,6 +21,7 @@ import ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.worldgen.FinalAlleyFeature
 
+/** OphanimSummonHandler — Ритуал призыва Первозданного Офанима на Алтаре Мироздания */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object OphanimSummonHandler {
     @SubscribeEvent

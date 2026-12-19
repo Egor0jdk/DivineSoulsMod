@@ -27,6 +27,7 @@ data class ManaData(
     }
 }
 
+/** ModAttachments — Регистрация сохраняемых данных игрока и чанков (Data Attachments) */
 object ModAttachments {
     val ATTACHMENT_TYPES: DeferredRegister<AttachmentType<*>> =
         DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, DivineSoulsMod.MOD_ID)

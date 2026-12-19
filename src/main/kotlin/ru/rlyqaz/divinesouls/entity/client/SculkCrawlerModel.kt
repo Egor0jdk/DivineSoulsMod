@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SculkCrawlerEntity
 
+/** SculkCrawlerModel — 3D-модель и анимации — Скалковый ползун (излучатель звуковых волн) */
 class SculkCrawlerModel(root: ModelPart) : EntityModel<SculkCrawlerEntity>() {
 
     companion object {

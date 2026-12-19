@@ -17,6 +17,7 @@ import net.minecraft.world.entity.HumanoidArm
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.TwinWitherSkeletonEntity
 
+/** TwinWitherSkeletonModel — 3D-модель и анимации — Близнецы Иссушителя (мини-босс крепостей Незера) */
 class TwinWitherSkeletonModel(root: ModelPart) : EntityModel<TwinWitherSkeletonEntity>(), ArmedModel {
 
     companion object {

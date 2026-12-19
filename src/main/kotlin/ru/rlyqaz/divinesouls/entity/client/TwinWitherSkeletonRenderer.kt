@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.TwinWitherSkeletonEntity
 
+/** TwinWitherSkeletonRenderer — Рендерер — Близнецы Иссушителя (мини-босс крепостей Незера) */
 class TwinWitherSkeletonRenderer(
     context: EntityRendererProvider.Context
 ) : MobRenderer<TwinWitherSkeletonEntity, TwinWitherSkeletonModel>(

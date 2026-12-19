@@ -4,13 +4,7 @@ import net.minecraft.tags.BlockTags
 import net.minecraft.world.item.crafting.Ingredient
 import net.neoforged.neoforge.common.SimpleTier
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: ModItemTier (Материалы инструментов)
- * ЛОГИКА: Характеристики перенесены строго из оригинального Java-Enum
- * ====================================================================
- */
+/** ModItemTier — Тиры прочности, скорости и урона инструментов и оружия */
 object ModItemTier {
 
     // Твой оригинальный Кристальный Тир Энда (Сильнее и быстрее Незерита!)

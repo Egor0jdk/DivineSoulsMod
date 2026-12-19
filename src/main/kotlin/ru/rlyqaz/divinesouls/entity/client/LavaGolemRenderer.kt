@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.LavaGolemEntity
 
+/** LavaGolemRenderer — Рендерер — Лавовый голем (гигант Незера в Хардмоде) */
 class LavaGolemRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<LavaGolemEntity, LavaGolemModel>(
         context,

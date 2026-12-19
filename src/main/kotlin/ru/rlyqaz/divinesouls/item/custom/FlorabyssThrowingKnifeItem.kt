@@ -14,6 +14,7 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.entity.custom.FlorabyssKnifeEntity
 
+/** FlorabyssThrowingKnifeItem — Самонаводящийся метательный клинок Флорабис */
 class FlorabyssThrowingKnifeItem(properties: Properties) : Item(properties) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
         val stack = player.getItemInHand(hand)

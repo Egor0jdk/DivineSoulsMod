@@ -9,7 +9,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Slime.class)
-public abstract class SlimeMixin {
+public /** SlimeMixin — Ограничивает частоту ударов слизней по поднятому щиту */
+abstract class SlimeMixin {
 
     @Unique
     private int divinesouls$shieldAttackCooldown = 0;

@@ -41,6 +41,7 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import java.util.EnumSet
 import java.util.UUID
 
+/** SomniHopperEntity — Сомни-прыгун (планирующий тушканчик Инсомнии) */
 class SomniHopperEntity(
     entityType: EntityType<out PathfinderMob>,
     level: Level

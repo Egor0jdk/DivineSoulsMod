@@ -8,6 +8,7 @@ import net.minecraft.world.item.ArmorMaterial
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 
+/** OneiriteArmorItem — Элемент Онейритовой брони с описанием шипов астральной изморози */
 class OneiriteArmorItem(
     material: Holder<ArmorMaterial>,
     type: Type,

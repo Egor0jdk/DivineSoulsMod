@@ -34,6 +34,7 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.worldgen.MechaWitherProgress
 
+/** JungleBasiliskEntity — Логика и ИИ сущности — Древний василиск (окаменяющий ящер джунглей) */
 class JungleBasiliskEntity(
     entityType: EntityType<JungleBasiliskEntity>,
     level: Level

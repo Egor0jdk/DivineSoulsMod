@@ -24,6 +24,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock
 
+/** AlleyClientEffects — Клиентский туман, экран портала и смена неба в Финальной Аллее */
 object AlleyClientEffects {
     private val PORTAL_TEXTURE = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "textures/block/alley_portal.png")
     private val ALLEY_ISLANDS_KEY: ResourceKey<Biome> = ResourceKey.create(

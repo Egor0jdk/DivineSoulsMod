@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SculkStalkerEntity
 
+/** SculkStalkerModel — 3D-модель и анимации — Скалковый охотник */
 class SculkStalkerModel(root: ModelPart) :
     EntityModel<SculkStalkerEntity>(RenderType::entityCutoutNoCull) {
 

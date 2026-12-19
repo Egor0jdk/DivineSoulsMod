@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
 
+/** FallenApostleRenderer — Рендерер — Падший апостол (огненный серафим Бездны пост-Серафима) */
 class FallenApostleRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<FallenApostleEntity, FallenApostleModel>(
         context,

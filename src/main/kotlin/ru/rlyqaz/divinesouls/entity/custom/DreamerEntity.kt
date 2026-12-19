@@ -54,6 +54,7 @@ import java.util.UUID
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** DreamerEntity — Логика и ИИ сущности — Сновидец (босс Катакомб Снов) */
 class DreamerEntity(
     entityType: EntityType<DreamerEntity>,
     level: Level

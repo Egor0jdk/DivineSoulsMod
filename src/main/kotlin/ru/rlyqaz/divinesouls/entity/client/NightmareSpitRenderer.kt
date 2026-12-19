@@ -13,6 +13,7 @@ import org.joml.Matrix4f
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitEntity
 
+/** NightmareSpitRenderer — Рендерер — Сгусток кошмара */
 class NightmareSpitRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<NightmareSpitEntity>(context) {
 

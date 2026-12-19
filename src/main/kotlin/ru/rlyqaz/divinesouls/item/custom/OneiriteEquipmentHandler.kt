@@ -24,6 +24,7 @@ import ru.rlyqaz.divinesouls.item.ModArmor
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** OneiriteEquipmentHandler — Ремонт Онейритовой брони на столе кузнеца, эффект шипов изморози и бонус меча */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object OneiriteEquipmentHandler {
 

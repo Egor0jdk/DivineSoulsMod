@@ -18,6 +18,7 @@ import ru.rlyqaz.divinesouls.entity.custom.IceElementalEntity
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** IceElementalModel — 3D-модель и анимации — Ледяной элементаль */
 class IceElementalModel<T : IceElementalEntity>(root: ModelPart) :
     EntityModel<T>(RenderType::entityTranslucent) {
 

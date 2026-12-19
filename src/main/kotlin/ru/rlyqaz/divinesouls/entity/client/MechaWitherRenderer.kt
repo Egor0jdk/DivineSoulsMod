@@ -12,6 +12,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity
 
+/** MechaWitherRenderer — Рендерер — Мех-Визер (механический босс Верхнего мира) */
 class MechaWitherRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<MechaWitherEntity, MechaWitherModel>(
         context,

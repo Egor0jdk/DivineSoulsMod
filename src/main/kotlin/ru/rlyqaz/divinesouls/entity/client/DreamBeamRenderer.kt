@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import org.joml.Matrix4f
 import ru.rlyqaz.divinesouls.entity.custom.DreamBeamEntity
 
+/** DreamBeamRenderer — Рендерер — Столп сновидений (атака Сновидца) */
 class DreamBeamRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<DreamBeamEntity>(context) {
 

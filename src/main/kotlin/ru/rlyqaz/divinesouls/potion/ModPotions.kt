@@ -50,6 +50,7 @@ class InstantManaEffect : InstantenousMobEffect(MobEffectCategory.BENEFICIAL, 0x
     }
 }
 
+/** ModPotions — Регистрация зелий маны, зелий Сновидца и рецептов зельеварения */
 object ModPotions {
     val MOB_EFFECTS: DeferredRegister<MobEffect> =
         DeferredRegister.create(Registries.MOB_EFFECT, DivineSoulsMod.MOD_ID)

@@ -34,6 +34,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import java.util.EnumSet
 
+/** NightmareSpitterEntity — Кошмарный плевун (летающий стрелок Инсомнии) */
 class NightmareSpitterEntity(
     entityType: EntityType<out Monster>,
     level: Level

@@ -17,6 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** FinalAlleyFeature — Генератор центрального острова, Зала испытаний, Эфирных облаков и островов Аллеи */
 class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
     companion object {
         val CRYSTAL_PYLON_OFFSETS = listOf(

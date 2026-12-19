@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalRayEntity
 
+/** AbyssalRayRenderer — Рендерер — Парящий скат Бездны */
 class AbyssalRayRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AbyssalRayEntity, AbyssalRayModel>(
         context,

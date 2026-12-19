@@ -37,6 +37,7 @@ import ru.rlyqaz.divinesouls.item.ModWeapons
 import java.util.EnumSet
 import java.util.UUID
 
+/** TwinWitherSkeletonEntity — Близнецы Иссушителя (мини-босс крепостей Незера) */
 class TwinWitherSkeletonEntity(
     entityType: EntityType<out WitherSkeleton>,
     level: Level

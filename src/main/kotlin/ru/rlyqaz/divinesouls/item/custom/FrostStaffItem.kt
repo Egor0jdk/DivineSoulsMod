@@ -12,6 +12,7 @@ import ru.rlyqaz.divinesouls.entity.custom.IceShardEntity
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.UUID
 
+/** FrostStaffItem — Ледяной посох (очередь из 3 ледяных осколков) */
 class FrostStaffItem(properties: Properties) : BaseMagicStaffItem(
     properties = properties,
     manaCost = 15,

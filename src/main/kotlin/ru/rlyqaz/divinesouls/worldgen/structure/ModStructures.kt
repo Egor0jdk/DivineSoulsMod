@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.function.Supplier
 
+/** ModStructures — Регистратор всех структур и частей структур мода */
 object ModStructures {
     val STRUCTURE_TYPES: DeferredRegister<StructureType<*>> =
         DeferredRegister.create(Registries.STRUCTURE_TYPE, DivineSoulsMod.MOD_ID)

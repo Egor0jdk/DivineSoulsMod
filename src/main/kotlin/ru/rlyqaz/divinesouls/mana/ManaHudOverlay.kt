@@ -9,6 +9,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.custom.BaseMagicStaffItem
 
+/** ManaHudOverlay — Отрисовка звёздной шкалы маны на экране игрока */
 object ManaHudOverlay {
 
     private val STAR_EMPTY = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "textures/gui/mana_star_empty.png")

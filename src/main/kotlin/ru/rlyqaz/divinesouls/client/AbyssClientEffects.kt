@@ -17,6 +17,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock
 
+/** AbyssClientEffects — Клиентский туман, экран загрузки и глушение музыки в Бездне */
 object AbyssClientEffects {
 
     private val PORTAL_TEXTURE = ResourceLocation.fromNamespaceAndPath(

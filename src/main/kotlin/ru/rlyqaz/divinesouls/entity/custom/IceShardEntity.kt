@@ -14,6 +14,7 @@ import net.minecraft.world.phys.HitResult
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** IceShardEntity — Логика и ИИ сущности — Ледяной осколок (снаряд Ледяного элементаля и Посоха инея) */
 class IceShardEntity : ThrowableItemProjectile {
 
     var baseDamage: Float = 5.0f

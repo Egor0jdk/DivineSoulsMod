@@ -13,6 +13,7 @@ import org.joml.Matrix4f
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
 
+/** NightmareOrbRenderer — Рендерер — Самонаводящаяся сфера кошмара */
 class NightmareOrbRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<NightmareOrbEntity>(context) {
 

@@ -27,6 +27,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
 import ru.rlyqaz.divinesouls.worldgen.SeraphDefeatedSavedData
 
+/** AbyssalLurkerEntity — Логика и ИИ сущности — Глубинный соглядатай (пещерный охотник пост-Серафима) */
 class AbyssalLurkerEntity(
     entityType: EntityType<AbyssalLurkerEntity>,
     level: Level

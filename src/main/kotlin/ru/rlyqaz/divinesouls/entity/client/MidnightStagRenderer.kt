@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.MidnightStagEntity
 
+/** MidnightStagRenderer — Рендерер — Полуночный олень (мирный обитатель Инсомнии) */
 class MidnightStagRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<MidnightStagEntity, MidnightStagModel>(
         context,

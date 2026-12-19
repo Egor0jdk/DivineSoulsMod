@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.function.Predicate
 
+/** FlorabyssCrossbowItem — Арбалет Флорабис с поддержкой магазинной стрельбы из обоймы */
 class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(properties) {
 
     companion object {

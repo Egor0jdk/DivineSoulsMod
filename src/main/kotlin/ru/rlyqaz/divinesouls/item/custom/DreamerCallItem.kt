@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** DreamerCallItem — Зов Сновидца (указывает лучом направление к Катакомбам Сновидца) */
 class DreamerCallItem(properties: Properties) : Item(properties) {
     companion object {
         val CATACOMBS_TAG = TagKey.create(

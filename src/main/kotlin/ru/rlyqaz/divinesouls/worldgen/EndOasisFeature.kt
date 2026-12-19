@@ -10,14 +10,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import kotlin.math.abs
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: EndOasisFeature (Генератор Покрытия Оазиса Края)
- * ИСПРАВЛЕНИЕ: Допуск генерации в пределах соседних чанков (дистанция <= 1)
- *              возвращает бесшовные круглые поляны без ошибок far chunk.
- * ====================================================================
- */
+/** EndOasisFeature — Генератор травяных оазисов на островах Энда */
 class EndOasisFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
 
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {

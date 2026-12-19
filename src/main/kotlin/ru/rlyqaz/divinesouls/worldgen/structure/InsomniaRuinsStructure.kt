@@ -33,6 +33,7 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import java.util.Optional
 import kotlin.math.abs
 
+/** InsomniaRuinsStructure — Структура древних руин с лутом в Инсомнии */
 class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) {
     companion object {
         val CODEC: MapCodec<InsomniaRuinsStructure> = simpleCodec(::InsomniaRuinsStructure)

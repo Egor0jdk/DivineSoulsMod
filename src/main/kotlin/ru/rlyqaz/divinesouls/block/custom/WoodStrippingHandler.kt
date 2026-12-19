@@ -8,6 +8,7 @@ import net.neoforged.neoforge.event.level.BlockEvent.BlockToolModificationEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** WoodStrippingHandler — Обработчик обтёсывания кастомных брёвен и древесины топором */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object WoodStrippingHandler {
     @SubscribeEvent

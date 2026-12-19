@@ -20,6 +20,7 @@ import net.minecraft.world.entity.HumanoidArm
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity
 
+/** TwilightTwinBowModel — 3D-модель и анимации — Лазурный Близнец с великим луком (босс Сумеречной аллеи) */
 class TwilightTwinBowModel(private val rootPart: ModelPart) :
     HierarchicalModel<TwilightTwinBowEntity>(), ArmedModel {
 

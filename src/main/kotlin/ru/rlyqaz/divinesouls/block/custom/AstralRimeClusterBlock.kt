@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 
+/** AstralRimeClusterBlock — Висячий кристалл Астрального инея в Финальной Аллее */
 class AstralRimeClusterBlock(properties: Properties) : Block(properties) {
     companion object {
         private val HANGING_SHAPE: VoxelShape = box(3.0, 3.0, 3.0, 13.0, 16.0, 13.0)

@@ -23,6 +23,7 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** AbyssPortalBlock — Блок портала в измерение Бездна (The Abyss) */
 class AbyssPortalBlock(properties: Properties) : Block(properties) {
 
     companion object {

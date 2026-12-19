@@ -11,6 +11,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent
 import java.util.HashMap
 import java.util.UUID
 
+/** ElderGuardianBossBarHandler — Объединённый боссбар Древних стражей в подводных крепостях */
 object ElderGuardianBossBarHandler {
 
     private val playerBars = HashMap<UUID, ServerBossEvent>()

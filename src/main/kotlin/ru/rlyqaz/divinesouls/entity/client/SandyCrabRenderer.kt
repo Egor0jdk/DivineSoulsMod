@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 
+/** SandyCrabRenderer — Рендерер — Песчаный краб (зарывающийся в песок обитатель пляжей) */
 class SandyCrabRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<SandyCrabEntity, SandyCrabModel>(
         context,

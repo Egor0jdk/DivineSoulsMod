@@ -22,6 +22,7 @@ import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.function.Predicate
 
+/** OneiriteCrossbowItem — Онейритовый арбалет с ускоренной очередью */
 class OneiriteCrossbowItem(properties: Properties) : ProjectileWeaponItem(properties) {
     companion object { const val SINGLE_CHARGE_TICKS = 18; const val MAGAZINE_CYCLE_TICKS = 9 }
     @Deprecated("Deprecated in Java")

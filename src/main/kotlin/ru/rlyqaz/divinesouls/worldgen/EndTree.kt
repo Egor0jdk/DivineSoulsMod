@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.state.BlockState
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import kotlin.math.abs
 
+/** EndTree — Конструктор кроны и ствола Дерева Края */
 object EndTree {
 
     fun growTree(

@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.VoidDragonEntity
 
+/** VoidDragonModel — 3D-модель и анимации — Дракон Пустоты (летающий дракон внешних островов Энда) */
 class VoidDragonModel(root: ModelPart) :
     EntityModel<VoidDragonEntity>(RenderType::entityCutoutNoCull) {
 

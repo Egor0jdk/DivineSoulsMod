@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.entity.ModEntities
 
+/** EternityCutEntity — Логика и ИИ сущности — Пространственный разрез Двуручного меча Вечности */
 class EternityCutEntity : Entity {
     companion object {
         private val DATA_ANGLE: EntityDataAccessor<Float> =

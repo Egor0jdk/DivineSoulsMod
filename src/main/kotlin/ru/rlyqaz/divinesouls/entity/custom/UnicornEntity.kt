@@ -35,6 +35,7 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import java.util.EnumSet
 
+/** UnicornEntity — Единорог (ночной таранный скакун Хардмода) */
 class UnicornEntity(
     entityType: EntityType<out Monster>,
     level: Level

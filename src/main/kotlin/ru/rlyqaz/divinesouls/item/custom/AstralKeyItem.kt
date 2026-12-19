@@ -14,6 +14,7 @@ import net.minecraft.world.item.context.UseOnContext
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock
 
+/** AstralKeyItem — Астральный ключ для открытия портала в Финальную Аллею */
 class AstralKeyItem(properties: Properties) : Item(properties) {
     override fun useOn(context: UseOnContext): InteractionResult {
         val level = context.level

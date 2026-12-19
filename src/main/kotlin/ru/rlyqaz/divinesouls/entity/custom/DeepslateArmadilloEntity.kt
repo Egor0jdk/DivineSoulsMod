@@ -36,6 +36,7 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import java.util.EnumSet
 
+/** DeepslateArmadilloEntity — Логика и ИИ сущности — Глубинносланцевый броненосец (таранный моб Хардмода) */
 class DeepslateArmadilloEntity(
     entityType: EntityType<DeepslateArmadilloEntity>,
     level: Level

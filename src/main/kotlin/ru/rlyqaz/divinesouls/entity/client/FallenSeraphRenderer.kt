@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity
 
+/** FallenSeraphRenderer — Рендерер — Падший Серафим (босс Усопших земель) */
 class FallenSeraphRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<FallenSeraphEntity, FallenSeraphModel>(
         context,

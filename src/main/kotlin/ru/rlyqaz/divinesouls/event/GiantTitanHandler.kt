@@ -27,6 +27,7 @@ import ru.rlyqaz.divinesouls.worldgen.SculkInfectionManager
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** GiantTitanHandler — ИИ, характеристики и ночной спавн Гигантов в Хардмоде */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object GiantTitanHandler {
 

@@ -18,6 +18,7 @@ import ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.sound.ModSounds
 
+/** OneiriteStaffItem — Посох Онейрита (двойные астральные лучи и взрыв кристалла на 3-й выстрел) */
 class OneiriteStaffItem(properties: Properties) : BaseMagicStaffItem(properties, manaCost = 42, cooldownTicks = 22) {
 
     override fun castSpell(level: Level, player: Player, hand: InteractionHand, stack: ItemStack) {

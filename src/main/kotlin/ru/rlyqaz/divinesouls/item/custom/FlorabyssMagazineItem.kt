@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.component.CustomData
 
+/** FlorabyssMagazineItem — Обойма Флорабис на 8 стрел любого типа */
 class FlorabyssMagazineItem(properties: Properties) : Item(properties) {
 
     companion object {

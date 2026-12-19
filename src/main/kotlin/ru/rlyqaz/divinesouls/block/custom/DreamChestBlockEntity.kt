@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import ru.rlyqaz.divinesouls.block.ModBlockEntities
 
+/** DreamChestBlockEntity — Хранилище и инвентарь Запечатанного сундука снов */
 class DreamChestBlockEntity(pos: BlockPos, state: BlockState) :
     RandomizableContainerBlockEntity(ModBlockEntities.DREAM_CHEST.get(), pos, state) {
 

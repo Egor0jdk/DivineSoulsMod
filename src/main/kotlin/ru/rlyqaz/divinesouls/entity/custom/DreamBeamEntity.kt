@@ -22,6 +22,7 @@ import java.util.UUID
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** DreamBeamEntity — Логика и ИИ сущности — Столп сновидений (атака Сновидца) */
 class DreamBeamEntity(
     entityType: EntityType<DreamBeamEntity>,
     level: Level

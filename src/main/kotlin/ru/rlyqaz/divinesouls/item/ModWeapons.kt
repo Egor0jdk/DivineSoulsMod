@@ -6,12 +6,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.function.Supplier
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: ModWeapons (Оружие, Боевые инструменты и Магия)
- * ====================================================================
- */
+/** ModWeapons — Регистратор всего оружия ближнего и дальнего боя, щитов и посохов */
 object ModWeapons {
     private val REGISTRY: DeferredRegister.Items = DivineSoulsMod.ITEMS
 

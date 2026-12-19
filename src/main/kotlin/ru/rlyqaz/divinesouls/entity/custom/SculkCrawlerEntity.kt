@@ -33,6 +33,7 @@ import net.minecraft.world.level.biome.Biomes
 import net.minecraft.world.phys.AABB
 import ru.rlyqaz.divinesouls.worldgen.SculkInfectionManager
 
+/** SculkCrawlerEntity — Скалковый ползун (слепой охотник с эхолокацией) */
 class SculkCrawlerEntity(
     entityType: EntityType<out Spider>,
     level: Level

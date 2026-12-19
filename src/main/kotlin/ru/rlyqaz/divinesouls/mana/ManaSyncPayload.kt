@@ -8,7 +8,8 @@ import net.minecraft.resources.ResourceLocation
 import net.neoforged.neoforge.network.handling.IPayloadContext
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
-data class ManaSyncPayload(
+data /** ManaSyncPayload — Сетевой пакет синхронизации маны с клиентом */
+class ManaSyncPayload(
     val mana: Int,
     val maxMana: Int
 ) : CustomPacketPayload {

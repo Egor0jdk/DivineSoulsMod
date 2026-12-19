@@ -26,6 +26,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** ViriditeBattleaxeItem — Виридитовый боевой топор с увеличенной дальностью и отравлением */
 class ViriditeBattleaxeItem(properties: Properties) : AxeItem(Tiers.NETHERITE, properties) {
 
     companion object {

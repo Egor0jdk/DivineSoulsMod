@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/** WitherSkullBlockMixin — Отключает ванильный Т-образный призыв Иссушителя без Печати Иссушения */
 @Mixin(WitherSkullBlock.class)
 public class WitherSkullBlockMixin {
 

@@ -28,6 +28,7 @@ import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.mana.ManaManager
 import ru.rlyqaz.divinesouls.mana.ModAttachments
 
+/** BasiliskAegisItem — Эгида василиска (иммунитет к яду/иссушению и мана-барьер) */
 class BasiliskAegisItem(properties: Properties) : Item(properties) {
     companion object {
         val ARMOR_MODIFIER_ID: ResourceLocation = ResourceLocation.fromNamespaceAndPath(

@@ -40,6 +40,7 @@ import ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock
 import ru.rlyqaz.divinesouls.worldgen.SeraphDefeatedSavedData
 import java.util.EnumSet
 
+/** FallenApostleEntity — Логика и ИИ сущности — Падший апостол (огненный серафим Бездны пост-Серафима) */
 class FallenApostleEntity(
     entityType: EntityType<FallenApostleEntity>,
     level: Level

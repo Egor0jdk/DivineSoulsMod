@@ -22,6 +22,7 @@ import ru.rlyqaz.divinesouls.entity.ModEntities
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.jvm.optionals.getOrNull
 
+/** FortressTwinsInjector — Встраивание арены Близнецов Иссушителя в крепости Незера */
 object FortressTwinsInjector {
     private val ARENA_TEMPLATE_ID = ResourceLocation.fromNamespaceAndPath(
         DivineSoulsMod.MOD_ID,

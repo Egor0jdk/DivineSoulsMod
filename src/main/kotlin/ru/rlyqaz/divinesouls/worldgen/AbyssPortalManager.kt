@@ -34,6 +34,7 @@ import ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock
 import ru.rlyqaz.divinesouls.item.ModItems
 import java.util.concurrent.ConcurrentLinkedQueue
 
+/** AbyssPortalManager — Генерация пьедестала в Древнем городе и телепортация в Бездну */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object AbyssPortalManager {
 

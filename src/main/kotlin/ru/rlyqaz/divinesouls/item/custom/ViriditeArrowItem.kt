@@ -13,6 +13,7 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.entity.custom.ViriditeArrowEntity
 
+/** ViriditeArrowItem — Предмет Виридитовой стрелы */
 class ViriditeArrowItem(properties: Properties) : ArrowItem(properties) {
 
     override fun createArrow(level: Level, stack: ItemStack, shooter: LivingEntity, weapon: ItemStack?): AbstractArrow {

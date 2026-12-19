@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.ForestEntEntity
 
+/** ForestEntModel — 3D-модель и анимации — Лесной энт (маскирующийся под дуб страж леса) */
 class ForestEntModel(root: ModelPart) : EntityModel<ForestEntEntity>() {
 
     companion object {

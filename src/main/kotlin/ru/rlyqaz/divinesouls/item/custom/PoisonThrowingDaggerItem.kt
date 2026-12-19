@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.entity.custom.PoisonDaggerEntity
 
+/** PoisonThrowingDaggerItem — Отравленный метательный кинжал */
 class PoisonThrowingDaggerItem(properties: Properties) : Item(properties) {
 
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {

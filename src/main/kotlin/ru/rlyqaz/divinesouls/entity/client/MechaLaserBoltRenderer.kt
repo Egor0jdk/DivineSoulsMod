@@ -17,6 +17,7 @@ import ru.rlyqaz.divinesouls.entity.custom.MechaLaserBoltEntity
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** MechaLaserBoltRenderer — Рендерер — Лазерный импульс Мех-Визера */
 class MechaLaserBoltRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<MechaLaserBoltEntity>(context) {
 

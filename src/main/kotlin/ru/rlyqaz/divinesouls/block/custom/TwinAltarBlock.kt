@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.BlockHitResult
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** TwinAltarBlock — Алтарь Близнецов для призыва Сумеречных Близнецов */
 class TwinAltarBlock(properties: Properties) : Block(properties) {
     override fun useItemOn(
         stack: ItemStack,

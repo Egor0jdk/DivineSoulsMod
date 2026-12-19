@@ -21,6 +21,7 @@ import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 
+/** AetherDrifterEntity — Логика и ИИ сущности — Эфирный скиталец (крылатый мечник Финальной Аллеи) */
 class AetherDrifterEntity(type: EntityType<out Monster>, level: Level) : Monster(type, level) {
     private var dashCooldown = 0
 

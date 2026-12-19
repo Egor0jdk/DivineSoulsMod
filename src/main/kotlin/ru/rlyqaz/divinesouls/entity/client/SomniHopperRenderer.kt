@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SomniHopperEntity
 
+/** SomniHopperRenderer — Рендерер — Сомни-прыгун (планирующий тушканчик Инсомнии) */
 class SomniHopperRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<SomniHopperEntity, SomniHopperModel>(
         context,

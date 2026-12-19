@@ -16,6 +16,7 @@ import java.util.UUID
 import kotlin.math.atan2
 import kotlin.math.sqrt
 
+/** EternitySlashEntity — Логика и ИИ сущности — Пронзающий энергетический серп Двуручного меча Вечности */
 class EternitySlashEntity : Projectile {
     private var damage: Float = 20.0f
     private var lifeTicks: Int = 0

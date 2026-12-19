@@ -59,12 +59,7 @@ import ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity
 
 import java.util.function.Supplier
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: ModEntities (Регистратор RPG-мобов и сущностей)
- * ====================================================================
- */
+/** ModEntities — Регистратор всех мобов, боссов и снарядов мода */
 object ModEntities {
     private val REGISTRY: DeferredRegister<EntityType<*>> =
         DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, DivineSoulsMod.MOD_ID)

@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.monster.Monster
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** TwilightTwinRenderer — Рендерер — Общий рендерер Сумеречных Близнецов */
 class TwilightTwinRenderer<T : Monster, M>(
     context: EntityRendererProvider.Context,
     model: M,

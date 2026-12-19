@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.function.Supplier
 
+/** ModSounds — Регистратор всех звуковых эффектов и саундтреков мода */
 object ModSounds {
     val REGISTRY: DeferredRegister<SoundEvent> = DeferredRegister.create(Registries.SOUND_EVENT, DivineSoulsMod.MOD_ID)
 

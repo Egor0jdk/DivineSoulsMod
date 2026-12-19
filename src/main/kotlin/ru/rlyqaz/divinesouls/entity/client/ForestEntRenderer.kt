@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.LeavesBlock
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.ForestEntEntity
 
+/** ForestEntRenderer — Рендерер — Лесной энт (маскирующийся под дуб страж леса) */
 class ForestEntRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<ForestEntEntity, ForestEntModel>(
         context,

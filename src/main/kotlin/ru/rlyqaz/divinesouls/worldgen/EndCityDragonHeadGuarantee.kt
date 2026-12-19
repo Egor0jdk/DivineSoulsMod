@@ -22,6 +22,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.concurrent.ConcurrentLinkedQueue
 
+/** EndCityDragonHeadGuarantee — Гарантированный спавн Головы Дракона в Городах Энда без корабля */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object EndCityDragonHeadGuarantee {
 

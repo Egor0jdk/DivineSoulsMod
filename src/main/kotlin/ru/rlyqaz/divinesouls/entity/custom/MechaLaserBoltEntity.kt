@@ -12,6 +12,7 @@ import net.minecraft.world.phys.HitResult
 import org.joml.Vector3f
 import ru.rlyqaz.divinesouls.entity.ModEntities
 
+/** MechaLaserBoltEntity — Логика и ИИ сущности — Лазерный импульс Мех-Визера */
 class MechaLaserBoltEntity : ThrowableProjectile {
 
     var boltDamage: Float = 10.0f

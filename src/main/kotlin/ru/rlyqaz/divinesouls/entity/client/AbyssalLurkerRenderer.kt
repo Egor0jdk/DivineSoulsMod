@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 
+/** AbyssalLurkerRenderer — Рендерер — Глубинный соглядатай (пещерный охотник пост-Серафима) */
 class AbyssalLurkerRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AbyssalLurkerEntity, AbyssalLurkerModel>(
         context,

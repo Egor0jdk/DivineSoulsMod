@@ -22,6 +22,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** MycelialBarkItem — Мицелиевая кора (пассивные бонусы + боковой споровый рывок A+A / D+D) */
 class MycelialBarkItem(properties: Properties) : Item(properties) {
 
     companion object {

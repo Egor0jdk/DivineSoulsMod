@@ -24,6 +24,7 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** WingsFlightHandler — Механика полёта, планирования и воздушных рывков на Крыльях */
 object WingsFlightHandler {
     enum class WingTier(
         val maxTicks: Int,

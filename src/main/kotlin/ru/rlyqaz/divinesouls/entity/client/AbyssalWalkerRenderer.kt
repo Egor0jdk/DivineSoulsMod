@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalWalkerEntity
 
+/** AbyssalWalkerRenderer — Рендерер — Грибной скиталец (мицелиевый моб Бездны) */
 class AbyssalWalkerRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AbyssalWalkerEntity, AbyssalWalkerModel>(
         context,

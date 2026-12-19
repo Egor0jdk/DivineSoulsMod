@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
 
+/** DeepslateArmadilloModel — 3D-модель и анимации — Глубинносланцевый броненосец (таранный моб Хардмода) */
 class DeepslateArmadilloModel(root: ModelPart) : EntityModel<DeepslateArmadilloEntity>() {
 
     companion object {

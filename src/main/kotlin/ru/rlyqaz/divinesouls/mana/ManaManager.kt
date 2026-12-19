@@ -11,6 +11,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.network.PacketDistributor
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** ManaManager — Серверное управление регенерацией маны и бонусным здоровьем */
 object ManaManager {
 
     private val HEALTH_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(

@@ -33,6 +33,7 @@ import ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.mana.ModAttachments
 
+/** MechaWitherProgress — Прогрессия пост-Мех-Визера, генерация виридита в джунглях и ковка сплавов */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object MechaWitherProgress {
 

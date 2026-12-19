@@ -25,6 +25,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.phys.Vec3
 
+/** SwampSpiritEntity — Болотный дух (хармодный зигзагообразный дух болот) */
 class SwampSpiritEntity(
     entityType: EntityType<out Monster>,
     level: Level

@@ -41,6 +41,7 @@ import java.util.EnumSet
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** MechaWitherEntity — Логика и ИИ сущности — Мех-Визер (механический босс Верхнего мира) */
 class MechaWitherEntity(
     entityType: EntityType<MechaWitherEntity>,
     level: Level

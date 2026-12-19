@@ -21,6 +21,7 @@ import net.minecraft.world.entity.HumanoidArm
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity
 
+/** TwilightTwinAxeModel — 3D-модель и анимации — Багряный Близнец с секирой (босс Сумеречной аллеи) */
 class TwilightTwinAxeModel(private val rootPart: ModelPart) :
     HierarchicalModel<TwilightTwinAxeEntity>(), ArmedModel {
 

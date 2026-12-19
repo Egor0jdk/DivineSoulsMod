@@ -16,6 +16,7 @@ import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.mana.ManaManager
 import java.util.function.Supplier
 
+/** BaseMagicStaffItem — Базовый класс магических посохов с расходом маны и прочности */
 abstract class BaseMagicStaffItem(
     properties: Properties,
     val manaCost: Int,

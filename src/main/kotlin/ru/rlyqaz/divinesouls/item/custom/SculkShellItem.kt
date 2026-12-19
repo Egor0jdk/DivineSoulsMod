@@ -20,6 +20,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** SculkShellItem — Скалковый панцирь (+2 брони и -35% магического/звукового урона) */
 class SculkShellItem(properties: Properties) : Item(properties) {
     companion object {
         val ARMOR_MODIFIER_ID: ResourceLocation = ResourceLocation.fromNamespaceAndPath(

@@ -12,6 +12,7 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** DeadGloomFeature — Генерация Выветренных пустошей, терновника и залежей сомнита */
 class DeadGloomFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val level: WorldGenLevel = context.level()

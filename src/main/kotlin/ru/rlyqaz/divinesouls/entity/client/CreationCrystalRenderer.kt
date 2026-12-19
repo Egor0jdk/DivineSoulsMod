@@ -25,6 +25,7 @@ import ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity
 import kotlin.math.atan2
 import kotlin.math.sqrt
 
+/** CreationCrystalRenderer — Рендерер — Кристалл Мироздания (связанный кристалл Офанима) */
 class CreationCrystalRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<CreationCrystalEntity, CreationCrystalRenderer.CrystalModel>(context, CrystalModel(), 0.9f) {
 

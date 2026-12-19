@@ -9,6 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** EndCrystalEquipmentHandler — Бонусный магический урон меча Самоцвета Энда */
 object EndCrystalEquipmentHandler {
     @SubscribeEvent
     fun onCrystalWeaponAttack(event: AttackEntityEvent) {

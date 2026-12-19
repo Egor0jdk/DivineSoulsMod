@@ -1,5 +1,7 @@
 package ru.rlyqaz.divinesouls.block.custom
 
+
+/** MidnightFloraBlocks — Полуночный дёрн, флора, саженцы и плоды жизни Инсомнии */
 import com.mojang.serialization.MapCodec
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction

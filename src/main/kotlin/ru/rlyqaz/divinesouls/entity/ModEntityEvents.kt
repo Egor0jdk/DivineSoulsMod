@@ -126,6 +126,7 @@ import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
 import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
 
 
+/** ModEntityEvents — Регистрация атрибутов, моделей, рендереров и правил спавна сущностей */
 object ModEntityEvents {
 
     fun register(modEventBus: IEventBus) {

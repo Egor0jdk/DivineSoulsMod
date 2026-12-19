@@ -13,6 +13,7 @@ import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 import kotlin.math.atan2
 
+/** ViriditeArrowEntity — Виридитовая стрела с мягкой самонаводкой */
 class ViriditeArrowEntity : AbstractArrow {
 
     constructor(entityType: EntityType<out ViriditeArrowEntity>, level: Level) : super(entityType, level) {

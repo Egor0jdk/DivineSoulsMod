@@ -16,6 +16,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.FallenApostleEntity
 
+/** FallenApostleModel — 3D-модель и анимации — Падший апостол (огненный серафим Бездны пост-Серафима) */
 class FallenApostleModel(root: ModelPart) :
     EntityModel<FallenApostleEntity>(RenderType::entityCutoutNoCull) {
 

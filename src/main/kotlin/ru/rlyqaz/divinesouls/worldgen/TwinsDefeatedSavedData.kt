@@ -14,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.event.RegisterCommandsEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** TwinsDefeatedSavedData — Сохранение прогресса победы над Сумеречными Близнецами */
 class TwinsDefeatedSavedData : SavedData() {
     var isTwinsDefeated: Boolean = false
         private set

@@ -37,6 +37,7 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import java.util.EnumSet
 
+/** VoidDragonEntity — Дракон Пустоты (летающий хищник внешних островов Энда) */
 class VoidDragonEntity(
     entityType: EntityType<out Monster>,
     level: Level

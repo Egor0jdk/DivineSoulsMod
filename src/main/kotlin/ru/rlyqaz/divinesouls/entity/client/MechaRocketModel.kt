@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.MechaRocketEntity
 
+/** MechaRocketModel — 3D-модель и анимации — Самонаводящаяся ракета Мех-Визера */
 class MechaRocketModel(root: ModelPart) :
     EntityModel<MechaRocketEntity>(RenderType::entityCutoutNoCull) {
 

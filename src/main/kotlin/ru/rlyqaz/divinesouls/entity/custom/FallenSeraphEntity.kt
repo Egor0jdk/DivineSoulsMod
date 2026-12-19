@@ -45,6 +45,7 @@ import java.util.EnumSet
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** FallenSeraphEntity — Логика и ИИ сущности — Падший Серафим (босс Усопших земель) */
 class FallenSeraphEntity(
     entityType: EntityType<FallenSeraphEntity>,
     level: Level

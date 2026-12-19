@@ -40,6 +40,7 @@ import net.minecraft.world.phys.Vec3
 import java.util.EnumSet
 import java.util.UUID
 
+/** TwilightTwinAxeEntity — Багряный Близнец с секирой (босс Сумеречной аллеи) */
 class TwilightTwinAxeEntity(
     entityType: EntityType<TwilightTwinAxeEntity>,
     level: Level

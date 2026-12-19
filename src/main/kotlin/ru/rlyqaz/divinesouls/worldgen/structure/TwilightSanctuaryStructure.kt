@@ -28,6 +28,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** TwilightSanctuaryStructure — Структура Святилища Сумеречной аллеи (арена Близнецов) */
 class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settings) {
     companion object {
         val CODEC: MapCodec<TwilightSanctuaryStructure> = simpleCodec(::TwilightSanctuaryStructure)

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** SorrowWraithEntity — Призрак скорби (огненный дух Долины песка душ) */
 class SorrowWraithEntity(entityType: EntityType<SorrowWraithEntity>, level: Level) : Monster(entityType, level) {
 
     init {

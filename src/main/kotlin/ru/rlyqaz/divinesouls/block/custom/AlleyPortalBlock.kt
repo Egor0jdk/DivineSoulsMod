@@ -35,6 +35,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** AlleyPortalBlock — Блок портала в измерение Финальная Аллея (The Final Alley) */
 class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
     companion object {
         val AXIS: EnumProperty<Direction.Axis> = BlockStateProperties.HORIZONTAL_AXIS

@@ -20,6 +20,7 @@ import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.gameevent.GameEvent
 import net.minecraft.world.level.levelgen.structure.Structure
 
+/** SingleUseLocatorItem — Одноразовые поисковые локаторы биомов и структур */
 class SingleUseLocatorItem(
     properties: Properties,
     private val tooltipKey: String,

@@ -24,6 +24,7 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.block.custom.InsomniaPortalBlock
 
+/** InsomniaClientEffects — Клиентский туман и визуальные эффекты портала Инсомнии */
 object InsomniaClientEffects {
     private val PORTAL_TEXTURE = ResourceLocation.fromNamespaceAndPath(
         DivineSoulsMod.MOD_ID,

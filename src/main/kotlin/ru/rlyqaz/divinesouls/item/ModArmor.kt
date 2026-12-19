@@ -7,12 +7,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.function.Supplier
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: ModArmor (Комплект Кристальной Брони Энда)
- * ====================================================================
- */
+/** ModArmor — Регистратор всех комплектов брони мода */
 object ModArmor {
     private val REGISTRY: DeferredRegister.Items = DivineSoulsMod.ITEMS
 

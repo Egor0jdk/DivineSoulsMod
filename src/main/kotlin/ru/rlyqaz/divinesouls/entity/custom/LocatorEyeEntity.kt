@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** LocatorEyeEntity — Логика и ИИ сущности — Око-локатор для поиска биомов и структур */
 class LocatorEyeEntity(entityType: EntityType<out LocatorEyeEntity>, level: Level) : Entity(entityType, level), ItemSupplier {
 
     companion object {

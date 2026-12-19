@@ -15,6 +15,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity
 
+/** NightmareStaffItem — Посох Кошмаров (выпускает 3 самонаводящиеся сферы кошмара) */
 class NightmareStaffItem(properties: Properties) : BaseMagicStaffItem(properties, manaCost = 45, cooldownTicks = 28) {
     override fun castSpell(level: Level, player: Player, hand: InteractionHand, stack: ItemStack) {
         val serverLevel = level as? ServerLevel ?: return

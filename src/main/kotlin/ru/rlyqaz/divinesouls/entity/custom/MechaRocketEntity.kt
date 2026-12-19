@@ -15,6 +15,7 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.entity.ModEntities
 
+/** MechaRocketEntity — Логика и ИИ сущности — Самонаводящаяся ракета Мех-Визера */
 class MechaRocketEntity : ThrowableProjectile {
 
     var rocketDamage: Float = 11.0f

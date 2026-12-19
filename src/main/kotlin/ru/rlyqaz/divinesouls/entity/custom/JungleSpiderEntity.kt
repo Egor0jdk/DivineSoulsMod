@@ -20,6 +20,7 @@ import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.AABB
 
+/** JungleSpiderEntity — Логика и ИИ сущности — Джунглевый пещерный паук */
 class JungleSpiderEntity(
     entityType: EntityType<out Spider>,
     level: Level

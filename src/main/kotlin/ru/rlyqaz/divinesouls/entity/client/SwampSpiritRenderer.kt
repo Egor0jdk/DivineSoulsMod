@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SwampSpiritEntity
 
+/** SwampSpiritRenderer — Рендерер — Болотный дух */
 class SwampSpiritRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<SwampSpiritEntity, SwampSpiritModel<SwampSpiritEntity>>(
         context,

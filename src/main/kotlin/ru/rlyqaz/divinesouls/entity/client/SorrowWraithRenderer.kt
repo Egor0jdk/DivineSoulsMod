@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
 
+/** SorrowWraithRenderer — Рендерер — Призрак скорби */
 class SorrowWraithRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<SorrowWraithEntity, SorrowWraithModel<SorrowWraithEntity>>(
         context,

@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.NetherDemonEntity
 
+/** NetherDemonRenderer — Рендерер — Демон Незера (крылатый демон пост-Серафима) */
 class NetherDemonRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<NetherDemonEntity, NetherDemonModel>(
         context,

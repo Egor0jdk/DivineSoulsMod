@@ -18,6 +18,7 @@ import ru.rlyqaz.divinesouls.entity.ModEntities
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** SpiderNestFeature — Подземные паучьи гнёзда с Джунглевыми пауками */
 class SpiderNestFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
 
     companion object {

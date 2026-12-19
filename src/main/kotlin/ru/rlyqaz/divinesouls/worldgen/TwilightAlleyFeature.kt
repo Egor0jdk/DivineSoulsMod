@@ -9,6 +9,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
+/** TwilightAlleyFeature — Генерация биома Сумеречная аллея с замкнутыми озёрами */
 class TwilightAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val level: WorldGenLevel = context.level()

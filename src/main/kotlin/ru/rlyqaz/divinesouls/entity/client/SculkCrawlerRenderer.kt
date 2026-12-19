@@ -16,6 +16,7 @@ import ru.rlyqaz.divinesouls.entity.custom.SculkCrawlerEntity
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** SculkCrawlerRenderer — Рендерер — Скалковый ползун (излучатель звуковых волн) */
 class SculkCrawlerRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<SculkCrawlerEntity, SculkCrawlerModel>(
         context,

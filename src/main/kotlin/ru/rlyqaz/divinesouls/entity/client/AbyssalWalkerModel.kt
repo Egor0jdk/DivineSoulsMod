@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalWalkerEntity
 
+/** AbyssalWalkerModel — 3D-модель и анимации — Грибной скиталец (мицелиевый моб Бездны) */
 class AbyssalWalkerModel(root: ModelPart) : EntityModel<AbyssalWalkerEntity>() {
 
     companion object {

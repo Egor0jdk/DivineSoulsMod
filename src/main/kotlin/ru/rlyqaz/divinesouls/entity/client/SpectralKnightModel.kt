@@ -18,6 +18,7 @@ import net.minecraft.world.entity.HumanoidArm
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
 
+/** SpectralKnightModel — 3D-модель и анимации — Призрачный рыцарь (дух воина Инсомнии) */
 class SpectralKnightModel(root: ModelPart) :
     EntityModel<SpectralKnightEntity>(RenderType::entityTranslucent), ArmedModel {
 

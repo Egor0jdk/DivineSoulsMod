@@ -23,6 +23,7 @@ import org.joml.Vector3f
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity
 
+/** PrimordialOphanimRenderer — Рендерер — Первозданный Офаним (финальный босс Финальной Аллеи) */
 class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<PrimordialOphanimEntity, PrimordialOphanimRenderer.OphanimModel>(context, OphanimModel(), 1.1f) {
 

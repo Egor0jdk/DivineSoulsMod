@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity
 
+/** MechaWitherModel — 3D-модель и анимации — Мех-Визер (механический босс Верхнего мира) */
 class MechaWitherModel(root: ModelPart) : EntityModel<MechaWitherEntity>() {
 
     companion object {

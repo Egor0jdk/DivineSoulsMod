@@ -17,6 +17,7 @@ import net.minecraft.world.entity.HumanoidArm
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.CaveGoblinEntity
 
+/** CaveGoblinModel — 3D-модель и анимации — Пещерный гоблин с шипастой дубинкой */
 class CaveGoblinModel<T : CaveGoblinEntity>(root: ModelPart) : EntityModel<T>(), ArmedModel {
 
     companion object {

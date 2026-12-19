@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 
+/** CrystalShieldRenderer — 3D-рендерер кастомных щитов в руках игрока */
 class CrystalShieldRenderer(
     textureName: String = "end_crystal_shield"
 ) : BlockEntityWithoutLevelRenderer(

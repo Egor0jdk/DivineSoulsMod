@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/** ElytraItemMixin — Запрещает надевать ванильные элитры в слот нагрудника (перенос в слот спины Curios) */
 @Mixin(ElytraItem.class)
 public class ElytraItemMixin {
 

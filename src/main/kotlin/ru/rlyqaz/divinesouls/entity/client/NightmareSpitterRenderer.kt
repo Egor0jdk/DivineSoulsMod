@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
 
+/** NightmareSpitterRenderer — Рендерер — Кошмарный плевун */
 class NightmareSpitterRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<NightmareSpitterEntity, NightmareSpitterModel>(
         context,

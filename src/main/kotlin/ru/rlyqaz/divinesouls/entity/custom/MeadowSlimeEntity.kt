@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.level.block.Blocks
 
+/** MeadowSlimeEntity — Логика и ИИ сущности — Луговой слизень */
 class MeadowSlimeEntity(
     entityType: EntityType<out Slime>,
     level: Level

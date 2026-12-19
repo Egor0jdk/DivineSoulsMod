@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.MidnightStagEntity
 
+/** MidnightStagModel — 3D-модель и анимации — Полуночный олень (мирный обитатель Инсомнии) */
 class MidnightStagModel(root: ModelPart) : EntityModel<MidnightStagEntity>() {
     companion object {
         val LAYER_LOCATION: ModelLayerLocation = ModelLayerLocation(

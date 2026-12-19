@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalShadowEntity
 
+/** AbyssalShadowRenderer — Рендерер — Тень Бездны (призрак нижних глубин) */
 class AbyssalShadowRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<AbyssalShadowEntity, SorrowWraithModel<AbyssalShadowEntity>>(
         context,

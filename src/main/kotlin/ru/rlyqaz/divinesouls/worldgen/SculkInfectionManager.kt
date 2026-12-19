@@ -29,6 +29,7 @@ import ru.rlyqaz.divinesouls.mana.ModAttachments
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** SculkInfectionManager — Заражение поверхности Верхнего мира скалком после перехода в Хардмод */
 object SculkInfectionManager {
 
     private const val SPAWN_SAFE_RADIUS_SQ = 220.0 * 220.0

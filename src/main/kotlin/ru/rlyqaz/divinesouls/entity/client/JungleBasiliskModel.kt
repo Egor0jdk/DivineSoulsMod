@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.JungleBasiliskEntity
 
+/** JungleBasiliskModel — 3D-модель и анимации — Древний василиск (окаменяющий ящер джунглей) */
 class JungleBasiliskModel(root: ModelPart) :
     EntityModel<JungleBasiliskEntity>(net.minecraft.client.renderer.RenderType::entityCutoutNoCull) {
 

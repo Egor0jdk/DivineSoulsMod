@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalSporelingEntity
 
+/** AbyssalSporelingModel — 3D-модель и анимации — Споровик Бездны (грибной моб с облаком спор) */
 class AbyssalSporelingModel(root: ModelPart) : EntityModel<AbyssalSporelingEntity>() {
 
     companion object {

@@ -27,6 +27,7 @@ import net.neoforged.neoforge.event.level.BlockEvent
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** WitherSummonHandler — Кастомный призыв Иссушителя (через Печать) и Мех-Визера */
 object WitherSummonHandler {
 
     // 1. Заменяем дроп с обычных визер-скелетов (25% шанс на Иссушённую кость + бонус от Добычи)

@@ -2,6 +2,7 @@ package ru.rlyqaz.divinesouls.client
 
 import net.minecraft.core.BlockPos
 
+/** AshenAltarClientCache — Клиентский кэш координат для компасов и локаторов */
 object AshenAltarClientCache {
     @Volatile
     var nearestAltar: BlockPos? = null

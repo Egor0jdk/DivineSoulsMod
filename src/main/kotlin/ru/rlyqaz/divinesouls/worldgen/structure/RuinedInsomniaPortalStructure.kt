@@ -32,6 +32,7 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import java.util.Optional
 import kotlin.math.abs
 
+/** RuinedInsomniaPortalStructure — Структура разрушенного портала Инсомнии */
 class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(settings) {
     companion object {
         val CODEC: MapCodec<RuinedInsomniaPortalStructure> = simpleCodec(::RuinedInsomniaPortalStructure)

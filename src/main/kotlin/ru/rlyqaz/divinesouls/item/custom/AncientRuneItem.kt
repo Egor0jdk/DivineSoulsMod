@@ -8,13 +8,7 @@ import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.portal.PortalShape
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: AncientRuneItem (Древняя Руна)
- * ЛОГИКА: Активация портала в Незер по клику на Обсидиан со звуком Энда
- * ====================================================================
- */
+/** AncientRuneItem — Древняя руна для ручной активации портала в Незер */
 class AncientRuneItem(properties: Properties) : Item(properties) {
 
     override fun useOn(context: UseOnContext): InteractionResult {

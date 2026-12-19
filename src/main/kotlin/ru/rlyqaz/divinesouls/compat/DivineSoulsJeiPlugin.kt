@@ -29,6 +29,7 @@ import ru.rlyqaz.divinesouls.item.ModWeapons
 import ru.rlyqaz.divinesouls.item.custom.FlorabyssMagazineItem
 import ru.rlyqaz.divinesouls.potion.ModPotions
 
+/** DivineSoulsJeiPlugin — Интеграция кастомных рецептов наковальни, кузнеца, обойм и зелий в JEI */
 @JeiPlugin
 class DivineSoulsJeiPlugin : IModPlugin {
 
@@ -85,7 +86,7 @@ class DivineSoulsJeiPlugin : IModPlugin {
             Triple("jei_repair_viridite_battleaxe", ModWeapons.VIRIDITE_BATTLEAXE.get(), ModItems.VIRIDITE_INGOT.get()),
             Triple("jei_repair_fire_bow", ModWeapons.FIRE_BOW.get(), Items.BLAZE_ROD),
             Triple("jei_repair_oneirite_sword", ModWeapons.ONEIRITE_SWORD.get(), ModItems.ONEIRITE.get()),
-            Triple("jei_repair_eternity_greatsword", ModWeapons.ETERNITY_GREATSWORD.get(), ModItems.ONEIRITE.get()),
+            Triple("jei_repair_eternity_greatsword", ModWeapons.ETERNITY_GREATSWORD.get(), ModItems.ONEIRITE_CLUSTER.get()),
             Triple("jei_repair_oneirite_staff", ModWeapons.ONEIRITE_STAFF.get(), ModItems.ONEIRITE.get()),
             Triple("jei_repair_oneirite_crossbow", ModWeapons.ONEIRITE_CROSSBOW.get(), ModItems.ONEIRITE.get()),
             Triple("jei_repair_oneirite_shield", ModWeapons.ONEIRITE_SHIELD.get(), ModItems.ONEIRITE.get())

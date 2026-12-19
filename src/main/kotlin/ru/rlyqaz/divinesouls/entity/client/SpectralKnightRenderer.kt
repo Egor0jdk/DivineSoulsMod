@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
 
+/** SpectralKnightRenderer — Рендерер — Призрачный рыцарь (дух воина Инсомнии) */
 class SpectralKnightRenderer(context: EntityRendererProvider.Context) :
     MobRenderer<SpectralKnightEntity, SpectralKnightModel>(
         context,

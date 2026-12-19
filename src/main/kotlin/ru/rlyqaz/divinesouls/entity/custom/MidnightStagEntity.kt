@@ -30,6 +30,7 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 
+/** MidnightStagEntity — Логика и ИИ сущности — Полуночный олень (мирный обитатель Инсомнии) */
 class MidnightStagEntity(
     entityType: EntityType<out Animal>,
     level: Level

@@ -19,6 +19,7 @@ import ru.rlyqaz.divinesouls.entity.custom.PurpurGuardianEntity
 import kotlin.math.cos
 import kotlin.math.sin
 
+/** DragonFightEvents — Спавн Пурпуровых стражей во время битвы с Эндер-драконом */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
 object DragonFightEvents {
 

@@ -9,14 +9,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: EndTreeFeature (Генератор Деревьев Края в мире)
- * ИСПРАВЛЕНИЕ: Безопасный отступ от краев чанка убирает "far chunk",
- *              а радиус-детектор брёвен предотвращает слипание деревьев.
- * ====================================================================
- */
+/** EndTreeFeature — Генератор Деревьев Края в мире */
 class EndTreeFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatureConfiguration>(codec) {
 
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {

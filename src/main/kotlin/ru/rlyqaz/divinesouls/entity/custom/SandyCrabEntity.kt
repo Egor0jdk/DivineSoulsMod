@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import ru.rlyqaz.divinesouls.sound.ModSounds
 
+/** SandyCrabEntity — Песчаный краб (зарывающийся в песок обитатель пляжей) */
 class SandyCrabEntity(
     entityType: EntityType<out Monster>,
     level: Level

@@ -22,6 +22,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** SkyIslandStructure — Структура парящих небесных островов Инсомнии */
 class SkyIslandStructure(settings: StructureSettings) : Structure(settings) {
     companion object {
         val CODEC: MapCodec<SkyIslandStructure> = simpleCodec(::SkyIslandStructure)

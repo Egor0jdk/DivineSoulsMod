@@ -26,6 +26,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.concurrent.ConcurrentLinkedQueue
 
+/** PillagerOutpostIllusionerInjector — Спавн Иллюзора на верхнем этаже аванпостов разбойников */
 object PillagerOutpostIllusionerInjector {
 
     private data class PendingOutpost(

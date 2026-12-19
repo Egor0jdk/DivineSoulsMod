@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty
 import net.minecraft.world.phys.BlockHitResult
 import ru.rlyqaz.divinesouls.worldgen.DreamerDefeatedSavedData
 
+/** DreamChestBlock — Запечатанный Сундук снов в Катакомбах Сновидца */
 class DreamChestBlock(properties: Properties) : BaseEntityBlock(properties) {
     companion object {
         val CODEC: MapCodec<DreamChestBlock> = simpleCodec(::DreamChestBlock)

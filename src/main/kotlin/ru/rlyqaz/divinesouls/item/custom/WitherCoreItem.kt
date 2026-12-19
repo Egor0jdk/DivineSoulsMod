@@ -8,13 +8,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.EndPortalFrameBlock
 import kotlin.math.abs
 
-/**
- * ====================================================================
- * НАЗВАНИЕ МОДА: Divine Souls (1.21.1 NeoForge)
- * КЛАСС: WitherCoreItem (Ядро Визера)
- * ЛОГИКА: Ручная активация портала Энда 3х3 после проверки всех 12 глаз + звук
- * ====================================================================
- */
+/** WitherCoreItem — Ядро Визера для ручного зажигания портала Энда */
 class WitherCoreItem(properties: Properties) : Item(properties) {
 
     override fun useOn(context: UseOnContext): InteractionResult {

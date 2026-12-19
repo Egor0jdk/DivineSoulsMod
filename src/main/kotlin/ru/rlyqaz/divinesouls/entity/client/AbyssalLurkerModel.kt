@@ -15,6 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.AbyssalLurkerEntity
 
+/** AbyssalLurkerModel — 3D-модель и анимации — Глубинный соглядатай (пещерный охотник пост-Серафима) */
 class AbyssalLurkerModel(root: ModelPart) : EntityModel<AbyssalLurkerEntity>() {
 
     companion object {

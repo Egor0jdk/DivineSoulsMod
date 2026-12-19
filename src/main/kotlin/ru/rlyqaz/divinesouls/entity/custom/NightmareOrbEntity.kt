@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import kotlin.math.sin
 
+/** NightmareOrbEntity — Логика и ИИ сущности — Самонаводящаяся сфера кошмара */
 class NightmareOrbEntity : ThrowableProjectile {
     var orbDamage: Float = 8.5f
     private var lifeTicks = 0

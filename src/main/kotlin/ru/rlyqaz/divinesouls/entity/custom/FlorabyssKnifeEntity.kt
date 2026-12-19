@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModWeapons
 
+/** FlorabyssKnifeEntity — Логика и ИИ сущности — Самонаводящийся клинок Флорабис */
 class FlorabyssKnifeEntity : ThrowableItemProjectile {
     private var ticksInAir = 0
 

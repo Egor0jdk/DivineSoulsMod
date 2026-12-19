@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import java.util.Optional
 
+/** BrokenBridgeStructure — Структура разрушенного моста над пропастями Инсомнии */
 class BrokenBridgeStructure(settings: StructureSettings) : Structure(settings) {
     companion object {
         val CODEC: MapCodec<BrokenBridgeStructure> = simpleCodec(::BrokenBridgeStructure)
