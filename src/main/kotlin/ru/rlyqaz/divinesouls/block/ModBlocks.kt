@@ -1209,6 +1209,107 @@ object ModBlocks {
     }
 
     // ====================================================================
+    // ЭФИРНОЕ ОБЛАКО (Твёрдое полупрозрачное облако с физикой песка душ)
+    // ====================================================================
+    val AETHER_CLOUD: Supplier<Block> = registerBlock("aether_cloud") {
+        object : Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(net.minecraft.world.level.material.MapColor.SNOW)
+                .strength(0.45f)
+                .speedFactor(0.45f)
+                .sound(SoundType.WOOL)
+                .lightLevel { 5 }
+                .noOcclusion()
+                .isViewBlocking { _, _, _ -> false }
+                .isSuffocating { _, _, _ -> false }
+        ) {
+            private val COLLISION: VoxelShape = box(0.0, 0.0, 0.0, 16.0, 14.0, 16.0)
+
+            override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = COLLISION
+
+            override fun getBlockSupportShape(state: BlockState, level: BlockGetter, pos: BlockPos): VoxelShape = Shapes.block()
+
+            override fun getVisualShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = Shapes.empty()
+
+            override fun skipRendering(state: BlockState, adjacentBlockState: BlockState, side: net.minecraft.core.Direction): Boolean {
+                return adjacentBlockState.`is`(this) || super.skipRendering(state, adjacentBlockState, side)
+            }
+
+            override fun fallOn(
+                level: net.minecraft.world.level.Level,
+                state: BlockState,
+                pos: BlockPos,
+                entity: net.minecraft.world.entity.Entity,
+                fallDistance: Float
+            ) {
+                entity.causeFallDamage(fallDistance, 0.0f, level.damageSources().fall())
+            }
+        }
+    }
+
+    // ====================================================================
+    // ПОЛНЫЙ ВАНИЛЬНЫЙ КОМПЛЕКТ ДРЕВЕСИНЫ (END_WOOD, SCULK, MIDNIGHT)
+    // ====================================================================
+    private fun woodProps(color: net.minecraft.world.level.material.MapColor, fireproof: Boolean): BlockBehaviour.Properties {
+        val p = BlockBehaviour.Properties.of().mapColor(color).strength(2.0f, 3.0f).sound(SoundType.WOOD)
+        return if (fireproof) p else p.ignitedByLava()
+    }
+
+    private fun doorProps(color: net.minecraft.world.level.material.MapColor, fireproof: Boolean): BlockBehaviour.Properties {
+        val p = BlockBehaviour.Properties.of().mapColor(color).strength(3.0f).sound(SoundType.WOOD).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+        return if (fireproof) p else p.ignitedByLava()
+    }
+
+    private fun plateProps(color: net.minecraft.world.level.material.MapColor, fireproof: Boolean): BlockBehaviour.Properties {
+        val p = BlockBehaviour.Properties.of().mapColor(color).forceSolidOn().instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS).noCollission().strength(0.5f).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+        return if (fireproof) p else p.ignitedByLava()
+    }
+
+    private fun buttonProps(fireproof: Boolean): BlockBehaviour.Properties {
+        val p = BlockBehaviour.Properties.of().noCollission().strength(0.5f).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+        return if (fireproof) p else p.ignitedByLava()
+    }
+
+    // --- 1. Дерево Энда (End Wood — огнестойкое) ---
+    val STRIPPED_END_WOOD_LOG: Supplier<Block> = registerBlock("stripped_end_wood_log") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_WOOD: Supplier<Block> = registerBlock("end_wood_wood") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val STRIPPED_END_WOOD_WOOD: Supplier<Block> = registerBlock("stripped_end_wood_wood") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_STAIRS: Supplier<Block> = registerBlock("end_wood_stairs") { StairBlock(END_WOOD_PLANKS.get().defaultBlockState(), woodProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_SLAB: Supplier<Block> = registerBlock("end_wood_slab") { SlabBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_FENCE: Supplier<Block> = registerBlock("end_wood_fence") { FenceBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_FENCE_GATE: Supplier<Block> = registerBlock("end_wood_fence_gate") { FenceGateBlock(net.minecraft.world.level.block.state.properties.WoodType.WARPED, woodProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_DOOR: Supplier<Block> = registerBlock("end_wood_door") { DoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.WARPED, doorProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_TRAPDOOR: Supplier<Block> = registerBlock("end_wood_trapdoor") { TrapDoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.WARPED, doorProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_PRESSURE_PLATE: Supplier<Block> = registerBlock("end_wood_pressure_plate") { PressurePlateBlock(net.minecraft.world.level.block.state.properties.BlockSetType.WARPED, plateProps(net.minecraft.world.level.material.MapColor.COLOR_PURPLE, true)) }
+    val END_WOOD_BUTTON: Supplier<Block> = registerBlock("end_wood_button") { ButtonBlock(net.minecraft.world.level.block.state.properties.BlockSetType.WARPED, 30, buttonProps(true)) }
+
+    // --- 2. Скалковое дерево (Sculk Wood) ---
+    val STRIPPED_SCULK_LOG: Supplier<Block> = registerBlock("stripped_sculk_log") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_WOOD: Supplier<Block> = registerBlock("sculk_wood") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val STRIPPED_SCULK_WOOD: Supplier<Block> = registerBlock("stripped_sculk_wood") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_STAIRS: Supplier<Block> = registerBlock("sculk_stairs") { StairBlock(SCULK_PLANKS.get().defaultBlockState(), woodProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_SLAB: Supplier<Block> = registerBlock("sculk_slab") { SlabBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_FENCE: Supplier<Block> = registerBlock("sculk_fence") { FenceBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_FENCE_GATE: Supplier<Block> = registerBlock("sculk_fence_gate") { FenceGateBlock(net.minecraft.world.level.block.state.properties.WoodType.CRIMSON, woodProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_DOOR: Supplier<Block> = registerBlock("sculk_door") { DoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CRIMSON, doorProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_TRAPDOOR: Supplier<Block> = registerBlock("sculk_trapdoor") { TrapDoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CRIMSON, doorProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_PRESSURE_PLATE: Supplier<Block> = registerBlock("sculk_pressure_plate") { PressurePlateBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CRIMSON, plateProps(net.minecraft.world.level.material.MapColor.COLOR_CYAN, false)) }
+    val SCULK_BUTTON: Supplier<Block> = registerBlock("sculk_button") { ButtonBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CRIMSON, 30, buttonProps(false)) }
+
+    // --- 3. Полуночное дерево (Midnight Wood) ---
+    val STRIPPED_MIDNIGHT_LOG: Supplier<Block> = registerBlock("stripped_midnight_log") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_WOOD: Supplier<Block> = registerBlock("midnight_wood") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val STRIPPED_MIDNIGHT_WOOD: Supplier<Block> = registerBlock("stripped_midnight_wood") { RotatedPillarBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_STAIRS: Supplier<Block> = registerBlock("midnight_stairs") { StairBlock(MIDNIGHT_PLANKS.get().defaultBlockState(), woodProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_SLAB: Supplier<Block> = registerBlock("midnight_slab") { SlabBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_FENCE: Supplier<Block> = registerBlock("midnight_fence") { FenceBlock(woodProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_FENCE_GATE: Supplier<Block> = registerBlock("midnight_fence_gate") { FenceGateBlock(net.minecraft.world.level.block.state.properties.WoodType.CHERRY, woodProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_DOOR: Supplier<Block> = registerBlock("midnight_door") { DoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CHERRY, doorProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_TRAPDOOR: Supplier<Block> = registerBlock("midnight_trapdoor") { TrapDoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CHERRY, doorProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_PRESSURE_PLATE: Supplier<Block> = registerBlock("midnight_pressure_plate") { PressurePlateBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CHERRY, plateProps(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA, false)) }
+    val MIDNIGHT_BUTTON: Supplier<Block> = registerBlock("midnight_button") { ButtonBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CHERRY, 30, buttonProps(false)) }
+
+    // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================
     private fun <T : Block> registerBlock(name: String, blockSupplier: () -> T): Supplier<T> {

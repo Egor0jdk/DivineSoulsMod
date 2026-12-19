@@ -65,6 +65,12 @@ object ModSounds {
 
     val END_STAFF_SHOOT: Supplier<SoundEvent> = registerSound("end_staff_shoot")
 
+    // ==================== САУНДТРЕКИ (MUSIC) ====================
+    val MUSIC_INSOMNIA: DeferredHolder<SoundEvent, SoundEvent> = registerSound("music_insomnia")
+    val MUSIC_DEAD_GLOOM: DeferredHolder<SoundEvent, SoundEvent> = registerSound("music_dead_gloom")
+    val MUSIC_ALLEY: DeferredHolder<SoundEvent, SoundEvent> = registerSound("music_alley")
+    val MUSIC_MENU: DeferredHolder<SoundEvent, SoundEvent> = registerSound("music_menu")
+
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)
     }

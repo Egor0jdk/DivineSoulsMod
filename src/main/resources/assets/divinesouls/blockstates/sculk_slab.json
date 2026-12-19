@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "divinesouls:block/sculk_slab"
+    },
+    "type=double": {
+      "model": "divinesouls:block/sculk_planks"
+    },
+    "type=top": {
+      "model": "divinesouls:block/sculk_slab_top"
+    }
+  }
+}

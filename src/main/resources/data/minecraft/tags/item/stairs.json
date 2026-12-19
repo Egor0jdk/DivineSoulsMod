@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:midnight_brick_stairs"
+    "divinesouls:midnight_brick_stairs",
+    "divinesouls:end_wood_stairs",
+    "divinesouls:sculk_stairs",
+    "divinesouls:midnight_stairs"
   ]
 }

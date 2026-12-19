@@ -2,6 +2,12 @@
   "replace": false,
   "values": [
     "divinesouls:sculk_log",
-    "divinesouls:midnight_log"
+    "divinesouls:midnight_log",
+    "divinesouls:stripped_sculk_log",
+    "divinesouls:sculk_wood",
+    "divinesouls:stripped_sculk_wood",
+    "divinesouls:stripped_midnight_log",
+    "divinesouls:midnight_wood",
+    "divinesouls:stripped_midnight_wood"
   ]
 }

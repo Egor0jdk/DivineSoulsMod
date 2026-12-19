@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:end_wood_door",
+    "divinesouls:sculk_door",
+    "divinesouls:midnight_door"
+  ]
+}

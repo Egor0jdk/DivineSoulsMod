@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "divinesouls:block/stripped_end_wood_log",
+    "side": "divinesouls:block/stripped_end_wood_log"
+  }
+}

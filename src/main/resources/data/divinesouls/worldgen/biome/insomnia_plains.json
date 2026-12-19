@@ -15,7 +15,13 @@
       },
       "probability": 0.008
     },
-    "ambient_sound": "minecraft:ambient.crimson_forest.loop"
+    "ambient_sound": "minecraft:ambient.crimson_forest.loop",
+    "music": {
+      "sound": "divinesouls:music_insomnia",
+      "min_delay": 1200,
+      "max_delay": 3600,
+      "replace_current_music": true
+    }
   },
   "spawners": {
     "monster": [

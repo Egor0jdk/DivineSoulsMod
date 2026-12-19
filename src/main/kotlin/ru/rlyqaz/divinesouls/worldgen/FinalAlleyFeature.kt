@@ -444,6 +444,41 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                     }
                 }
             }
+            // 3.4. Парящие Эфирные облака над центральным островом Финальной Аллеи (Y = 128..146)
+            val distFromOrigin = sqrt((chunkStartX * chunkStartX + chunkStartZ * chunkStartZ).toDouble())
+            if (distFromOrigin in 30.0..115.0 && random.nextInt(3) == 0) {
+                val cloudState = ModBlocks.AETHER_CLOUD.get().defaultBlockState()
+                val cx = chunkStartX + 4 + random.nextInt(8)
+                val cz = chunkStartZ + 4 + random.nextInt(8)
+                val cy = 128 + random.nextInt(18)
+                val rx = 4.5 + random.nextDouble() * 3.5
+                val rz = 4.5 + random.nextDouble() * 3.5
+                val angOffset = random.nextDouble() * Math.PI * 2.0
+                val ceilRx = kotlin.math.ceil(rx).toInt()
+                val ceilRz = kotlin.math.ceil(rz).toInt()
+
+                for (ox in -ceilRx..ceilRx) {
+                    for (oz in -ceilRz..ceilRz) {
+                        val wx = cx + ox
+                        val wz = cz + oz
+                        if (sqrt((wx * wx + wz * wz).toDouble()) < 28.0) continue
+                        val normX = ox / rx
+                        val normZ = oz / rz
+                        val ang = atan2(oz.toDouble(), ox.toDouble())
+                        val wobble = 0.16 * sin(ang * 3.0 + angOffset) + 0.12 * cos(ang * 2.0 - angOffset)
+                        val rNorm = sqrt(normX * normX + normZ * normZ)
+                        if (rNorm <= 1.0 + wobble) {
+                            val basePos = BlockPos(wx, cy, wz)
+                            if (level.isEmptyBlock(basePos)) {
+                                level.setBlock(basePos, cloudState, 2)
+                            }
+                            if (rNorm <= 0.62 + wobble * 0.5 && level.isEmptyBlock(basePos.above())) {
+                                level.setBlock(basePos.above(), cloudState, 2)
+                            }
+                        }
+                    }
+                }
+            }
             return true
         }
 

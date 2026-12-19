@@ -14,6 +14,12 @@
         "type": "minecraft:end_rod"
       },
       "probability": 0.0025
+    },
+    "music": {
+      "sound": "divinesouls:music_alley",
+      "min_delay": 1200,
+      "max_delay": 3600,
+      "replace_current_music": true
     }
   },
   "spawners": {},

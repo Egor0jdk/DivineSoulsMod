@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "divinesouls:block/midnight_door_bottom",
+    "top": "divinesouls:block/midnight_door_top"
+  }
+}

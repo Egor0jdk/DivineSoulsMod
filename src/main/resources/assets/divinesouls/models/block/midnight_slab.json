@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "divinesouls:block/midnight_planks",
+    "side": "divinesouls:block/midnight_planks",
+    "top": "divinesouls:block/midnight_planks"
+  }
+}

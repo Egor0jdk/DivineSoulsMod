@@ -210,7 +210,7 @@ object OneiriteEquipmentHandler {
         if (oneiritePieces == 0) return
 
         val serverLevel = level as ServerLevel
-        attacker.hurt(serverLevel.damageSources().thorns(player), oneiritePieces * 2.5f)
+        attacker.hurt(serverLevel.damageSources().thorns(player), oneiritePieces * 1.0f)
         attacker.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1))
         attacker.ticksFrozen = (attacker.ticksFrozen + 60).coerceAtMost(attacker.ticksRequiredToFreeze + 40)
         serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, attacker.x, attacker.getY(0.5), attacker.z, 10 + oneiritePieces * 3, 0.35, 0.45, 0.35, 0.04)

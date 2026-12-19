@@ -72,17 +72,44 @@ class AetherDrifterRenderer(context: EntityRendererProvider.Context) :
         }
 
         override fun setupAnim(entity: AetherDrifterEntity, limbSwing: Float, limbSwingAmount: Float, ageInTicks: Float, netHeadYaw: Float, headPitch: Float) {
+            val pi = Math.PI.toFloat()
             body.y = Mth.sin(ageInTicks * 0.14f) * 1.2f
-            head.yRot = netHeadYaw * (Math.PI.toFloat() / 180.0f) * 0.85f
-            head.xRot = headPitch * (Math.PI.toFloat() / 180.0f) * 0.75f
+            head.yRot = netHeadYaw * (pi / 180.0f) * 0.85f
+            head.xRot = headPitch * (pi / 180.0f) * 0.75f
             body.xRot = 0.08f + limbSwingAmount * 0.25f
             tail.xRot = 0.18f + limbSwingAmount * 0.35f + Mth.sin(ageInTicks * 0.18f) * 0.10f
-            val slash = Mth.sin(attackTime * Math.PI.toFloat()) * 1.75f
-            val sway = Mth.sin(ageInTicks * 0.10f) * 0.06f
-            rightArm.xRot = -0.35f - slash + sway
-            leftArm.xRot = -0.35f - slash * 0.85f - sway
-            rightArm.zRot = 0.08f + sway
-            leftArm.zRot = -0.08f - sway
+            tail.zRot = Mth.sin(limbSwing * 0.5f) * 0.08f * limbSwingAmount
+
+            val idleSway = Mth.sin(ageInTicks * 0.10f) * 0.06f
+            val moveSwing = Mth.cos(limbSwing * 0.6662f) * 0.45f * limbSwingAmount
+
+            var rightSlash = 0.0f
+            var leftSlash = 0.0f
+            var torsoTwist = Mth.sin(limbSwing * 0.6662f) * 0.08f * limbSwingAmount
+
+            if (attackTime > 0.0f) {
+                if (attackTime < 0.5f) {
+                    val t1 = attackTime * 2.0f
+                    rightSlash = Mth.sin(t1 * pi) * 1.85f
+                    leftSlash = -Mth.sin(t1 * pi) * 0.25f
+                    torsoTwist += Mth.sin(t1 * pi) * 0.28f
+                } else {
+                    val t2 = (attackTime - 0.5f) * 2.0f
+                    leftSlash = Mth.sin(t2 * pi) * 1.85f
+                    rightSlash = -Mth.sin(t2 * pi) * 0.25f
+                    torsoTwist -= Mth.sin(t2 * pi) * 0.28f
+                }
+            }
+
+            body.yRot = torsoTwist
+            head.yRot -= torsoTwist * 0.6f
+
+            rightArm.xRot = -0.35f + moveSwing - rightSlash + idleSway
+            leftArm.xRot = -0.35f - moveSwing - leftSlash - idleSway
+            rightArm.yRot = -rightSlash * 0.18f
+            leftArm.yRot = leftSlash * 0.18f
+            rightArm.zRot = 0.08f + idleSway + rightSlash * 0.12f
+            leftArm.zRot = -0.08f - idleSway - leftSlash * 0.12f
         }
 
         override fun renderToBuffer(poseStack: PoseStack, buffer: VertexConsumer, packedLight: Int, packedOverlay: Int, color: Int) {

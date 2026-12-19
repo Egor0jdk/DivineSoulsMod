@@ -167,16 +167,20 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             val gridHalf = 2
             val baseOrigin = center.offset(0, floorY, 6)
 
-            val rng = RandomSource.create(center.asLong() xor 0x5DEECE66DL)
+            val detRng = java.util.Random(center.asLong() xor 0x5DEECE66DL)
             val visited = Array(5) { BooleanArray(5) }
             val openN = Array(5) { BooleanArray(5) }
             val openS = Array(5) { BooleanArray(5) }
             val openW = Array(5) { BooleanArray(5) }
             val openE = Array(5) { BooleanArray(5) }
 
+            visited[2][0] = true
+            visited[2][1] = true
+
             fun carveMaze(cx: Int, cz: Int) {
                 visited[cx][cz] = true
-                val dirs = listOf(0, 1, 2, 3).shuffled()
+                val dirs = mutableListOf(0, 1, 2, 3)
+                java.util.Collections.shuffle(dirs, detRng)
                 for (d in dirs) {
                     val nx = cx + if (d == 2) -1 else if (d == 3) 1 else 0
                     val nz = cz + if (d == 0) -1 else if (d == 1) 1 else 0
@@ -193,12 +197,18 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             }
             carveMaze(2, 4)
             repeat(4) {
-                val rx = rng.nextInt(4)
-                val rz = rng.nextInt(4)
-                if (rng.nextBoolean()) { openE[rx][rz] = true; openW[rx + 1][rz] = true }
-                else { openS[rx][rz] = true; openN[rx][rz + 1] = true }
+                val rx = detRng.nextInt(4)
+                val rz = detRng.nextInt(4)
+                if ((rx == 2 && rz <= 1) || (rx == 1 && rz <= 1)) {
+                    // не пробиваем оболочку святилища врат
+                } else if (detRng.nextBoolean()) {
+                    openE[rx][rz] = true; openW[rx + 1][rz] = true
+                } else {
+                    openS[rx][rz] = true; openN[rx][rz + 1] = true
+                }
             }
             openN[2][0] = true
+            openS[2][1] = true; openN[2][2] = true
 
             for (gx in 0..4) {
                 for (gz in 0..4) {
@@ -206,7 +216,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
                     for (ox in -2..2) {
                         for (oz in -2..2) {
                             put(cellCenter.offset(ox, 0, oz), if (ox == 0 && oz == 0) chiseled else slate)
-                            put(cellCenter.offset(ox, 5, oz), brickVar(rng))
+                            put(cellCenter.offset(ox, 5, oz), brickVar(random))
                             val isEdgeN = oz == -2; val isEdgeS = oz == 2
                             val isEdgeW = ox == -2; val isEdgeE = ox == 2
                             var isWall = isEdgeN || isEdgeS || isEdgeW || isEdgeE
@@ -215,7 +225,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
                             if (isEdgeW && openW[gx][gz] && oz in -1..1) isWall = false
                             if (isEdgeE && openE[gx][gz] && oz in -1..1) isWall = false
                             for (y in 1..4) {
-                                put(cellCenter.offset(ox, y, oz), if (isWall) brickVar(rng) else air)
+                                put(cellCenter.offset(ox, y, oz), if (isWall) brickVar(random) else air)
                             }
                         }
                     }
@@ -236,7 +246,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             // 4. ЧЕТЫРЕ ОТДЕЛЬНЫЕ КОМНАТЫ-ТАЙНИКА С 4 ЗАПЕЧАТАННЫМИ СУНДУКАМИ СНОВ
             val treasureNodes = listOf(0 to 0, 4 to 0, 0 to 3, 4 to 3)
             val chestDirs = listOf(Direction.SOUTH, Direction.SOUTH, Direction.EAST, Direction.WEST)
-            val keyChestIdx = rng.nextInt(treasureNodes.size)
+            val keyChestIdx = java.util.Random(center.asLong() xor 0x1F83D9ABFB41BD6BL).nextInt(treasureNodes.size)
             for (idx in treasureNodes.indices) {
                 val (tx, tz) = treasureNodes[idx]
                 val roomPos = baseOrigin.offset((tx - gridHalf) * cellSize, 0, (tz - gridHalf) * cellSize)

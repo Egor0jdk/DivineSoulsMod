@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "divinesouls:block/sculk_door_bottom",
+    "top": "divinesouls:block/sculk_door_top"
+  }
+}

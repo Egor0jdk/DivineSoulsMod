@@ -1,7 +1,9 @@
 {
   "sorrow_wraith_ambient_1": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/sorrow_wraith/ambient_1" ]
+    "sounds": [
+      "divinesouls:mob/sorrow_wraith/ambient_1"
+    ]
   },
   "sorrow_wraith_ambient_2": {
     "category": "hostile",
@@ -30,18 +32,23 @@
       }
     ]
   },
-
   "sandy_crab_ambient": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/sandy_crab/ambient" ]
+    "sounds": [
+      "divinesouls:mob/sandy_crab/ambient"
+    ]
   },
   "sandy_crab_hurt": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/sandy_crab/hurt" ]
+    "sounds": [
+      "divinesouls:mob/sandy_crab/hurt"
+    ]
   },
   "sandy_crab_death": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/sandy_crab/death" ]
+    "sounds": [
+      "divinesouls:mob/sandy_crab/death"
+    ]
   },
   "ice_elemental_ambient": {
     "category": "hostile",
@@ -67,11 +74,15 @@
   },
   "ice_elemental_death": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/ice_elemental/death" ]
+    "sounds": [
+      "divinesouls:mob/ice_elemental/death"
+    ]
   },
   "ice_elemental_shoot": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/ice_elemental/shoot" ]
+    "sounds": [
+      "divinesouls:mob/ice_elemental/shoot"
+    ]
   },
   "end_staff_shoot": {
     "category": "player",
@@ -84,23 +95,33 @@
   },
   "nether_demon_ambient_1": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/nether_demon/ambient_1" ]
+    "sounds": [
+      "divinesouls:mob/nether_demon/ambient_1"
+    ]
   },
   "nether_demon_ambient_2": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/nether_demon/ambient_2" ]
+    "sounds": [
+      "divinesouls:mob/nether_demon/ambient_2"
+    ]
   },
   "nether_demon_hurt_1": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/nether_demon/hurt_1" ]
+    "sounds": [
+      "divinesouls:mob/nether_demon/hurt_1"
+    ]
   },
   "nether_demon_hurt_2": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/nether_demon/hurt_2" ]
+    "sounds": [
+      "divinesouls:mob/nether_demon/hurt_2"
+    ]
   },
   "nether_demon_death": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/nether_demon/death" ]
+    "sounds": [
+      "divinesouls:mob/nether_demon/death"
+    ]
   },
   "purpur_guardian_hurt_1": {
     "category": "hostile",
@@ -150,19 +171,27 @@
   },
   "abyssal_fungus_ambient_1": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/abyssal_fungus/ambient_1" ]
+    "sounds": [
+      "divinesouls:mob/abyssal_fungus/ambient_1"
+    ]
   },
   "abyssal_fungus_ambient_2": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/abyssal_fungus/ambient_2" ]
+    "sounds": [
+      "divinesouls:mob/abyssal_fungus/ambient_2"
+    ]
   },
   "abyssal_fungus_hurt": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/abyssal_fungus/hurt" ]
+    "sounds": [
+      "divinesouls:mob/abyssal_fungus/hurt"
+    ]
   },
   "abyssal_fungus_death": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/abyssal_fungus/death" ]
+    "sounds": [
+      "divinesouls:mob/abyssal_fungus/death"
+    ]
   },
   "sculk_crawler_ambient": {
     "category": "hostile",
@@ -174,11 +203,15 @@
   },
   "sculk_crawler_hurt": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/sculk_crawler/hurt" ]
+    "sounds": [
+      "divinesouls:mob/sculk_crawler/hurt"
+    ]
   },
   "sculk_crawler_death": {
     "category": "hostile",
-    "sounds": [ "divinesouls:mob/sculk_crawler/death" ]
+    "sounds": [
+      "divinesouls:mob/sculk_crawler/death"
+    ]
   },
   "sculk_crawler_step": {
     "category": "hostile",
@@ -195,6 +228,42 @@
       {
         "name": "divinesouls:mob/sculk_crawler/echo",
         "volume": 0.95
+      }
+    ]
+  },
+  "music_insomnia": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "divinesouls:music/insomnia_theme",
+        "stream": true
+      }
+    ]
+  },
+  "music_dead_gloom": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "divinesouls:music/dead_gloom_theme",
+        "stream": true
+      }
+    ]
+  },
+  "music_alley": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "divinesouls:music/alley_theme",
+        "stream": true
+      }
+    ]
+  },
+  "music_menu": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "divinesouls:music/menu_theme",
+        "stream": true
       }
     ]
   }

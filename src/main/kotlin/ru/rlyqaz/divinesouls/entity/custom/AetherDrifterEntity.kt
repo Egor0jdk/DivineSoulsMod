@@ -57,7 +57,15 @@ class AetherDrifterEntity(type: EntityType<out Monster>, level: Level) : Monster
             val distSq = distanceToSqr(prey)
             if (distSq > 16.0 && distSq < 144.0) {
                 dashCooldown = 55
-                deltaMovement = prey.position().subtract(position()).normalize().scale(1.15).add(0.0, 0.25, 0.0)
+                navigation.stop()
+                val dir = prey.position().subtract(position())
+                val yaw = (kotlin.math.atan2(dir.z, dir.x) * (180.0 / Math.PI)).toFloat() - 90.0f
+                yRot = yaw
+                yBodyRot = yaw
+                yHeadRot = yaw
+                yRotO = yaw
+                lookControl.setLookAt(prey, 360.0f, 360.0f)
+                deltaMovement = dir.normalize().scale(1.15).add(0.0, 0.25, 0.0)
                 playSound(SoundEvents.ENDERMAN_TELEPORT, 0.75f, 1.55f)
                 (level() as ServerLevel).sendParticles(ParticleTypes.END_ROD, x, getY(0.5), z, 14, 0.35, 0.5, 0.35, 0.06)
             }

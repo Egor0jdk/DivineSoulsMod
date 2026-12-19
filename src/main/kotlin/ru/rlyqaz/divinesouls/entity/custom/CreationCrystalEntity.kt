@@ -97,9 +97,22 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
     override fun customServerAiStep() {
         super.customServerAiStep()
         val serverLevel = level() as? ServerLevel ?: return
-        val boss = bossUuid?.let { serverLevel.getEntity(it) as? PrimordialOphanimEntity }
-        if (boss == null || !boss.isAlive || boss.isRemoved) {
-            if (tickCount > 40) discard()
+        var boss = bossUuid?.let { serverLevel.getEntity(it) as? PrimordialOphanimEntity }
+        if (boss == null) {
+            boss = serverLevel.getEntitiesOfClass(
+                PrimordialOphanimEntity::class.java,
+                boundingBox.inflate(96.0)
+            ) { it.isAlive && !it.isRemoved }.firstOrNull()
+            if (boss != null) {
+                bossUuid = boss.uuid
+            }
+        }
+        if (boss != null && (!boss.isAlive || boss.isRemoved)) {
+            discard()
+            return
+        }
+        if (boss == null) {
+            if (tickCount > 400) discard()
             return
         }
         if (syncedBossEntityId != boss.id) syncedBossEntityId = boss.id
@@ -171,17 +184,49 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
     override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.AMETHYST_CLUSTER_BREAK
     override fun getDeathSound(): SoundEvent = SoundEvents.AMETHYST_BLOCK_BREAK
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        bossUuid?.let { tag.putUUID("BossUuid", it) }
-        tag.putInt("SlotIndex", slotIndex)
-        homePos?.let { tag.putLong("HomePos", it.asLong()) }
-    }
+    override fun die(cause: DamageSource) {
+        val serverLevel = level() as? ServerLevel
+        if (serverLevel != null && !isRemoved) {
+            val cx = x
+            val cy = y + 1.0
+            val cz = z
+            serverLevel.sendParticles(ParticleTypes.EXPLOSION, cx, cy, cz, 4, 0.35, 0.35, 0.35, 0.0)
+            serverLevel.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 18, 0.5, 0.5, 0.5, 0.09)
+            serverLevel.playSound(null, cx, cy, cz, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.95f, 1.35f)
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        if (tag.hasUUID("BossUuid")) bossUuid = tag.getUUID("BossUuid")
-        slotIndex = tag.getInt("SlotIndex")
-        if (tag.contains("HomePos")) homePos = BlockPos.of(tag.getLong("HomePos"))
+            val radius = 6.0
+            val targets = serverLevel.getEntitiesOfClass(
+                net.minecraft.world.entity.LivingEntity::class.java,
+                boundingBox.inflate(radius)
+            ) { it != this && it.isAlive && it !is PrimordialOphanimEntity && it !is CreationCrystalEntity }
+
+            for (entity in targets) {
+                if (entity.isSpectator) continue
+                val diff = entity.position().subtract(cx, y, cz)
+                val horiz = Vec3(diff.x, 0.0, diff.z)
+                val dist = horiz.length()
+                val dir = if (dist > 0.001) horiz.normalize() else Vec3(1.0, 0.0, 0.0)
+                val strength = (1.0 - (dist / radius).coerceIn(0.0, 0.85)) * 1.35
+                entity.setDeltaMovement(dir.x * strength, 0.45, dir.z * strength)
+                entity.hurtMarked = true
+                if (entity is net.minecraft.server.level.ServerPlayer) {
+                    entity.connection.send(net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(entity))
+                }
+            }
+
+            val anchorPos = homePos ?: blockPosition()
+            for (dy in 0 downTo -6) {
+                val firePos = anchorPos.offset(0, dy, 0)
+                val below = firePos.below()
+                if (serverLevel.getBlockState(firePos).isAir &&
+                    serverLevel.getBlockState(below).isFaceSturdy(serverLevel, below, net.minecraft.core.Direction.UP)
+                ) {
+                    serverLevel.setBlock(firePos, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3)
+                    break
+                }
+            }
+        }
+        super.die(cause)
+        if (!level().isClientSide) discard()
     }
 }

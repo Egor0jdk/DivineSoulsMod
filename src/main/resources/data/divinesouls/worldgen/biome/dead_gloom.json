@@ -14,6 +14,12 @@
         "type": "minecraft:ash"
       },
       "probability": 0.045
+    },
+    "music": {
+      "sound": "divinesouls:music_dead_gloom",
+      "min_delay": 1200,
+      "max_delay": 3600,
+      "replace_current_music": true
     }
   },
   "spawners": {

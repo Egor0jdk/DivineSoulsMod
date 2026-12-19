@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "divinesouls:block/end_wood_slab"
+    },
+    "type=double": {
+      "model": "divinesouls:block/end_wood_planks"
+    },
+    "type=top": {
+      "model": "divinesouls:block/end_wood_slab_top"
+    }
+  }
+}
