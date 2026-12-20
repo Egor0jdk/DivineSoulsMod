@@ -523,5 +523,6 @@
   "block.divinesouls.midnight_trapdoor": "ミッドナイトのトラップドア",
   "block.divinesouls.midnight_pressure_plate": "ミッドナイトの感圧板",
   "block.divinesouls.midnight_button": "ミッドナイトのボタン",
-  "item.divinesouls.abyssal_stew": "深淵の怪しげなシチュー"
+  "item.divinesouls.abyssal_stew": "深淵の怪しげなシチュー",
+  "gui.divinesouls.world_completed": "ワールドクリア（原初のオファニム撃破済み）"
 }

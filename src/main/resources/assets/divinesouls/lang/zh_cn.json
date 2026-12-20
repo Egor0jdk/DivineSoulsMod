@@ -523,5 +523,6 @@
   "block.divinesouls.midnight_trapdoor": "午夜木活板门",
   "block.divinesouls.midnight_pressure_plate": "午夜木压力板",
   "block.divinesouls.midnight_button": "午夜木按钮",
-  "item.divinesouls.abyssal_stew": "深渊迷之炖菜"
+  "item.divinesouls.abyssal_stew": "深渊迷之炖菜",
+  "gui.divinesouls.world_completed": "世界已通关（已击败原初座天使）"
 }

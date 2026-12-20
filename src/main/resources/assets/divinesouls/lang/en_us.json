@@ -523,5 +523,6 @@
   "block.divinesouls.midnight_trapdoor": "Midnight Trapdoor",
   "block.divinesouls.midnight_pressure_plate": "Midnight Pressure Plate",
   "block.divinesouls.midnight_button": "Midnight Button",
-  "item.divinesouls.abyssal_stew": "Abyssal Mystery Stew"
+  "item.divinesouls.abyssal_stew": "Abyssal Mystery Stew",
+  "gui.divinesouls.world_completed": "World Completed (Primordial Ophanim Defeated)"
 }

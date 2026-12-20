@@ -523,5 +523,6 @@
   "block.divinesouls.midnight_trapdoor": "Полуночный люк",
   "block.divinesouls.midnight_pressure_plate": "Полуночная нажимная плита",
   "block.divinesouls.midnight_button": "Полуночная кнопка",
-  "item.divinesouls.abyssal_stew": "Загадочное рагу Бездны"
+  "item.divinesouls.abyssal_stew": "Загадочное рагу Бездны",
+  "gui.divinesouls.world_completed": "Мир пройден (Первозданный Офаним повержен)"
 }

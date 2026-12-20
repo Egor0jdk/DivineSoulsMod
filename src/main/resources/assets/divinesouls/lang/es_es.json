@@ -523,5 +523,6 @@
   "block.divinesouls.midnight_trapdoor": "Trampilla de medianoche",
   "block.divinesouls.midnight_pressure_plate": "Placa de presión de medianoche",
   "block.divinesouls.midnight_button": "Botón de medianoche",
-  "item.divinesouls.abyssal_stew": "Estofado misterioso del Abismo"
+  "item.divinesouls.abyssal_stew": "Estofado misterioso del Abismo",
+  "gui.divinesouls.world_completed": "Mundo completado (Ofanim Primordial derrotado)"
 }

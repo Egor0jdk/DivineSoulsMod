@@ -523,5 +523,6 @@
   "block.divinesouls.midnight_trapdoor": "Trappe de minuit",
   "block.divinesouls.midnight_pressure_plate": "Plaque de pression de minuit",
   "block.divinesouls.midnight_button": "Bouton de minuit",
-  "item.divinesouls.abyssal_stew": "Ragoût mystérieux des Abysses"
+  "item.divinesouls.abyssal_stew": "Ragoût mystérieux des Abysses",
+  "gui.divinesouls.world_completed": "Monde terminé (Ophanim primordial vaincu)"
 }

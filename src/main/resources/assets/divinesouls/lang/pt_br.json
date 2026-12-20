@@ -523,5 +523,6 @@
   "block.divinesouls.midnight_trapdoor": "Alçapão da meia-noite",
   "block.divinesouls.midnight_pressure_plate": "Placa de pressão da meia-noite",
   "block.divinesouls.midnight_button": "Botão da meia-noite",
-  "item.divinesouls.abyssal_stew": "Ensopado misterioso do Abismo"
+  "item.divinesouls.abyssal_stew": "Ensopado misterioso do Abismo",
+  "gui.divinesouls.world_completed": "Mundo concluído (Ofanim Primordial derrotado)"
 }

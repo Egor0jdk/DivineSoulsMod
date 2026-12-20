@@ -323,4 +323,57 @@ object ModCommonEvents {
                 }
         )
     }
+
+    // 9. МУЛЬТИПЛЕЕРНЫЙ СКЕЙЛИНГ HP ВСЕХ БОССОВ И МИНИ-БОССОВ (+45% ЗА КАЖДОГО ДОП. ИГРОКА В РАДИУСЕ 128 БЛОКОВ)
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW)
+    fun onBossMultiplayerScale(event: net.neoforged.neoforge.event.entity.EntityJoinLevelEvent) {
+        if (event.level.isClientSide) return
+        val mob = event.entity as? net.minecraft.world.entity.Mob ?: return
+        val isBossOrCrystal = mob is net.minecraft.world.entity.boss.enderdragon.EnderDragon ||
+            mob is net.minecraft.world.entity.boss.wither.WitherBoss ||
+            mob is net.minecraft.world.entity.monster.warden.Warden ||
+            mob is net.minecraft.world.entity.monster.ElderGuardian ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.TwinWitherSkeletonEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.DreamerEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.CreationCrystalEntity
+        if (!isBossOrCrystal) return
+
+        val tag = mob.persistentData
+        if (tag.getBoolean("ds_mp_scaled")) return
+        tag.putBoolean("ds_mp_scaled", true)
+
+        val nearbyPlayers = event.level.getEntitiesOfClass(
+            net.minecraft.world.entity.player.Player::class.java,
+            mob.boundingBox.inflate(128.0)
+        ) { p -> p.isAlive && !p.isCreative && !p.isSpectator }
+
+        val extraPlayers = (nearbyPlayers.size - 1).coerceAtLeast(0)
+        if (extraPlayers != 0) {
+            val mult = 1.0 + extraPlayers * 0.45
+            val maxHpAttr = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH)
+            if (maxHpAttr != null) {
+                val newMax = maxHpAttr.baseValue * mult
+                maxHpAttr.baseValue = newMax
+                mob.health = newMax.toFloat()
+            }
+        }
+    }
+
+    // 10. ФИКСАЦИЯ ПРОХОЖДЕНИЯ МИРА ПРИ ПОБЕДЕ НАД ПЕРВОЗДАННЫМ ОФАНИМОМ
+    @SubscribeEvent
+    fun onOphanimWorldCompleted(event: net.neoforged.neoforge.event.entity.living.LivingDeathEvent) {
+        val entity = event.entity
+        if (entity.level().isClientSide) return
+        if (entity !is ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity) return
+        val server = (entity.level() as? net.minecraft.server.level.ServerLevel)?.server ?: return
+        val marker = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("divinesouls_completed.dat")
+        try {
+            java.nio.file.Files.writeString(marker, "completed=true")
+        } catch (_: Exception) {}
+    }
 }
