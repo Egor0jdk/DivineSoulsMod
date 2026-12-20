@@ -1,0 +1,6 @@
+{
+  "type": "divinesouls:abyss_bridge",
+  "biomes": "#divinesouls:has_structure/abyss_bridge",
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

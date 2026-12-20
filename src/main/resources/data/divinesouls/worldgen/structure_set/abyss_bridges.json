@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 73918426,
+    "separation": 14,
+    "spacing": 24
+  },
+  "structures": [
+    {
+      "structure": "divinesouls:abyss_bridge",
+      "weight": 1
+    }
+  ]
+}

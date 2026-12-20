@@ -159,6 +159,31 @@ class SomniHopperEntity(
         }
     }
 
+    override fun hurt(source: DamageSource, amount: Float): Boolean {
+        val damaged = super.hurt(source, amount)
+        if (damaged && !level().isClientSide && isAlive) {
+            val attacker = source.entity as? LivingEntity
+            if (attacker != null && attacker !is SomniHopperEntity) {
+                val isCreativeOrSpec = (attacker is Player) && (attacker.isCreative || attacker.isSpectator)
+                if (!isCreativeOrSpec) {
+                    val allies = level().getEntitiesOfClass(
+                        SomniHopperEntity::class.java,
+                        boundingBox.inflate(22.0)
+                    ) { ally ->
+                        ally != this && ally.isAlive &&
+                            (ally.hasLineOfSight(this) || ally.hasLineOfSight(attacker))
+                    }
+                    for (ally in allies) {
+                        ally.persistentAngerTarget = attacker.uuid
+                        ally.startPersistentAngerTimer()
+                        ally.target = attacker
+                    }
+                }
+            }
+        }
+        return damaged
+    }
+
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
 
     override fun addAdditionalSaveData(compound: CompoundTag) {

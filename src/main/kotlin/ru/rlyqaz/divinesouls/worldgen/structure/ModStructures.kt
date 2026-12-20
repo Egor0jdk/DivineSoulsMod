@@ -73,6 +73,14 @@ object ModStructures {
             StructurePieceType { ctx, tag -> DreamerCatacombsStructure.DreamerCatacombsPiece(ctx, tag) }
         })
     
+    val ABYSS_BRIDGE: Supplier<StructureType<AbyssBridgeStructure>> =
+        STRUCTURE_TYPES.register("abyss_bridge", Supplier {
+            StructureType { AbyssBridgeStructure.CODEC }
+        })
+    val ABYSS_BRIDGE_PIECE: Supplier<StructurePieceType> =
+        PIECE_TYPES.register("abyss_bridge_piece", Supplier {
+            StructurePieceType { ctx, tag -> AbyssBridgeStructure.Piece(ctx, tag) }
+        })
     fun register(eventBus: IEventBus) {
         STRUCTURE_TYPES.register(eventBus)
         PIECE_TYPES.register(eventBus)

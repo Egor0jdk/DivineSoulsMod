@@ -44,61 +44,41 @@ object DevilAltarManager {
         ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "ashen_lands")
     )
 
-    init {
-        // Подключаем поиск ближайшего Алтаря Дьявола к Пепельному компасу!
-        CompassSyncPayload.ServerCompassUpdater.altarFinder = { level, playerPos ->
-            findOrPredictNearestAltar(level, playerPos)
-        }
-    }
-
-    private fun findOrPredictNearestAltar(level: ServerLevel, origin: BlockPos): BlockPos? {
+    fun findOrPredictNearestAltar(level: ServerLevel, origin: BlockPos): BlockPos? {
         if (level.dimension() != AbyssPortalBlock.THE_ABYSS_KEY) return null
-
         val saved = AltarSavedData.get(level)
-
-        // 1. Если в мире уже есть построенный активный алтарь — всегда ведём строго к ближайшему из них!
         val existing = saved.getNearestAltar(origin)
-        if (existing != null) {
-            return existing
-        }
+        if (existing != null) return existing
+        val pending = saved.getPendingTarget()
+        if (pending != null && !saved.isNearUsedAltar(pending, 480.0)) return pending
 
-        // 2. Ищем новый биом Усопших земель строго дальше 480 блоков от любого взорванного алтаря
         val directions = listOf(
             0 to 0,
             520 to 0, -520 to 0, 0 to 520, 0 to -520,
             380 to 380, -380 to 380, 380 to -380, -380 to -380
         )
-
         var bestBiomePos: BlockPos? = null
         var bestDistSq = Double.MAX_VALUE
-
         for ((ox, oz) in directions) {
-            val probe = origin.offset(ox, 0, oz)
+            val probe = BlockPos(origin.x + ox, 110, origin.z + oz)
             val found = level.findClosestBiome3d(
                 { holder -> holder.`is`(ASHEN_LANDS_KEY) },
                 probe,
-                1600,
-                32,
-                64
+                3200,
+                16,
+                32
             )?.first ?: continue
-
-            // Игнорируем тот же самый биом, где уже взорвали алтарь (ближе 480 блоков)
             if (saved.isNearUsedAltar(found, 480.0)) continue
-
             val dSq = found.distSqr(origin)
-            if (dSq < bestDistSq) {
+            if (dSq != bestDistSq && !(dSq >= bestDistSq)) {
                 bestDistSq = dSq
                 bestBiomePos = found
             }
         }
-
         val targetBiomePos = bestBiomePos ?: return null
-
-        // Сразу закрепляем цель как активную точку призыва, чтобы компас НИКОГДА не дёргался в полёте!
         saved.setPendingTarget(targetBiomePos)
         return targetBiomePos
     }
-
     // 1. Когда игрок подлетает к закреплённой цели (или входит в новый биом Усопших земель) — проявляем Алтарь Дьявола!
     @SubscribeEvent
     fun onPlayerInAshenLands(event: PlayerTickEvent.Post) {

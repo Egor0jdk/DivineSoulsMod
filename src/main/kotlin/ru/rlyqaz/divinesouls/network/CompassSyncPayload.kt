@@ -136,7 +136,7 @@ class CompassSyncPayload(
                     if (found != null) cachedCity[player.uuid] = found
                 }
                 if (hasAshenCompass && level.dimension() == AbyssPortalBlock.THE_ABYSS_KEY) {
-                    val foundAltar = altarFinder?.invoke(level, pos)
+                    val foundAltar = ru.rlyqaz.divinesouls.worldgen.DevilAltarManager.findOrPredictNearestAltar(level, pos)
                     if (foundAltar != null) cachedAltar[player.uuid] = foundAltar
                 }
             }

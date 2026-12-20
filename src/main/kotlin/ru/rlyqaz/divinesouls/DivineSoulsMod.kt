@@ -123,21 +123,6 @@ object DivineSoulsMod {
         }
 
         modEventBus.addListener { event: net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent ->
-            if (event.tabKey.location().namespace == "minecraft") {
-                val allStacks = event.parentEntries + event.searchEntries
-                val toRemove = allStacks.filter { stack ->
-                    val contents = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS)
-                    val potionHolder = contents?.potion()?.orElse(null)
-                    potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.MANA_POTION ||
-                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_MANA_POTION ||
-                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION ||
-                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.LONG_DREAMER_POTION ||
-                            potionHolder == ru.rlyqaz.divinesouls.potion.ModPotions.STRONG_DREAMER_POTION
-                }
-                toRemove.forEach {
-                    event.remove(it, net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
-                }
-            }
             if (event.tabKey == net.minecraft.world.item.CreativeModeTabs.SPAWN_EGGS) {
                 event.accept(ModItems.ILLUSIONER_SPAWN_EGG.get())
                 event.accept(ModItems.WITHER_SPAWN_EGG.get())
