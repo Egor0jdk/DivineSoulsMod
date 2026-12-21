@@ -266,5 +266,86 @@
         "stream": true
       }
     ]
+  },
+  "abyssal_lurker_ambient_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/ambient_1",
+        "volume": 0.72
+      }
+    ]
+  },
+  "abyssal_lurker_ambient_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/ambient_2",
+        "volume": 0.72
+      }
+    ]
+  },
+  "abyssal_lurker_hurt_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/hurt_1",
+        "volume": 0.72
+      }
+    ]
+  },
+  "abyssal_lurker_hurt_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/hurt_2",
+        "volume": 0.72
+      }
+    ]
+  },
+  "abyssal_lurker_alert_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/alert_1",
+        "volume": 0.72
+      }
+    ]
+  },
+  "abyssal_lurker_alert_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/alert_2",
+        "volume": 0.72
+      }
+    ]
+  },
+  "abyssal_lurker_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/death",
+        "volume": 0.72
+      }
+    ]
+  },
+  "oneirite_staff_shoot": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "divinesouls:item/oneirite_staff_shoot",
+        "volume": 1.0
+      }
+    ]
+  },
+  "abyssal_lurker_step": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/abyssal_lurker/step",
+        "volume": 0.55
+      }
+    ]
   }
 }

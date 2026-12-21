@@ -96,8 +96,43 @@ class AbyssalLurkerEntity(
         return false
     }
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.ENDERMAN_STARE
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.WARDEN_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.WARDEN_DEATH
-    override fun getVoicePitch(): Float = 1.25f
+    private var alertCooldown: Int = 0
+
+    override fun aiStep() {
+        super.aiStep()
+        if (alertCooldown != 0) alertCooldown--
+    }
+
+    override fun setTarget(target: LivingEntity?) {
+        val prevTarget = this.target
+        super.setTarget(target)
+        if (!level().isClientSide && target != null && prevTarget == null && alertCooldown == 0 && isAlive) {
+            alertCooldown = 80
+            val alertSound = if (random.nextBoolean()) {
+                ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_ALERT_1.get()
+            } else {
+                ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_ALERT_2.get()
+            }
+            playSound(alertSound, 0.85f, 1.0f)
+        }
+    }
+
+    override fun getAmbientSound(): SoundEvent = if (random.nextBoolean()) {
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_AMBIENT_1.get()
+    } else {
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_AMBIENT_2.get()
+    }
+
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = if (random.nextBoolean()) {
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_HURT_1.get()
+    } else {
+        ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_HURT_2.get()
+    }
+
+    override fun getDeathSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_DEATH.get()
+
+    override fun playStepSound(pos: BlockPos, state: net.minecraft.world.level.block.state.BlockState) {
+        playSound(ru.rlyqaz.divinesouls.sound.ModSounds.ABYSSAL_LURKER_STEP.get(), 0.45f, 0.92f + random.nextFloat() * 0.16f)
+    }
+    override fun getVoicePitch(): Float = 1.0f
 }

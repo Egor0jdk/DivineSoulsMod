@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "Fallen Seraph",
   "entity.divinesouls.fallen_apostle": "Fallen Apostle",
   "entity.divinesouls.abyssal_lurker": "Abyssal Lurker",
-  "entity.divinesouls.deepslate_armadillo": "Deepslate Armadillo",
+  "entity.divinesouls.deepslate_armadillo": "Deepslate Pangolin",
   "item.divinesouls.sorrow_wraith_spawn_egg": "Sorrow Wraith Spawn Egg",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "Wither Twins Spawn Egg",
   "item.divinesouls.meadow_slime_spawn_egg": "Meadow Slime Spawn Egg",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "Fallen Seraph Spawn Egg",
   "item.divinesouls.fallen_apostle_spawn_egg": "Fallen Apostle Spawn Egg",
   "item.divinesouls.abyssal_lurker_spawn_egg": "Abyssal Lurker Spawn Egg",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "Deepslate Armadillo Spawn Egg",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "Deepslate Pangolin Spawn Egg",
   "advancements.divinesouls.kill_warden.title": "Overthrowing the Gatekeeper",
   "advancements.divinesouls.kill_warden.description": "Defeat the Guardian of the Depths and claim its soul to craft the Ancient Rune",
   "advancements.divinesouls.kill_wither.title": "Wither Vanquisher",
@@ -458,7 +458,7 @@
   "advancements.divinesouls.phantom_wings.title": "Sovereign of the Skies",
   "advancements.divinesouls.phantom_wings.description": "Forge Phantom Wings capable of forward and backward dashes",
   "advancements.divinesouls.end_crystal_tier.title": "Crystalline Edge",
-  "advancements.divinesouls.end_crystal_tier.description": "Forge End Crystal equipment beyond Netherite",
+  "advancements.divinesouls.end_crystal_tier.description": "Forge End Gem equipment beyond Netherite",
   "advancements.divinesouls.light_spear.title": "Piercing Starlight",
   "advancements.divinesouls.light_spear.description": "Craft a Light Spear from a Unicorn Horn",
   "advancements.divinesouls.life_crystal.title": "Crystallized Vitality",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "Midnight Pressure Plate",
   "block.divinesouls.midnight_button": "Midnight Button",
   "item.divinesouls.abyssal_stew": "Abyssal Mystery Stew",
-  "gui.divinesouls.world_completed": "World Completed (Primordial Ophanim Defeated)"
+  "gui.divinesouls.world_completed": "World Completed (Primordial Ophanim Defeated)",
+  "tooltip.divinesouls.summon_charges": "Charges: %s/%s",
+  "message.divinesouls.summon_depleted": "The relic is depleted! Recharge it on an Anvil."
 }

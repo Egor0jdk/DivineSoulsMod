@@ -199,19 +199,19 @@ object MechaWitherProgress {
         if (left.`is`(ModItems.ABYSSAL_INGOT.get()) && right.`is`(ModItems.VIRIDITE_INGOT.get())) {
             val craftCount = minOf(left.count, right.count)
             event.output = ItemStack(ModItems.FLORABYSS_ALLOY.get(), craftCount)
-            event.cost = 3L * craftCount
+            event.cost = 0L
             event.materialCost = craftCount
             return
         }
         if (left.`is`(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get()) && right.`is`(ModItems.ENRICHED_ABYSSALITE_INGOT.get())) {
             event.output = ItemStack(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get(), 2)
-            event.cost = 6L
+            event.cost = 0L
             event.materialCost = 1
             return
         }
         if (left.`is`(ru.rlyqaz.divinesouls.item.ModWeapons.FLORABYSS_CROSSBOW.get()) && right.`is`(ModItems.ONEIRITE_CLUSTER.get())) {
             event.output = left.transmuteCopy(ru.rlyqaz.divinesouls.item.ModWeapons.ONEIRITE_CROSSBOW.get(), 1)
-            event.cost = 8L
+            event.cost = 0L
             event.materialCost = 1
         }
     }

@@ -376,4 +376,23 @@ object ModCommonEvents {
             java.nio.file.Files.writeString(marker, "completed=true")
         } catch (_: Exception) {}
     }
+
+    // 11. ПЕРЕЗАРЯДКА ПРИЗЫВАЛОК БОССОВ НА НАКОВАЛЬНЕ (1 МАТЕРИАЛ = +1 ЗАРЯД)
+    @SubscribeEvent
+    fun onBossSummonAnvilRecharge(event: net.neoforged.neoforge.event.AnvilUpdateEvent) {
+        val left = event.left
+        val right = event.right
+        val relic = left.item as? ru.rlyqaz.divinesouls.item.custom.BossSummonRelicItem ?: return
+        if (!left.isDamaged || !right.`is`(relic.repairMaterial.get())) return
+
+        val needed = left.damageValue
+        val used = minOf(needed, right.count)
+        if (used <= 0) return
+
+        val out = left.copy()
+        out.damageValue = (left.damageValue - used).coerceAtLeast(0)
+        event.output = out
+        event.cost = used * 2L
+        event.materialCost = used
+    }
 }

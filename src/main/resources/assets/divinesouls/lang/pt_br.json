@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "Serafim caído",
   "entity.divinesouls.fallen_apostle": "Apóstolo caído",
   "entity.divinesouls.abyssal_lurker": "Espreitador abissal",
-  "entity.divinesouls.deepslate_armadillo": "Tatu de ardósia profunda",
+  "entity.divinesouls.deepslate_armadillo": "Pangolim de ardósia profunda",
   "item.divinesouls.sorrow_wraith_spawn_egg": "Ovo gerador de espectro do pesar",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "Ovo gerador de gêmeos do Wither",
   "item.divinesouls.meadow_slime_spawn_egg": "Ovo gerador de slime dos prados",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "Ovo gerador de serafim caído",
   "item.divinesouls.fallen_apostle_spawn_egg": "Ovo gerador de apóstolo caído",
   "item.divinesouls.abyssal_lurker_spawn_egg": "Ovo gerador de espreitador abissal",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "Ovo gerador de tatu de ardósia profunda",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "Ovo gerador de pangolim de ardósia profunda",
   "advancements.divinesouls.kill_warden.title": "Derrubando o guardião",
   "advancements.divinesouls.kill_warden.description": "Derrote o Guardião das profundezas e colete sua alma para forjar a runa antiga",
   "advancements.divinesouls.kill_wither.title": "Conquistador do Wither",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "Placa de pressão da meia-noite",
   "block.divinesouls.midnight_button": "Botão da meia-noite",
   "item.divinesouls.abyssal_stew": "Ensopado misterioso do Abismo",
-  "gui.divinesouls.world_completed": "Mundo concluído (Ofanim Primordial derrotado)"
+  "gui.divinesouls.world_completed": "Mundo concluído (Ofanim Primordial derrotado)",
+  "tooltip.divinesouls.summon_charges": "Cargas: %s/%s",
+  "message.divinesouls.summon_depleted": "A relíquia está esgotada! Recarregue-a na bigorna."
 }

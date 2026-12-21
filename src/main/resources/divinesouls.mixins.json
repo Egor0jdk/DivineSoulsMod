@@ -6,13 +6,15 @@
   "mixins": [
     "ElytraItemMixin",
     "WitherSkullBlockMixin",
-    "SlimeMixin"
+    "SlimeMixin",
+    "AnvilMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
     "SplashManagerMixin",
-    "WorldListEntryMixin"
+    "WorldListEntryMixin",
+    "AnvilScreenMixin"
   ]
 }

@@ -159,14 +159,28 @@ class AlleyPortalBlock(properties: Properties) : Block(properties), Portal {
 
     private fun findReturnCatacombsPortal(insomniaLevel: ServerLevel, hint: BlockPos): BlockPos {
         val portalBlock = ModBlocks.ALLEY_PORTAL.get()
-        for (dx in -64..64 step 2) {
-            for (dz in -64..64 step 2) {
-                for (y in 45..135) {
-                    val p = BlockPos(hint.x + dx, y, hint.z + dz)
-                    if (insomniaLevel.getBlockState(p).`is`(portalBlock)) {
-                        var floor = p
-                        while (insomniaLevel.getBlockState(floor.below()).`is`(portalBlock)) floor = floor.below()
-                        return floor
+        val centerCx = hint.x shr 4
+        val centerCz = hint.z shr 4
+        for (dx in -6..6) {
+            for (dz in -6..6) {
+                val cx = centerCx + dx
+                val cz = centerCz + dz
+                if (!insomniaLevel.hasChunk(cx, cz)) continue
+                val chunk = insomniaLevel.getChunk(cx, cz)
+                for (be in chunk.blockEntities.values) {
+                    if (be !is DreamChestBlockEntity) continue
+                    val chestPos = be.blockPos
+                    for (ox in -24..24) {
+                        for (oz in -24..24) {
+                            for (oy in -12..12) {
+                                val p = chestPos.offset(ox, oy, oz)
+                                if (insomniaLevel.getBlockState(p).`is`(portalBlock)) {
+                                    var floor = p
+                                    while (insomniaLevel.getBlockState(floor.below()).`is`(portalBlock)) floor = floor.below()
+                                    return floor
+                                }
+                            }
+                        }
                     }
                 }
             }

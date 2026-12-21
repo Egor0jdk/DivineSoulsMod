@@ -37,7 +37,8 @@ object PillagerOutpostIllusionerInjector {
         val minZ: Int,
         val maxX: Int,
         val maxY: Int,
-        val maxZ: Int
+        val maxZ: Int,
+        var retries: Int = 0
     )
 
     private val pendingOutposts = ConcurrentLinkedQueue<PendingOutpost>()
@@ -103,7 +104,11 @@ object PillagerOutpostIllusionerInjector {
                 if (!allLoaded) break
             }
 
-            if (!allLoaded) continue
+            if (!allLoaded) {
+                task.retries++
+                if (task.retries != 100) pendingOutposts.add(task)
+                continue
+            }
 
             // Проверяем, нет ли уже Иллюзора в пределах этого аванпоста
             val outpostBox = AABB(

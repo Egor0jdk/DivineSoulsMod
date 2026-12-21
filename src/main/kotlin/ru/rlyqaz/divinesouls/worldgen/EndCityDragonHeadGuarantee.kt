@@ -34,7 +34,8 @@ object EndCityDragonHeadGuarantee {
         val minZ: Int,
         val maxX: Int,
         val maxY: Int,
-        val maxZ: Int
+        val maxZ: Int,
+        var retries: Int = 0
     )
 
     private val queue = ConcurrentLinkedQueue<PendingCity>()
@@ -93,7 +94,11 @@ object EndCityDragonHeadGuarantee {
                 }
                 if (!allLoaded) break
             }
-            if (!allLoaded) continue
+            if (!allLoaded) {
+                task.retries++
+                if (task.retries != 100) queue.add(task)
+                continue
+            }
 
             // Проверяем, есть ли Голова Дракона на корабле в пределах этого Города Энда
             var foundHead = false

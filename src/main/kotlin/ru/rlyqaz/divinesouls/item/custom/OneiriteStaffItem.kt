@@ -47,8 +47,8 @@ class OneiriteStaffItem(properties: Properties) : BaseMagicStaffItem(properties,
 
         serverLevel.playSound(
             null, player.x, player.y, player.z,
-            if (isThirdShot) ModSounds.END_STAFF_SHOOT.get() else SoundEvents.BEACON_POWER_SELECT,
-            SoundSource.PLAYERS, 1.0f, if (isThirdShot) 1.15f else 1.45f
+            ModSounds.ONEIRITE_STAFF_SHOOT.get(),
+            SoundSource.PLAYERS, 1.0f, if (isThirdShot) 1.15f else 1.0f
         )
     }
 

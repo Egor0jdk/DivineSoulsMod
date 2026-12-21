@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "Падший Серафим",
   "entity.divinesouls.fallen_apostle": "Падший апостол",
   "entity.divinesouls.abyssal_lurker": "Глубинный соглядатай",
-  "entity.divinesouls.deepslate_armadillo": "Глубинный панцирник",
+  "entity.divinesouls.deepslate_armadillo": "Глубинный панголин",
   "item.divinesouls.sorrow_wraith_spawn_egg": "Яйцо призыва Духа Скорби",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "Яйцо призыва Близнецов Иссушения",
   "item.divinesouls.meadow_slime_spawn_egg": "Яйцо призыва лугового слизня",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "Яйцо призыва Падшего Серафима",
   "item.divinesouls.fallen_apostle_spawn_egg": "Яйцо призыва Падшего апостола",
   "item.divinesouls.abyssal_lurker_spawn_egg": "Яйцо призыва глубинного соглядатая",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "Яйцо призыва глубинного панцирника",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "Яйцо призыва глубинного панголина",
   "advancements.divinesouls.kill_warden.title": "Свержение Привратника",
   "advancements.divinesouls.kill_warden.description": "Одолейте Хранителя глубин и соберите его душу для создания Древней Руны",
   "advancements.divinesouls.kill_wither.title": "Разрушитель Иссушения",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "Полуночная нажимная плита",
   "block.divinesouls.midnight_button": "Полуночная кнопка",
   "item.divinesouls.abyssal_stew": "Загадочное рагу Бездны",
-  "gui.divinesouls.world_completed": "Мир пройден (Первозданный Офаним повержен)"
+  "gui.divinesouls.world_completed": "Мир пройден (Первозданный Офаним повержен)",
+  "tooltip.divinesouls.summon_charges": "Заряды: %s/%s",
+  "message.divinesouls.summon_depleted": "Реликвия истощена! Перезарядите её на наковальне."
 }

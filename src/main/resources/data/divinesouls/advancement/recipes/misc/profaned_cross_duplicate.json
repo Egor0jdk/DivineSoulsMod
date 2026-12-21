@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cross": {
+      "conditions": {
+        "items": [
+          {
+            "items": "divinesouls:profaned_cross"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "divinesouls:profaned_cross_duplicate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cross"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "divinesouls:profaned_cross_duplicate"
+    ]
+  }
+}

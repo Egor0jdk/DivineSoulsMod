@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "堕落炽天使",
   "entity.divinesouls.fallen_apostle": "堕落使徒",
   "entity.divinesouls.abyssal_lurker": "深渊潜伏者",
-  "entity.divinesouls.deepslate_armadillo": "深板岩犰狳",
+  "entity.divinesouls.deepslate_armadillo": "深板岩穿山甲",
   "item.divinesouls.sorrow_wraith_spawn_egg": "悲恸怨灵刷怪蛋",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "双生凋灵刷怪蛋",
   "item.divinesouls.meadow_slime_spawn_egg": "草甸史莱姆刷怪蛋",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "堕落炽天使刷怪蛋",
   "item.divinesouls.fallen_apostle_spawn_egg": "堕落使徒刷怪蛋",
   "item.divinesouls.abyssal_lurker_spawn_egg": "深渊潜伏者刷怪蛋",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "深板岩犰狳刷怪蛋",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "深板岩穿山甲刷怪蛋",
   "advancements.divinesouls.kill_warden.title": "推翻守门人",
   "advancements.divinesouls.kill_warden.description": "击败深渊守护者并收集其灵魂以锻造远古符文",
   "advancements.divinesouls.kill_wither.title": "凋灵征服者",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "午夜木压力板",
   "block.divinesouls.midnight_button": "午夜木按钮",
   "item.divinesouls.abyssal_stew": "深渊迷之炖菜",
-  "gui.divinesouls.world_completed": "世界已通关（已击败原初座天使）"
+  "gui.divinesouls.world_completed": "世界已通关（已击败原初座天使）",
+  "tooltip.divinesouls.summon_charges": "充能：%s/%s",
+  "message.divinesouls.summon_depleted": "圣物能量已耗尽！请在铁砧上充能。"
 }

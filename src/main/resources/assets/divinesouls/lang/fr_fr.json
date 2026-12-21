@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "Séraphin déchu",
   "entity.divinesouls.fallen_apostle": "Apôtre déchu",
   "entity.divinesouls.abyssal_lurker": "Rôdeur abyssal",
-  "entity.divinesouls.deepslate_armadillo": "Tatou des abîmes",
+  "entity.divinesouls.deepslate_armadillo": "Pangolin des abîmes",
   "item.divinesouls.sorrow_wraith_spawn_egg": "Œuf d'apparition de spectre du chagrin",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "Œuf d'apparition de jumeaux du Wither",
   "item.divinesouls.meadow_slime_spawn_egg": "Œuf d'apparition de slime des prés",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "Œuf d'apparition de séraphin déchu",
   "item.divinesouls.fallen_apostle_spawn_egg": "Œuf d'apparition d'apôtre déchu",
   "item.divinesouls.abyssal_lurker_spawn_egg": "Œuf d'apparition de rôdeur abyssal",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "Œuf d'apparition de tatou des abîmes",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "Œuf d’apparition de pangolin des abîmes",
   "advancements.divinesouls.kill_warden.title": "Chute du gardien des portes",
   "advancements.divinesouls.kill_warden.description": "Vainquez le Gardien des profondeurs et récoltez son âme pour forger la rune antique",
   "advancements.divinesouls.kill_wither.title": "Vainqueur du Wither",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "Plaque de pression de minuit",
   "block.divinesouls.midnight_button": "Bouton de minuit",
   "item.divinesouls.abyssal_stew": "Ragoût mystérieux des Abysses",
-  "gui.divinesouls.world_completed": "Monde terminé (Ophanim primordial vaincu)"
+  "gui.divinesouls.world_completed": "Monde terminé (Ophanim primordial vaincu)",
+  "tooltip.divinesouls.summon_charges": "Charges : %s/%s",
+  "message.divinesouls.summon_depleted": "La relique est épuisée ! Rechargez-la sur une enclume."
 }

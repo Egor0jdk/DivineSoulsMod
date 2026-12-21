@@ -29,31 +29,55 @@ import java.util.Optional
 class DreamerCatacombsStructure(settings: StructureSettings) : Structure(settings) {
     companion object {
         val CODEC: MapCodec<DreamerCatacombsStructure> = simpleCodec(::DreamerCatacombsStructure)
-        val LOOT_ID = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "chests/dream_catacombs"))
+        val LOOT_ID: net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "chests/dream_catacombs"))
     }
 
     override fun findGenerationPoint(context: GenerationContext): Optional<GenerationStub> {
         val chunkPos: ChunkPos = context.chunkPos()
-        val x = chunkPos.middleBlockX
-        val z = chunkPos.middleBlockZ
+        val baseX = chunkPos.middleBlockX
+        val baseZ = chunkPos.middleBlockZ
         val gen = context.chunkGenerator()
         val ha = context.heightAccessor()
         val rs = context.randomState()
-        val topY = gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ha, rs)
-        if (topY < 70 || topY > 104) return Optional.empty()
 
         val probes = listOf(
             -20 to 0, 20 to 0, 0 to -20, 0 to 26,
             -18 to -18, 18 to -18, -18 to 22, 18 to 22
         )
-        for ((ox, oz) in probes) {
-            val py = gen.getBaseHeight(x + ox, z + oz, Heightmap.Types.WORLD_SURFACE_WG, ha, rs)
-            if (py < topY - 3 || py > topY + 4) {
-                return Optional.empty()
+
+        var bestCenter: BlockPos? = null
+        var bestSpread = Int.MAX_VALUE
+
+        for (ox in -64..64 step 16) {
+            for (oz in -64..64 step 16) {
+                val x = baseX + ox
+                val z = baseZ + oz
+                val topY = gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ha, rs)
+                if (topY !in 68..108) continue
+
+                var minH = topY
+                var maxH = topY
+                var ok = true
+                for ((px, pz) in probes) {
+                    val py = gen.getBaseHeight(x + px, z + pz, Heightmap.Types.WORLD_SURFACE_WG, ha, rs)
+                    if (py < 60) {
+                        ok = false
+                        break
+                    }
+                    if (py < minH) minH = py
+                    if (py > maxH) maxH = py
+                }
+                if (!ok) continue
+
+                val spread = maxH - minH
+                if (spread <= 12 && spread < bestSpread) {
+                    bestSpread = spread
+                    bestCenter = BlockPos(x, topY, z)
+                }
             }
         }
 
-        val center = BlockPos(x, topY, z)
+        val center = bestCenter ?: return Optional.empty()
         return Optional.of(GenerationStub(center) { builder -> builder.addPiece(DreamerCatacombsPiece(center)) })
     }
 
@@ -69,7 +93,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             this.center = center
         }
 
-        constructor(ctx: StructurePieceSerializationContext, tag: net.minecraft.nbt.CompoundTag) : super(
+        constructor(@Suppress("UNUSED_PARAMETER") ctx: StructurePieceSerializationContext, tag: net.minecraft.nbt.CompoundTag) : super(
             ModStructures.DREAMER_CATACOMBS_PIECE.get(), tag
         ) {
             this.center = BlockPos(tag.getInt("CX"), tag.getInt("CY"), tag.getInt("CZ"))
@@ -94,7 +118,6 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             val reinforced = ModBlocks.REINFORCED_DREAMSLATE.get().defaultBlockState()
             val seal = ModBlocks.DREAM_SEAL_BARRIER.get().defaultBlockState()
             val frame = ModBlocks.ALLEY_PORTAL_FRAME.get().defaultBlockState()
-            val portalX = ModBlocks.ALLEY_PORTAL.get().defaultBlockState().setValue(AlleyPortalBlock.AXIS, Direction.Axis.X)
 
             fun put(p: BlockPos, state: BlockState) {
                 if (box.isInside(p)) level.setBlock(p, state, 2)
@@ -136,29 +159,46 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             for (dx in -1..1) for (dz in -1..1) put(center.offset(dx, 1, dz), chiseled)
             put(center.offset(0, 2, 0), ModBlocks.DREAMER_ALTAR.get().defaultBlockState())
 
-            // 2. ЧИСТАЯ ЛЕСТНИЦА ВНИЗ НА ЮЖНОМ КРАЮ АРЕНЫ (z = 16..24, спуск до floorY = -11)
+            // 2. ЧИСТАЯ ЛЕСТНИЦА ВНИЗ НА ЮЖНОМ КРАЮ АРЕНЫ (полностью зашитые стены и аккуратный вход)
             for (dx in -2..2) {
-                for (dz in 16..18) {
+                for (dz in 15..18) {
+                    put(center.offset(dx, 0, dz), if (kotlin.math.abs(dx) == 2) chiseled else slate)
                     for (dy in 1..4) {
-                        val isWall = kotlin.math.abs(dx) == 2 || dy == 4
-                        put(center.offset(dx, dy, dz), if (isWall) (if (dy == 4) slate else pillar) else air)
+                        val isSidePillar = kotlin.math.abs(dx) == 2 && (dz == 15 || dz == 18)
+                        val isSideWall = kotlin.math.abs(dx) == 2
+                        val isRoof = dy == 4
+                        val block = when {
+                            isSidePillar -> if (dy == 4) chiseled else pillar
+                            isRoof -> slate
+                            isSideWall -> brickVar(random)
+                            else -> air
+                        }
+                        put(center.offset(dx, dy, dz), block)
                     }
                 }
             }
             for (step in 0..10) {
                 val sz = 14 + step
                 val sy = -step
+                val maxWallY = if (sz <= 18) 3 else 0
                 for (dx in -2..2) {
                     put(center.offset(dx, sy - 1, sz), slate)
-                    for (h in 0..5) {
-                        val pos = center.offset(dx, sy + h, sz)
+                    for (y in sy..maxWallY) {
+                        val pos = center.offset(dx, y, sz)
                         when {
                             kotlin.math.abs(dx) == 2 -> put(pos, brickVar(random))
-                            h == 5 -> put(pos, slate)
-                            h == 0 -> put(pos, stairDown)
-                            else -> put(pos, air)
+                            y == maxWallY && sz > 18 -> put(pos, slate)
+                            y == sy -> put(pos, stairDown)
+                            y <= sy + 4 -> put(pos, air)
+                            else -> put(pos, brickVar(random))
                         }
                     }
+                }
+            }
+            // Закрываем торцевую стену лестничного колодца на z = 25 (от floorY до поверхности)
+            for (dx in -2..2) {
+                for (y in -11..0) {
+                    put(center.offset(dx, y, 25), brickVar(random))
                 }
             }
 
@@ -181,7 +221,7 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
             fun carveMaze(cx: Int, cz: Int) {
                 visited[cx][cz] = true
                 val dirs = mutableListOf(0, 1, 2, 3)
-                java.util.Collections.shuffle(dirs, detRng)
+                dirs.shuffle(detRng)
                 for (d in dirs) {
                     val nx = cx + if (d == 2) -1 else if (d == 3) 1 else 0
                     val nz = cz + if (d == 0) -1 else if (d == 1) 1 else 0

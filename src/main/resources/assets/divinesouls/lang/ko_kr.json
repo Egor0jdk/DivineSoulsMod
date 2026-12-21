@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "타락한 세라핌",
   "entity.divinesouls.fallen_apostle": "타락한 사도",
   "entity.divinesouls.abyssal_lurker": "심연 잠복자",
-  "entity.divinesouls.deepslate_armadillo": "심층암 아르마딜로",
+  "entity.divinesouls.deepslate_armadillo": "심층암 천산갑",
   "item.divinesouls.sorrow_wraith_spawn_egg": "비탄의 망령 생성 알",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "쌍둥이 위더 생성 알",
   "item.divinesouls.meadow_slime_spawn_egg": "목초지 슬라임 생성 알",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "타락한 세라핌 생성 알",
   "item.divinesouls.fallen_apostle_spawn_egg": "타락한 사도 생성 알",
   "item.divinesouls.abyssal_lurker_spawn_egg": "심연 잠복자 생성 알",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "심층암 아르마딜로 생성 알",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "심층암 천산갑 생성 알",
   "advancements.divinesouls.kill_warden.title": "문지기 타도",
   "advancements.divinesouls.kill_warden.description": "심연의 수호자를 처치하고 고대 룬 제작을 위한 영혼을 얻으세요",
   "advancements.divinesouls.kill_wither.title": "위더 정복자",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "한밤의 압력판",
   "block.divinesouls.midnight_button": "한밤의 버튼",
   "item.divinesouls.abyssal_stew": "심연의 수상한 스튜",
-  "gui.divinesouls.world_completed": "월드 클리어 (원초의 오파님 처치 완료)"
+  "gui.divinesouls.world_completed": "월드 클리어 (원초의 오파님 처치 완료)",
+  "tooltip.divinesouls.summon_charges": "충전량: %s/%s",
+  "message.divinesouls.summon_depleted": "성물이 고갈되었습니다! 모루에서 재충전하세요."
 }

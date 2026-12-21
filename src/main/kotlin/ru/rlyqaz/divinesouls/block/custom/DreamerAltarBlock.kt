@@ -58,7 +58,14 @@ class DreamerAltarBlock(properties: Properties) : Block(properties) {
         if (!level.isClientSide) {
             val serverLevel = level as ServerLevel
             if (!player.abilities.instabuild) {
-                stack.shrink(1)
+                if (!ru.rlyqaz.divinesouls.item.custom.BossSummonRelicItem.consumeCharge(stack)) {
+                    player.displayClientMessage(
+                        Component.translatable("message.divinesouls.summon_depleted").withStyle(ChatFormatting.RED),
+                        true
+                    )
+                    serverLevel.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.9f, 0.8f)
+                    return ItemInteractionResult.sidedSuccess(level.isClientSide)
+                }
             }
 
             val bolt = LightningBolt(EntityType.LIGHTNING_BOLT, serverLevel)

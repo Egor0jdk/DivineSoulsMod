@@ -48,6 +48,19 @@ object OphanimSummonHandler {
             return
         }
 
+        if (!event.entity.isCreative) {
+            if (!ru.rlyqaz.divinesouls.item.custom.BossSummonRelicItem.consumeCharge(event.itemStack)) {
+                event.entity.displayClientMessage(
+                    Component.translatable("message.divinesouls.summon_depleted").withStyle(ChatFormatting.RED),
+                    true
+                )
+                level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.9f, 0.8f)
+                event.isCanceled = true
+                event.cancellationResult = InteractionResult.SUCCESS
+                return
+            }
+        }
+
         val center = pos.below(2)
         val reinforced = ModBlocks.REINFORCED_DREAMSLATE.get().defaultBlockState()
         for (off in FinalAlleyFeature.CRYSTAL_PYLON_OFFSETS) {
@@ -71,7 +84,6 @@ object OphanimSummonHandler {
         level.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 1.5f, 0.9f)
         level.sendParticles(ParticleTypes.END_ROD, pos.x + 0.5, pos.y + 2.5, pos.z + 0.5, 80, 2.0, 2.0, 2.0, 0.12)
 
-        if (!event.entity.isCreative) event.itemStack.shrink(1)
         event.isCanceled = true
         event.cancellationResult = InteractionResult.SUCCESS
     }

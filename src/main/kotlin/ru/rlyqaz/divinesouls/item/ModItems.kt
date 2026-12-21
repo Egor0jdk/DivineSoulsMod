@@ -690,7 +690,7 @@ object ModItems {
 
     // Осквернённый крест (вставляется в рамку Алтаря Дьявола в Усопших землях и переворачивается)
     val PROFANED_CROSS: Supplier<Item> = registerItem("profaned_cross") {
-        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+        Item(Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant())
     }
 
     // Пепельный компас (указывает в Бездне направление к ближайшему Алтарю Дьявола в Усопших землях)
@@ -979,7 +979,10 @@ object ModItems {
         )
     }
     val TWINS_SIGIL: Supplier<Item> = registerItem("twins_sigil") {
-        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+        ru.rlyqaz.divinesouls.item.custom.BossSummonRelicItem(
+            Item.Properties().durability(3).rarity(Rarity.EPIC).fireResistant(),
+            { NIGHTMARE_GLOB.get() }
+        )
     }
 
     val SOMNITE_NUGGET: Supplier<Item> = registerItem("somnite_nugget") {
@@ -1027,7 +1030,7 @@ object ModItems {
 
     val DREAMER_CALL: Supplier<Item> = registerItem("dreamer_call") {
         ru.rlyqaz.divinesouls.item.custom.DreamerCallItem(
-            Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+            Item.Properties().durability(4).rarity(Rarity.EPIC).fireResistant()
         )
     }
     val DREAMER_SOUL: Supplier<Item> = registerItem("dreamer_soul") {
@@ -1054,7 +1057,10 @@ object ModItems {
         Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())
     }
     val CREATION_HEART: Supplier<Item> = registerItem("creation_heart") {
-        Item(Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+        ru.rlyqaz.divinesouls.item.custom.BossSummonRelicItem(
+            Item.Properties().durability(2).rarity(Rarity.EPIC).fireResistant(),
+            { CREATION_FRAGMENT.get() }
+        )
     }
     val DIVINE_SOUL: Supplier<Item> = registerItem("divine_soul") {
         Item(Item.Properties().rarity(Rarity.EPIC).fireResistant())

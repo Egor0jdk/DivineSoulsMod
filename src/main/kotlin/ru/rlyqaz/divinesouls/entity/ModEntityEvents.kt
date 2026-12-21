@@ -337,6 +337,9 @@ object ModEntityEvents {
             event.registerLayerDefinition(DeepslateArmadilloModel.LAYER_LOCATION) {
                 DeepslateArmadilloModel.createBodyLayer()
             }
+            event.registerLayerDefinition(ru.rlyqaz.divinesouls.entity.client.DeepslateArmadilloCurledModel.LAYER_LOCATION) {
+                ru.rlyqaz.divinesouls.entity.client.DeepslateArmadilloCurledModel.createBodyLayer()
+            }
             event.registerLayerDefinition(MidnightStagModel.LAYER_LOCATION) {
                 MidnightStagModel.createBodyLayer()
             }

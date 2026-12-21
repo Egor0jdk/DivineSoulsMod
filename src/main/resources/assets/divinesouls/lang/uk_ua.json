@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "Грішний Серафим",
   "entity.divinesouls.fallen_apostle": "Грішний апостол",
   "entity.divinesouls.abyssal_lurker": "Глибинний наглядач",
-  "entity.divinesouls.deepslate_armadillo": "Глибосланцевий броненосець",
+  "entity.divinesouls.deepslate_armadillo": "Глибосланцевий панголін",
   "item.divinesouls.sorrow_wraith_spawn_egg": "Яйце виклику привида скорботи",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "Яйце виклику близнюків Візера",
   "item.divinesouls.meadow_slime_spawn_egg": "Яйце виклику лучного слимака",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "Яйце виклику Грішного Серафима",
   "item.divinesouls.fallen_apostle_spawn_egg": "Яйце виклику Грішного апостола",
   "item.divinesouls.abyssal_lurker_spawn_egg": "Яйце виклику глибинного наглядача",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "Яйце виклику глибосланцевого броненосця",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "Яйце виклику глибосланцевого панголіна",
   "advancements.divinesouls.kill_warden.title": "Повалення Брамника",
   "advancements.divinesouls.kill_warden.description": "Здолайте Боронителя глибин і зберіть його душу для створення Стародавньої руни",
   "advancements.divinesouls.kill_wither.title": "Нищитель Візера",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "Опівнічна натискна плита",
   "block.divinesouls.midnight_button": "Опівнічна кнопка",
   "item.divinesouls.abyssal_stew": "Загадкове рагу Безодні",
-  "gui.divinesouls.world_completed": "Світ пройдено (Первозданний Офанім переможений)"
+  "gui.divinesouls.world_completed": "Світ пройдено (Первозданний Офанім переможений)",
+  "tooltip.divinesouls.summon_charges": "Заряди: %s/%s",
+  "message.divinesouls.summon_depleted": "Реліквію виснажено! Перезарядіть її на ковадлі."
 }

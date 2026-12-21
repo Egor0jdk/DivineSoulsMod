@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "Serafín caído",
   "entity.divinesouls.fallen_apostle": "Apóstol caído",
   "entity.divinesouls.abyssal_lurker": "Acechador abisal",
-  "entity.divinesouls.deepslate_armadillo": "Armadillo de pizarra profunda",
+  "entity.divinesouls.deepslate_armadillo": "Pangolín de pizarra profunda",
   "item.divinesouls.sorrow_wraith_spawn_egg": "Generar espectro del pesar",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "Generar gemelos del Wither",
   "item.divinesouls.meadow_slime_spawn_egg": "Generar slime de pradera",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "Generar serafín caído",
   "item.divinesouls.fallen_apostle_spawn_egg": "Generar apóstol caído",
   "item.divinesouls.abyssal_lurker_spawn_egg": "Generar acechador abisal",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "Generar armadillo de pizarra profunda",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "Generar pangolín de pizarra profunda",
   "advancements.divinesouls.kill_warden.title": "Derrocando al guardián",
   "advancements.divinesouls.kill_warden.description": "Derrota al Guardián de las profundidades y reclama su alma para forjar la runa antigua",
   "advancements.divinesouls.kill_wither.title": "Vencedor del Wither",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "Placa de presión de medianoche",
   "block.divinesouls.midnight_button": "Botón de medianoche",
   "item.divinesouls.abyssal_stew": "Estofado misterioso del Abismo",
-  "gui.divinesouls.world_completed": "Mundo completado (Ofanim Primordial derrotado)"
+  "gui.divinesouls.world_completed": "Mundo completado (Ofanim Primordial derrotado)",
+  "tooltip.divinesouls.summon_charges": "Cargas: %s/%s",
+  "message.divinesouls.summon_depleted": "¡La reliquia está agotada! Recárgala en un yunque."
 }

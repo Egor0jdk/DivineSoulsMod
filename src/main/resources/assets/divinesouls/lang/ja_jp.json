@@ -222,7 +222,7 @@
   "entity.divinesouls.fallen_seraph": "堕天の熾天使",
   "entity.divinesouls.fallen_apostle": "堕落の使徒",
   "entity.divinesouls.abyssal_lurker": "深淵に潜む者",
-  "entity.divinesouls.deepslate_armadillo": "深層岩アルマジロ",
+  "entity.divinesouls.deepslate_armadillo": "深層岩センザンコウ",
   "item.divinesouls.sorrow_wraith_spawn_egg": "悲嘆の亡霊のスポーンエッグ",
   "item.divinesouls.twin_wither_skeleton_spawn_egg": "ウィザーツインズのスポーンエッグ",
   "item.divinesouls.meadow_slime_spawn_egg": "草原スライムのスポーンエッグ",
@@ -254,7 +254,7 @@
   "item.divinesouls.fallen_seraph_spawn_egg": "堕天の熾天使のスポーンエッグ",
   "item.divinesouls.fallen_apostle_spawn_egg": "堕落の使徒のスポーンエッグ",
   "item.divinesouls.abyssal_lurker_spawn_egg": "深淵に潜む者のスポーンエッグ",
-  "item.divinesouls.deepslate_armadillo_spawn_egg": "深層岩アルマジロのスポーンエッグ",
+  "item.divinesouls.deepslate_armadillo_spawn_egg": "深層岩センザンコウのスポーンエッグ",
   "advancements.divinesouls.kill_warden.title": "門番の打倒",
   "advancements.divinesouls.kill_warden.description": "深淵の守護者を倒し、古代のルーンを作るためにその魂を手に入れる",
   "advancements.divinesouls.kill_wither.title": "ウィザーの征服者",
@@ -524,5 +524,7 @@
   "block.divinesouls.midnight_pressure_plate": "ミッドナイトの感圧板",
   "block.divinesouls.midnight_button": "ミッドナイトのボタン",
   "item.divinesouls.abyssal_stew": "深淵の怪しげなシチュー",
-  "gui.divinesouls.world_completed": "ワールドクリア（原初のオファニム撃破済み）"
+  "gui.divinesouls.world_completed": "ワールドクリア（原初のオファニム撃破済み）",
+  "tooltip.divinesouls.summon_charges": "チャージ: %s/%s",
+  "message.divinesouls.summon_depleted": "聖遺物の力が尽きた！金床で再充填しよう。"
 }

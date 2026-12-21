@@ -35,7 +35,8 @@ object FortressTwinsInjector {
         val searchX: Int,
         val searchZ: Int,
         val minY: Int,
-        val maxY: Int
+        val maxY: Int,
+        var retries: Int = 0
     )
 
     private data class BridgeSpot(
@@ -100,7 +101,10 @@ object FortressTwinsInjector {
                 if (!allLoaded) break
             }
             if (!allLoaded) {
-                pendingArenas.add(task)
+                task.retries++
+                if (task.retries != 100) {
+                    pendingArenas.add(task)
+                }
                 break
             }
 

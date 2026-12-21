@@ -64,7 +64,18 @@ object ModSounds {
     val SCULK_CRAWLER_STEP: DeferredHolder<SoundEvent, SoundEvent> = registerSound("sculk_crawler_step")
     val SCULK_CRAWLER_ECHO: DeferredHolder<SoundEvent, SoundEvent> = registerSound("sculk_crawler_echo")
 
+    // ============= ГЛУБИННЫЙ СОГЛЯДАТАЙ (ABYSSAL LURKER) =============
+    val ABYSSAL_LURKER_AMBIENT_1: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_ambient_1")
+    val ABYSSAL_LURKER_AMBIENT_2: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_ambient_2")
+    val ABYSSAL_LURKER_HURT_1: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_hurt_1")
+    val ABYSSAL_LURKER_HURT_2: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_hurt_2")
+    val ABYSSAL_LURKER_ALERT_1: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_alert_1")
+    val ABYSSAL_LURKER_ALERT_2: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_alert_2")
+    val ABYSSAL_LURKER_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_death")
+    val ABYSSAL_LURKER_STEP: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_step")
+
     val END_STAFF_SHOOT: Supplier<SoundEvent> = registerSound("end_staff_shoot")
+    val ONEIRITE_STAFF_SHOOT: Supplier<SoundEvent> = registerSound("oneirite_staff_shoot")
 
     // ==================== САУНДТРЕКИ (MUSIC) ====================
     val MUSIC_INSOMNIA: DeferredHolder<SoundEvent, SoundEvent> = registerSound("music_insomnia")

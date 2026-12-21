@@ -3,7 +3,7 @@
   "category": "equipment",
   "pattern": [
     "PEP",
-    "PFP",
+    "CFC",
     "PEP"
   ],
   "key": {
@@ -12,6 +12,9 @@
     },
     "P": {
       "item": "divinesouls:deepslate_plate"
+    },
+    "C": {
+      "item": "divinesouls:sculk_chitin"
     },
     "F": {
       "item": "divinesouls:sensor_fang"

@@ -37,27 +37,43 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
     }
 
     override fun findGenerationPoint(context: GenerationContext): Optional<GenerationStub> {
-        val bx = context.chunkPos().middleBlockX
-        val bz = context.chunkPos().middleBlockZ
+        val baseX = context.chunkPos().middleBlockX
+        val baseZ = context.chunkPos().middleBlockZ
         val biomeSource = context.chunkGenerator().biomeSource
         val sampler = context.randomState().sampler()
         val alleyKey = net.minecraft.resources.ResourceKey.create(
             net.minecraft.core.registries.Registries.BIOME,
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("divinesouls", "twilight_alley")
         )
-        // Проверяем, что в радиусе 48 блоков по всем 4 сторонам тоже биом Сумеречной аллеи (ставим арену в центре биома!)
-        val offsets = listOf(Pair(48, 0), Pair(-48, 0), Pair(0, 48), Pair(0, -48))
-        for ((ox, oz) in offsets) {
-            val b = biomeSource.getNoiseBiome((bx + ox) shr 2, 21, (bz + oz) shr 2, sampler)
-            if (!b.`is`(alleyKey)) return Optional.empty()
-        }
-        // Идеально ровная высота арены Y = 84
-        val center = BlockPos(bx, 84, bz)
-        return Optional.of(
-            GenerationStub(center) { builder: StructurePiecesBuilder ->
-                builder.addPiece(Piece(center))
-            }
+        val offsets = listOf(
+            Pair(58, 0), Pair(-58, 0), Pair(0, 58), Pair(0, -58),
+            Pair(41, 41), Pair(-41, 41), Pair(41, -41), Pair(-41, -41)
         )
+
+        for (ox in -64..64 step 16) {
+            for (oz in -64..64 step 16) {
+                val bx = baseX + ox
+                val bz = baseZ + oz
+                if (!biomeSource.getNoiseBiome(bx shr 2, 21, bz shr 2, sampler).`is`(alleyKey)) continue
+                var fits = true
+                for ((dx, dz) in offsets) {
+                    val b = biomeSource.getNoiseBiome((bx + dx) shr 2, 21, (bz + dz) shr 2, sampler)
+                    if (!b.`is`(alleyKey)) {
+                        fits = false
+                        break
+                    }
+                }
+                if (fits) {
+                    val center = BlockPos(bx, 84, bz)
+                    return Optional.of(
+                        GenerationStub(center) { builder: StructurePiecesBuilder ->
+                            builder.addPiece(Piece(center))
+                        }
+                    )
+                }
+            }
+        }
+        return Optional.empty()
     }
 
     override fun type(): StructureType<*> = ModStructures.TWILIGHT_SANCTUARY.get()
@@ -69,7 +85,7 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
             ModStructures.TWILIGHT_SANCTUARY_PIECE.get(),
             0,
             BoundingBox(
-                center.x - CLEAR_RADIUS, 48, center.z - CLEAR_RADIUS,
+                center.x - CLEAR_RADIUS, 24, center.z - CLEAR_RADIUS,
                 center.x + CLEAR_RADIUS, 126, center.z + CLEAR_RADIUS
             )
         ) {
@@ -160,8 +176,8 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
 
                     if (dist > edgeR) {
                         // В кольце пустоты чистим только если в этой колонке реально есть остров
-                        if (topSurfaceY > 48) {
-                            for (by in minOf(topSurfaceY, center.y) downTo 48) {
+                        if (topSurfaceY > 24) {
+                            for (by in minOf(topSurfaceY, center.y) downTo 24) {
                                 val p = BlockPos(wx, by, wz)
                                 if (!level.getBlockState(p).isAir) {
                                     level.setBlock(p, airState, 2)
@@ -175,7 +191,7 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                     val coneDepth = ((1.0 - norm * norm) * 18.0).toInt().coerceAtLeast(0)
 
                     // Снизу конуса чистим только до первого пустого блока (не сканируя всю пустоту до Y=50)
-                    for (by in (center.y - coneDepth - 1) downTo 48) {
+                    for (by in (center.y - coneDepth - 1) downTo 24) {
                         val p = BlockPos(wx, by, wz)
                         if (level.getBlockState(p).isAir) break
                         level.setBlock(p, airState, 2)
@@ -273,7 +289,7 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                         val isEntranceSpan = (abs(dx) <= 2 || abs(dz) <= 2)
                         val ringPos = center.offset(dx, 8, dz)
                         setIfInside(ringPos, if (isEntranceSpan) slabTop else chiseledBricks)
-                        if (!isEntranceSpan && dSq >= 145) {
+                        if (!isEntranceSpan && dSq >= 145 && abs(dx) != 3 && abs(dz) != 3) {
                             setIfInside(ringPos.above(), wall)
                         }
                         if (!isEntranceSpan && dSq in 121..130 && (abs(dx) == 8 && abs(dz) == 8)) {
@@ -348,10 +364,10 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                 }
             }
 
-            // Соединяем все секции ограды (MIDNIGHT_BRICK_WALL) на верхнем ярусе ротонды и обелисков
+            // Двусторонний пересчёт соединений всех секций ограды (MIDNIGHT_BRICK_WALL) на y = 1, 9, 10
             for (dx in -28..28) {
                 for (dz in -28..28) {
-                    for (wy in listOf(9, 10)) {
+                    for (wy in listOf(1, 9, 10)) {
                         val wPos = center.offset(dx, wy, dz)
                         if (!box.isInside(wPos)) continue
                         val cur = level.getBlockState(wPos)
@@ -359,9 +375,18 @@ class TwilightSanctuaryStructure(settings: StructureSettings) : Structure(settin
                             var updated = cur
                             for (dir in Direction.Plane.HORIZONTAL) {
                                 val neighborPos = wPos.relative(dir)
-                                updated = updated.updateShape(dir, level.getBlockState(neighborPos), level, wPos, neighborPos)
+                                val nState = level.getBlockState(neighborPos)
+                                updated = updated.updateShape(dir, nState, level, wPos, neighborPos)
+                                if (nState.`is`(ModBlocks.MIDNIGHT_BRICK_WALL.get())) {
+                                    val nUpd = nState.updateShape(dir.opposite, updated, level, neighborPos, wPos)
+                                    if (nUpd != nState) {
+                                        level.setBlock(neighborPos, nUpd, 2)
+                                    }
+                                }
                             }
-                            level.setBlock(wPos, updated, 2)
+                            if (updated != cur) {
+                                level.setBlock(wPos, updated, 2)
+                            }
                         }
                     }
                 }

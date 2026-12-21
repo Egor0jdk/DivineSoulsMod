@@ -124,6 +124,24 @@ class DivineSoulsJeiPlugin : IModPlugin {
             )
         }
 
+        val summonRecharges: List<Triple<String, Item, Item>> = listOf(
+            Triple("jei_recharge_twins_sigil", ModItems.TWINS_SIGIL.get(), ModItems.NIGHTMARE_GLOB.get()),
+            Triple("jei_recharge_dreamer_call", ModItems.DREAMER_CALL.get(), ModItems.PHANTOM_PLASMA.get()),
+            Triple("jei_recharge_creation_heart", ModItems.CREATION_HEART.get(), ModItems.CREATION_FRAGMENT.get())
+        )
+        for ((id, relic, mat) in summonRecharges) {
+            val depleted = ItemStack(relic).apply { damageValue = 1 }
+            val recharged = ItemStack(relic).apply { damageValue = 0 }
+            recipes.add(
+                anvilFactory.createAnvilRecipe(
+                    listOf(depleted),
+                    listOf(ItemStack(mat)),
+                    listOf(recharged),
+                    ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, id)
+                )
+            )
+        }
+
         registration.addRecipes(RecipeTypes.ANVIL, recipes)
     }
 
