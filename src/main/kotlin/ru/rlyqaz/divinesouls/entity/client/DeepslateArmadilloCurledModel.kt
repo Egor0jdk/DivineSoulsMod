@@ -15,7 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
 
-/** DeepslateArmadilloCurledModel — Отдельная 3D-модель скрученного в чешуйчатый шар Глубинного панголина */
+/** DeepslateArmadilloCurledModel — Ванильно-стилизованная симметричная скрученная модель Глубинного панголина */
 class DeepslateArmadilloCurledModel(root: ModelPart) : EntityModel<DeepslateArmadilloEntity>() {
 
     companion object {
@@ -28,24 +28,14 @@ class DeepslateArmadilloCurledModel(root: ModelPart) : EntityModel<DeepslateArma
             val mesh = MeshDefinition()
             val root = mesh.root
 
-            val curledShell = root.addOrReplaceChild(
+            root.addOrReplaceChild(
                 "curled_shell",
                 CubeListBuilder.create()
                     .texOffs(0, 0)
                     .addBox(-5.0f, -10.0f, -5.0f, 10.0f, 10.0f, 10.0f, CubeDeformation(0.0f))
                     .texOffs(0, 20)
-                    .addBox(-6.0f, -9.0f, -4.0f, 12.0f, 8.0f, 8.0f, CubeDeformation(0.0f))
-                    .texOffs(0, 36)
-                    .addBox(-4.0f, -11.0f, -6.0f, 8.0f, 10.0f, 12.0f, CubeDeformation(0.0f)),
+                    .addBox(-6.0f, -9.0f, -4.0f, 12.0f, 8.0f, 8.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, 24.0f, 0.0f)
-            )
-
-            curledShell.addOrReplaceChild(
-                "wrapped_tail",
-                CubeListBuilder.create()
-                    .texOffs(40, 0)
-                    .addBox(4.5f, -7.5f, -3.5f, 2.0f, 5.0f, 7.0f, CubeDeformation(0.0f)),
-                PartPose.offset(0.0f, 0.0f, 0.0f)
             )
 
             return LayerDefinition.create(mesh, 64, 64)

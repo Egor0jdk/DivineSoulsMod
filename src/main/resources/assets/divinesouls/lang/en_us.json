@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "Abyssal Mystery Stew",
   "gui.divinesouls.world_completed": "World Completed (Primordial Ophanim Defeated)",
   "tooltip.divinesouls.summon_charges": "Charges: %s/%s",
-  "message.divinesouls.summon_depleted": "The relic is depleted! Recharge it on an Anvil."
+  "message.divinesouls.summon_depleted": "The relic is depleted! Recharge it on an Anvil.",
+  "message.divinesouls.twins_arena_protected": "The Twilight Seal protects the arena while the Twins live!"
 }

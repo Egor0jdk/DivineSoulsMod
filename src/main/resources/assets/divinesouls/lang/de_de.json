@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "Seltsamer Abgrund-Eintopf",
   "gui.divinesouls.world_completed": "Welt abgeschlossen (Urtümlicher Ophanim besiegt)",
   "tooltip.divinesouls.summon_charges": "Ladungen: %s/%s",
-  "message.divinesouls.summon_depleted": "Das Relikt ist erschöpft! Lade es an einem Amboss auf."
+  "message.divinesouls.summon_depleted": "Das Relikt ist erschöpft! Lade es an einem Amboss auf.",
+  "message.divinesouls.twins_arena_protected": "Das Zwielichtsiegel schützt die Arena, solange die Zwillinge leben!"
 }

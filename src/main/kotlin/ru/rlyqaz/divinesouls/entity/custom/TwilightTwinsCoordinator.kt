@@ -42,6 +42,7 @@ object TwilightTwinsCoordinator {
     }
 
     fun spawnDuoAtAltar(level: ServerLevel, altarPos: BlockPos) {
+        restoreSanctuaryIslandFloor(level, altarPos.below(3))
         val axeTwin = ModEntities.TWILIGHT_TWIN_AXE.get().create(level) ?: return
         val bowTwin = ModEntities.TWILIGHT_TWIN_BOW.get().create(level) ?: return
 
@@ -271,5 +272,84 @@ object TwilightTwinsCoordinator {
     }
     private fun removeBar(player: ServerPlayer) {
         playerBars.remove(player.uuid)?.removePlayer(player)
+    }
+
+    private fun restoreSanctuaryIslandFloor(level: ServerLevel, center: BlockPos) {
+        val grassState = ru.rlyqaz.divinesouls.block.ModBlocks.MIDNIGHT_GRASS_BLOCK.get().defaultBlockState()
+        val dirtState = ru.rlyqaz.divinesouls.block.ModBlocks.MIDNIGHT_DIRT.get().defaultBlockState()
+        val bricks = ru.rlyqaz.divinesouls.block.ModBlocks.MIDNIGHT_BRICKS.get().defaultBlockState()
+        val chiseled = ru.rlyqaz.divinesouls.block.ModBlocks.CHISELED_MIDNIGHT_BRICKS.get().defaultBlockState()
+        val polished = ru.rlyqaz.divinesouls.block.ModBlocks.POLISHED_MIDNIGHT_SLATE.get().defaultBlockState()
+
+        for (dx in -54..54) {
+            for (dz in -54..54) {
+                val distSq = dx * dx + dz * dz
+                if (distSq > 54 * 54) continue
+                val wx = center.x + dx
+                val wz = center.z + dz
+                val topPos = BlockPos(wx, center.y, wz)
+                val underPos = BlockPos(wx, center.y - 1, wz)
+                val onPath = (kotlin.math.abs(dx) <= 2 || kotlin.math.abs(dz) <= 2)
+                val onPlaza = distSq <= 144
+
+                val desiredTop = when {
+                    onPlaza -> if (dx == 0 || dz == 0) polished else bricks
+                    onPath -> when {
+                        kotlin.math.abs(dx) == 2 || kotlin.math.abs(dz) == 2 -> polished
+                        dx == 0 || dz == 0 -> chiseled
+                        else -> bricks
+                    }
+                    else -> grassState
+                }
+                val topCur = level.getBlockState(topPos)
+                if (topCur.isAir || !topCur.fluidState.isEmpty || topCur.canBeReplaced()) {
+                    level.setBlock(topPos, desiredTop, 2)
+                }
+                val underCur = level.getBlockState(underPos)
+                if (underCur.isAir || !underCur.fluidState.isEmpty || underCur.canBeReplaced()) {
+                    level.setBlock(underPos, dirtState, 2)
+                }
+            }
+        }
+    }
+
+    private fun isInsideActiveTwinsArena(level: ServerLevel, pos: BlockPos): Boolean {
+        val searchBox = net.minecraft.world.phys.AABB(pos).inflate(64.0)
+        val twins = level.getEntitiesOfClass(Monster::class.java, searchBox) {
+            (it is TwilightTwinAxeEntity || it is TwilightTwinBowEntity) && it.isAlive && !it.isRemoved
+        }
+        for (twin in twins) {
+            val anchor = when (twin) {
+                is TwilightTwinAxeEntity -> twin.arenaCenter
+                is TwilightTwinBowEntity -> twin.arenaCenter
+                else -> null
+            } ?: twin.blockPosition()
+            val dx = (pos.x - anchor.x).toDouble()
+            val dz = (pos.z - anchor.z).toDouble()
+            if (dx * dx + dz * dz <= 58.0 * 58.0 && pos.y in (anchor.y - 22)..(anchor.y + 30)) {
+                return true
+            }
+        }
+        return false
+    }
+
+    @SubscribeEvent
+    fun onArenaBlockBreak(event: net.neoforged.neoforge.event.level.BlockEvent.BreakEvent) {
+        val level = event.level as? ServerLevel ?: return
+        if (event.player.isCreative) return
+        if (isInsideActiveTwinsArena(level, event.pos)) {
+            event.isCanceled = true
+            event.player.displayClientMessage(
+                Component.translatable("message.divinesouls.twins_arena_protected")
+                    .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE),
+                true
+            )
+        }
+    }
+
+    @SubscribeEvent
+    fun onArenaExplosion(event: net.neoforged.neoforge.event.level.ExplosionEvent.Detonate) {
+        val level = event.level as? ServerLevel ?: return
+        event.affectedBlocks.removeIf { pos -> isInsideActiveTwinsArena(level, pos) }
     }
 }

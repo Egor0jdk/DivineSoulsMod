@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "Estofado misterioso del Abismo",
   "gui.divinesouls.world_completed": "Mundo completado (Ofanim Primordial derrotado)",
   "tooltip.divinesouls.summon_charges": "Cargas: %s/%s",
-  "message.divinesouls.summon_depleted": "¡La reliquia está agotada! Recárgala en un yunque."
+  "message.divinesouls.summon_depleted": "¡La reliquia está agotada! Recárgala en un yunque.",
+  "message.divinesouls.twins_arena_protected": "¡El Sello del Crepúsculo protege la arena mientras vivan los Gemelos!"
 }

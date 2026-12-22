@@ -15,7 +15,7 @@ import net.minecraft.util.Mth
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.entity.custom.DeepslateArmadilloEntity
 
-/** DeepslateArmadilloModel — 3D-модель и анимации развёрнутого Глубинного панголина */
+/** DeepslateArmadilloModel — Ванильно-стилизованная модель развёрнутого Глубинного панголина (целые пиксели) */
 class DeepslateArmadilloModel(root: ModelPart) : EntityModel<DeepslateArmadilloEntity>() {
 
     companion object {
@@ -42,13 +42,13 @@ class DeepslateArmadilloModel(root: ModelPart) : EntityModel<DeepslateArmadilloE
                 "head",
                 CubeListBuilder.create()
                     .texOffs(30, 0)
-                    .addBox(-2.0f, -2.5f, -5.0f, 4.0f, 4.0f, 5.0f, CubeDeformation(0.0f))
+                    .addBox(-2.0f, -2.0f, -5.0f, 4.0f, 4.0f, 5.0f, CubeDeformation(0.0f))
                     .texOffs(48, 0)
-                    .addBox(-1.5f, -1.5f, -8.0f, 3.0f, 3.0f, 3.0f, CubeDeformation(0.0f))
+                    .addBox(-1.0f, -1.0f, -8.0f, 2.0f, 3.0f, 3.0f, CubeDeformation(0.0f))
                     .texOffs(48, 6)
-                    .addBox(1.8f, -3.2f, -2.5f, 1.0f, 2.0f, 2.0f, CubeDeformation(0.0f))
+                    .addBox(2.0f, -3.0f, -2.0f, 0.0f, 2.0f, 2.0f, CubeDeformation(0.0f))
                     .texOffs(48, 6).mirror()
-                    .addBox(-2.8f, -3.2f, -2.5f, 1.0f, 2.0f, 2.0f, CubeDeformation(0.0f)),
+                    .addBox(-2.0f, -3.0f, -2.0f, 0.0f, 2.0f, 2.0f, CubeDeformation(0.0f)),
                 PartPose.offset(0.0f, -2.0f, -7.0f)
             )
 
@@ -56,30 +56,30 @@ class DeepslateArmadilloModel(root: ModelPart) : EntityModel<DeepslateArmadilloE
                 "tail_base",
                 CubeListBuilder.create()
                     .texOffs(32, 21)
-                    .addBox(-2.5f, -2.0f, 0.0f, 5.0f, 4.0f, 7.0f, CubeDeformation(0.0f)),
-                PartPose.offsetAndRotation(0.0f, -2.5f, 7.0f, -0.22f, 0.0f, 0.0f)
+                    .addBox(-2.0f, -2.0f, 0.0f, 4.0f, 4.0f, 7.0f, CubeDeformation(0.0f)),
+                PartPose.offsetAndRotation(0.0f, -2.0f, 7.0f, -0.22f, 0.0f, 0.0f)
             )
             tailBase.addOrReplaceChild(
                 "tail_tip",
                 CubeListBuilder.create()
                     .texOffs(32, 32)
-                    .addBox(-1.5f, -1.5f, 0.0f, 3.0f, 3.0f, 7.0f, CubeDeformation(0.0f)),
-                PartPose.offsetAndRotation(0.0f, 0.2f, 6.5f, -0.14f, 0.0f, 0.0f)
+                    .addBox(-1.0f, -1.0f, 0.0f, 2.0f, 3.0f, 7.0f, CubeDeformation(0.0f)),
+                PartPose.offsetAndRotation(0.0f, 0.0f, 6.0f, -0.14f, 0.0f, 0.0f)
             )
 
             val frontLeft = CubeListBuilder.create()
-                .texOffs(0, 40).addBox(0.0f, -1.0f, -1.5f, 2.0f, 5.0f, 3.0f, CubeDeformation(0.0f))
-                .texOffs(10, 40).addBox(0.2f, 3.0f, -3.5f, 1.6f, 1.0f, 2.0f, CubeDeformation(0.0f))
+                .texOffs(0, 40).addBox(0.0f, -1.0f, -1.0f, 2.0f, 5.0f, 3.0f, CubeDeformation(0.0f))
+                .texOffs(10, 40).addBox(0.0f, 4.0f, -3.0f, 2.0f, 0.0f, 2.0f, CubeDeformation(0.0f))
             val frontRight = CubeListBuilder.create()
-                .texOffs(0, 40).mirror().addBox(-2.0f, -1.0f, -1.5f, 2.0f, 5.0f, 3.0f, CubeDeformation(0.0f))
-                .texOffs(10, 40).mirror().addBox(-1.8f, 3.0f, -3.5f, 1.6f, 1.0f, 2.0f, CubeDeformation(0.0f))
-            root.addOrReplaceChild("front_left_leg", frontLeft, PartPose.offset(3.5f, 20.0f, -4.5f))
-            root.addOrReplaceChild("front_right_leg", frontRight, PartPose.offset(-3.5f, 20.0f, -4.5f))
+                .texOffs(0, 40).mirror().addBox(-2.0f, -1.0f, -1.0f, 2.0f, 5.0f, 3.0f, CubeDeformation(0.0f))
+                .texOffs(10, 40).mirror().addBox(-2.0f, 4.0f, -3.0f, 2.0f, 0.0f, 2.0f, CubeDeformation(0.0f))
+            root.addOrReplaceChild("front_left_leg", frontLeft, PartPose.offset(3.0f, 20.0f, -4.0f))
+            root.addOrReplaceChild("front_right_leg", frontRight, PartPose.offset(-3.0f, 20.0f, -4.0f))
 
-            val backLeft = CubeListBuilder.create().texOffs(18, 40).addBox(0.0f, 0.0f, -1.5f, 3.0f, 6.0f, 3.0f, CubeDeformation(0.0f))
-            val backRight = CubeListBuilder.create().texOffs(18, 40).mirror().addBox(-3.0f, 0.0f, -1.5f, 3.0f, 6.0f, 3.0f, CubeDeformation(0.0f))
-            root.addOrReplaceChild("back_left_leg", backLeft, PartPose.offset(3.5f, 18.0f, 4.0f))
-            root.addOrReplaceChild("back_right_leg", backRight, PartPose.offset(-3.5f, 18.0f, 4.0f))
+            val backLeft = CubeListBuilder.create().texOffs(18, 40).addBox(0.0f, 0.0f, -1.0f, 3.0f, 6.0f, 3.0f, CubeDeformation(0.0f))
+            val backRight = CubeListBuilder.create().texOffs(18, 40).mirror().addBox(-3.0f, 0.0f, -1.0f, 3.0f, 6.0f, 3.0f, CubeDeformation(0.0f))
+            root.addOrReplaceChild("back_left_leg", backLeft, PartPose.offset(3.0f, 18.0f, 4.0f))
+            root.addOrReplaceChild("back_right_leg", backRight, PartPose.offset(-3.0f, 18.0f, 4.0f))
 
             return LayerDefinition.create(mesh, 64, 64)
         }
@@ -104,15 +104,12 @@ class DeepslateArmadilloModel(root: ModelPart) : EntityModel<DeepslateArmadilloE
     ) {
         body.y = if (entity.isCharging) 20.0f else 19.0f
         body.xRot = if (entity.isCharging) 0.14f else 0.0f
-
         head.yRot = netHeadYaw * (Math.PI.toFloat() / 180.0f) * 0.65f
         head.xRot = (if (entity.isCharging) 0.24f else 0.05f) + headPitch * (Math.PI.toFloat() / 180.0f) * 0.55f
-
         val tailSway = Mth.cos(ageInTicks * 0.12f) * 0.08f
         tailBase.yRot = tailSway
         tailTip.yRot = tailSway * 1.4f
         tailBase.xRot = if (entity.isCharging) -0.05f else -0.22f
-
         val speedMult = if (entity.isCharging) 1.45f else 0.85f
         val walk = Mth.cos(limbSwing * speedMult) * 1.15f * limbSwingAmount
         frontLeftLeg.xRot = walk

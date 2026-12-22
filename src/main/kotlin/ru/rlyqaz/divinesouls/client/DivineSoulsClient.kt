@@ -229,4 +229,9 @@ object DivineSoulsClient {
             }
         }, ModWeapons.FLORABYSS_CROSSBOW.get(), ModWeapons.ONEIRITE_CROSSBOW.get())
     }
+
+    @SubscribeEvent
+    fun onRegisterGuiLayers(event: net.neoforged.neoforge.client.event.RegisterGuiLayersEvent) {
+        OphanimAuraOverlay.registerGuiLayer(event)
+    }
 }

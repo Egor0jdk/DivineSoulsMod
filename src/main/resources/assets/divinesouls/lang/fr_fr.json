@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "Ragoût mystérieux des Abysses",
   "gui.divinesouls.world_completed": "Monde terminé (Ophanim primordial vaincu)",
   "tooltip.divinesouls.summon_charges": "Charges : %s/%s",
-  "message.divinesouls.summon_depleted": "La relique est épuisée ! Rechargez-la sur une enclume."
+  "message.divinesouls.summon_depleted": "La relique est épuisée ! Rechargez-la sur une enclume.",
+  "message.divinesouls.twins_arena_protected": "Le Sceau du Crépuscule protège l’arène tant que les Jumeaux vivent !"
 }

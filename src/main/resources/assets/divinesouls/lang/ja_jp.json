@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "深淵の怪しげなシチュー",
   "gui.divinesouls.world_completed": "ワールドクリア（原初のオファニム撃破済み）",
   "tooltip.divinesouls.summon_charges": "チャージ: %s/%s",
-  "message.divinesouls.summon_depleted": "聖遺物の力が尽きた！金床で再充填しよう。"
+  "message.divinesouls.summon_depleted": "聖遺物の力が尽きた！金床で再充填しよう。",
+  "message.divinesouls.twins_arena_protected": "双子が生きている間、黄昏の封印が闘技場を守っている！"
 }

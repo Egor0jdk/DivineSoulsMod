@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "Ensopado misterioso do Abismo",
   "gui.divinesouls.world_completed": "Mundo concluído (Ofanim Primordial derrotado)",
   "tooltip.divinesouls.summon_charges": "Cargas: %s/%s",
-  "message.divinesouls.summon_depleted": "A relíquia está esgotada! Recarregue-a na bigorna."
+  "message.divinesouls.summon_depleted": "A relíquia está esgotada! Recarregue-a na bigorna.",
+  "message.divinesouls.twins_arena_protected": "O Selo do Crepúsculo protege a arena enquanto os Gêmeos viverem!"
 }

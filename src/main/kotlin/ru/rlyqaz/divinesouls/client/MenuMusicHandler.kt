@@ -54,7 +54,11 @@ object MenuMusicHandler {
 
         val dim = level.dimension()
         if (dim == AlleyPortalBlock.THE_ALLEY_KEY) {
-            event.music = ALLEY_MUSIC
+            val ophanimNearby = level.getEntitiesOfClass(
+                ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity::class.java,
+                player.boundingBox.inflate(70.0)
+            ) { it.isAlive && it.customDeathTicks == 0 }.isNotEmpty()
+            event.music = if (ophanimNearby) null else ALLEY_MUSIC
         } else if (dim == InsomniaPortalBlock.INSOMNIA_KEY) {
             // Блокируем стандартный резкий плеер в Инсомнии — треками управляет наш плавный контроллер ниже
             event.music = null
@@ -66,6 +70,16 @@ object MenuMusicHandler {
         val mc = Minecraft.getInstance()
         val level = mc.level
         val player = mc.player
+
+        if (level != null && player != null && level.dimension() == AlleyPortalBlock.THE_ALLEY_KEY) {
+            val ophanimNearby = level.getEntitiesOfClass(
+                ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity::class.java,
+                player.boundingBox.inflate(70.0)
+            ) { it.isAlive && it.customDeathTicks == 0 }.isNotEmpty()
+            if (ophanimNearby && mc.musicManager.isPlayingMusic(ALLEY_MUSIC)) {
+                mc.musicManager.stopPlaying()
+            }
+        }
 
         if (level == null || player == null || level.dimension() != InsomniaPortalBlock.INSOMNIA_KEY) {
             activeFadingTrack?.startFadeOut()

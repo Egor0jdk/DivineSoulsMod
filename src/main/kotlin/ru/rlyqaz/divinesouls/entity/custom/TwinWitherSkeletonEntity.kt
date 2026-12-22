@@ -222,6 +222,22 @@ class TwinWitherSkeletonEntity(
     override fun customServerAiStep() {
         super.customServerAiStep()
         this.bossEvent.progress = this.health / this.maxHealth
+        if (tickCount % 40 == 0 && isAlive) {
+            val serverLevel = level() as? ServerLevel ?: return
+            val players = serverLevel.getEntitiesOfClass(
+                net.minecraft.world.entity.player.Player::class.java,
+                boundingBox.inflate(18.0)
+            ) { pl -> pl.isAlive && !pl.isCreative && !pl.isSpectator && distanceToSqr(pl) <= 18.0 * 18.0 }
+            for (pl in players) {
+                val cur = pl.getEffect(MobEffects.DIG_SLOWDOWN)
+                if (cur == null || cur.amplifier < 2 || cur.duration < 60) {
+                    if (cur == null) {
+                        serverLevel.playSound(null, pl.x, pl.y, pl.z, SoundEvents.WITHER_AMBIENT, SoundSource.HOSTILE, 0.65f, 0.55f)
+                    }
+                    pl.addEffect(MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 2, false, false, true))
+                }
+            }
+        }
     }
 
     override fun startSeenByPlayer(player: ServerPlayer) {

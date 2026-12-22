@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "심연의 수상한 스튜",
   "gui.divinesouls.world_completed": "월드 클리어 (원초의 오파님 처치 완료)",
   "tooltip.divinesouls.summon_charges": "충전량: %s/%s",
-  "message.divinesouls.summon_depleted": "성물이 고갈되었습니다! 모루에서 재충전하세요."
+  "message.divinesouls.summon_depleted": "성물이 고갈되었습니다! 모루에서 재충전하세요.",
+  "message.divinesouls.twins_arena_protected": "쌍둥이가 살아 있는 동안 황혼의 인장이 투기장을 보호합니다!"
 }

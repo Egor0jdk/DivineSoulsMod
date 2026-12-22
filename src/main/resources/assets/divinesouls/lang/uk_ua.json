@@ -526,5 +526,6 @@
   "item.divinesouls.abyssal_stew": "Загадкове рагу Безодні",
   "gui.divinesouls.world_completed": "Світ пройдено (Первозданний Офанім переможений)",
   "tooltip.divinesouls.summon_charges": "Заряди: %s/%s",
-  "message.divinesouls.summon_depleted": "Реліквію виснажено! Перезарядіть її на ковадлі."
+  "message.divinesouls.summon_depleted": "Реліквію виснажено! Перезарядіть її на ковадлі.",
+  "message.divinesouls.twins_arena_protected": "Печатка Сутінків захищає арену, доки Близнюки живі!"
 }
