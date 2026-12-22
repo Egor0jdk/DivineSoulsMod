@@ -27,6 +27,12 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         const val SINGLE_CHARGE_TICKS = 28
         const val MAGAZINE_CYCLE_TICKS = 14
 
+        fun hasInfinity(level: Level, stack: ItemStack): Boolean {
+            val reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+            val holder = reg.getHolder(net.minecraft.world.item.enchantment.Enchantments.INFINITY).orElse(null) ?: return false
+            return EnchantmentHelper.getItemEnchantmentLevel(holder, stack) != 0
+        }
+
         fun isCharged(stack: ItemStack): Boolean {
             val charged = stack.get(DataComponents.CHARGED_PROJECTILES)
             return charged != null && !charged.isEmpty
@@ -66,6 +72,11 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
     override fun getDefaultProjectileRange(): Int = 8
 
     override fun getEnchantmentValue(): Int = 12
+
+    override fun supportsEnchantment(stack: ItemStack, enchantment: net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>): Boolean {
+        if (enchantment.`is`(net.minecraft.world.item.enchantment.Enchantments.INFINITY)) return true
+        return super.supportsEnchantment(stack, enchantment)
+    }
 
     override fun getUseDuration(stack: ItemStack, entity: LivingEntity): Int = 72000
 
@@ -126,7 +137,7 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
                 val shotArrow = if (player.abilities.instabuild) {
                     FlorabyssMagazineItem.getStoredArrowStack(mag)
                 } else {
-                    FlorabyssMagazineItem.consumeOne(mag)
+                    FlorabyssMagazineItem.consumeOne(mag, FlorabyssCrossbowItem.hasInfinity(level, stack))
                 }
                 if (!shotArrow.isEmpty) {
                     val volley = expandWithMultishot(level, player, stack, shotArrow)
@@ -151,7 +162,8 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             val ammoStack = player.getProjectile(stack)
             if (!ammoStack.isEmpty) {
                 val singleShot = ammoStack.copyWithCount(1)
-                if (!player.abilities.instabuild) {
+                val keepArrow = FlorabyssCrossbowItem.hasInfinity(level, stack) && singleShot.item !is net.minecraft.world.item.TippedArrowItem
+                if (!player.abilities.instabuild && !keepArrow) {
                     ammoStack.shrink(1)
                     if (ammoStack.isEmpty) player.inventory.removeItem(ammoStack)
                 }
@@ -179,6 +191,14 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             shoot(level, player, hand, weapon, ammo, 3.85f, 0.8f, player.abilities.instabuild, null)
         }
         level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.0f, 1.15f)
+    }
+
+    override fun createProjectile(level: Level, shooter: LivingEntity, weapon: ItemStack, ammo: ItemStack, isCrit: Boolean): Projectile {
+        val proj = super.createProjectile(level, shooter, weapon, ammo, isCrit)
+        if (proj is net.minecraft.world.entity.projectile.AbstractArrow && FlorabyssCrossbowItem.hasInfinity(level, weapon)) {
+            proj.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY
+        }
+        return proj
     }
 
     override fun shootProjectile(shooter: LivingEntity, projectile: Projectile, index: Int, velocity: Float, inaccuracy: Float, angle: Float, target: LivingEntity?) {

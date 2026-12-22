@@ -270,6 +270,14 @@ object ModWeapons {
         ru.rlyqaz.divinesouls.item.custom.OneiriteCrossbowItem(Item.Properties().stacksTo(1).durability(1650).rarity(Rarity.EPIC).fireResistant())
     }
 
+    // Адские вилы (пост-Серафим апгрейд трезубца на столе кузнеца)
+    val INFERNAL_PITCHFORK: Supplier<Item> = registerWeapon("infernal_pitchfork") {
+        ru.rlyqaz.divinesouls.item.custom.InfernalPitchforkItem(
+            Item.Properties().fireResistant().durability(1450).rarity(Rarity.EPIC)
+                .attributes(ru.rlyqaz.divinesouls.item.custom.InfernalPitchforkItem.createPitchforkAttributes())
+        )
+    }
+
     // Хелпер для чистой регистрации
     private fun <T : Item> registerWeapon(name: String, itemSupplier: () -> T): Supplier<T> {
         return REGISTRY.register(name, itemSupplier)

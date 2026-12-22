@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "Mundo concluído (Ofanim Primordial derrotado)",
   "tooltip.divinesouls.summon_charges": "Cargas: %s/%s",
   "message.divinesouls.summon_depleted": "A relíquia está esgotada! Recarregue-a na bigorna.",
-  "message.divinesouls.twins_arena_protected": "O Selo do Crepúsculo protege a arena enquanto os Gêmeos viverem!"
+  "message.divinesouls.twins_arena_protected": "O Selo do Crepúsculo protege a arena enquanto os Gêmeos viverem!",
+  "item.divinesouls.infernal_trident_shard": "Fragmento de Tridente Infernal",
+  "item.divinesouls.infernal_pitchfork": "Forcado Infernal",
+  "tooltip.divinesouls.infernal_pitchfork_1": "Incendeia alvos com fogo infernal ao golpear ou arremessar",
+  "tooltip.divinesouls.infernal_pitchfork_2": "Correnteza: Impulsiona com fogo infernal em todo o Nether ou na lava",
+  "tooltip.divinesouls.infernal_pitchfork_3": "Condutividade: Invoca um pilar explosivo de fogo infernal no impacto"
 }

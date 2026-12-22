@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.resources.ResourceLocation
+import ru.rlyqaz.divinesouls.DivineSoulsMod
 import net.minecraft.util.Mth
 import net.minecraft.world.phys.Vec3
 import org.joml.Matrix4f
@@ -21,7 +22,7 @@ class OneiriteBoltRenderer(context: EntityRendererProvider.Context) :
     EntityRenderer<OneiriteBoltEntity>(context) {
 
     companion object {
-        private val TEXTURE = ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png")
+        private val TEXTURE = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "textures/entity/oneirite_bolt.png")
     }
 
     override fun shouldRender(entity: OneiriteBoltEntity, frustum: Frustum, camX: Double, camY: Double, camZ: Double): Boolean = true
@@ -54,8 +55,8 @@ class OneiriteBoltRenderer(context: EntityRendererProvider.Context) :
         val hr = if (explosive) 0.28f else 0.21f
         vtx(consumer, headMat, Vec3((-hr).toDouble(), (-hr).toDouble(), 0.0), 0.0f, 1.0f, 255, 255, 255, 255)
         vtx(consumer, headMat, Vec3(hr.toDouble(), (-hr).toDouble(), 0.0), 1.0f, 1.0f, 255, 255, 255, 255)
-        vtx(consumer, headMat, Vec3(hr.toDouble(), hr.toDouble(), 0.0), 1.0f, 0.0f, rCol, gCol, bCol, 255)
-        vtx(consumer, headMat, Vec3((-hr).toDouble(), hr.toDouble(), 0.0), 0.0f, 0.0f, rCol, gCol, bCol, 255)
+        vtx(consumer, headMat, Vec3(hr.toDouble(), hr.toDouble(), 0.0), 1.0f, 0.0f, 255, 255, 255, 255)
+        vtx(consumer, headMat, Vec3((-hr).toDouble(), hr.toDouble(), 0.0), 0.0f, 0.0f, 255, 255, 255, 255)
         poseStack.popPose()
 
         // 2. Плавный градиентный шлейф за снарядом

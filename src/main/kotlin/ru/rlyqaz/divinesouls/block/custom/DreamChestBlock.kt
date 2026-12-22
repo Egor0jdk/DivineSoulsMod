@@ -92,9 +92,6 @@ class DreamChestBlock(properties: Properties) : BaseEntityBlock(properties) {
             return InteractionResult.CONSUME
         }
 
-        if (!state.getValue(UNLOCKED)) {
-            serverLevel.setBlock(pos, state.setValue(UNLOCKED, true), 3)
-        }
 
         val be = serverLevel.getBlockEntity(pos)
         if (be is DreamChestBlockEntity) {

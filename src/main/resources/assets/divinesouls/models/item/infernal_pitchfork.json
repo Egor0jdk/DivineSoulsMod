@@ -1,0 +1,90 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "divinesouls:item/infernal_pitchfork"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0.0,
+        -90.0,
+        55.0
+      ],
+      "translation": [
+        0.0,
+        1.6,
+        0.6
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0.0,
+        90.0,
+        -55.0
+      ],
+      "translation": [
+        0.0,
+        1.6,
+        0.6
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0.0,
+        -90.0,
+        25.0
+      ],
+      "translation": [
+        1.13,
+        4.2,
+        1.13
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0.0,
+        90.0,
+        -25.0
+      ],
+      "translation": [
+        1.13,
+        4.2,
+        1.13
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "divinesouls:spinning": 1
+      },
+      "model": "divinesouls:item/infernal_pitchfork_spinning"
+    },
+    {
+      "predicate": {
+        "minecraft:throwing": 1
+      },
+      "model": "divinesouls:item/infernal_pitchfork_throwing"
+    }
+  ]
+}

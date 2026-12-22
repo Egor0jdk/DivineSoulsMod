@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "世界已通关（已击败原初座天使）",
   "tooltip.divinesouls.summon_charges": "充能：%s/%s",
   "message.divinesouls.summon_depleted": "圣物能量已耗尽！请在铁砧上充能。",
-  "message.divinesouls.twins_arena_protected": "双子存活期间，暮光封印保护着竞技场！"
+  "message.divinesouls.twins_arena_protected": "双子存活期间，暮光封印保护着竞技场！",
+  "item.divinesouls.infernal_trident_shard": "地狱三叉戟碎片",
+  "item.divinesouls.infernal_pitchfork": "地狱钢叉",
+  "tooltip.divinesouls.infernal_pitchfork_1": "近战与投掷命中时以地狱烈焰灼烧目标",
+  "tooltip.divinesouls.infernal_pitchfork_2": "激流：在下界任意处或岩浆中化作地狱烈焰突进",
+  "tooltip.divinesouls.infernal_pitchfork_3": "引雷：命中时召唤爆炸性的地狱烈焰之柱"
 }

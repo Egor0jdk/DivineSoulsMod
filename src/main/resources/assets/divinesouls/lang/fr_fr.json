@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "Monde terminé (Ophanim primordial vaincu)",
   "tooltip.divinesouls.summon_charges": "Charges : %s/%s",
   "message.divinesouls.summon_depleted": "La relique est épuisée ! Rechargez-la sur une enclume.",
-  "message.divinesouls.twins_arena_protected": "Le Sceau du Crépuscule protège l’arène tant que les Jumeaux vivent !"
+  "message.divinesouls.twins_arena_protected": "Le Sceau du Crépuscule protège l’arène tant que les Jumeaux vivent !",
+  "item.divinesouls.infernal_trident_shard": "Éclat de trident infernal",
+  "item.divinesouls.infernal_pitchfork": "Fourche infernale",
+  "tooltip.divinesouls.infernal_pitchfork_1": "Embrase les cibles de feu infernal au corps à corps et au lancer",
+  "tooltip.divinesouls.infernal_pitchfork_2": "Impulsion : Propulse à travers le feu infernal partout dans le Nether ou la lave",
+  "tooltip.divinesouls.infernal_pitchfork_3": "Canalisation : Fait jaillir un pilier explosif de feu infernal à l’impact"
 }

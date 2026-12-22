@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "Welt abgeschlossen (Urtümlicher Ophanim besiegt)",
   "tooltip.divinesouls.summon_charges": "Ladungen: %s/%s",
   "message.divinesouls.summon_depleted": "Das Relikt ist erschöpft! Lade es an einem Amboss auf.",
-  "message.divinesouls.twins_arena_protected": "Das Zwielichtsiegel schützt die Arena, solange die Zwillinge leben!"
+  "message.divinesouls.twins_arena_protected": "Das Zwielichtsiegel schützt die Arena, solange die Zwillinge leben!",
+  "item.divinesouls.infernal_trident_shard": "Höllischer Dreizack-Splitter",
+  "item.divinesouls.infernal_pitchfork": "Höllische Mistgabel",
+  "tooltip.divinesouls.infernal_pitchfork_1": "Entzündet Ziele bei Nahkampf- und Wurftreffern mit Höllenfeuer",
+  "tooltip.divinesouls.infernal_pitchfork_2": "Sog: Stürmt überall im Nether oder in Lava durch Höllenfeuer",
+  "tooltip.divinesouls.infernal_pitchfork_3": "Entladung: Beschwört beim Aufprall eine explosive Höllenfeuersäule"
 }

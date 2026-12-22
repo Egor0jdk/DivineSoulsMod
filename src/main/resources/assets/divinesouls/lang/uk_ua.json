@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "Світ пройдено (Первозданний Офанім переможений)",
   "tooltip.divinesouls.summon_charges": "Заряди: %s/%s",
   "message.divinesouls.summon_depleted": "Реліквію виснажено! Перезарядіть її на ковадлі.",
-  "message.divinesouls.twins_arena_protected": "Печатка Сутінків захищає арену, доки Близнюки живі!"
+  "message.divinesouls.twins_arena_protected": "Печатка Сутінків захищає арену, доки Близнюки живі!",
+  "item.divinesouls.infernal_trident_shard": "Пекельний уламок тризуба",
+  "item.divinesouls.infernal_pitchfork": "Пекельні вила",
+  "tooltip.divinesouls.infernal_pitchfork_1": "Підпалює ворогів пекельним полум’ям при ударі та кидку",
+  "tooltip.divinesouls.infernal_pitchfork_2": "Тягун: Ривок у пекельному полум’ї всюди в Незері або в лаві",
+  "tooltip.divinesouls.infernal_pitchfork_3": "Громовержець: Викликає вибуховий стовп пекельного полум’я при ударі"
 }

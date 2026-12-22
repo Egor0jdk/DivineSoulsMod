@@ -84,6 +84,12 @@ object DivineSoulsClient {
             ItemProperties.register(ModWeapons.LIGHT_SPEAR.get(), ResourceLocation.withDefaultNamespace("thrusting")) { stack, _, entity, _ ->
                 if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
             }
+            ItemProperties.register(ModWeapons.INFERNAL_PITCHFORK.get(), ResourceLocation.withDefaultNamespace("throwing")) { stack, _, entity, _ ->
+                if (entity != null && entity.isUsingItem && entity.useItem == stack) 1.0f else 0.0f
+            }
+            ItemProperties.register(ModWeapons.INFERNAL_PITCHFORK.get(), ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "spinning")) { _, _, entity, _ ->
+                if (entity != null && entity.isAutoSpinAttack) 1.0f else 0.0f
+            }
             for (bow in listOf(ModWeapons.FIRE_BOW.get(), ModWeapons.TWILIGHT_GREATBOW.get())) {
                 val maxTicks = if (bow == ModWeapons.TWILIGHT_GREATBOW.get()) TwilightGreatbowItem.DRAW_TICKS else 20.0f
                 ItemProperties.register(bow, ResourceLocation.withDefaultNamespace("pull")) { stack, _, entity, _ ->
@@ -200,9 +206,9 @@ object DivineSoulsClient {
                 val charged = FlorabyssCrossbowItem.isCharged(itemInHand)
                 if (isUsingThisHand && magMode && !charged) {
                     poseStack.translate(side * 0.56f, -0.52f + equipProcess * -0.6f, -0.72f)
-                    poseStack.translate(side * -0.61f, -0.05f, -0.06f)
+                    poseStack.translate(side * -0.64f, -0.05f, -0.06f)
                     poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(2.0f))
-                    poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(side * 12.0f))
+                    poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(side * 9.5f))
                     return true
                 }
                 if (isUsingThisHand && !charged) {
@@ -220,9 +226,9 @@ object DivineSoulsClient {
                 }
                 if (!isUsingThisHand && charged) {
                     poseStack.translate(side * 0.56f, -0.52f + equipProcess * -0.6f, -0.72f)
-                    poseStack.translate(side * -0.61f, -0.05f, -0.06f)
+                    poseStack.translate(side * -0.64f, -0.05f, -0.06f)
                     poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(2.0f))
-                    poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(side * 12.0f))
+                    poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(side * 9.5f))
                     return true
                 }
                 return false
@@ -233,5 +239,24 @@ object DivineSoulsClient {
     @SubscribeEvent
     fun onRegisterGuiLayers(event: net.neoforged.neoforge.client.event.RegisterGuiLayersEvent) {
         OphanimAuraOverlay.registerGuiLayer(event)
+    }
+
+    @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
+    object CrossbowOffhandHideHandler {
+        @SubscribeEvent
+        fun onRenderHand(event: net.neoforged.neoforge.client.event.RenderHandEvent) {
+            if (event.hand != net.minecraft.world.InteractionHand.OFF_HAND) return
+            val player = net.minecraft.client.Minecraft.getInstance().player ?: return
+            val mainStack = player.mainHandItem
+            val isCustomCrossbow = mainStack.item is FlorabyssCrossbowItem ||
+                mainStack.item is ru.rlyqaz.divinesouls.item.custom.OneiriteCrossbowItem
+            if (!isCustomCrossbow) return
+
+            val isCharged = FlorabyssCrossbowItem.isCharged(mainStack)
+            val isUsingMain = player.isUsingItem && player.usedItemHand == net.minecraft.world.InteractionHand.MAIN_HAND
+            if (isCharged || isUsingMain) {
+                event.isCanceled = true
+            }
+        }
     }
 }

@@ -142,6 +142,7 @@ class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
             addRing("wheel_b", 21, 2, 0, 36)
             addRing("wheel_c", 18, 2, 48, 0)
 
+            val wingFaces = java.util.EnumSet.complementOf(java.util.EnumSet.of(net.minecraft.core.Direction.UP))
             for (i in 0 until 6) {
                 val isLeft = i % 2 == 0
                 val yOff = (-10 + (i / 2) * 6).toFloat()
@@ -149,7 +150,7 @@ class PrimordialOphanimRenderer(context: EntityRendererProvider.Context) :
                 part.addOrReplaceChild(
                     "wing_$i",
                     CubeListBuilder.create().texOffs(48, 36).also { b -> if (!isLeft) b.mirror() }
-                        .addBox(if (isLeft) (-wLen).toFloat() else 0.0f, -4.0f, -1.0f, wLen.toFloat(), 9.0f, 2.0f, CubeDeformation(0.0f)),
+                        .addBox(if (isLeft) (-wLen).toFloat() else 0.0f, -4.0f, -1.0f, wLen.toFloat(), 9.0f, 2.0f, wingFaces),
                     PartPose.offset(if (isLeft) -9.0f else 9.0f, yOff, 2.0f)
                 )
             }

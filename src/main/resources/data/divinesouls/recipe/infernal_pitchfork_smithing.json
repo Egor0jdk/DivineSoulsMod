@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "divinesouls:infernal_trident_shard"
+  },
+  "base": {
+    "item": "minecraft:trident"
+  },
+  "addition": {
+    "item": "divinesouls:demonic_ash"
+  },
+  "result": {
+    "id": "divinesouls:infernal_pitchfork"
+  }
+}

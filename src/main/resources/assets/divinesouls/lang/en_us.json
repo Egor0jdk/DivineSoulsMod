@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "World Completed (Primordial Ophanim Defeated)",
   "tooltip.divinesouls.summon_charges": "Charges: %s/%s",
   "message.divinesouls.summon_depleted": "The relic is depleted! Recharge it on an Anvil.",
-  "message.divinesouls.twins_arena_protected": "The Twilight Seal protects the arena while the Twins live!"
+  "message.divinesouls.twins_arena_protected": "The Twilight Seal protects the arena while the Twins live!",
+  "item.divinesouls.infernal_trident_shard": "Infernal Trident Shard",
+  "item.divinesouls.infernal_pitchfork": "Infernal Pitchfork",
+  "tooltip.divinesouls.infernal_pitchfork_1": "Ignites targets with hellfire on hit and melee strikes",
+  "tooltip.divinesouls.infernal_pitchfork_2": "Riptide: Launches through hellfire anywhere in the Nether or in lava",
+  "tooltip.divinesouls.infernal_pitchfork_3": "Channeling: Calls down an explosive pillar of hellfire on impact"
 }

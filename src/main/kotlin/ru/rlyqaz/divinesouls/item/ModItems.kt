@@ -787,6 +787,11 @@ object ModItems {
         Item(Item.Properties().fireResistant().rarity(Rarity.UNCOMMON))
     }
 
+    // Адский осколок трезубца (редкий дроп с Демона Незера -> апгрейд и починка Адских вил)
+    val INFERNAL_TRIDENT_SHARD: Supplier<Item> = registerItem("infernal_trident_shard") {
+        Item(Item.Properties().fireResistant().rarity(Rarity.EPIC))
+    }
+
     // Осколок кошмара (дроп с Abyssal Lurker на нижних слоях пещер после Серафима -> крестом в Ключ полуночника)
     val NIGHTMARE_SHARD: Supplier<Item> = registerItem("nightmare_shard") {
         Item(Item.Properties().rarity(Rarity.UNCOMMON))

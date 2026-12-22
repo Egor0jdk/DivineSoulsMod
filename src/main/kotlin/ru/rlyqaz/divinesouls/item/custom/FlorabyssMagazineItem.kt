@@ -34,10 +34,6 @@ class FlorabyssMagazineItem(properties: Properties) : Item(properties) {
             if (item == Items.AIR || item !is ArrowItem) return ItemStack(Items.ARROW)
 
             val result = ItemStack(item, 1)
-            val storedPotion = tag.get(DataComponents.POTION_CONTENTS.toString())
-            if (storedPotion != null) {
-                // Поддержка стрел с эффектами через сохранение сериализованного стека
-            }
             if (tag.contains("ArrowStack")) {
                 val parsed = ItemStack.parseOptional(
                     net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY),
@@ -69,10 +65,13 @@ class FlorabyssMagazineItem(properties: Properties) : Item(properties) {
             }
         }
 
-        fun consumeOne(magStack: ItemStack): ItemStack {
+        fun consumeOne(magStack: ItemStack, infinite: Boolean = false): ItemStack {
             val ammo = getAmmo(magStack)
             if (ammo <= 0) return ItemStack.EMPTY
             val shot = getStoredArrowStack(magStack)
+            if (infinite && shot.item !is net.minecraft.world.item.TippedArrowItem) {
+                return shot
+            }
             val tag = magStack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: CompoundTag()
             val nextAmmo = ammo - 1
             if (nextAmmo <= 0) {

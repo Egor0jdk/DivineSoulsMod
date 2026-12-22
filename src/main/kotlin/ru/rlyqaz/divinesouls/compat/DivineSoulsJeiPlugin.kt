@@ -89,7 +89,8 @@ class DivineSoulsJeiPlugin : IModPlugin {
             Triple("jei_repair_eternity_greatsword", ModWeapons.ETERNITY_GREATSWORD.get(), ModItems.ONEIRITE_CLUSTER.get()),
             Triple("jei_repair_oneirite_staff", ModWeapons.ONEIRITE_STAFF.get(), ModItems.ONEIRITE.get()),
             Triple("jei_repair_oneirite_crossbow", ModWeapons.ONEIRITE_CROSSBOW.get(), ModItems.ONEIRITE.get()),
-            Triple("jei_repair_oneirite_shield", ModWeapons.ONEIRITE_SHIELD.get(), ModItems.ONEIRITE.get())
+            Triple("jei_repair_oneirite_shield", ModWeapons.ONEIRITE_SHIELD.get(), ModItems.ONEIRITE.get()),
+            Triple("jei_repair_infernal_pitchfork", ModWeapons.INFERNAL_PITCHFORK.get(), ModItems.INFERNAL_TRIDENT_SHARD.get())
         )
 
         val recipes = mutableListOf<mezz.jei.api.recipe.vanilla.IJeiAnvilRecipe>()

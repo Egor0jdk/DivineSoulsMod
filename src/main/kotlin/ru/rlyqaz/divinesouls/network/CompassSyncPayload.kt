@@ -78,7 +78,6 @@ class CompassSyncPayload(
         private val lastSearchPos = ConcurrentHashMap<UUID, BlockPos>()
         private val nextSearchTick = ConcurrentHashMap<UUID, Int>()
 
-        var altarFinder: ((net.minecraft.server.level.ServerLevel, BlockPos) -> BlockPos?)? = null
 
         fun invalidateAndSyncAll(level: net.minecraft.server.level.ServerLevel) {
             for (player in level.players()) {
@@ -123,7 +122,6 @@ class CompassSyncPayload(
 
             val level = player.serverLevel()
             val pos = player.blockPosition()
-            val prevPos = lastSearchPos[player.uuid]
             val movedFar = cachedAltar[player.uuid] == null
             val dueTick = nextSearchTick[player.uuid] ?: 0
 

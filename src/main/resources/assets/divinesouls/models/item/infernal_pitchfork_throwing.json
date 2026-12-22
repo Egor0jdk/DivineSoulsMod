@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "divinesouls:item/infernal_pitchfork"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0.0,
+        -90.0,
+        225.0
+      ],
+      "translation": [
+        0.0,
+        -3.8,
+        2.0
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0.0,
+        90.0,
+        -225.0
+      ],
+      "translation": [
+        0.0,
+        -3.8,
+        2.0
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -35.0,
+        -90.0,
+        25.0
+      ],
+      "translation": [
+        5.5,
+        -4.5,
+        -2.5
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -35.0,
+        90.0,
+        -25.0
+      ],
+      "translation": [
+        -5.5,
+        -4.5,
+        -2.5
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    }
+  }
+}

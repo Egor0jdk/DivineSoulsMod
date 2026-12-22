@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "월드 클리어 (원초의 오파님 처치 완료)",
   "tooltip.divinesouls.summon_charges": "충전량: %s/%s",
   "message.divinesouls.summon_depleted": "성물이 고갈되었습니다! 모루에서 재충전하세요.",
-  "message.divinesouls.twins_arena_protected": "쌍둥이가 살아 있는 동안 황혼의 인장이 투기장을 보호합니다!"
+  "message.divinesouls.twins_arena_protected": "쌍둥이가 살아 있는 동안 황혼의 인장이 투기장을 보호합니다!",
+  "item.divinesouls.infernal_trident_shard": "지옥 삼지창 조각",
+  "item.divinesouls.infernal_pitchfork": "지옥의 쇠스랑",
+  "tooltip.divinesouls.infernal_pitchfork_1": "근접 공격 및 투척 적중 시 지옥불로 대상을 불태웁니다",
+  "tooltip.divinesouls.infernal_pitchfork_2": "급류: 네더 전역 또는 용암 속에서 지옥불을 두르고 돌진합니다",
+  "tooltip.divinesouls.infernal_pitchfork_3": "집전: 적중 시 폭발하는 지옥불 기둥을 내리꽂습니다"
 }

@@ -527,5 +527,10 @@
   "gui.divinesouls.world_completed": "Мир пройден (Первозданный Офаним повержен)",
   "tooltip.divinesouls.summon_charges": "Заряды: %s/%s",
   "message.divinesouls.summon_depleted": "Реликвия истощена! Перезарядите её на наковальне.",
-  "message.divinesouls.twins_arena_protected": "Печать Сумерек защищает арену, пока Близнецы живы!"
+  "message.divinesouls.twins_arena_protected": "Печать Сумерек защищает арену, пока Близнецы живы!",
+  "item.divinesouls.infernal_trident_shard": "Адский осколок трезубца",
+  "item.divinesouls.infernal_pitchfork": "Адские вилы",
+  "tooltip.divinesouls.infernal_pitchfork_1": "Поджигает врагов адским пламенем при ударе и броске",
+  "tooltip.divinesouls.infernal_pitchfork_2": "Тягун: Рывок в адском пламени всюду в Незере или в лаве",
+  "tooltip.divinesouls.infernal_pitchfork_3": "Громовержец: Обрушивает взрывной столб адского пламени при ударе"
 }

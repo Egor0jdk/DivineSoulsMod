@@ -438,6 +438,15 @@ object ModEntities {
             .build("astral_colossus")
     })
 
+    val INFERNAL_PITCHFORK: Supplier<EntityType<ru.rlyqaz.divinesouls.entity.custom.InfernalPitchforkEntity>> = REGISTRY.register("infernal_pitchfork", Supplier {
+        EntityType.Builder.of({ type, level -> ru.rlyqaz.divinesouls.entity.custom.InfernalPitchforkEntity(type, level) }, MobCategory.MISC)
+            .sized(0.5f, 0.5f)
+            .fireImmune()
+            .clientTrackingRange(8)
+            .updateInterval(10)
+            .build("infernal_pitchfork")
+    })
+
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)
     }
