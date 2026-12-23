@@ -1,6 +1,7 @@
 package ru.rlyqaz.divinesouls.entity.client
 
 import com.mojang.blaze3d.vertex.PoseStack
+import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.entity.MobRenderer
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer
@@ -26,6 +27,21 @@ class SpectralKnightRenderer(context: EntityRendererProvider.Context) :
     }
 
     override fun getBlockLightLevel(entity: SpectralKnightEntity, pos: BlockPos): Int = 11
+
+    // Включаем полупрозрачность (альфа-канал) из spectral_knight.png
+    override fun getRenderType(
+        entity: SpectralKnightEntity,
+        bodyVisible: Boolean,
+        translucent: Boolean,
+        glowing: Boolean
+    ): RenderType? {
+        val texture = getTextureLocation(entity)
+        return if (bodyVisible) {
+            RenderType.entityTranslucent(texture)
+        } else {
+            super.getRenderType(entity, bodyVisible, translucent, glowing)
+        }
+    }
 
     override fun getTextureLocation(entity: SpectralKnightEntity): ResourceLocation {
         return ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "textures/entity/spectral_knight.png")

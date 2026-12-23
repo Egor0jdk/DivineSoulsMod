@@ -532,5 +532,7 @@
   "item.divinesouls.infernal_pitchfork": "Fourche infernale",
   "tooltip.divinesouls.infernal_pitchfork_1": "Embrase les cibles de feu infernal au corps à corps et au lancer",
   "tooltip.divinesouls.infernal_pitchfork_2": "Impulsion : Propulse à travers le feu infernal partout dans le Nether ou la lave",
-  "tooltip.divinesouls.infernal_pitchfork_3": "Canalisation : Fait jaillir un pilier explosif de feu infernal à l’impact"
+  "tooltip.divinesouls.infernal_pitchfork_3": "Canalisation : Fait jaillir un pilier explosif de feu infernal à l’impact",
+  "advancements.divinesouls.infernal_pitchfork.title": "Dents des enfers",
+  "advancements.divinesouls.infernal_pitchfork.description": "Forgez la Fourche infernale à partir d’un trident et d’un éclat de trident infernal"
 }

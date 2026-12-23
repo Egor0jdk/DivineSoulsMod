@@ -532,5 +532,7 @@
   "item.divinesouls.infernal_pitchfork": "Пекельні вила",
   "tooltip.divinesouls.infernal_pitchfork_1": "Підпалює ворогів пекельним полум’ям при ударі та кидку",
   "tooltip.divinesouls.infernal_pitchfork_2": "Тягун: Ривок у пекельному полум’ї всюди в Незері або в лаві",
-  "tooltip.divinesouls.infernal_pitchfork_3": "Громовержець: Викликає вибуховий стовп пекельного полум’я при ударі"
+  "tooltip.divinesouls.infernal_pitchfork_3": "Громовержець: Викликає вибуховий стовп пекельного полум’я при ударі",
+  "advancements.divinesouls.infernal_pitchfork.title": "Зубці пекла",
+  "advancements.divinesouls.infernal_pitchfork.description": "Викуйте Пекельні вила з тризуба та Пекельного уламка тризуба"
 }

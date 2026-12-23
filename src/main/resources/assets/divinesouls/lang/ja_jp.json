@@ -532,5 +532,7 @@
   "item.divinesouls.infernal_pitchfork": "地獄のピッチフォーク",
   "tooltip.divinesouls.infernal_pitchfork_1": "近接攻撃および投擲命中時に地獄の炎で標的を燃やす",
   "tooltip.divinesouls.infernal_pitchfork_2": "激流：ネザー全域または溶岩の中で地獄の炎を纏い突進する",
-  "tooltip.divinesouls.infernal_pitchfork_3": "召雷：着弾時に爆発する地獄の炎柱を召喚する"
+  "tooltip.divinesouls.infernal_pitchfork_3": "召雷：着弾時に爆発する地獄の炎柱を召喚する",
+  "advancements.divinesouls.infernal_pitchfork.title": "地獄の三叉",
+  "advancements.divinesouls.infernal_pitchfork.description": "トライデントと地獄のトライデントの欠片から地獄のピッチフォークを鍛造する"
 }

@@ -98,7 +98,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
             if (!serverPlayer.isCreative && stack.isDamageableItem) {
                 stack.hurtAndBreak(1, serverPlayer, LivingEntity.getSlotForHand(hand))
             }
-            serverLevel.playSound(null, player.x, player.y, player.z, ModSounds.END_STAFF_SHOOT.get(), SoundSource.PLAYERS, 1.15f, 1.25f)
+            serverLevel.playSound(null, player.x, player.y, player.z, ModSounds.ONEIRITE_STAFF_SHOOT.get(), SoundSource.PLAYERS, 1.2f, 0.68f)
             player.cooldowns.addCooldown(this, COOLDOWN_TICKS)
         }
 

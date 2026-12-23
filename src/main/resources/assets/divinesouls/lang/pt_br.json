@@ -532,5 +532,7 @@
   "item.divinesouls.infernal_pitchfork": "Forcado Infernal",
   "tooltip.divinesouls.infernal_pitchfork_1": "Incendeia alvos com fogo infernal ao golpear ou arremessar",
   "tooltip.divinesouls.infernal_pitchfork_2": "Correnteza: Impulsiona com fogo infernal em todo o Nether ou na lava",
-  "tooltip.divinesouls.infernal_pitchfork_3": "Condutividade: Invoca um pilar explosivo de fogo infernal no impacto"
+  "tooltip.divinesouls.infernal_pitchfork_3": "Condutividade: Invoca um pilar explosivo de fogo infernal no impacto",
+  "advancements.divinesouls.infernal_pitchfork.title": "Dentes do fogo infernal",
+  "advancements.divinesouls.infernal_pitchfork.description": "Forje o Forcado Infernal a partir de um tridente e um fragmento de tridente infernal"
 }

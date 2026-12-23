@@ -532,5 +532,7 @@
   "item.divinesouls.infernal_pitchfork": "Infernal Pitchfork",
   "tooltip.divinesouls.infernal_pitchfork_1": "Ignites targets with hellfire on hit and melee strikes",
   "tooltip.divinesouls.infernal_pitchfork_2": "Riptide: Launches through hellfire anywhere in the Nether or in lava",
-  "tooltip.divinesouls.infernal_pitchfork_3": "Channeling: Calls down an explosive pillar of hellfire on impact"
+  "tooltip.divinesouls.infernal_pitchfork_3": "Channeling: Calls down an explosive pillar of hellfire on impact",
+  "advancements.divinesouls.infernal_pitchfork.title": "Hellfire Prongs",
+  "advancements.divinesouls.infernal_pitchfork.description": "Forge the Infernal Pitchfork from a Trident and an Infernal Trident Shard"
 }

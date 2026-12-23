@@ -532,5 +532,7 @@
   "item.divinesouls.infernal_pitchfork": "지옥의 쇠스랑",
   "tooltip.divinesouls.infernal_pitchfork_1": "근접 공격 및 투척 적중 시 지옥불로 대상을 불태웁니다",
   "tooltip.divinesouls.infernal_pitchfork_2": "급류: 네더 전역 또는 용암 속에서 지옥불을 두르고 돌진합니다",
-  "tooltip.divinesouls.infernal_pitchfork_3": "집전: 적중 시 폭발하는 지옥불 기둥을 내리꽂습니다"
+  "tooltip.divinesouls.infernal_pitchfork_3": "집전: 적중 시 폭발하는 지옥불 기둥을 내리꽂습니다",
+  "advancements.divinesouls.infernal_pitchfork.title": "지옥불의 삼지창",
+  "advancements.divinesouls.infernal_pitchfork.description": "삼지창과 지옥 삼지창 조각으로 지옥의 쇠스랑을 단조하세요"
 }

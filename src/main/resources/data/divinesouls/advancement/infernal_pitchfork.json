@@ -1,0 +1,32 @@
+{
+  "parent": "divinesouls:kill_fallen_seraph",
+  "display": {
+    "icon": {
+      "id": "divinesouls:infernal_pitchfork"
+    },
+    "title": {
+      "translate": "advancements.divinesouls.infernal_pitchfork.title"
+    },
+    "description": {
+      "translate": "advancements.divinesouls.infernal_pitchfork.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "divinesouls:infernal_pitchfork"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
