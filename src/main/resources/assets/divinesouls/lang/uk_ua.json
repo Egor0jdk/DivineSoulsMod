@@ -534,5 +534,7 @@
   "tooltip.divinesouls.infernal_pitchfork_2": "Тягун: Ривок у пекельному полум’ї всюди в Незері або в лаві",
   "tooltip.divinesouls.infernal_pitchfork_3": "Громовержець: Викликає вибуховий стовп пекельного полум’я при ударі",
   "advancements.divinesouls.infernal_pitchfork.title": "Зубці пекла",
-  "advancements.divinesouls.infernal_pitchfork.description": "Викуйте Пекельні вила з тризуба та Пекельного уламка тризуба"
+  "advancements.divinesouls.infernal_pitchfork.description": "Викуйте Пекельні вила з тризуба та Пекельного уламка тризуба",
+  "entity.divinesouls.aether_finch": "Ефірна пташка",
+  "item.divinesouls.aether_finch_spawn_egg": "Яйце приклику ефірної пташки"
 }

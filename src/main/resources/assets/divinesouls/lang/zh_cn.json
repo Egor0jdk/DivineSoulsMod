@@ -534,5 +534,7 @@
   "tooltip.divinesouls.infernal_pitchfork_2": "激流：在下界任意处或岩浆中化作地狱烈焰突进",
   "tooltip.divinesouls.infernal_pitchfork_3": "引雷：命中时召唤爆炸性的地狱烈焰之柱",
   "advancements.divinesouls.infernal_pitchfork.title": "地狱之叉",
-  "advancements.divinesouls.infernal_pitchfork.description": "用三叉戟与地狱三叉戟碎片锻造地狱钢叉"
+  "advancements.divinesouls.infernal_pitchfork.description": "用三叉戟与地狱三叉戟碎片锻造地狱钢叉",
+  "entity.divinesouls.aether_finch": "以太雀",
+  "item.divinesouls.aether_finch_spawn_egg": "以太雀刷怪蛋"
 }

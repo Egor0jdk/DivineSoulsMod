@@ -227,6 +227,18 @@ class AstralWandererEntity(
                     wanderer.z + away.z * 6.0,
                     1.65
                 )
+            } else {
+                val strafeDir = if ((wanderer.tickCount / 50) % 2 == 0) 1.0 else -1.0
+                val toPlayer = target.position().subtract(wanderer.position())
+                val side = Vec3(-toPlayer.z * strafeDir, 0.0, toPlayer.x * strafeDir).let {
+                    if (it.lengthSqr() > 0.01) it.normalize() else Vec3(1.0, 0.0, 0.0)
+                }
+                wanderer.moveControl.setWantedPosition(
+                    wanderer.x + side.x * 4.5,
+                    target.y + 2.1 + sin(wanderer.tickCount * 0.1) * 0.6,
+                    wanderer.z + side.z * 4.5,
+                    1.25
+                )
             }
 
             if (attackCooldown != 0) {

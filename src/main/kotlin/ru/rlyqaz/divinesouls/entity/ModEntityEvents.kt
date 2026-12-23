@@ -170,6 +170,7 @@ object ModEntityEvents {
             event.put(ModEntities.SPECTRAL_KNIGHT.get(), SpectralKnightEntity.createAttributes().build())
             event.put(ModEntities.DREAMER.get(), DreamerEntity.createAttributes().build())
             event.put(ModEntities.AETHER_DRIFTER.get(), ru.rlyqaz.divinesouls.entity.custom.AetherDrifterEntity.createAttributes().build())
+            event.put(ModEntities.AETHER_FINCH.get(), ru.rlyqaz.divinesouls.entity.custom.AetherFinchEntity.createAttributes().build())
             event.put(ModEntities.STARLIGHT_WEAVER.get(), ru.rlyqaz.divinesouls.entity.custom.StarlightWeaverEntity.createAttributes().build())
             event.put(ModEntities.ASTRAL_COLOSSUS.get(), ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity.createAttributes().build())
             event.put(ModEntities.PRIMORDIAL_OPHANIM.get(), ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity.createAttributes().build())
@@ -249,6 +250,7 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.DREAM_BEAM.get(), ::DreamBeamRenderer)
             event.registerEntityRenderer(ModEntities.ONEIRITE_BOLT.get(), ::OneiriteBoltRenderer)
             event.registerEntityRenderer(ModEntities.AETHER_DRIFTER.get(), ::AetherDrifterRenderer)
+            event.registerEntityRenderer(ModEntities.AETHER_FINCH.get(), { ctx -> ru.rlyqaz.divinesouls.entity.client.AetherFinchRenderer(ctx) })
             event.registerEntityRenderer(ModEntities.STARLIGHT_WEAVER.get(), ::StarlightWeaverRenderer)
             event.registerEntityRenderer(ModEntities.ASTRAL_COLOSSUS.get(), ::AstralColossusRenderer)
             event.registerEntityRenderer(ModEntities.ETERNITY_SLASH.get(), ::EternitySlashRenderer)
@@ -365,6 +367,9 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(SpectralKnightModel.LAYER_LOCATION) {
                 SpectralKnightModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(ru.rlyqaz.divinesouls.entity.client.AetherFinchModel.LAYER_LOCATION) {
+                ru.rlyqaz.divinesouls.entity.client.AetherFinchModel.createBodyLayer()
             }
             event.registerLayerDefinition(DreamerModel.LAYER_LOCATION) {
                 DreamerModel.createBodyLayer()
@@ -567,6 +572,13 @@ object ModEntityEvents {
                 SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 NightmareSpitterEntity::checkNightmareSpitterSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.AETHER_FINCH.get(),
+                SpawnPlacementTypes.NO_RESTRICTIONS,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ru.rlyqaz.divinesouls.entity.custom.AetherFinchEntity::checkAetherFinchSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
             event.register(

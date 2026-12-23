@@ -534,5 +534,7 @@
   "tooltip.divinesouls.infernal_pitchfork_2": "Sog: Stürmt überall im Nether oder in Lava durch Höllenfeuer",
   "tooltip.divinesouls.infernal_pitchfork_3": "Entladung: Beschwört beim Aufprall eine explosive Höllenfeuersäule",
   "advancements.divinesouls.infernal_pitchfork.title": "Zinken des Höllenfeuers",
-  "advancements.divinesouls.infernal_pitchfork.description": "Schmiede die Höllische Mistgabel aus einem Dreizack und einem Höllischen Dreizack-Splitter"
+  "advancements.divinesouls.infernal_pitchfork.description": "Schmiede die Höllische Mistgabel aus einem Dreizack und einem Höllischen Dreizack-Splitter",
+  "entity.divinesouls.aether_finch": "Ätherfink",
+  "item.divinesouls.aether_finch_spawn_egg": "Ätherfink-Spawn-Ei"
 }

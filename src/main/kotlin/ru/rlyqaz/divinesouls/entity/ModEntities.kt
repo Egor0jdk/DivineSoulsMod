@@ -54,6 +54,7 @@ import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
 import ru.rlyqaz.divinesouls.entity.custom.DreamBeamEntity
 import ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity
 import ru.rlyqaz.divinesouls.entity.custom.AetherDrifterEntity
+import ru.rlyqaz.divinesouls.entity.custom.AetherFinchEntity
 import ru.rlyqaz.divinesouls.entity.custom.StarlightWeaverEntity
 import ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity
 
@@ -447,6 +448,12 @@ object ModEntities {
             .build("infernal_pitchfork")
     })
 
+    val AETHER_FINCH: Supplier<EntityType<AetherFinchEntity>> = REGISTRY.register("aether_finch", Supplier {
+        EntityType.Builder.of(::AetherFinchEntity, MobCategory.AMBIENT)
+            .sized(0.45f, 0.5f)
+            .clientTrackingRange(10)
+            .build("aether_finch")
+    })
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)
     }

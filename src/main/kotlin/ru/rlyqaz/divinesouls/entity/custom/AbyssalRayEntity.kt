@@ -196,6 +196,9 @@ class AbyssalRayEntity(
                 }
 
                 if (ray.horizontalCollision || ray.verticalCollision || swoopTicks >= 26) {
+                    if (ray.horizontalCollision || ray.verticalCollision) {
+                        ray.deltaMovement = Vec3(-swoopDir.x * 0.35, 0.32, -swoopDir.z * 0.35)
+                    }
                     isSwooping = false
                     swoopCooldown = 65 + ray.random.nextInt(30)
                     orbitAngle = Mth.atan2(ray.z - target.z, ray.x - target.x)

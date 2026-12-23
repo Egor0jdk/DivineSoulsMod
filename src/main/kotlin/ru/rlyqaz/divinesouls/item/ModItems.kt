@@ -1140,6 +1140,14 @@ object ModItems {
     val MAGAZINE_RELOAD_SERIALIZER: Supplier<net.minecraft.world.item.crafting.RecipeSerializer<ru.rlyqaz.divinesouls.item.custom.MagazineReloadRecipe>> =
         RECIPE_SERIALIZERS.register("magazine_reload", ru.rlyqaz.divinesouls.item.custom.MagazineReloadRecipe.SERIALIZER)
 
+    val AETHER_FINCH_SPAWN_EGG: Supplier<Item> = REGISTRY.register("aether_finch_spawn_egg", Supplier {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ru.rlyqaz.divinesouls.entity.ModEntities.AETHER_FINCH,
+            0x7DD3FC,
+            0xFDE047,
+            Item.Properties()
+        )
+    })
     fun register(eventBus: IEventBus) {
         RECIPE_SERIALIZERS.register(eventBus)
     }

@@ -534,5 +534,7 @@
   "tooltip.divinesouls.infernal_pitchfork_2": "Impulsion : Propulse à travers le feu infernal partout dans le Nether ou la lave",
   "tooltip.divinesouls.infernal_pitchfork_3": "Canalisation : Fait jaillir un pilier explosif de feu infernal à l’impact",
   "advancements.divinesouls.infernal_pitchfork.title": "Dents des enfers",
-  "advancements.divinesouls.infernal_pitchfork.description": "Forgez la Fourche infernale à partir d’un trident et d’un éclat de trident infernal"
+  "advancements.divinesouls.infernal_pitchfork.description": "Forgez la Fourche infernale à partir d’un trident et d’un éclat de trident infernal",
+  "entity.divinesouls.aether_finch": "Pinson éthéré",
+  "item.divinesouls.aether_finch_spawn_egg": "Œuf d’apparition de pinson éthéré"
 }

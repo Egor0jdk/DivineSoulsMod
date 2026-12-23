@@ -534,5 +534,7 @@
   "tooltip.divinesouls.infernal_pitchfork_2": "Propulsión acuática: Impulsa con fuego infernal en todo el Nether o en lava",
   "tooltip.divinesouls.infernal_pitchfork_3": "Conductividad: Invoca un pilar explosivo de fuego infernal al impactar",
   "advancements.divinesouls.infernal_pitchfork.title": "Púas del fuego infernal",
-  "advancements.divinesouls.infernal_pitchfork.description": "Forja la Horca infernal a partir de un tridente y un fragmento de tridente infernal"
+  "advancements.divinesouls.infernal_pitchfork.description": "Forja la Horca infernal a partir de un tridente y un fragmento de tridente infernal",
+  "entity.divinesouls.aether_finch": "Pinzón etéreo",
+  "item.divinesouls.aether_finch_spawn_egg": "Generar pinzón etéreo"
 }

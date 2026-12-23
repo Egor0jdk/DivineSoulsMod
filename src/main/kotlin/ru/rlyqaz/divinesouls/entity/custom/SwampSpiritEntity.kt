@@ -136,9 +136,11 @@ class SwampSpiritEntity(
 
     // 2. В isDirectionClear(): считаем свободными только воздух и неблокирующие растения (траву/цветы)
     private fun isDirectionClear(dir: Direction): Boolean {
-        val checkPos = blockPosition().relative(dir)
-        val state = level().getBlockState(checkPos)
-        if (!state.isAir && state.blocksMotion()) return false
+        for (step in 1..2) {
+            val checkPos = blockPosition().relative(dir, step)
+            val state = level().getBlockState(checkPos)
+            if (!state.isAir && state.blocksMotion()) return false
+        }
 
         // Не опускаемся ниже 1 блока над землёй или водой
         if (dir == Direction.DOWN) {

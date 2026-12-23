@@ -254,6 +254,9 @@ class VoidDragonEntity(
                 val hitFloor = dragon.onGround() || dragon.verticalCollision ||
                         !dragon.level().getBlockState(dragon.blockPosition().below()).isAir
                 if (dragon.horizontalCollision || hitFloor || swoopTicks > 28) {
+                    if (dragon.horizontalCollision) {
+                        dragon.deltaMovement = Vec3(-diveDirection.x * 0.3, 0.34, -diveDirection.z * 0.3)
+                    }
                     startForwardClimb(target)
                 }
                 return

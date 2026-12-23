@@ -534,5 +534,7 @@
   "tooltip.divinesouls.infernal_pitchfork_2": "Тягун: Рывок в адском пламени всюду в Незере или в лаве",
   "tooltip.divinesouls.infernal_pitchfork_3": "Громовержец: Обрушивает взрывной столб адского пламени при ударе",
   "advancements.divinesouls.infernal_pitchfork.title": "Зубья преисподней",
-  "advancements.divinesouls.infernal_pitchfork.description": "Выкуйте Адские вилы из трезубца и Адского осколка трезубца"
+  "advancements.divinesouls.infernal_pitchfork.description": "Выкуйте Адские вилы из трезубца и Адского осколка трезубца",
+  "entity.divinesouls.aether_finch": "Эфирная пичуга",
+  "item.divinesouls.aether_finch_spawn_egg": "Яйцо призыва эфирной пичуги"
 }

@@ -135,12 +135,12 @@ class SculkCrawlerEntity(
             }
         } else {
             val currentTarget = target
-            if (currentTarget is Player && currentTarget.isCrouching && distanceToSqr(currentTarget) > 36.0) {
-                if (memoryTicks != 0) {
-                    memoryTicks--
-                } else {
-                    target = null
-                }
+            val isSilentSneak = currentTarget is Player && currentTarget.isCrouching &&
+                currentTarget.deltaMovement.horizontalDistanceSqr() < 0.0015 && currentTarget.onGround()
+            if (isSilentSneak && distanceToSqr(currentTarget) > 9.0) {
+                if (memoryTicks > 0) memoryTicks -= 2 else target = null
+            } else if (currentTarget is Player && currentTarget.isCrouching && distanceToSqr(currentTarget) > 36.0) {
+                if (memoryTicks > 0) memoryTicks-- else target = null
             } else {
                 memoryTicks = 80
             }

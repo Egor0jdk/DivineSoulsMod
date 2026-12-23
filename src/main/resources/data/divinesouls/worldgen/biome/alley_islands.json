@@ -22,7 +22,16 @@
       "replace_current_music": true
     }
   },
-  "spawners": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "divinesouls:aether_finch",
+        "weight": 28,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {},
   "features": [
