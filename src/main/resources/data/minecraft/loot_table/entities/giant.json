@@ -95,7 +95,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "minecraft:golden_apple",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -110,10 +110,10 @@
         },
         {
           "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "unenchanted_chance": 0.15,
+          "unenchanted_chance": 0.18,
           "enchanted_chance": {
             "type": "minecraft:linear",
-            "base": 0.2,
+            "base": 0.23,
             "per_level_above_first": 0.05
           },
           "enchantment": "minecraft:looting"

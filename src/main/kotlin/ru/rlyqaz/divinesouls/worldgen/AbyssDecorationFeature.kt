@@ -176,7 +176,7 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
         val oreState = ModBlocks.ABYSSAL_ORE.get().defaultBlockState()
         val rawBlockState = ModBlocks.RAW_ABYSSAL_BLOCK.get().defaultBlockState()
 
-        repeat(7) {
+        repeat(11) {
             var ox = chunkStartX + 2 + random.nextInt(12)
             var oy = 25 + random.nextInt(215)
             var oz = chunkStartZ + 2 + random.nextInt(12)
@@ -308,6 +308,91 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
                         }
                     }
                     break
+                }
+            }
+        }
+
+        // 9. Крупные поверхностные скалковые жилы (реже для баланса: 55% на чанк, радиус 5..8 + SCULK_VEIN вокруг)
+        val sculkState = net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()
+        val sculkVeinBlock = net.minecraft.world.level.block.Blocks.SCULK_VEIN as net.minecraft.world.level.block.MultifaceBlock
+
+        if (random.nextFloat() < 0.55f) {
+            val sx = chunkStartX + 4 + random.nextInt(8)
+            val sz = chunkStartZ + 4 + random.nextInt(8)
+            val scanStart = 35 + random.nextInt(195)
+
+            var surfaceCenter: BlockPos? = null
+            for (y in scanStart downTo 22) {
+                val pCheck = BlockPos(sx, y, sz)
+                val st = level.getBlockState(pCheck)
+                if ((st.`is`(ModBlocks.ABYSSAL_STONE.get()) || st.`is`(ModBlocks.ABYSSAL_TUFF.get())) &&
+                    level.isEmptyBlock(pCheck.above())
+                ) {
+                    surfaceCenter = pCheck
+                    break
+                }
+            }
+
+            if (surfaceCenter != null) {
+                val patchRadius = 5 + random.nextInt(4)
+                val veinRadius = patchRadius + 3
+
+                for (dx in -veinRadius..veinRadius) {
+                    for (dz in -veinRadius..veinRadius) {
+                        val distSq = dx * dx + dz * dz
+                        val jitter = random.nextInt(10)
+                        if (distSq > veinRadius * veinRadius - jitter) continue
+
+                        for (dy in -3..3) {
+                            val groundPos = surfaceCenter.offset(dx, dy, dz)
+                            val gState = level.getBlockState(groundPos)
+                            val abovePos = groundPos.above()
+                            if (!level.isEmptyBlock(abovePos)) continue
+                            if (!gState.`is`(ModBlocks.ABYSSAL_STONE.get()) && !gState.`is`(ModBlocks.ABYSSAL_TUFF.get())) continue
+
+                            val isCore = distSq <= patchRadius * patchRadius - random.nextInt(8)
+                            if (isCore) {
+                                level.setBlock(groundPos, sculkState, 2)
+                                val belowPos = groundPos.below()
+                                val belowSt = level.getBlockState(belowPos)
+                                if (random.nextFloat() < 0.40f &&
+                                    (belowSt.`is`(ModBlocks.ABYSSAL_STONE.get()) || belowSt.`is`(ModBlocks.ABYSSAL_TUFF.get()))
+                                ) {
+                                    level.setBlock(belowPos, sculkState, 2)
+                                }
+                                if (random.nextFloat() < 0.22f) {
+                                    level.setBlock(
+                                        abovePos,
+                                        sculkVeinBlock.defaultBlockState().setValue(
+                                            net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(net.minecraft.core.Direction.DOWN),
+                                            true
+                                        ),
+                                        2
+                                    )
+                                }
+                            } else if (random.nextFloat() < 0.75f) {
+                                var veinState = sculkVeinBlock.defaultBlockState()
+                                var attached = false
+                                for (dir in net.minecraft.core.Direction.entries) {
+                                    val sup = level.getBlockState(abovePos.relative(dir))
+                                    if (sup.`is`(net.minecraft.world.level.block.Blocks.SCULK) ||
+                                        sup.`is`(ModBlocks.ABYSSAL_STONE.get()) ||
+                                        sup.`is`(ModBlocks.ABYSSAL_TUFF.get())
+                                    ) {
+                                        veinState = veinState.setValue(
+                                            net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(dir),
+                                            true
+                                        )
+                                        attached = true
+                                    }
+                                }
+                                if (attached) {
+                                    level.setBlock(abovePos, veinState, 2)
+                                }
+                            }
+                            break
+                        }
+                    }
                 }
             }
         }

@@ -39,7 +39,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
 
         fun createGreatswordAttributes(): ItemAttributeModifiers {
             return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, AttributeModifier(BASE_ATTACK_DAMAGE_ID, 24.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_DAMAGE, AttributeModifier(BASE_ATTACK_DAMAGE_ID, 32.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, AttributeModifier(BASE_ATTACK_SPEED_ID, -2.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ENTITY_INTERACTION_RANGE, AttributeModifier(ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "greatsword_reach"), 1.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build()
@@ -50,7 +50,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
         val result = super.hurtEnemy(stack, target, attacker)
         val serverLevel = attacker.level() as? ServerLevel ?: return result
         val strength = (attacker as? Player)?.getAttackStrengthScale(0.5f) ?: 1.0f
-        if (strength >= 0.65f && serverLevel.random.nextFloat() < 0.55f) {
+        if (strength >= 0.65f && serverLevel.random.nextFloat() < 0.65f) {
             spawnRandomizedDimensionalCut(serverLevel, attacker, target)
         }
         return result
@@ -68,7 +68,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
         val victims = level.getEntitiesOfClass(LivingEntity::class.java, target.boundingBox.inflate(1.6, 1.1, 1.6)) {
             it != attacker && it.isAlive && !(attacker is Player && it is Player && !attacker.canHarmPlayer(it))
         }
-        for (v in victims) v.hurt(level.damageSources().indirectMagic(attacker, attacker), 14.0f)
+        for (v in victims) v.hurt(level.damageSources().indirectMagic(attacker, attacker), 22.0f)
         level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.15f, 1.35f + level.random.nextFloat() * 0.25f)
     }
 
@@ -90,7 +90,7 @@ class EternityGreatswordItem(tier: Tier, properties: Properties) : SwordItem(tie
             val handSide = if (isRightHand) 1.0 else -1.0
 
             val bladePos = player.eyePosition.add(look.scale(1.15)).add(right.scale(handSide * 0.55)).add(0.0, -0.22, 0.0)
-            val slash = EternitySlashEntity(serverLevel, player, 20.0f)
+            val slash = EternitySlashEntity(serverLevel, player, 28.0f)
             slash.setPos(bladePos.x, bladePos.y, bladePos.z)
             slash.shoot(look.x, look.y, look.z, 1.65f, 0.0f)
             serverLevel.addFreshEntity(slash)

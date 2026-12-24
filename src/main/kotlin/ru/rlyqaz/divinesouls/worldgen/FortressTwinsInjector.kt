@@ -181,7 +181,7 @@ object FortressTwinsInjector {
             }
 
             savedData.markFortressProcessed(task.fortressOrigin)
-            DivineSoulsMod.LOGGER.info("Divine Souls: Generated centered 15x15 Twins Arena attached to fortress bridge at ${spot.attachPos}")
+            DivineSoulsMod.LOGGER.debug("Divine Souls: Generated centered 15x15 Twins Arena attached to fortress bridge at ${spot.attachPos}")
         }
     }
 

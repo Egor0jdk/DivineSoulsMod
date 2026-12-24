@@ -209,6 +209,25 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
 
 
 
+        if (phase == 3 && tickCount % 20 == 0) {
+            for (idx in minionUuids.indices) {
+                val ent = serverLevel.getEntity(minionUuids[idx])
+                if (ent is net.minecraft.world.entity.Mob && ent.isAlive && !ent.isRemoved) {
+                    if (ent.distanceToSqr(this) > 676.0 || ent.y < center.y - 18.0) {
+                        val ang = idx * 2.1 + tickCount * 0.05
+                        val tx = x + cos(ang) * 4.5
+                        val tz = z + sin(ang) * 4.5
+                        ent.teleportTo(tx, y + 0.5, tz)
+                        ent.fallDistance = 0.0f
+                        serverLevel.sendParticles(ParticleTypes.END_ROD, tx, y + 1.0, tz, 14, 0.4, 0.4, 0.4, 0.05)
+                    }
+                    if (target?.isAlive == true && ent.target != target) {
+                        ent.target = target
+                    }
+                }
+            }
+        }
+
         bossBar.progress = (health / maxHealth).coerceIn(0.0f, 1.0f)
         crystalShieldRatio = if (aliveCrystals != 0) (crystalCurHp / totalCrystalMaxHp).coerceIn(0.0f, 1.0f) else 0.0f
     }
@@ -216,7 +235,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
     fun hasAliveMinions(serverLevel: ServerLevel): Boolean {
         for (id in minionUuids) {
             val ent = serverLevel.getEntity(id)
-            if (ent is LivingEntity && ent.isAlive && !ent.isRemoved) return true
+            if (ent is LivingEntity && ent.isAlive && !ent.isRemoved && ent.distanceToSqr(this) <= 576.0) return true
         }
         return false
     }

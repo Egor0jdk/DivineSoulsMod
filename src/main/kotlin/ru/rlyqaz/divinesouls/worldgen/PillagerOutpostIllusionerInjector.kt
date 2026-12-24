@@ -144,7 +144,7 @@ object PillagerOutpostIllusionerInjector {
                     illusioner.setPersistenceRequired()
                     level.addFreshEntity(illusioner)
                     savedData.markProcessed(task.outpostOrigin)
-                    DivineSoulsMod.LOGGER.info("Divine Souls: Spawned Illusioner at Pillager Outpost top room $topRoomPos")
+                    DivineSoulsMod.LOGGER.debug("Divine Souls: Spawned Illusioner at Pillager Outpost top room $topRoomPos")
                 }
             }
         }

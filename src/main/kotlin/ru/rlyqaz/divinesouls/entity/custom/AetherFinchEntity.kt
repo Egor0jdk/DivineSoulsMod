@@ -57,17 +57,12 @@ class AetherFinchEntity(
         fun isValidPerchBlock(state: BlockState): Boolean {
             if (state.isAir || !state.fluidState.isEmpty) return false
             if (state.`is`(ModBlocks.AETHER_CLOUD.get())) return false
-            return state.`is`(ModBlocks.GREAT_GRASS_BLOCK.get()) ||
-                state.`is`(ModBlocks.MIDNIGHT_LEAVES.get()) ||
-                state.`is`(ModBlocks.MIDNIGHT_LOG.get()) ||
-                state.`is`(ModBlocks.MIDNIGHT_BRICKS.get()) ||
-                state.`is`(ModBlocks.MIDNIGHT_PILLAR.get()) ||
-                state.block is LeavesBlock
+            return state.blocksMotion() || state.block is LeavesBlock
         }
 
         fun findIslandSurfaceY(level: Level, x: Int, z: Int, startY: Int): Int? {
-            val minY = (startY - 14).coerceAtLeast(65)
-            val maxY = (startY + 10).coerceAtMost(130)
+            val minY = (startY - 18).coerceAtLeast(level.minBuildHeight + 2)
+            val maxY = (startY + 14).coerceAtMost(level.maxBuildHeight - 3)
             val pos = BlockPos.MutableBlockPos()
             for (y in maxY downTo minY) {
                 pos.set(x, y, z)
@@ -359,7 +354,7 @@ class AetherFinchEntity(
                         stateTimer = 140
                     } else {
                         val hover = if (startled) 3.0 + rnd.nextDouble() * 2.0 else 2.2 + rnd.nextDouble() * 2.5
-                        val destY = (surfY.toDouble() + hover).coerceAtMost(128.0)
+                        val destY = (surfY.toDouble() + hover).coerceAtMost((level.maxBuildHeight - 4).toDouble())
                         targetPos = Vec3(tx + 0.5, destY, tz + 0.5)
                         stateTimer = 110 + rnd.nextInt(40)
                     }
@@ -367,10 +362,11 @@ class AetherFinchEntity(
                 }
             }
 
+            // Если впереди нет поверхности (пропасть/океан) — плавно разворачиваемся назад на текущей высоте
             wantingToPerch = false
-            headingRad = atan2(-finch.z, -finch.x)
-            targetPos = Vec3(finch.x + cos(headingRad) * 9.0, 99.0, finch.z + sin(headingRad) * 9.0)
-            stateTimer = 90
+            headingRad = Mth.wrapDegrees(((headingRad * 180.0 / Math.PI) + 160.0 + rnd.nextDouble() * 40.0).toFloat()) * (Math.PI / 180.0)
+            targetPos = Vec3(finch.x + cos(headingRad) * 8.0, finch.y, finch.z + sin(headingRad) * 8.0)
+            stateTimer = 70
         }
     }
 }

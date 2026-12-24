@@ -26,13 +26,10 @@ import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.event.level.BlockEvent
-import net.neoforged.neoforge.event.level.ChunkEvent
-import net.neoforged.neoforge.event.tick.ServerTickEvent
 import ru.rlyqaz.divinesouls.DivineSoulsMod
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock
 import ru.rlyqaz.divinesouls.item.ModItems
-import java.util.concurrent.ConcurrentLinkedQueue
 
 /** AbyssPortalManager — Генерация пьедестала в Древнем городе и телепортация в Бездну */
 @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID)
@@ -86,25 +83,42 @@ object AbyssPortalManager {
         val savedData = AncientCityPedestalSavedData.get(level)
         if (savedData.isProcessed(bottomCenter)) return
 
-        // Спереди на дистанции 8..13 блоков на уровне bottomCenter.y - 4 ВСЕГДА идёт центральная аллея города, а сзади — обрыв!
-        val normalDir = if (frameInfo.axis == Direction.Axis.X) Direction.SOUTH else Direction.EAST
-        val sideAScore = scoreFrontAlley(level, bottomCenter, normalDir)
-        val sideBScore = scoreFrontAlley(level, bottomCenter, normalDir.opposite)
-        val frontDir = if (sideAScore >= sideBScore) normalDir else normalDir.opposite
+        // Определяем строго ЗАДНЮЮ сторону портала: сначала по повороту структуры Ancient City, затем по уровню платформы за рамкой
+        val normalDir = if (frameInfo.axis == Direction.Axis.X) Direction.NORTH else Direction.WEST
+        val backDir = resolveAncientCityBackDirection(level, bottomCenter, normalDir)
 
-        val targetXZ = bottomCenter.relative(frontDir, 7)
-        val pedestalBase = BlockPos(targetXZ.x, bottomCenter.y - 3, targetXZ.z)
+        val targetXZ = bottomCenter.relative(backDir, 5)
+        val pedestalBase = BlockPos(targetXZ.x, bottomCenter.y - 2, targetXZ.z)
         buildPedestalStructure(level, pedestalBase)
 
         savedData.markProcessed(bottomCenter)
-        DivineSoulsMod.LOGGER.info("Divine Souls: Placed Abyss Pedestal at $pedestalBase")
+        DivineSoulsMod.LOGGER.debug("Divine Souls: Placed Abyss Pedestal behind portal ($backDir) at $pedestalBase")
     }
 
-    private fun scoreFrontAlley(level: ServerLevel, bottomCenter: BlockPos, dir: Direction): Int {
+    private fun resolveAncientCityBackDirection(level: ServerLevel, bottomCenter: BlockPos, fallbackDir: Direction): Direction {
+        val structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(BuiltinStructures.ANCIENT_CITY)
+        val structureStart = if (structure != null) level.structureManager().getStructureWithPieceAt(bottomCenter, structure) else net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START
+        if (structureStart.isValid) {
+            for (piece in structureStart.pieces) {
+                if (piece.boundingBox.isInside(bottomCenter)) {
+                    val candidate = piece.rotation.rotate(Direction.SOUTH)
+                    if (candidate == fallbackDir || candidate == fallbackDir.opposite) {
+                        return candidate
+                    }
+                }
+            }
+        }
+        // Резервный геометрический способ: сразу за рамкой на уровне bottomCenter.y - 1 сзади идёт платформа секретной комнаты, а спереди — лестница вниз (воздух)
+        val scoreA = scoreBackPlatform(level, bottomCenter, fallbackDir)
+        val scoreB = scoreBackPlatform(level, bottomCenter, fallbackDir.opposite)
+        return if (scoreA >= scoreB) fallbackDir else fallbackDir.opposite
+    }
+
+    private fun scoreBackPlatform(level: ServerLevel, bottomCenter: BlockPos, dir: Direction): Int {
         var solidBlocks = 0
-        for (dist in 8..13) {
+        for (dist in 2..5) {
             for (side in -1..1) {
-                val p = bottomCenter.relative(dir, dist).relative(dir.clockWise, side).below(4)
+                val p = bottomCenter.relative(dir, dist).relative(dir.clockWise, side).below(2)
                 if (!level.getBlockState(p).isAir) {
                     solidBlocks++
                 }

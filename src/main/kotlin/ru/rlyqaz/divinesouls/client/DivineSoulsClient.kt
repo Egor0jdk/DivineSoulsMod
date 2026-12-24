@@ -259,4 +259,22 @@ object DivineSoulsClient {
             }
         }
     }
+
+    @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
+    object CustomBowFovHandler {
+        @SubscribeEvent
+        fun onComputeFov(event: net.neoforged.neoforge.client.event.ComputeFovModifierEvent) {
+            val player = event.player
+            if (!player.isUsingItem) return
+            val useItem = player.useItem
+            val isCustomBow = useItem.item is ru.rlyqaz.divinesouls.item.custom.TwilightGreatbowItem ||
+                useItem.item is ru.rlyqaz.divinesouls.item.custom.FireBowItem
+            if (!isCustomBow) return
+
+            val drawTicks = if (useItem.item is ru.rlyqaz.divinesouls.item.custom.TwilightGreatbowItem) 26.0f else 20.0f
+            val progress = (player.ticksUsingItem.toFloat() / drawTicks).coerceIn(0.0f, 1.0f)
+            val zoomFactor = progress * progress * 0.15f
+            event.newFovModifier = event.fovModifier * (1.0f - zoomFactor)
+        }
+    }
 }

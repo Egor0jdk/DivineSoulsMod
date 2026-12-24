@@ -138,7 +138,7 @@ object EndCityDragonHeadGuarantee {
                     }
                     chosenChest.setItem(targetSlot, ItemStack(Items.DRAGON_HEAD, 1))
                     chosenChest.setChanged()
-                    DivineSoulsMod.LOGGER.info("Divine Souls: Added guaranteed Dragon Head to random chest at ${chosenChest.blockPos}")
+                    DivineSoulsMod.LOGGER.debug("Divine Souls: Added guaranteed Dragon Head to random chest at ${chosenChest.blockPos}")
                 } else {
                     var placedPos: BlockPos? = null
                     var outdoorFallback: BlockPos? = null
@@ -185,14 +185,14 @@ object EndCityDragonHeadGuarantee {
                                 be.setItem(15, ItemStack(Items.END_ROD, 1 + level.random.nextInt(3)))
                             }
                             be.setChanged()
-                            DivineSoulsMod.LOGGER.info("Divine Souls: Spawned indoor fallback chest with Dragon Head at $placedPos")
+                            DivineSoulsMod.LOGGER.debug("Divine Souls: Spawned indoor fallback chest with Dragon Head at $placedPos")
                         }
                     } else if (outdoorFallback != null) {
                         val rot = level.random.nextInt(16)
                         val headState = Blocks.DRAGON_HEAD.defaultBlockState()
                             .setValue(net.minecraft.world.level.block.SkullBlock.ROTATION, rot)
                         level.setBlock(outdoorFallback, headState, 3)
-                        DivineSoulsMod.LOGGER.info("Divine Souls: Placed fallback Dragon Head block at $outdoorFallback")
+                        DivineSoulsMod.LOGGER.debug("Divine Souls: Placed fallback Dragon Head block at $outdoorFallback")
                     }
                 }
             }

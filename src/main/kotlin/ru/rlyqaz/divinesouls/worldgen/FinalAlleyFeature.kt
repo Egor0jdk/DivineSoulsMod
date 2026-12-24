@@ -14,6 +14,7 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -74,7 +75,7 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                 val hill = if (!flatZone && norm > 0.42) (sin(wx * 0.07) * cos(wz * 0.07) * 2.0).toInt() else 0
                 val topY = 96 + hill
                 val bottomJagged = (sin(wx * 0.14) * cos(wz * 0.14) * 2.5 + cos((wx + wz) * 0.09) * 1.8).toInt()
-                val rawDepth = Math.pow(1.0 - norm, 1.35) * 28.0 + bottomJagged
+                val rawDepth = (1.0 - norm).pow(1.35) * 28.0 + bottomJagged
                 val depth = rawDepth.toInt().coerceAtLeast(1)
 
                 for (d in 0..depth) {
@@ -297,6 +298,27 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                         level.setBlock(BlockPos(wx, 97, wz), soulAsh, 2)
                         level.setBlock(BlockPos(wx, 98, wz), Blocks.SOUL_FIRE.defaultBlockState(), 2)
                     }
+
+                    // 3.25. Крестообразные тактические мостки на высоте Y = 102 (+6 над полом) с подъёмами у стен
+                    val onBridgeX = (az <= 1 && ax in 4..16)
+                    val onBridgeZ = (ax <= 1 && az in 4..16)
+                    if (onBridgeX || onBridgeZ) {
+                        val isCenterLine = (onBridgeX && rz == 0) || (onBridgeZ && wx == 0)
+                        level.setBlock(BlockPos(wx, 102, wz), if (isCenterLine) chiseled else polSlate, 2)
+                        val isEdgeRail = (onBridgeX && az == 1 && ax in 5..13 && ax % 2 == 0) ||
+                            (onBridgeZ && ax == 1 && az in 5..13 && az % 2 == 0)
+                        if (isEdgeRail) {
+                            level.setBlock(BlockPos(wx, 103, wz), if (onBridgeX) wallNS else wallEW, 2)
+                        }
+                    }
+                    // Подъёмы на мостки у торцов (дистанция 14..17 от центра)
+                    if ((az <= 1 && ax in 14..17) || (ax <= 1 && az in 14..17)) {
+                        val dEdge = maxOf(ax, az)
+                        val rampTop = 97 + (dEdge - 14)
+                        for (ry in 97..rampTop) {
+                            level.setBlock(BlockPos(wx, ry, wz), if (ry == rampTop) chiseled else polSlate, 2)
+                        }
+                    }
                 }
             }
         }
@@ -317,9 +339,9 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                 if (isButtress && !(rz == -20 && ax == 0)) {
                     for (py in 0..13) {
                         val bPos = BlockPos(wx, 96 + py, wz)
-                        val st = when {
-                            py in listOf(0, 1, 9, 12) -> chiseled
-                            py == 13 -> Blocks.SEA_LANTERN.defaultBlockState()
+                        val st = when (py) {
+                            0, 1, 9, 12 -> chiseled
+                            13 -> Blocks.SEA_LANTERN.defaultBlockState()
                             else -> pillar
                         }
                         level.setBlock(bPos, st, 2)
@@ -345,10 +367,10 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                 if (ax <= 19 && az <= 19 && manhattan <= 27) {
                     val rad = sqrt((wx * wx + rz * rz).toDouble())
                     val isRib = (wx == 0 || rz == 0 || ax == az)
-                    if (rad >= 5.0 && rad <= 19.5) {
+                    if (rad in 5.0..19.5) {
                         val domeLift = ((1.0 - (rad - 5.0) / 14.5) * 6.0).toInt().coerceIn(0, 6)
                         val domeY = 109 + domeLift
-                        val isOculusRing = rad >= 5.0 && rad < 6.3
+                        val isOculusRing = rad in 5.0..<6.3
                         if (isOculusRing) {
                             level.setBlock(BlockPos(wx, domeY, wz), chiseled, 2)
                             if (isRib) level.setBlock(BlockPos(wx, domeY + 1, wz), Blocks.SEA_LANTERN.defaultBlockState(), 2)
@@ -426,7 +448,7 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
         if (centerTops.isNotEmpty()) {
             val edgeSpots = centerTops.filter {
                 val d = sqrt((it.x * it.x + it.z * it.z).toDouble())
-                val notRoad = !(it.x in -13..13)
+                val notRoad = it.x !in -13..13
                 notRoad && d > 68.0 && d < 95.0 && (it.x and 15) in 3..12 && (it.z and 15) in 3..12
             }.shuffled()
 
