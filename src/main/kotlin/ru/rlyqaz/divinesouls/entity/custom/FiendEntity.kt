@@ -124,9 +124,9 @@ class FiendEntity(
         }
     }
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.WITHER_SKELETON_AMBIENT
+    override fun getAmbientSound(): SoundEvent = SoundEvents.RAVAGER_AMBIENT
     override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.RAVAGER_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.WITHER_SKELETON_DEATH
+    override fun getDeathSound(): SoundEvent = SoundEvents.RAVAGER_DEATH
     override fun getVoicePitch(): Float = 0.72f
 
     private class ShadowLungeGoal(private val fiend: FiendEntity) : Goal() {

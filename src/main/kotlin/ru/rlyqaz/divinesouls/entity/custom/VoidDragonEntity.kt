@@ -141,11 +141,11 @@ class VoidDragonEntity(
 
     override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.ENDER_DRAGON_AMBIENT
+    override fun getAmbientSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.VOID_DRAGON_AMBIENT.get()
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.ENDER_DRAGON_HURT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.VOID_DRAGON_HURT.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.PHANTOM_DEATH
+    override fun getDeathSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.VOID_DRAGON_DEATH.get()
 
     override fun getVoicePitch(): Float = 1.45f
 
@@ -311,7 +311,7 @@ class VoidDragonEntity(
                 swoopTicks = 0
                 val toTarget = Vec3(target.x - dragon.x, (target.y + 0.5) - dragon.y, target.z - dragon.z)
                 diveDirection = if (toTarget.lengthSqr() > 0.01) toTarget.normalize() else dragon.lookAngle
-                dragon.playSound(SoundEvents.ENDER_DRAGON_GROWL, 0.75f, 1.5f)
+                dragon.playSound(SoundEvents.PHANTOM_SWOOP, 0.75f, 1.5f)
             }
         }
 

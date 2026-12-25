@@ -16,6 +16,7 @@ import kotlin.math.abs
 import kotlin.math.sin
 
 /** OphanimAuraOverlay — Холодное приглушение цветов мира, давящая виньетка и мягкие помехи рядом с Первозданным Офанимом */
+@net.neoforged.fml.common.EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = net.neoforged.fml.common.EventBusSubscriber.Bus.GAME, value = [net.neoforged.api.distmarker.Dist.CLIENT])
 object OphanimAuraOverlay {
 
     private const val TEX_W = 256
@@ -28,6 +29,16 @@ object OphanimAuraOverlay {
 
     private var dynamicTex: DynamicTexture? = null
     private var dynamicTexLoc: ResourceLocation? = null
+    private var activeHumSound: OphanimHumSoundInstance? = null
+
+    @net.neoforged.bus.api.SubscribeEvent
+    fun onClientLogout(@Suppress("UNUSED_PARAMETER") event: net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut) {
+        smoothIntensity = 0.0f
+        cachedTargetIntensity = 0.0f
+        lastScanTick = -1L
+        activeHumSound?.let { net.minecraft.client.Minecraft.getInstance().soundManager.stop(it) }
+        activeHumSound = null
+    }
 
     fun registerGuiLayer(event: RegisterGuiLayersEvent) {
         event.registerAbove(
@@ -84,7 +95,6 @@ object OphanimAuraOverlay {
                 val nx = (x.toFloat() / (TEX_W - 1).toFloat()) * 2.0f - 1.0f
                 val absX = abs(nx)
 
-                val edgeDist = maxOf(absX, absY)
                 val radial = kotlin.math.sqrt((nx * nx * 0.65f + ny * ny * 0.85f).coerceAtMost(2.0f))
                 val vigRaw = ((radial - 0.50f) / 0.70f).coerceIn(0.0f, 1.0f)
                 val vigAlpha = (baseTintAlpha + vigRaw * vigRaw * 175.0f * intensity).toInt().coerceIn(0, 215)
@@ -160,6 +170,7 @@ object OphanimAuraOverlay {
         }
 
         smoothIntensity = Mth.lerp(0.08f, smoothIntensity, cachedTargetIntensity)
+        updateHumSound(mc, smoothIntensity)
         if (smoothIntensity < 0.01f) return
 
         val pulse = 0.92f + 0.08f * sin((gt + deltaTracker.getGameTimeDeltaPartialTick(true)) * 0.25f)
@@ -173,5 +184,54 @@ object OphanimAuraOverlay {
         RenderSystem.enableBlend()
         guiGraphics.blit(texLoc, 0, 0, w, h, 0.0f, 0.0f, TEX_W, TEX_H, TEX_W, TEX_H)
         RenderSystem.disableBlend()
+    }
+
+    private fun updateHumSound(mc: Minecraft, intensity: Float) {
+        val current = activeHumSound
+        if (intensity > 0.015f) {
+            if (current == null || current.isStopped) {
+                val inst = OphanimHumSoundInstance()
+                inst.targetVolume = (intensity * 0.45f).coerceIn(0.01f, 0.45f)
+                mc.soundManager.play(inst)
+                activeHumSound = inst
+            } else {
+                current.targetVolume = (intensity * 0.45f).coerceIn(0.01f, 0.45f)
+            }
+        } else if (current != null) {
+            current.targetVolume = 0.0f
+            if (current.isStopped) {
+                activeHumSound = null
+            }
+        }
+    }
+
+    private class OphanimHumSoundInstance :
+        net.minecraft.client.resources.sounds.AbstractTickableSoundInstance(
+            ru.rlyqaz.divinesouls.sound.ModSounds.OPHANIM_HUM.get(),
+            net.minecraft.sounds.SoundSource.HOSTILE,
+            net.minecraft.client.resources.sounds.SoundInstance.createUnseededRandom()
+        ) {
+        var targetVolume: Float = 0.0f
+
+        init {
+            this.looping = true
+            this.delay = 0
+            this.volume = 0.02f
+            this.pitch = 1.0f
+            this.relative = true
+            this.attenuation = net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE
+        }
+
+        override fun tick() {
+            val mc = Minecraft.getInstance()
+            if (mc.level == null || mc.player == null) {
+                stop()
+                return
+            }
+            volume += (targetVolume - volume) * 0.12f
+            if (targetVolume <= 0.005f && volume < 0.015f) {
+                stop()
+            }
+        }
     }
 }

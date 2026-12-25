@@ -68,14 +68,14 @@ class SculkStalkerEntity(
             val endLevel = serverLevel.server.getLevel(Level.END)
             if (endLevel?.dragonFight?.hasPreviouslyKilledDragon() != true) return false
 
-            // Строго на поверхности Скалк-биома (не под землёй)
+            // Строго на поверхности Скалк-биома (единая проверка по блокам и шуму)
             if (!level.canSeeSky(pos)) return false
-            if (!SculkInfectionManager.isSculkBiomeAt(serverLevel, pos.x, pos.z)) return false
+            if (!SculkInfectionManager.isSculkInfectedSurface(serverLevel, pos)) return false
             if (!level.getBlockState(pos).isAir) return false
 
             val nearby = level.getEntitiesOfClass(
                 SculkStalkerEntity::class.java,
-                AABB(pos).inflate(40.0)
+                AABB(pos).inflate(38.0)
             )
             return nearby.size < 2
         }
@@ -129,6 +129,12 @@ class SculkStalkerEntity(
             scanCooldown--
         } else {
             scanCooldown = 90 + random.nextInt(30)
+            serverLevel.sendParticles(
+                net.minecraft.core.particles.ShriekParticleOption(0),
+                x, y + 0.15, z,
+                1, 0.0, 0.0, 0.0, 0.0
+            )
+
             val nearbyPrey = serverLevel.getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(14.0)) {
                 isValidSculkPrey(it) && hasLineOfSight(it)
             }.minByOrNull { distanceToSqr(it) }
@@ -163,9 +169,24 @@ class SculkStalkerEntity(
                 0.75f, 1.55f
             )
             level.sendParticles(
-                ParticleTypes.SCULK_SOUL,
+                net.minecraft.core.particles.ShriekParticleOption(0),
+                x, y + 0.15, z,
+                1, 0.0, 0.0, 0.0, 0.0
+            )
+            level.sendParticles(
+                net.minecraft.core.particles.ShriekParticleOption(5),
+                x, y + 0.15, z,
+                1, 0.0, 0.0, 0.0, 0.0
+            )
+            level.sendParticles(
+                net.minecraft.core.particles.ShriekParticleOption(10),
+                x, y + 0.15, z,
+                1, 0.0, 0.0, 0.0, 0.0
+            )
+            level.sendParticles(
+                ParticleTypes.SCULK_CHARGE_POP,
                 x, eyeY, z,
-                14, 0.4, 0.4, 0.4, 0.05
+                16, 0.45, 0.4, 0.45, 0.05
             )
             if (prey is Player) {
                 prey.addEffect(MobEffectInstance(MobEffects.DARKNESS, 70, 0), this)

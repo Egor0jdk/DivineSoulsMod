@@ -177,10 +177,10 @@ class SpectralKnightEntity(
     }
 
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
-    override fun getAmbientSound(): SoundEvent = SoundEvents.SOUL_ESCAPE.value()
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.WITHER_SKELETON_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.WITHER_SKELETON_DEATH
-    override fun getVoicePitch(): Float = 0.78f
+    override fun getAmbientSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.SPECTRAL_KNIGHT_AMBIENT.get()
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.SPECTRAL_KNIGHT_HURT.get()
+    override fun getDeathSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.SPECTRAL_KNIGHT_DEATH.get()
+    override fun getVoicePitch(): Float = 1.0f
 
     private class SpectralDashCombatGoal(private val knight: SpectralKnightEntity) : Goal() {
         private var dashCooldown = 45

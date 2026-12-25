@@ -58,6 +58,32 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             return ItemStack.EMPTY
         }
 
+        fun shootCrossbowAimed(shooter: LivingEntity, projectile: Projectile, velocity: Float, inaccuracy: Float, angle: Float) {
+            val level = shooter.level()
+            val eye = shooter.eyePosition
+            val look = shooter.getViewVector(1.0f).normalize()
+            val spawnPos = eye.add(look.scale(0.35)).subtract(0.0, 0.05, 0.0)
+            projectile.setPos(spawnPos.x, spawnPos.y, spawnPos.z)
+            projectile.xo = spawnPos.x
+            projectile.yo = spawnPos.y
+            projectile.zo = spawnPos.z
+
+            val endReach = eye.add(look.scale(64.0))
+            val hit = level.clip(net.minecraft.world.level.ClipContext(eye, endReach, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, shooter))
+            val aimPoint = if (hit.type != net.minecraft.world.phys.HitResult.Type.MISS) hit.location else endReach
+
+            val toAim = aimPoint.subtract(spawnPos).normalize()
+            val yawRad = Math.toRadians(angle.toDouble())
+            val worldUp = net.minecraft.world.phys.Vec3(0.0, 1.0, 0.0)
+            val right = toAim.cross(worldUp).let { if (it.lengthSqr() > 1e-6) it.normalize() else net.minecraft.world.phys.Vec3(1.0, 0.0, 0.0) }
+            val finalDir = toAim.scale(kotlin.math.cos(yawRad)).add(right.scale(kotlin.math.sin(yawRad))).normalize()
+
+            projectile.shoot(finalDir.x, finalDir.y, finalDir.z, velocity, inaccuracy)
+            projectile.yRotO = projectile.yRot
+            projectile.xRotO = projectile.xRot
+            projectile.hasImpulse = true
+        }
+
         fun expandWithMultishot(level: Level, shooter: LivingEntity, weapon: ItemStack, baseArrow: ItemStack): List<ItemStack> {
             val count = if (level is ServerLevel) {
                 EnchantmentHelper.processProjectileCount(level, weapon, shooter, 1)
@@ -202,7 +228,7 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
     }
 
     override fun shootProjectile(shooter: LivingEntity, projectile: Projectile, index: Int, velocity: Float, inaccuracy: Float, angle: Float, target: LivingEntity?) {
-        projectile.shootFromRotation(shooter, shooter.xRot, shooter.yRot + angle, 0.0f, velocity, inaccuracy)
+        shootCrossbowAimed(shooter, projectile, velocity, inaccuracy, angle)
     }
 
     override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean = repair.`is`(ModItems.FLORABYSS_ALLOY.get())

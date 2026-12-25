@@ -11,6 +11,6 @@
     "distance": 16,
     "spread": 4,
     "count": 24,
-    "preferred_biomes": "#divinesouls:has_structure/dreamer_catacombs"
+    "preferred_biomes": "divinesouls:insomnia_plains"
   }
 }

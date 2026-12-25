@@ -181,7 +181,8 @@ object TwilightTwinsCoordinator {
         bolt.setVisualOnly(true)
         level.addFreshEntity(bolt)
 
-        level.playSound(null, deadTwin.x, deadTwin.y, deadTwin.z, SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 1.4f, 0.95f)
+        level.playSound(null, deadTwin.x, deadTwin.y, deadTwin.z, SoundEvents.WITHER_DEATH, SoundSource.HOSTILE, 1.25f, 0.85f)
+        level.playSound(null, deadTwin.x, deadTwin.y, deadTwin.z, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.HOSTILE, 1.35f, 0.65f)
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, deadTwin.x, deadTwin.y + 1.4, deadTwin.z, 60, 1.0, 1.0, 1.0, 0.1)
         level.sendParticles(ParticleTypes.CRIMSON_SPORE, deadTwin.x, deadTwin.y + 1.4, deadTwin.z, 60, 1.0, 1.0, 1.0, 0.1)
 

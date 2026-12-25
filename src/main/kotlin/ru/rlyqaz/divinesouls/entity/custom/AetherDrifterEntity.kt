@@ -82,7 +82,8 @@ class AetherDrifterEntity(type: EntityType<out Monster>, level: Level) : Monster
         return hit
     }
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.AMETHYST_BLOCK_CHIME
-    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.AMETHYST_CLUSTER_HIT
-    override fun getDeathSound(): SoundEvent = SoundEvents.AMETHYST_CLUSTER_BREAK
+    override fun getAmbientSound(): SoundEvent = SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM
+    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.VEX_HURT
+    override fun getDeathSound(): SoundEvent = SoundEvents.ALLAY_DEATH
+    override fun getVoicePitch(): Float = 0.68f
 }

@@ -52,6 +52,7 @@ object AlleyClientEffects {
     @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
     object GameBusEvents {
         private var alleyTransitionActive = false
+        private var portalIntensity = 0.0f
 
         @SubscribeEvent
         fun onLogout(@Suppress("UNUSED_PARAMETER") event: ClientPlayerNetworkEvent.LoggingOut) {
@@ -71,6 +72,7 @@ object AlleyClientEffects {
                 level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.ALLEY_PORTAL.get())
             if (inAlley || inPortal) alleyTransitionActive = true
             else if (mc.screen == null) alleyTransitionActive = false
+            portalIntensity = if (inPortal) (portalIntensity + 0.0125f).coerceAtMost(1.0f) else (portalIntensity - 0.05f).coerceAtLeast(0.0f)
 
             if (inAlley) {
                 val biome = level.getBiome(player.blockPosition())
@@ -108,13 +110,13 @@ object AlleyClientEffects {
             val mc = Minecraft.getInstance()
             val player = mc.player ?: return
             val level = mc.level ?: return
-            val inPortal = level.getBlockState(player.blockPosition()).`is`(ModBlocks.ALLEY_PORTAL.get()) ||
-                level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.ALLEY_PORTAL.get())
-            if (!inPortal) return
+            if (portalIntensity <= 0.005f) return
+            val alpha = (portalIntensity * portalIntensity * 0.64f + 0.28f).coerceIn(0.0f, 0.92f)
             val gui = event.guiGraphics
             RenderSystem.disableDepthTest(); RenderSystem.depthMask(false); RenderSystem.enableBlend(); RenderSystem.defaultBlendFunc()
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 0.78f)
-            gui.blit(PORTAL_TEXTURE, 0, 0, gui.guiWidth(), gui.guiHeight(), 0.0f, 0.0f, 16, 16, 16, 16)
+            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, alpha)
+            val sprite = mc.blockRenderer.blockModelShaper.getParticleIcon(ModBlocks.ALLEY_PORTAL.get().defaultBlockState())
+            gui.blit(0, 0, 0, gui.guiWidth(), gui.guiHeight(), sprite)
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f)
             RenderSystem.disableBlend(); RenderSystem.depthMask(true); RenderSystem.enableDepthTest()
         }
@@ -126,7 +128,8 @@ object AlleyClientEffects {
             if (!alleyTransitionActive && mc.level?.dimension() != AlleyPortalBlock.THE_ALLEY_KEY) return
             val gui = event.guiGraphics
             RenderSystem.disableDepthTest(); RenderSystem.depthMask(false)
-            gui.blit(PORTAL_TEXTURE, 0, 0, gui.guiWidth(), gui.guiHeight(), 0.0f, 0.0f, 16, 16, 16, 16)
+            val sprite = mc.blockRenderer.blockModelShaper.getParticleIcon(ModBlocks.ALLEY_PORTAL.get().defaultBlockState())
+            gui.blit(0, 0, 0, gui.guiWidth(), gui.guiHeight(), sprite)
             RenderSystem.depthMask(true); RenderSystem.enableDepthTest()
             gui.drawCenteredString(mc.font, Component.translatable("multiplayer.downloadingTerrain"), gui.guiWidth() / 2, gui.guiHeight() / 2 - 50, 0xFFFFFF)
         }

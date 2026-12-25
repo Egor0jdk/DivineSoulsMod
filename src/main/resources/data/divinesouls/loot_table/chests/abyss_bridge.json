@@ -9,21 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 10,
-          "name": "divinesouls:abyssal_ingot",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 12,
+          "weight": 14,
           "name": "divinesouls:raw_abyssal_ore",
           "functions": [
             {
@@ -38,21 +24,7 @@
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "divinesouls:abyssal_spore",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 8,
-          "name": "divinesouls:living_mycelium",
+          "name": "minecraft:echo_shard",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -65,19 +37,8 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 6,
+          "weight": 9,
           "name": "divinesouls:abyssal_stew",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "name": "divinesouls:abyss_essence",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -90,14 +51,42 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:soul_lantern",
+          "weight": 8,
+          "name": "minecraft:golden_apple",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 11,
+          "name": "minecraft:bone",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 3,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 9,
+          "name": "minecraft:experience_bottle",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "min": 2,
-                "max": 6
+                "max": 5
               }
             }
           ]
@@ -111,7 +100,7 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 3,
-                "max": 8
+                "max": 7
               }
             }
           ]

@@ -37,6 +37,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
+import ru.rlyqaz.divinesouls.sound.ModSounds
 import java.util.EnumSet
 import kotlin.math.cos
 import kotlin.math.sin
@@ -152,7 +153,7 @@ class MechaWitherEntity(
 
         if (blockBreakTicks > 0) {
             blockBreakTicks--
-            if (tickCount % 3 == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, this)) {
+            if (tickCount % 8 == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, this)) {
                 breakSurroundingBlocks(serverLevel)
             }
         }
@@ -173,6 +174,14 @@ class MechaWitherEntity(
                 serverLevel.playSound(null, x, y, z, SoundEvents.SHIELD_BREAK, SoundSource.HOSTILE, 1.6f, 0.6f)
                 serverLevel.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.8f)
                 serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, x, y + 1.5, z, 1, 0.0, 0.0, 0.0, 0.0)
+                // Ударная волна при сбросе брони в 3-й фазе: отбрасывает всех в радиусе 10 блоков
+                for (nearby in serverLevel.getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(10.0))) {
+                    if (nearby === this || !nearby.isAlive) continue
+                    val diff = Vec3(nearby.x - x, 0.0, nearby.z - z)
+                    val pushDir = if (diff.lengthSqr() > 1e-4) diff.normalize() else Vec3(1.0, 0.0, 0.0)
+                    nearby.push(pushDir.x * 2.15, 0.68, pushDir.z * 2.15)
+                    nearby.hurtMarked = true
+                }
             }
         }
 
@@ -215,13 +224,11 @@ class MechaWitherEntity(
 
     override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.WITHER_AMBIENT
+    override fun getAmbientSound(): SoundEvent = ModSounds.MECHA_WITHER_AMBIENT.get()
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.IRON_GOLEM_HURT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = ModSounds.MECHA_WITHER_HURT.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.WITHER_DEATH
-
-    override fun getVoicePitch(): Float = 0.6f
+    override fun getDeathSound(): SoundEvent = ModSounds.MECHA_WITHER_DEATH.get()
 
     private fun breakSurroundingBlocks(level: ServerLevel) {
         val box = boundingBox.inflate(0.85, 0.35, 0.85)
@@ -325,7 +332,7 @@ class MechaWitherEntity(
                     target.hurt(boss.damageSources().mobAttack(boss), dashDmg)
                     target.push(dashDir.x * 1.3, 0.42, dashDir.z * 1.3)
                     target.hurtMarked = true
-                    serverLevel.playSound(null, target.x, target.y, target.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.2f, 0.7f)
+                    serverLevel.playSound(null, target.x, target.y, target.z, ModSounds.MECHA_WITHER_DASH_HIT.get(), SoundSource.HOSTILE, 1.0f, 1.0f)
                 }
 
                 if (boss.horizontalCollision || dashTicks >= 8) {
@@ -337,7 +344,7 @@ class MechaWitherEntity(
                     if (dashesLeftInCycle > 0) {
                         // Пауза между рывками в серии: 0.8 сек во 2-й фазе и 1.0 сек в 3-й фазе
                         stageTimer = if (phase == 3) 20 else 16
-                        boss.playSound(SoundEvents.BEACON_POWER_SELECT, 1.2f, 1.15f)
+                        boss.playSound(ModSounds.MECHA_WITHER_DASH_CHARGE.get(), 1.0f, 1.0f)
                     } else {
                         val sideSign = if (boss.random.nextBoolean()) 1.0 else -1.0
                         val shiftRad = Math.toRadians(60.0 + boss.random.nextDouble() * 55.0) * sideSign
@@ -405,7 +412,7 @@ class MechaWitherEntity(
                         // 1-я фаза -> 1 рывок, 2-я -> 2 рывка, 3-я -> 3 рывка
                         dashesLeftInCycle = phase.coerceIn(1, 3)
                         stageTimer = if (phase == 3) 18 else 14
-                        boss.playSound(SoundEvents.BEACON_POWER_SELECT, 1.3f, 0.65f)
+                        boss.playSound(ModSounds.MECHA_WITHER_DASH_CHARGE.get(), 1.0f, 1.0f)
                     }
                 }
 
@@ -417,7 +424,7 @@ class MechaWitherEntity(
                     dashTicks = 0
                     hitInDash = false
                     boss.setDashing(true)
-                    boss.playSound(SoundEvents.BLAZE_SHOOT, 1.4f, 0.55f)
+                    boss.playSound(ModSounds.MECHA_WITHER_DASH.get(), 1.0f, 1.0f)
                 }
 
                 // СТАДИЯ 2: Ракетный залп из боковых голов кастомными 3D-ракетами (только 3-я фаза)
@@ -458,10 +465,10 @@ class MechaWitherEntity(
                 spawnX,
                 spawnY,
                 spawnZ,
-                SoundEvents.BREEZE_SHOOT,
+                ModSounds.MECHA_WITHER_LASER.get(),
                 SoundSource.HOSTILE,
-                1.2f,
-                1.65f
+                1.0f,
+                1.0f
             )
         }
 

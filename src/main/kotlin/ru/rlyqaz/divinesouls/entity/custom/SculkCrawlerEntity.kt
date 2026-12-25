@@ -77,7 +77,7 @@ class SculkCrawlerEntity(
             val endLevel = serverLevel.server.getLevel(Level.END)
             if (endLevel?.dragonFight?.hasPreviouslyKilledDragon() != true) return false
 
-            val inSculkSurface = SculkInfectionManager.isSculkBiomeAt(serverLevel, pos.x, pos.z)
+            val inSculkSurface = SculkInfectionManager.isSculkInfectedSurface(serverLevel, pos)
             val inDeepDark = level.getBiome(pos).`is`(Biomes.DEEP_DARK)
             if (!inSculkSurface && !inDeepDark) return false
 
@@ -87,12 +87,12 @@ class SculkCrawlerEntity(
                 if (level.getMaxLocalRawBrightness(pos) > 7) return false
             }
 
-            // Жёсткий лимит: не больше 2 ползунов в радиусе 42 блоков
+            val maxAllowed = 2
             val nearby = level.getEntitiesOfClass(
                 SculkCrawlerEntity::class.java,
-                AABB(pos).inflate(42.0)
+                AABB(pos).inflate(46.0)
             )
-            return nearby.size < 2
+            return nearby.size < maxAllowed
         }
     }
 
@@ -197,9 +197,14 @@ class SculkCrawlerEntity(
                 1.0f, 1.5f
             )
             level.sendParticles(
-                ParticleTypes.SCULK_SOUL,
-                x, y + 0.7, z,
-                6, 0.25, 0.25, 0.25, 0.03
+                net.minecraft.core.particles.ShriekParticleOption(0),
+                x, y + 0.1, z,
+                1, 0.0, 0.0, 0.0, 0.0
+            )
+            level.sendParticles(
+                ParticleTypes.SCULK_CHARGE_POP,
+                x, y + 0.55, z,
+                8, 0.3, 0.25, 0.3, 0.04
             )
         }
     }

@@ -14,10 +14,15 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.enchantment.Enchantment
 import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
+import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
+import net.minecraft.world.phys.HitResult
+import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.item.ModItems
+import kotlin.math.cos
+import kotlin.math.sin
 
-/** TwilightGreatbowItem — Сумеречный великий лук с вертикальным залпом (2 стрелы / 3 с Тройным выстрелом) */
+/** TwilightGreatbowItem — Сумеречный великий лук с вертикальным залпом строго по перекрестию прицела */
 class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
     companion object {
         const val DRAW_TICKS = 26.0f
@@ -54,7 +59,7 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
             val baseArrow = ammoList.first()
             val arrowCount = if (hasMultishot(level, stack)) 3 else 2
             val volley = List(arrowCount) { baseArrow.copy() }
-            shoot(level, entity, entity.usedItemHand, stack, volley, power * 5.4f, 0.45f, power == 1.0f, null)
+            shoot(level, entity, entity.usedItemHand, stack, volley, power * 5.4f, 0.25f, power == 1.0f, null)
         }
         level.playSound(
             null, entity.x, entity.y, entity.z,
@@ -65,17 +70,42 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
     }
 
     override fun shootProjectile(shooter: LivingEntity, projectile: Projectile, index: Int, velocity: Float, inaccuracy: Float, angle: Float, target: LivingEntity?) {
-        val multi = hasMultishot(shooter.level(), shooter.useItem)
+        val level = shooter.level()
+        val multi = hasMultishot(level, shooter.useItem)
         val pitchOffset = if (multi) {
             when (index % 3) {
-                0 -> -3.6f
+                0 -> -3.4f
                 1 -> 0.0f
-                else -> 3.6f
+                else -> 3.4f
             }
         } else {
-            if (index % 2 == 0) -2.0f else 2.0f
+            if (index % 2 == 0) -1.8f else 1.8f
         }
-        projectile.shootFromRotation(shooter, shooter.xRot + pitchOffset, shooter.yRot, 0.0f, velocity, inaccuracy)
+
+        // Центрируем точку вылета по оси глаз игрока, чтобы убрать боковой параллакс от ведущей руки
+        val eye = shooter.eyePosition
+        val look = shooter.getViewVector(1.0f).normalize()
+        val spawnPos = eye.add(look.scale(0.35)).subtract(0.0, 0.05, 0.0)
+        projectile.setPos(spawnPos.x, spawnPos.y, spawnPos.z)
+        projectile.xo = spawnPos.x
+        projectile.yo = spawnPos.y
+        projectile.zo = spawnPos.z
+
+        val endReach = eye.add(look.scale(64.0))
+        val hit = level.clip(ClipContext(eye, endReach, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, shooter))
+        val aimPoint = if (hit.type != HitResult.Type.MISS) hit.location else endReach
+
+        val toAim = aimPoint.subtract(spawnPos).normalize()
+        val pitchRad = Math.toRadians(pitchOffset.toDouble())
+        val worldUp = Vec3(0.0, 1.0, 0.0)
+        val right = toAim.cross(worldUp).let { if (it.lengthSqr() > 1e-6) it.normalize() else Vec3(1.0, 0.0, 0.0) }
+        val localUp = right.cross(toAim).normalize()
+        val finalDir = toAim.scale(cos(pitchRad)).add(localUp.scale(sin(pitchRad))).normalize()
+
+        projectile.shoot(finalDir.x, finalDir.y, finalDir.z, velocity, inaccuracy)
+        projectile.yRotO = projectile.yRot
+        projectile.xRotO = projectile.xRot
+        projectile.hasImpulse = true
     }
 
     override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean =

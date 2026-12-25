@@ -92,12 +92,12 @@ class ViriditeBattleaxeItem(properties: Properties) : AxeItem(Tiers.NETHERITE, p
                 attackStrength >= 0.85f -> {
                     target.addEffect(MobEffectInstance(MobEffects.POISON, 100, 1), player)
                     target.addEffect(MobEffectInstance(MobEffects.WEAKNESS, 70, 0), player)
-                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.x, target.getY(0.5), target.z, 12, 0.35, 0.4, 0.35, 0.05)
+                    serverLevel.sendParticles(ParticleTypes.ITEM_SLIME, target.x, target.getY(0.5), target.z, 12, 0.35, 0.4, 0.35, 0.05)
                     serverLevel.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.9f, 0.8f)
                 }
                 attackStrength >= 0.45f -> {
                     target.addEffect(MobEffectInstance(MobEffects.POISON, 60, 0), player)
-                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.x, target.getY(0.5), target.z, 5, 0.25, 0.3, 0.25, 0.03)
+                    serverLevel.sendParticles(ParticleTypes.ITEM_SLIME, target.x, target.getY(0.5), target.z, 5, 0.25, 0.3, 0.25, 0.03)
                 }
             }
         }

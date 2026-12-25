@@ -151,7 +151,7 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
                     0.75f, 1.35f
                 )
                 level.sendParticles(
-                    ParticleTypes.HAPPY_VILLAGER,
+                    ParticleTypes.TOTEM_OF_UNDYING,
                     player.x, player.getY(0.5), player.z,
                     6, 0.45, 0.5, 0.45, 0.05
                 )

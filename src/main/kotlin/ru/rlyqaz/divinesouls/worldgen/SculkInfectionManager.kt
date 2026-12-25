@@ -40,6 +40,12 @@ object SculkInfectionManager {
         return endLevel?.dragonFight?.hasPreviouslyKilledDragon() ?: false
     }
 
+    fun isSculkInfectedSurface(level: ServerLevel, pos: BlockPos): Boolean {
+        val below = level.getBlockState(pos.below())
+        if (below.`is`(ModBlocks.SCULK_GRASS_BLOCK.get()) || below.`is`(Blocks.SCULK)) return true
+        return isSculkBiomeAt(level, pos.x, pos.z)
+    }
+
     fun isSculkBiomeAt(level: ServerLevel, blockX: Int, blockZ: Int): Boolean {
         val spawn = level.sharedSpawnPos
         val dx = (blockX - spawn.x).toDouble()
@@ -84,6 +90,11 @@ object SculkInfectionManager {
     fun onLevelTick(event: LevelTickEvent.Post) {
         val level = event.level as? ServerLevel ?: return
         if (level.dimension() != Level.OVERWORLD) return
+
+        if (level.gameTime % 140L == 0L && isWorldHardmode(level)) {
+            trySpawnSurfaceSculkHunters(level)
+        }
+
         if (pendingChunks.isEmpty()) return
 
         var processed = 0
@@ -433,6 +444,48 @@ object SculkInfectionManager {
 
             level.destroyBlock(cursor, false)
             cursor = cursor.below()
+        }
+    }
+
+    private fun trySpawnSurfaceSculkHunters(level: ServerLevel) {
+        if (level.difficulty == net.minecraft.world.Difficulty.PEACEFUL) return
+        for (player in level.players()) {
+            if (player.isSpectator) continue
+            val rnd = level.random
+            val ang = rnd.nextDouble() * Math.PI * 2.0
+            val dist = 18.0 + rnd.nextDouble() * 16.0
+            val tx = net.minecraft.util.Mth.floor(player.x + cos(ang) * dist)
+            val tz = net.minecraft.util.Mth.floor(player.z + sin(ang) * dist)
+            if (!level.hasChunk(tx shr 4, tz shr 4)) continue
+
+            val topY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, tx, tz)
+            val spawnPos = BlockPos(tx, topY, tz)
+            if (!level.canSeeSky(spawnPos) || !level.getBlockState(spawnPos).isAir) continue
+            if (!isSculkInfectedSurface(level, spawnPos)) continue
+
+            val area = net.minecraft.world.phys.AABB(spawnPos).inflate(42.0)
+            // 58% шанс на Охотника (до 2 на зону), 42% шанс на Ползуна (до 2 на зону)
+            if (rnd.nextFloat() < 0.58f) {
+                val stalkers = level.getEntitiesOfClass(ru.rlyqaz.divinesouls.entity.custom.SculkStalkerEntity::class.java, area)
+                if (stalkers.size < 2) {
+                    val mob = ru.rlyqaz.divinesouls.entity.ModEntities.SCULK_STALKER.get().create(level) ?: continue
+                    mob.moveTo(tx + 0.5, topY.toDouble(), tz + 0.5, rnd.nextFloat() * 360.0f, 0.0f)
+                    net.neoforged.neoforge.event.EventHooks.finalizeMobSpawn(
+                        mob, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.NATURAL, null
+                    )
+                    level.addFreshEntity(mob)
+                }
+            } else {
+                val crawlers = level.getEntitiesOfClass(ru.rlyqaz.divinesouls.entity.custom.SculkCrawlerEntity::class.java, area)
+                if (crawlers.size < 2) {
+                    val mob = ru.rlyqaz.divinesouls.entity.ModEntities.SCULK_CRAWLER.get().create(level) ?: continue
+                    mob.moveTo(tx + 0.5, topY.toDouble(), tz + 0.5, rnd.nextFloat() * 360.0f, 0.0f)
+                    net.neoforged.neoforge.event.EventHooks.finalizeMobSpawn(
+                        mob, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.NATURAL, null
+                    )
+                    level.addFreshEntity(mob)
+                }
+            }
         }
     }
 }

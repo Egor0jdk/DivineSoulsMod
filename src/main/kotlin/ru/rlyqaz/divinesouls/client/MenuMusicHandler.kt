@@ -53,15 +53,58 @@ object MenuMusicHandler {
         }
 
         val dim = level.dimension()
+        if (isOphanimSuppressingMusic(level, player)) {
+            event.music = null
+            return
+        }
         if (dim == AlleyPortalBlock.THE_ALLEY_KEY) {
-            val ophanimNearby = level.getEntitiesOfClass(
-                ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity::class.java,
-                player.boundingBox.inflate(70.0)
-            ) { it.isAlive && it.customDeathTicks == 0 }.isNotEmpty()
-            event.music = if (ophanimNearby) null else ALLEY_MUSIC
+            event.music = ALLEY_MUSIC
         } else if (dim == InsomniaPortalBlock.INSOMNIA_KEY) {
             // Блокируем стандартный резкий плеер в Инсомнии — треками управляет наш плавный контроллер ниже
             event.music = null
+        }
+    }
+
+    private fun isOphanimSuppressingMusic(level: net.minecraft.world.level.Level, player: net.minecraft.world.entity.player.Player): Boolean {
+        return level.getEntitiesOfClass(
+            ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity::class.java,
+            player.boundingBox.inflate(96.0)
+        ) { it.isAlive || it.customDeathTicks > 0 }.isNotEmpty()
+    }
+
+    @SubscribeEvent
+    fun onPlayMusicSound(event: net.neoforged.neoforge.client.event.sound.PlaySoundEvent) {
+        val sound = event.sound ?: return
+        val mc = Minecraft.getInstance()
+        val level = mc.level ?: return
+        val player = mc.player ?: return
+
+        if (sound.source == SoundSource.MUSIC && isOphanimSuppressingMusic(level, player)) {
+            event.sound = null
+            return
+        }
+
+        // Приглушаем громкие раскаты молний во время анимации вознесения Первозданного Офанима
+        val locPath = sound.location.path
+        if (locPath.contains("lightning_bolt")) {
+            val ascendingOphanim = level.getEntitiesOfClass(
+                ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity::class.java,
+                player.boundingBox.inflate(96.0)
+            ) { it.customDeathTicks > 0 }.isNotEmpty()
+            if (ascendingOphanim) {
+                event.sound = net.minecraft.client.resources.sounds.SimpleSoundInstance(
+                    sound.location,
+                    sound.source,
+                    0.22f,
+                    1.0f,
+                    net.minecraft.client.resources.sounds.SoundInstance.createUnseededRandom(),
+                    false,
+                    0,
+                    net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE,
+                    0.0, 0.0, 0.0,
+                    true
+                )
+            }
         }
     }
 
@@ -71,14 +114,12 @@ object MenuMusicHandler {
         val level = mc.level
         val player = mc.player
 
-        if (level != null && player != null && level.dimension() == AlleyPortalBlock.THE_ALLEY_KEY) {
-            val ophanimNearby = level.getEntitiesOfClass(
-                ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity::class.java,
-                player.boundingBox.inflate(70.0)
-            ) { it.isAlive && it.customDeathTicks == 0 }.isNotEmpty()
-            if (ophanimNearby && mc.musicManager.isPlayingMusic(ALLEY_MUSIC)) {
-                mc.musicManager.stopPlaying()
-            }
+        if (level != null && player != null && isOphanimSuppressingMusic(level, player)) {
+            mc.musicManager.stopPlaying()
+            activeFadingTrack?.startFadeOut()
+            activeFadingTrack = null
+            activeBiomeType = 0
+            return
         }
 
         if (level == null || player == null || level.dimension() != InsomniaPortalBlock.INSOMNIA_KEY) {

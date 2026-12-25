@@ -71,6 +71,20 @@ object WingsFlightHandler {
         val player = event.entity as? ServerPlayer ?: return
         if (getEquippedWingTier(player) != WingTier.NONE) {
             player.fallDistance = 0.0f
+            if (player.tickCount % 20 == 0) {
+                CuriosApi.getCuriosInventory(player).ifPresent { inv ->
+                    inv.findFirstCurio(Items.ELYTRA).ifPresent { slot ->
+                        val st = slot.stack
+                        if (st.has(net.minecraft.core.component.DataComponents.MAX_DAMAGE)) st.remove(net.minecraft.core.component.DataComponents.MAX_DAMAGE)
+                        if (st.has(net.minecraft.core.component.DataComponents.DAMAGE)) st.remove(net.minecraft.core.component.DataComponents.DAMAGE)
+                        if (st.has(net.minecraft.core.component.DataComponents.REPAIR_COST)) st.remove(net.minecraft.core.component.DataComponents.REPAIR_COST)
+                        val ench = st.get(net.minecraft.core.component.DataComponents.ENCHANTMENTS)
+                        if (ench != null && !ench.isEmpty) {
+                            st.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY)
+                        }
+                    }
+                }
+            }
         }
     }
 

@@ -155,7 +155,7 @@ class OneiriteCrossbowItem(properties: Properties) : ProjectileWeaponItem(proper
     }
 
     override fun shootProjectile(shooter: LivingEntity, projectile: Projectile, index: Int, velocity: Float, inaccuracy: Float, angle: Float, target: LivingEntity?) {
-        projectile.shootFromRotation(shooter, shooter.xRot, shooter.yRot + angle, 0.0f, velocity, inaccuracy)
+        FlorabyssCrossbowItem.shootCrossbowAimed(shooter, projectile, velocity, inaccuracy, angle)
     }
 
     override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean = repair.`is`(ModItems.ONEIRITE.get())

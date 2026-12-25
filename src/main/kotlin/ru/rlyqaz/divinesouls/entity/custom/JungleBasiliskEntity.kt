@@ -123,7 +123,7 @@ class JungleBasiliskEntity(
 
         for (i in 1..steps) {
             val p = start.lerp(end, i.toDouble() / steps.toDouble())
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0)
+            level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0)
             if (i % 2 == 0) {
                 level.sendParticles(ParticleTypes.ITEM_SLIME, p.x, p.y, p.z, 1, 0.04, 0.04, 0.04, 0.0)
             }

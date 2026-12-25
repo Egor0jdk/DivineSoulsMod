@@ -85,7 +85,7 @@ class AstralColossusEntity(type: EntityType<out Monster>, level: Level) : Monste
 
     private fun executeGroundSlam() {
         val serverLevel = level() as? ServerLevel ?: return
-        playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.35f, 0.72f)
+        playSound(SoundEvents.GENERIC_EXPLODE.value(), 0.95f, 0.72f)
         serverLevel.sendParticles(ParticleTypes.EXPLOSION, x, y + 0.5, z, 2, 0.6, 0.2, 0.6, 0.0)
         serverLevel.sendParticles(ParticleTypes.END_ROD, x, y + 0.4, z, 32, 2.2, 0.3, 2.2, 0.12)
         val nearby = serverLevel.getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(4.2, 2.0, 4.2)) {
@@ -105,7 +105,7 @@ class AstralColossusEntity(type: EntityType<out Monster>, level: Level) : Monste
         val hit = super.doHurtTarget(target)
         if (hit && target is LivingEntity) {
             target.push(0.0, 0.42, 0.0)
-            playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.1f, 0.85f)
+            playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 1.1f, 0.85f)
         }
         return hit
     }

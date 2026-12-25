@@ -299,7 +299,8 @@ class DreamerCatacombsStructure(settings: StructureSettings) : Structure(setting
                     if (be is DreamChestBlockEntity) {
                         be.setLootTable(LOOT_ID, random.nextLong())
                         if (idx == keyChestIdx) {
-                            be.setItem(13, net.minecraft.world.item.ItemStack(ru.rlyqaz.divinesouls.item.ModItems.ASTRAL_KEY.get(), 1))
+                            be.hasAstralKey = true
+                            be.setChanged()
                         }
                     }
                 }

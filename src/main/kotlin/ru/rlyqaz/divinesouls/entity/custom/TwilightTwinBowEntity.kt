@@ -200,9 +200,9 @@ class TwilightTwinBowEntity(
 
     override fun fireImmune(): Boolean = true
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
-    override fun getAmbientSound(): SoundEvent = SoundEvents.STRAY_AMBIENT
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.IRON_GOLEM_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.STRAY_DEATH
+    override fun getAmbientSound(): SoundEvent = SoundEvents.ILLUSIONER_AMBIENT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.ILLUSIONER_HURT
+    override fun getDeathSound(): SoundEvent = SoundEvents.ILLUSIONER_DEATH
     override fun getVoicePitch(): Float = 0.72f
 
     private class BowTwinCombatGoal(private val twin: TwilightTwinBowEntity) : Goal() {

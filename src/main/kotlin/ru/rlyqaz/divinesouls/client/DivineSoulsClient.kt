@@ -277,4 +277,83 @@ object DivineSoulsClient {
             event.newFovModifier = event.fovModifier * (1.0f - zoomFactor)
         }
     }
+
+    @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
+    object SculkValleyAtmosphereHandler {
+        private var sculkBlend = 0.0f
+        private var inSculkZone = false
+
+        private fun checkSculkBlocksAround(player: net.minecraft.world.entity.player.Player): Boolean {
+            val level = player.level()
+            if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return false
+            val base = player.blockPosition()
+            val pos = net.minecraft.core.BlockPos.MutableBlockPos()
+            var sculkHits = 0
+            for (dx in -4..4 step 2) {
+                for (dz in -4..4 step 2) {
+                    for (dy in -26..8) {
+                        pos.set(base.x + dx, base.y + dy, base.z + dz)
+                        val st = level.getBlockState(pos)
+                        if (st.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.SCULK_GRASS_BLOCK.get()) ||
+                            st.`is`(net.minecraft.world.level.block.Blocks.SCULK) ||
+                            st.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.SCULK_LOG.get()) ||
+                            st.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.SCULK_LEAVES.get())
+                        ) {
+                            sculkHits++
+                            if (sculkHits >= 3) return true
+                        }
+                    }
+                }
+            }
+            return false
+        }
+
+        @SubscribeEvent
+        fun onClientTick(event: net.neoforged.neoforge.client.event.ClientTickEvent.Post) {
+            val mc = net.minecraft.client.Minecraft.getInstance()
+            val player = mc.player ?: run {
+                sculkBlend = 0.0f
+                inSculkZone = false
+                return
+            }
+            if (player.tickCount % 10 == 0) {
+                inSculkZone = checkSculkBlocksAround(player)
+            }
+            val target = if (inSculkZone) 1.0f else 0.0f
+            sculkBlend += (target - sculkBlend) * 0.045f
+            if (sculkBlend < 0.002f) sculkBlend = 0.0f
+
+            if (inSculkZone && player.tickCount % 6 == 0) {
+                val rnd = player.random
+                player.level().addParticle(
+                    net.minecraft.core.particles.ParticleTypes.SCULK_CHARGE_POP,
+                    player.x + (rnd.nextDouble() - 0.5) * 18.0,
+                    player.y + 0.5 + rnd.nextDouble() * 4.0,
+                    player.z + (rnd.nextDouble() - 0.5) * 18.0,
+                    0.0, 0.025, 0.0
+                )
+            }
+        }
+
+        @SubscribeEvent
+        fun onFogColor(event: net.neoforged.neoforge.client.event.ViewportEvent.ComputeFogColor) {
+            if (sculkBlend <= 0.002f) return
+            event.red = net.minecraft.util.Mth.lerp(sculkBlend, event.red, 0.028f)
+            event.green = net.minecraft.util.Mth.lerp(sculkBlend, event.green, 0.105f)
+            event.blue = net.minecraft.util.Mth.lerp(sculkBlend, event.blue, 0.135f)
+        }
+
+        @SubscribeEvent
+        fun onRenderFog(event: net.neoforged.neoforge.client.event.ViewportEvent.RenderFog) {
+            if (sculkBlend <= 0.002f) return
+            if (event.mode == net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN ||
+                event.mode == net.minecraft.client.renderer.FogRenderer.FogMode.FOG_SKY
+            ) {
+                val factor = net.minecraft.util.Mth.lerp(sculkBlend, 1.0f, 0.58f)
+                event.nearPlaneDistance = event.nearPlaneDistance * factor
+                event.farPlaneDistance = event.farPlaneDistance * factor
+                event.setCanceled(true)
+            }
+        }
+    }
 }

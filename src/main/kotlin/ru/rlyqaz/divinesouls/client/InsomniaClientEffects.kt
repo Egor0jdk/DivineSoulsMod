@@ -73,6 +73,7 @@ object InsomniaClientEffects {
     @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
     object GameBusEvents {
         private var insomniaTransitionActive = false
+        private var portalIntensity = 0.0f
 
         @SubscribeEvent
         fun onClientLogout(@Suppress("UNUSED_PARAMETER") event: ClientPlayerNetworkEvent.LoggingOut) {
@@ -98,6 +99,7 @@ object InsomniaClientEffects {
                 } else if (mc.screen == null) {
                     insomniaTransitionActive = false
                 }
+                portalIntensity = if (insidePortal) (portalIntensity + 0.0125f).coerceAtMost(1.0f) else (portalIntensity - 0.05f).coerceAtLeast(0.0f)
 
                 if (inInsomnia) {
                     val biome = level.getBiome(player.blockPosition())
@@ -165,9 +167,8 @@ object InsomniaClientEffects {
             val mc = Minecraft.getInstance()
             val player = mc.player ?: return
             val level = mc.level ?: return
-            val inPortal = level.getBlockState(player.blockPosition()).`is`(ModBlocks.INSOMNIA_PORTAL.get()) ||
-                level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.INSOMNIA_PORTAL.get())
-            if (!inPortal) return
+            if (portalIntensity <= 0.005f) return
+            val alpha = (portalIntensity * portalIntensity * 0.64f + 0.28f).coerceIn(0.0f, 0.92f)
             val guiGraphics = event.guiGraphics
             val width = guiGraphics.guiWidth()
             val height = guiGraphics.guiHeight()
@@ -175,8 +176,9 @@ object InsomniaClientEffects {
             RenderSystem.depthMask(false)
             RenderSystem.enableBlend()
             RenderSystem.defaultBlendFunc()
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 0.78f)
-            guiGraphics.blit(PORTAL_TEXTURE, 0, 0, width, height, 0.0f, 0.0f, 16, 16, 16, 16)
+            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, alpha)
+            val sprite = mc.blockRenderer.blockModelShaper.getParticleIcon(ModBlocks.INSOMNIA_PORTAL.get().defaultBlockState())
+            guiGraphics.blit(0, 0, 0, width, height, sprite)
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f)
             RenderSystem.disableBlend()
             RenderSystem.depthMask(true)
@@ -196,7 +198,8 @@ object InsomniaClientEffects {
             RenderSystem.disableDepthTest()
             RenderSystem.depthMask(false)
             gui.setColor(0.75f, 0.55f, 0.95f, 1.0f)
-            gui.blit(PORTAL_TEXTURE, 0, 0, width, height, 0.0f, 0.0f, 16, 16, 16, 16)
+            val sprite = mc.blockRenderer.blockModelShaper.getParticleIcon(ModBlocks.INSOMNIA_PORTAL.get().defaultBlockState())
+            gui.blit(0, 0, 0, width, height, sprite)
             gui.setColor(1.0f, 1.0f, 1.0f, 1.0f)
             RenderSystem.depthMask(true)
             RenderSystem.enableDepthTest()

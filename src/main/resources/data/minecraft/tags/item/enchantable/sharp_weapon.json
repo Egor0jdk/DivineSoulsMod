@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:eternity_greatsword"
+    "divinesouls:eternity_greatsword",
+    "divinesouls:wither_mace",
+    "divinesouls:spiked_stone_club",
+    "divinesouls:light_spear"
   ]
 }

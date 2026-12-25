@@ -2,5 +2,6 @@
   "parent": "block/cross",
   "textures": {
     "cross": "divinesouls:block/end_sapling"
-  }
+  },
+  "render_type": "minecraft:cutout"
 }

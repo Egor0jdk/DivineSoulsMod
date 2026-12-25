@@ -36,6 +36,7 @@ import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.item.ModWeapons
+import ru.rlyqaz.divinesouls.sound.ModSounds
 import ru.rlyqaz.divinesouls.worldgen.FinalAlleyFeature
 import java.util.EnumSet
 import java.util.UUID
@@ -168,7 +169,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
         }
         if (nextPhase != phase) {
             phase = nextPhase
-            serverLevel.playSound(null, x, y, z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.5f, if (nextPhase == 2) 1.15f else 0.85f)
+            serverLevel.playSound(null, x, y, z, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 1.5f, if (nextPhase == 2) 1.15f else 0.85f)
             serverLevel.sendParticles(ParticleTypes.END_ROD, x, y + 1.6, z, 75, 1.5, 1.5, 1.5, 0.14)
         }
 
@@ -255,7 +256,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
         val serverLevel = level() as? ServerLevel ?: return
         bossBar.removeAllPlayers()
         for (id in crystalUuids) serverLevel.getEntity(id)?.discard()
-        serverLevel.playSound(null, x, y, z, SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 1.5f, 1.15f)
+        serverLevel.playSound(null, x, y, z, ModSounds.OPHANIM_ASCENSION.get(), SoundSource.HOSTILE, 2.4f, 1.0f)
         if (serverLevel.dimension() == ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock.THE_ALLEY_KEY) {
             for (pl in serverLevel.players()) {
                 val pData = pl.persistentData
@@ -286,7 +287,6 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
         }
         if (next >= 100) {
             serverLevel.sendParticles(ParticleTypes.END_ROD, x, y + 1.75, z, 120, 2.2, 2.2, 2.2, 0.18)
-            serverLevel.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5f, 0.95f)
             serverLevel.addFreshEntity(ItemEntity(serverLevel, x - 0.4, y + 1.4, z, ItemStack(ModItems.DIVINE_SOUL.get(), 1)))
             serverLevel.addFreshEntity(ItemEntity(serverLevel, x + 0.4, y + 1.4, z, ItemStack(ModWeapons.ETERNITY_GREATSWORD.get(), 1)))
             remove(RemovalReason.KILLED)
@@ -294,9 +294,9 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
     }
 
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
-    override fun getAmbientSound(): SoundEvent = SoundEvents.BEACON_AMBIENT
-    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.AMETHYST_BLOCK_RESONATE
-    override fun getDeathSound(): SoundEvent = SoundEvents.BEACON_DEACTIVATE
+    override fun getAmbientSound(): SoundEvent? = null
+    override fun getHurtSound(source: DamageSource): SoundEvent = SoundEvents.RESPAWN_ANCHOR_DEPLETE.value()
+    override fun getDeathSound(): SoundEvent? = null
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
         super.addAdditionalSaveData(tag)
@@ -359,7 +359,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
                             v.push(dashVec.x * 1.1, 0.45, dashVec.z * 1.1)
                             v.hurtMarked = true
                         }
-                        level.playSound(null, boss.x, boss.y, boss.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.3f, 0.85f)
+                        level.playSound(null, boss.x, boss.y, boss.z, ModSounds.OPHANIM_DASH_HIT.get(), SoundSource.HOSTILE, 1.25f, 1.0f)
                     }
                 }
                 return
@@ -412,7 +412,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
                     val side = Vec3(-behind.z, 0.0, behind.x).scale(if (level.random.nextBoolean()) 5.0 else -5.0)
                     val tp = prey.position().add(behind.scale(9.0)).add(side).add(0.0, 2.5, 0.0)
                     boss.teleportTo(tp.x, tp.y, tp.z)
-                    level.playSound(null, boss.x, boss.y, boss.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.3f, 1.15f)
+                    level.playSound(null, boss.x, boss.y, boss.z, ModSounds.OPHANIM_TELEPORT.get(), SoundSource.HOSTILE, 1.35f, 1.0f)
                     fireCrescentNova(level, if (ph == 3) 14 else 10, if (ph == 3) 18.0f else 15.0f)
                 }
             }

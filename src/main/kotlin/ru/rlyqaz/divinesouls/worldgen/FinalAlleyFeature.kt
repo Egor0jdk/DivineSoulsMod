@@ -299,25 +299,11 @@ class FinalAlleyFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                         level.setBlock(BlockPos(wx, 98, wz), Blocks.SOUL_FIRE.defaultBlockState(), 2)
                     }
 
-                    // 3.25. Крестообразные тактические мостки на высоте Y = 102 (+6 над полом) с подъёмами у стен
-                    val onBridgeX = (az <= 1 && ax in 4..16)
-                    val onBridgeZ = (ax <= 1 && az in 4..16)
-                    if (onBridgeX || onBridgeZ) {
-                        val isCenterLine = (onBridgeX && rz == 0) || (onBridgeZ && wx == 0)
-                        level.setBlock(BlockPos(wx, 102, wz), if (isCenterLine) chiseled else polSlate, 2)
-                        val isEdgeRail = (onBridgeX && az == 1 && ax in 5..13 && ax % 2 == 0) ||
-                            (onBridgeZ && ax == 1 && az in 5..13 && az % 2 == 0)
-                        if (isEdgeRail) {
-                            level.setBlock(BlockPos(wx, 103, wz), if (onBridgeX) wallNS else wallEW, 2)
-                        }
-                    }
-                    // Подъёмы на мостки у торцов (дистанция 14..17 от центра)
-                    if ((az <= 1 && ax in 14..17) || (ax <= 1 && az in 14..17)) {
-                        val dEdge = maxOf(ax, az)
-                        val rampTop = 97 + (dEdge - 14)
-                        for (ry in 97..rampTop) {
-                            level.setBlock(BlockPos(wx, ry, wz), if (ry == rampTop) chiseled else polSlate, 2)
-                        }
+                    // 3.25. Тонкие балки шириной в 1 блок крестом по всему Колизею на высоте Y = 102
+                    val onCrossBeam = ((wx == 0 && az in 1..18) || (rz == 0 && ax in 1..18))
+                    if (onCrossBeam) {
+                        val isJoint = (ax % 4 == 0 && rz == 0) || (az % 4 == 0 && wx == 0)
+                        level.setBlock(BlockPos(wx, 102, wz), if (isJoint) chiseled else bricks, 2)
                     }
                 }
             }

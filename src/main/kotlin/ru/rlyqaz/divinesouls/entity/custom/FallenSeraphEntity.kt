@@ -198,7 +198,8 @@ class FallenSeraphEntity(
     }
 
     private fun triggerPhaseTwoTransition(serverLevel: ServerLevel) {
-        serverLevel.playSound(null, x, y, z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2.0f, 0.65f)
+        serverLevel.playSound(null, x, y, z, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 1.8f, 0.72f)
+        serverLevel.playSound(null, x, y, z, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.HOSTILE, 1.6f, 0.85f)
         serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, x, y + 1.5, z, 2, 0.5, 0.5, 0.5, 0.0)
         serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y + 1.5, z, 110, 2.8, 2.2, 2.8, 0.15)
 
@@ -257,7 +258,8 @@ class FallenSeraphEntity(
                 .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)
             serverLevel.server.playerList.broadcastSystemMessage(msg, false)
         }
-        serverLevel.playSound(null, x, y, z, SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 1.6f, 0.8f)
+        serverLevel.playSound(null, x, y, z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.7f, 0.65f)
+        serverLevel.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.3f, 0.85f)
 
         // Разрушаем призрачную платформу арены вокруг алтаря
         val anchor = altarAnchorPos
@@ -310,10 +312,10 @@ class FallenSeraphEntity(
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
     override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.WITHER_AMBIENT
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.WITHER_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.WITHER_DEATH
-    override fun getVoicePitch(): Float = 0.6f
+    override fun getAmbientSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.FALLEN_SERAPH_AMBIENT.get()
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.FALLEN_SERAPH_HURT.get()
+    override fun getDeathSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.FALLEN_SERAPH_DEATH.get()
+    override fun getVoicePitch(): Float = 1.0f
 
     private class SeraphBossCombatGoal(private val seraph: FallenSeraphEntity) : Goal() {
         private var fanCooldown = 30
@@ -358,7 +360,7 @@ class FallenSeraphEntity(
                     target.igniteForSeconds(5.0f)
                     target.push(dashDir.x * 1.55, 0.48, dashDir.z * 1.55)
                     target.hurtMarked = true
-                    level.playSound(null, target.x, target.y, target.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.1f, 0.8f)
+                    level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.HOSTILE, 1.1f, 0.8f)
                 }
                 if (seraph.horizontalCollision || dashTicks == 0) {
                     dashTicks = 0

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:abyssal_cobblestone"
+    "divinesouls:abyssal_cobblestone",
+    "divinesouls:midnight_cobblestone"
   ]
 }

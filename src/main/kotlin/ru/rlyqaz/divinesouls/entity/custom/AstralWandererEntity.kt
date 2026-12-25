@@ -183,13 +183,13 @@ class AstralWandererEntity(
 
     override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM
+    override fun getAmbientSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.ASTRAL_WANDERER_AMBIENT.get()
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.ALLAY_HURT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.ASTRAL_WANDERER_HURT.get()
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.ALLAY_DEATH
+    override fun getDeathSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.ASTRAL_WANDERER_DEATH.get()
 
-    override fun getVoicePitch(): Float = 0.65f
+    override fun getVoicePitch(): Float = 1.0f
 
     private class AstralPulseAttackGoal(private val wanderer: AstralWandererEntity) : Goal() {
         private var attackCooldown = 25

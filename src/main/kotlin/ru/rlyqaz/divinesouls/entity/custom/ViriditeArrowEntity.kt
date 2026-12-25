@@ -47,7 +47,7 @@ class ViriditeArrowEntity : AbstractArrow {
 
         if (!inGround && deltaMovement.lengthSqr() > 0.08) {
             if (level().isClientSide) {
-                level().addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0.0, 0.0, 0.0)
+                level().addParticle(ParticleTypes.SPORE_BLOSSOM_AIR, x, y, z, 0.0, 0.0, 0.0)
             } else {
                 applyGentleHoming()
             }

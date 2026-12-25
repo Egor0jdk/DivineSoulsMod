@@ -91,54 +91,54 @@
         "down": {
           "uv": [
             7,
-            10,
+            8,
             9,
-            11
+            9
           ],
           "texture": "#front"
         },
         "up": {
           "uv": [
             7,
-            7,
+            5,
             9,
-            8
+            6
           ],
           "texture": "#front"
         },
         "north": {
           "uv": [
             7,
-            7,
+            5,
             9,
-            11
+            9
           ],
           "texture": "#front"
         },
         "south": {
           "uv": [
             7,
-            7,
+            5,
             9,
-            11
+            9
           ],
           "texture": "#front"
         },
         "west": {
           "uv": [
             7,
-            7,
+            5,
             8,
-            11
+            9
           ],
           "texture": "#front"
         },
         "east": {
           "uv": [
             8,
-            7,
+            5,
             9,
-            11
+            9
           ],
           "texture": "#front"
         }

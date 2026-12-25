@@ -74,8 +74,55 @@ object ModSounds {
     val ABYSSAL_LURKER_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_death")
     val ABYSSAL_LURKER_STEP: DeferredHolder<SoundEvent, SoundEvent> = registerSound("abyssal_lurker_step")
 
+    // ==================== МЕХ-ВИЗЕР (MECHA WITHER) ====================
+    val MECHA_WITHER_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("mecha_wither_ambient")
+    val MECHA_WITHER_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("mecha_wither_hurt")
+    val MECHA_WITHER_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("mecha_wither_death")
+    val MECHA_WITHER_LASER: DeferredHolder<SoundEvent, SoundEvent> = registerSound("mecha_wither_laser")
+    val MECHA_WITHER_DASH_CHARGE: DeferredHolder<SoundEvent, SoundEvent> = registerSound("mecha_wither_dash_charge")
+    val MECHA_WITHER_DASH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("mecha_wither_dash")
+    val MECHA_WITHER_DASH_HIT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("mecha_wither_dash_hit")
+
     val END_STAFF_SHOOT: Supplier<SoundEvent> = registerSound("end_staff_shoot")
     val ONEIRITE_STAFF_SHOOT: Supplier<SoundEvent> = registerSound("oneirite_staff_shoot")
+
+    // ============== ПОЛУНОЧНЫЙ ОЛЕНЬ (MIDNIGHT STAG) ==============
+    val MIDNIGHT_STAG_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("midnight_stag_ambient")
+    val MIDNIGHT_STAG_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("midnight_stag_hurt")
+    val MIDNIGHT_STAG_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("midnight_stag_death")
+
+    // =========== ПРИЗРАЧНЫЙ РЫЦАРЬ (SPECTRAL KNIGHT) ===========
+    val SPECTRAL_KNIGHT_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("spectral_knight_ambient")
+    val SPECTRAL_KNIGHT_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("spectral_knight_hurt")
+    val SPECTRAL_KNIGHT_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("spectral_knight_death")
+
+    // ============= ПАДШИЙ АПОСТОЛ (FALLEN APOSTLE) =============
+    val FALLEN_APOSTLE_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("fallen_apostle_ambient")
+    val FALLEN_APOSTLE_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("fallen_apostle_hurt")
+    val FALLEN_APOSTLE_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("fallen_apostle_death")
+
+    // =========== ПЕРВОЗДАННЫЙ ОФАНИМ (PRIMORDIAL OPHANIM) ===========
+    val OPHANIM_TELEPORT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("ophanim_teleport")
+    val OPHANIM_DASH_HIT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("ophanim_dash_hit")
+    val OPHANIM_ASCENSION: DeferredHolder<SoundEvent, SoundEvent> = registerSound("ophanim_ascension")
+    val OPHANIM_HUM: DeferredHolder<SoundEvent, SoundEvent> = registerSound("ophanim_hum")
+
+    // =========== СОСТАВНЫЕ ИСКАЖЁННЫЕ ЗВУКИ СУЩНОСТЕЙ ===========
+    val FALLEN_SERAPH_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("fallen_seraph_ambient")
+    val FALLEN_SERAPH_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("fallen_seraph_hurt")
+    val FALLEN_SERAPH_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("fallen_seraph_death")
+
+    val DREAMER_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("dreamer_ambient")
+    val DREAMER_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("dreamer_hurt")
+    val DREAMER_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("dreamer_death")
+
+    val VOID_DRAGON_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("void_dragon_ambient")
+    val VOID_DRAGON_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("void_dragon_hurt")
+    val VOID_DRAGON_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("void_dragon_death")
+
+    val ASTRAL_WANDERER_AMBIENT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("astral_wanderer_ambient")
+    val ASTRAL_WANDERER_HURT: DeferredHolder<SoundEvent, SoundEvent> = registerSound("astral_wanderer_hurt")
+    val ASTRAL_WANDERER_DEATH: DeferredHolder<SoundEvent, SoundEvent> = registerSound("astral_wanderer_death")
 
     // ==================== САУНДТРЕКИ (MUSIC) ====================
     val MUSIC_INSOMNIA: DeferredHolder<SoundEvent, SoundEvent> = registerSound("music_insomnia")

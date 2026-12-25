@@ -214,9 +214,9 @@ class SomniHopperEntity(
         return if (level.getBlockState(pos.below()).`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get())) 10.0f else 1.0f
     }
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.RABBIT_AMBIENT
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.RABBIT_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.RABBIT_DEATH
+    override fun getAmbientSound(): SoundEvent = SoundEvents.FOX_AMBIENT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.FOX_HURT
+    override fun getDeathSound(): SoundEvent = SoundEvents.FOX_DEATH
     override fun getVoicePitch(): Float = 1.15f
 
     private class PredictivePounceGoal(private val hopper: SomniHopperEntity) : Goal() {

@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "divinesouls:block/midnight_slate"
+    "particle": "divinesouls:block/midnight_slate",
+    "bottom": "divinesouls:block/midnight_slate_top",
+    "top": "divinesouls:block/midnight_slate_top",
+    "side": "divinesouls:block/midnight_slate"
   }
 }

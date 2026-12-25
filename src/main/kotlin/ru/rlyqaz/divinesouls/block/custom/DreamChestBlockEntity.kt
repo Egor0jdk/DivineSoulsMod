@@ -19,6 +19,7 @@ class DreamChestBlockEntity(pos: BlockPos, state: BlockState) :
     RandomizableContainerBlockEntity(ModBlockEntities.DREAM_CHEST.get(), pos, state) {
 
     private var items: NonNullList<ItemStack> = NonNullList.withSize(27, ItemStack.EMPTY)
+    var hasAstralKey: Boolean = false
 
     override fun getContainerSize(): Int = 27
 
@@ -38,6 +39,7 @@ class DreamChestBlockEntity(pos: BlockPos, state: BlockState) :
         super.saveAdditional(tag, registries)
         if (!trySaveLootTable(tag)) {
             ContainerHelper.saveAllItems(tag, items, registries)
+        if (hasAstralKey) tag.putBoolean("HasAstralKey", true)
         }
     }
 
@@ -46,6 +48,22 @@ class DreamChestBlockEntity(pos: BlockPos, state: BlockState) :
         items = NonNullList.withSize(containerSize, ItemStack.EMPTY)
         if (!tryLoadLootTable(tag)) {
             ContainerHelper.loadAllItems(tag, items, registries)
+        hasAstralKey = tag.getBoolean("HasAstralKey")
+        }
+    }
+
+    override fun unpackLootTable(player: net.minecraft.world.entity.player.Player?) {
+        super.unpackLootTable(player)
+        if (hasAstralKey) {
+            hasAstralKey = false
+            val keyStack = net.minecraft.world.item.ItemStack(ru.rlyqaz.divinesouls.item.ModItems.ASTRAL_KEY.get(), 1)
+            if (items[13].isEmpty) {
+                items[13] = keyStack
+            } else {
+                val emptyIdx = items.indexOfFirst { it.isEmpty }
+                if (emptyIdx != -1) items[emptyIdx] = keyStack else items[13] = keyStack
+            }
+            setChanged()
         }
     }
 }

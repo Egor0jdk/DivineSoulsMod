@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "divinesouls:viridite_battleaxe",
-    "divinesouls:eternity_greatsword"
+    "divinesouls:eternity_greatsword",
+    "divinesouls:wither_mace",
+    "divinesouls:spiked_stone_club",
+    "divinesouls:light_spear"
   ]
 }

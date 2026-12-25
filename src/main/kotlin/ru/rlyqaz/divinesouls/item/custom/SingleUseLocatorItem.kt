@@ -11,7 +11,6 @@ import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.entity.projectile.EyeOfEnder
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
@@ -36,7 +35,11 @@ class SingleUseLocatorItem(
             val startPos = player.blockPosition()
             val targetPos: BlockPos? = when {
                 structureTag != null -> {
-                    level.findNearestMapStructure(structureTag, startPos, 120, false)
+                    if (structureTag.location().toString() == "divinesouls:end_city_locator") {
+                        findNearestEndCityWithShip(level, startPos) ?: level.findNearestMapStructure(structureTag, startPos, 120, false)
+                    } else {
+                        level.findNearestMapStructure(structureTag, startPos, 120, false)
+                    }
                 }
                 biomeTag != null -> {
                     val result = level.findClosestBiome3d(
@@ -90,5 +93,64 @@ class SingleUseLocatorItem(
     ) {
         tooltipComponents.add(Component.translatable(tooltipKey).withStyle(ChatFormatting.GRAY))
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
+    }
+
+    private fun findNearestEndCityWithShip(level: ServerLevel, origin: BlockPos): BlockPos? {
+        val structReg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+        val endCity = structReg.get(net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY) ?: return null
+        val setReg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET)
+        val endCitiesSet = setReg.getHolder(net.minecraft.world.level.levelgen.structure.BuiltinStructureSets.END_CITIES).orElse(null) ?: return null
+        val placement = endCitiesSet.value().placement() as? net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement ?: return null
+
+        val seed = level.chunkSource.generatorState.levelSeed
+        val spacing = placement.spacing()
+        val baseCellX = Math.floorDiv(origin.x shr 4, spacing)
+        val baseCellZ = Math.floorDiv(origin.z shr 4, spacing)
+        val maxCellRadius = (160 / spacing).coerceAtLeast(6)
+
+        var bestPos: BlockPos? = null
+        var bestDistSq = Double.MAX_VALUE
+
+        for (gx in -maxCellRadius..maxCellRadius) {
+            for (gz in -maxCellRadius..maxCellRadius) {
+                val sampleChunkX = (baseCellX + gx) * spacing
+                val sampleChunkZ = (baseCellZ + gz) * spacing
+                val candidateChunk = placement.getPotentialStructureChunk(seed, sampleChunkX, sampleChunkZ)
+                val checkPos = BlockPos(candidateChunk.middleBlockX, 64, candidateChunk.middleBlockZ)
+                val distSq = checkPos.distSqr(origin)
+                if (distSq >= bestDistSq) continue
+
+                val chunkAccess = level.getChunk(candidateChunk.x, candidateChunk.z, net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS)
+                val start = level.structureManager().getStartForStructure(
+                    net.minecraft.core.SectionPos.bottomOf(chunkAccess),
+                    endCity,
+                    chunkAccess
+                )
+                if (start != null && start.isValid) {
+                    val shipPiece = start.pieces.firstOrNull { piece ->
+                        val tpl = if (piece is net.minecraft.world.level.levelgen.structure.TemplateStructurePiece) piece.createTag(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext.fromLevel(level)).getString("Template") else ""
+                        tpl.contains("ship", ignoreCase = true) || piece.toString().contains("ship", ignoreCase = true)
+                    }
+                    if (shipPiece != null) {
+                        val shipCenter = shipPiece.boundingBox.center
+                        val scx = shipCenter.x shr 4
+                        val scz = shipCenter.z shr 4
+                        val elytraTaken = if (level.hasChunk(scx, scz)) {
+                            val box = net.minecraft.world.phys.AABB.of(shipPiece.boundingBox).inflate(4.0)
+                            level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame::class.java, box) {
+                                it.item.`is`(net.minecraft.world.item.Items.ELYTRA)
+                            }.isEmpty()
+                        } else {
+                            false
+                        }
+                        if (!elytraTaken) {
+                            bestDistSq = distSq
+                            bestPos = shipCenter
+                        }
+                    }
+                }
+            }
+        }
+        return bestPos
     }
 }

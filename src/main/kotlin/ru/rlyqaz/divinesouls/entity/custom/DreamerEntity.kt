@@ -235,7 +235,8 @@ class DreamerEntity(
         if (!isPhaseTwo() && health <= maxHealth * 0.5f) {
             entityData.set(PHASE_TWO, true)
             dispelAllIllusions(serverLevel)
-            serverLevel.playSound(null, x, y, z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.8f, 0.75f)
+            serverLevel.playSound(null, x, y, z, SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.HOSTILE, 1.8f, 0.65f)
+            serverLevel.playSound(null, x, y, z, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 1.5f, 1.25f)
             serverLevel.sendParticles(ParticleTypes.END_ROD, x, y + 1.6, z, 80, 2.2, 1.8, 2.2, 0.14)
             serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y + 1.6, z, 80, 2.2, 1.8, 2.2, 0.14)
         }
@@ -329,7 +330,7 @@ class DreamerEntity(
         bolt.moveTo(x, y, z)
         bolt.setVisualOnly(true)
         serverLevel.addFreshEntity(bolt)
-        serverLevel.playSound(null, x, y, z, SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 1.5f, 0.9f)
+        serverLevel.playSound(null, x, y, z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.5f, 0.9f)
         serverLevel.sendParticles(ParticleTypes.END_ROD, x, y + 1.5, z, 75, 1.2, 1.2, 1.2, 0.12)
         serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y + 1.5, z, 75, 1.2, 1.2, 1.2, 0.12)
         serverLevel.addFreshEntity(
@@ -353,10 +354,10 @@ class DreamerEntity(
     override fun fireImmune(): Boolean = true
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
     override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
-    override fun getAmbientSound(): SoundEvent = SoundEvents.ILLUSIONER_AMBIENT
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.ILLUSIONER_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.ILLUSIONER_DEATH
-    override fun getVoicePitch(): Float = 0.72f
+    override fun getAmbientSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.DREAMER_AMBIENT.get()
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.DREAMER_HURT.get()
+    override fun getDeathSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.DREAMER_DEATH.get()
+    override fun getVoicePitch(): Float = 1.0f
     private class DreamerCombatGoal(private val boss: DreamerEntity) : Goal() {
         private var orbitalCooldown = 35
         private var mirageCooldown = 120

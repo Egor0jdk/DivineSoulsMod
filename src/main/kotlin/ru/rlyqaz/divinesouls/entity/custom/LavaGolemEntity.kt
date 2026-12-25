@@ -144,7 +144,7 @@ class LavaGolemEntity(
             slamCooldown = 100
             slamAnimTicks = 20 // 14 тиков замах вверх + удар на 14-м тике + 6 тиков доводка
             slamTriggered = false
-            playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.1f, 0.65f)
+            playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 1.15f, 0.75f)
         }
     }
 
@@ -198,9 +198,9 @@ class LavaGolemEntity(
 
     override fun getAmbientSound(): SoundEvent = SoundEvents.IRON_GOLEM_STEP
 
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.IRON_GOLEM_HURT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.WARDEN_HURT
 
-    override fun getDeathSound(): SoundEvent = SoundEvents.IRON_GOLEM_DEATH
+    override fun getDeathSound(): SoundEvent = SoundEvents.RAVAGER_DEATH
 
     override fun getVoicePitch(): Float = 0.65f
 }

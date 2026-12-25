@@ -3,7 +3,6 @@ package ru.rlyqaz.divinesouls.entity.custom
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.RandomSource
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.AgeableMob
@@ -29,6 +28,7 @@ import net.minecraft.world.phys.AABB
 import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.entity.ModEntities
 import ru.rlyqaz.divinesouls.item.ModItems
+import ru.rlyqaz.divinesouls.sound.ModSounds
 
 /** MidnightStagEntity — Логика и ИИ сущности — Полуночный олень (мирный обитатель Инсомнии) */
 class MidnightStagEntity(
@@ -87,8 +87,7 @@ class MidnightStagEntity(
         return if (level.getBlockState(pos.below()).`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get())) 10.0f else 1.0f
     }
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.HORSE_BREATHE
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.HORSE_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.HORSE_DEATH
-    override fun getVoicePitch(): Float = 1.25f
+    override fun getAmbientSound(): SoundEvent = ModSounds.MIDNIGHT_STAG_AMBIENT.get()
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = ModSounds.MIDNIGHT_STAG_HURT.get()
+    override fun getDeathSound(): SoundEvent = ModSounds.MIDNIGHT_STAG_DEATH.get()
 }

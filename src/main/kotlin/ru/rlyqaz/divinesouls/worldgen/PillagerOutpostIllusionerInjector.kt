@@ -1,226 +1,139 @@
 package ru.rlyqaz.divinesouls.worldgen
 
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
-import net.minecraft.core.registries.Registries
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.LongTag
-import net.minecraft.nbt.Tag
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.Difficulty
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.MobSpawnType
-import net.minecraft.world.entity.monster.Illusioner
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.raid.Raid
+import net.minecraft.world.entity.raid.Raider
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.Blocks
-import net.minecraft.world.level.levelgen.structure.BuiltinStructures
-import net.minecraft.world.level.saveddata.SavedData
-import net.minecraft.world.phys.AABB
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.event.EventHooks
-import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.event.tick.ServerTickEvent
+import net.neoforged.neoforge.server.ServerLifecycleHooks
 import ru.rlyqaz.divinesouls.DivineSoulsMod
-import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.ConcurrentHashMap
 
-/** PillagerOutpostIllusionerInjector — Спавн Иллюзора на верхнем этаже аванпостов разбойников */
+/** PillagerOutpostIllusionerInjector — Инжект Иллюзоров в волны Рейда (Хардмод+) и прогрессия статов рейдеров (Post-Mecha-Wither+) */
 object PillagerOutpostIllusionerInjector {
 
-    private data class PendingOutpost(
-        val level: ServerLevel,
-        val outpostOrigin: BlockPos,
-        val minX: Int,
-        val minY: Int,
-        val minZ: Int,
-        val maxX: Int,
-        val maxY: Int,
-        val maxZ: Int,
-        var retries: Int = 0
-    )
-
-    private val pendingOutposts = ConcurrentLinkedQueue<PendingOutpost>()
+    private val raidLastWave = ConcurrentHashMap<Int, Int>()
+    private val RAID_HP_MOD = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "raid_progression_hp")
+    private val RAID_DMG_MOD = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "raid_progression_dmg")
+    private val RAID_ARMOR_MOD = ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "raid_progression_armor")
 
     fun clearQueue() {
-        pendingOutposts.clear()
+        raidLastWave.clear()
     }
 
-    @SubscribeEvent
-    fun onChunkLoad(event: ChunkEvent.Load) {
-        val level = event.level as? ServerLevel ?: return
-        if (level.dimension() != Level.OVERWORLD) return
+    private fun isHardmode(level: ServerLevel): Boolean {
+        val endLevel = level.server.getLevel(Level.END)
+        return endLevel?.dragonFight?.hasPreviouslyKilledDragon() ?: false
+    }
 
-        val chunkPos = event.chunk.pos
-        val checkPos = chunkPos.getMiddleBlockPosition(64)
-
-        val structureRegistry = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
-        val outpostStructure = structureRegistry.get(BuiltinStructures.PILLAGER_OUTPOST) ?: return
-
-        val structureStart = level.structureManager().getStructureWithPieceAt(checkPos, outpostStructure)
-        if (!structureStart.isValid) return
-
-        val bb = structureStart.boundingBox
-        val origin = bb.center
-        val savedData = OutpostSavedData.get(level)
-        if (savedData.isProcessed(origin)) return
-
-        pendingOutposts.add(
-            PendingOutpost(
-                level = level,
-                outpostOrigin = origin,
-                minX = bb.minX(),
-                minY = bb.minY(),
-                minZ = bb.minZ(),
-                maxX = bb.maxX(),
-                maxY = bb.maxY(),
-                maxZ = bb.maxZ()
-            )
-        )
+    private fun getRaidProgressionTier(level: ServerLevel): Int {
+        return when {
+            DreamerDefeatedSavedData.get(level).isDreamerDefeated -> 4
+            TwinsDefeatedSavedData.get(level).isTwinsDefeated -> 3
+            SeraphDefeatedSavedData.get(level).isSeraphDefeated -> 2
+            MechaWitherProgress.isMechaWitherDefeated(level) -> 1
+            else -> 0
+        }
     }
 
     @SubscribeEvent
     fun onServerTick(@Suppress("UNUSED_PARAMETER") event: ServerTickEvent.Post) {
-        while (pendingOutposts.isNotEmpty()) {
-            val task = pendingOutposts.poll() ?: break
-            val level = task.level
-            val savedData = OutpostSavedData.get(level)
-            if (savedData.isProcessed(task.outpostOrigin)) continue
+        val server = ServerLifecycleHooks.getCurrentServer() ?: return
+        val overworld = server.overworld()
+        if (overworld.gameTime % 15L != 0L) return
+        if (!isHardmode(overworld)) return
 
-            val minChunkX = task.minX shr 4
-            val maxChunkX = task.maxX shr 4
-            val minChunkZ = task.minZ shr 4
-            val maxChunkZ = task.maxZ shr 4
+        val tier = getRaidProgressionTier(overworld)
+        val raids = overworld.raids
+        val activeIds = HashSet<Int>()
 
-            var allLoaded = true
-            for (cx in minChunkX..maxChunkX) {
-                for (cz in minChunkZ..maxChunkZ) {
-                    if (!level.hasChunk(cx, cz)) {
-                        allLoaded = false
-                        break
-                    }
-                }
-                if (!allLoaded) break
-            }
+        for (player in overworld.players()) {
+            val raid = raids.getNearbyRaid(player.blockPosition(), 96) ?: continue
+            if (!raid.isStarted || raid.isStopped || raid.isOver) continue
+            activeIds.add(raid.id)
 
-            if (!allLoaded) {
-                task.retries++
-                if (task.retries != 100) pendingOutposts.add(task)
-                continue
-            }
-
-            // Проверяем, нет ли уже Иллюзора в пределах этого аванпоста
-            val outpostBox = AABB(
-                task.minX.toDouble(), task.minY.toDouble(), task.minZ.toDouble(),
-                task.maxX.toDouble(), task.maxY.toDouble() + 16.0, task.maxZ.toDouble()
-            )
-            if (level.getEntitiesOfClass(Illusioner::class.java, outpostBox).isNotEmpty()) {
-                savedData.markProcessed(task.outpostOrigin)
-                continue
-            }
-
-            val topRoomPos = findTopTowerRoom(level, task)
-            if (topRoomPos != null) {
-                val illusioner = EntityType.ILLUSIONER.create(level)
-                if (illusioner != null) {
-                    illusioner.moveTo(
-                        topRoomPos.x + 0.5,
-                        topRoomPos.y.toDouble(),
-                        topRoomPos.z + 0.5,
-                        level.random.nextFloat() * 360.0f,
-                        0.0f
-                    )
-                    EventHooks.finalizeMobSpawn(
-                        illusioner,
-                        level,
-                        level.getCurrentDifficultyAt(topRoomPos),
-                        MobSpawnType.STRUCTURE,
-                        null
-                    )
-                    if (illusioner.mainHandItem.isEmpty) {
-                        illusioner.setItemSlot(EquipmentSlot.MAINHAND, ItemStack(Items.BOW))
-                    }
-                    illusioner.setPersistenceRequired()
-                    level.addFreshEntity(illusioner)
-                    savedData.markProcessed(task.outpostOrigin)
-                    DivineSoulsMod.LOGGER.debug("Divine Souls: Spawned Illusioner at Pillager Outpost top room $topRoomPos")
+            val aliveRaiders = raid.allRaiders.filter { it.isAlive }
+            val wave = raid.groupsSpawned
+            val prevWave = raidLastWave.getOrDefault(raid.id, 0)
+            if (wave > prevWave && wave >= 3 && aliveRaiders.isNotEmpty()) {
+                raidLastWave[raid.id] = wave
+                val anchor = aliveRaiders.first()
+                val count = if (wave >= 5 && overworld.difficulty == Difficulty.HARD) 2 else 1
+                repeat(count) { idx ->
+                    spawnRaidIllusioner(overworld, raid, wave, anchor.blockPosition().offset(idx * 2 - 1, 0, idx % 2))
                 }
             }
+
+            if (tier >= 1) {
+                for (raider in raid.allRaiders) {
+                    if (raider.isAlive && raider.currentRaid != null) {
+                        applyRaidTierBuff(raider, tier)
+                    }
+                }
+            }
+        }
+
+        raidLastWave.keys.removeIf { it !in activeIds }
+    }
+
+    private fun applyRaidTierBuff(raider: Raider, tier: Int) {
+        if (raider.persistentData.getInt("divinesouls_raid_tier") == tier) return
+        raider.persistentData.putInt("divinesouls_raid_tier", tier)
+
+        val (hpBonus, dmgBonus, armorBonus) = when (tier) {
+            1 -> Triple(0.25, 0.15, 3.0)
+            2 -> Triple(0.55, 0.30, 6.0)
+            3 -> Triple(0.90, 0.50, 9.0)
+            else -> Triple(1.30, 0.75, 12.0)
+        }
+
+        raider.getAttribute(Attributes.MAX_HEALTH)?.let { attr ->
+            attr.removeModifier(RAID_HP_MOD)
+            attr.addPermanentModifier(AttributeModifier(RAID_HP_MOD, hpBonus, AttributeModifier.Operation.ADD_MULTIPLIED_BASE))
+            raider.health = raider.maxHealth
+        }
+        raider.getAttribute(Attributes.ATTACK_DAMAGE)?.let { attr ->
+            attr.removeModifier(RAID_DMG_MOD)
+            attr.addPermanentModifier(AttributeModifier(RAID_DMG_MOD, dmgBonus, AttributeModifier.Operation.ADD_MULTIPLIED_BASE))
+        }
+        raider.getAttribute(Attributes.ARMOR)?.let { attr ->
+            attr.removeModifier(RAID_ARMOR_MOD)
+            attr.addPermanentModifier(AttributeModifier(RAID_ARMOR_MOD, armorBonus, AttributeModifier.Operation.ADD_VALUE))
         }
     }
 
-    private fun findTopTowerRoom(level: ServerLevel, task: PendingOutpost): BlockPos? {
-        // Ищем сверху вниз по всей площади башни: пол из досок/брёвен/булыжника аванпоста, 2 блока воздуха и крышу шатра сверху
-        for (y in (task.maxY + 4) downTo (task.minY + 6)) {
-            for (x in task.minX..task.maxX) {
-                for (z in task.minZ..task.maxZ) {
-                    val pos = BlockPos(x, y, z)
-                    val floor = level.getBlockState(pos.below())
-                    val isTowerFloor = floor.`is`(Blocks.DARK_OAK_PLANKS) ||
-                            floor.`is`(Blocks.DARK_OAK_LOG) ||
-                            floor.`is`(Blocks.COBBLESTONE) ||
-                            floor.`is`(Blocks.MOSSY_COBBLESTONE)
-                    if (!isTowerFloor) continue
-
-                    if (!level.getBlockState(pos).isAir || !level.getBlockState(pos.above()).isAir) continue
-
-                    var hasRoof = false
-                    for (ry in 2..7) {
-                        if (!level.getBlockState(pos.above(ry)).isAir) {
-                            hasRoof = true
-                            break
-                        }
-                    }
-                    if (hasRoof) {
-                        return pos
-                    }
-                }
-            }
+    private fun spawnRaidIllusioner(level: ServerLevel, raid: Raid, wave: Int, pos: BlockPos) {
+        val illusioner = EntityType.ILLUSIONER.create(level) ?: return
+        illusioner.moveTo(
+            pos.x + 0.5,
+            pos.y.toDouble(),
+            pos.z + 0.5,
+            level.random.nextFloat() * 360.0f,
+            0.0f
+        )
+        EventHooks.finalizeMobSpawn(
+            illusioner,
+            level,
+            level.getCurrentDifficultyAt(pos),
+            MobSpawnType.EVENT,
+            null
+        )
+        if (illusioner.mainHandItem.isEmpty) {
+            illusioner.setItemSlot(EquipmentSlot.MAINHAND, ItemStack(Items.BOW))
         }
-        return null
-    }
-
-    private class OutpostSavedData : SavedData() {
-        private val processed = HashSet<Long>()
-
-        fun isProcessed(pos: BlockPos): Boolean = processed.contains(pos.asLong())
-
-        fun markProcessed(pos: BlockPos) {
-            if (processed.add(pos.asLong())) {
-                setDirty()
-            }
-        }
-
-        override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
-            val list = ListTag()
-            for (v in processed) {
-                list.add(LongTag.valueOf(v))
-            }
-            tag.put("ProcessedOutposts", list)
-            return tag
-        }
-
-        companion object {
-            private const val DATA_NAME = "divinesouls_outpost_illusioners"
-
-            fun get(level: ServerLevel): OutpostSavedData {
-                return level.dataStorage.computeIfAbsent(
-                    Factory(::OutpostSavedData, ::load),
-                    DATA_NAME
-                )
-            }
-
-            private fun load(tag: CompoundTag, @Suppress("UNUSED_PARAMETER") registries: HolderLookup.Provider): OutpostSavedData {
-                val data = OutpostSavedData()
-                val list = tag.getList("ProcessedOutposts", Tag.TAG_LONG.toInt())
-                for (item in list) {
-                    if (item is LongTag) {
-                        data.processed.add(item.asLong)
-                    }
-                }
-                return data
-            }
-        }
+        raid.joinRaid(wave, illusioner, pos, false)
+        DivineSoulsMod.LOGGER.debug("Divine Souls: Injected Illusioner into Raid #{} at wave {} ({})", raid.id, wave, pos)
     }
 }

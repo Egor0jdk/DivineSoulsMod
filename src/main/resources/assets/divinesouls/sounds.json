@@ -347,5 +347,412 @@
         "volume": 0.55
       }
     ]
+  },
+  "mecha_wither_hurt": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/mecha_wither/hurt_1",
+        "volume": 0.75
+      },
+      {
+        "name": "divinesouls:mob/mecha_wither/hurt_2",
+        "volume": 0.75
+      }
+    ]
+  },
+  "mecha_wither_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/mecha_wither/death",
+        "volume": 0.58
+      }
+    ]
+  },
+  "mecha_wither_laser": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/mecha_wither/laser",
+        "volume": 1.0
+      }
+    ]
+  },
+  "mecha_wither_dash_charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/mecha_wither/dash_charge",
+        "volume": 0.55
+      }
+    ]
+  },
+  "mecha_wither_dash": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/mecha_wither/dash",
+        "volume": 0.58
+      }
+    ]
+  },
+  "mecha_wither_dash_hit": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/mecha_wither/dash_hit",
+        "volume": 0.78
+      }
+    ]
+  },
+  "mecha_wither_ambient": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.ambient",
+        "type": "event",
+        "pitch": 0.52,
+        "volume": 0.72
+      },
+      {
+        "name": "minecraft:entity.iron_golem.hurt",
+        "type": "event",
+        "pitch": 0.45,
+        "volume": 0.35
+      }
+    ]
+  },
+  "midnight_stag_ambient": {
+    "category": "neutral",
+    "sounds": [
+      "divinesouls:mob/midnight_stag/ambient"
+    ]
+  },
+  "midnight_stag_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "divinesouls:mob/midnight_stag/hurt"
+    ]
+  },
+  "midnight_stag_death": {
+    "category": "neutral",
+    "sounds": [
+      "divinesouls:mob/midnight_stag/death"
+    ]
+  },
+  "spectral_knight_ambient": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:sorrow_wraith_ambient_1",
+        "type": "event",
+        "pitch": 0.62,
+        "volume": 0.65
+      },
+      {
+        "name": "divinesouls:sorrow_wraith_ambient_2",
+        "type": "event",
+        "pitch": 0.62,
+        "volume": 0.65
+      }
+    ]
+  },
+  "spectral_knight_hurt": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:sorrow_wraith_hurt",
+        "type": "event",
+        "pitch": 0.68,
+        "volume": 0.75
+      }
+    ]
+  },
+  "spectral_knight_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:sorrow_wraith_death",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "fallen_apostle_ambient": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:sorrow_wraith_ambient_1",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 0.6
+      },
+      {
+        "name": "divinesouls:sorrow_wraith_ambient_2",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 0.6
+      }
+    ]
+  },
+  "fallen_apostle_hurt": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:sorrow_wraith_hurt",
+        "type": "event",
+        "pitch": 1.28,
+        "volume": 0.72
+      }
+    ]
+  },
+  "fallen_apostle_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:sorrow_wraith_death",
+        "type": "event",
+        "pitch": 1.22,
+        "volume": 0.78
+      }
+    ]
+  },
+  "ophanim_teleport": {
+    "category": "hostile",
+    "sounds": [
+      "divinesouls:mob/ophanim/teleport"
+    ]
+  },
+  "ophanim_dash_hit": {
+    "category": "hostile",
+    "sounds": [
+      "divinesouls:mob/ophanim/dash_hit"
+    ]
+  },
+  "ophanim_ascension": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/ophanim/ascension",
+        "stream": true,
+        "volume": 1.45
+      }
+    ]
+  },
+  "ophanim_hum": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "divinesouls:mob/ophanim/hum",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "fallen_seraph_ambient": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.ambient",
+        "type": "event",
+        "pitch": 0.65,
+        "volume": 0.75
+      },
+      {
+        "name": "minecraft:entity.blaze.ambient",
+        "type": "event",
+        "pitch": 0.45,
+        "volume": 0.35
+      }
+    ]
+  },
+  "fallen_seraph_hurt": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.deplete",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 0.85
+      },
+      {
+        "name": "minecraft:block.amethyst_cluster.break",
+        "type": "event",
+        "pitch": 0.65,
+        "volume": 0.7
+      }
+    ]
+  },
+  "fallen_seraph_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:block.end_portal.spawn",
+        "type": "event",
+        "pitch": 1.15,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 0.65,
+        "volume": 0.85
+      }
+    ]
+  },
+  "dreamer_ambient": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.ambient",
+        "type": "event",
+        "pitch": 0.65,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.55,
+        "volume": 0.55
+      }
+    ]
+  },
+  "dreamer_hurt": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.hurt",
+        "type": "event",
+        "pitch": 0.68,
+        "volume": 0.85
+      },
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "pitch": 0.75,
+        "volume": 0.65
+      }
+    ]
+  },
+  "dreamer_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.death",
+        "type": "event",
+        "pitch": 0.62,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 0.58,
+        "volume": 0.85
+      }
+    ]
+  },
+  "void_dragon_ambient": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event",
+        "pitch": 1.38,
+        "volume": 0.75
+      },
+      {
+        "name": "minecraft:entity.enderman.ambient",
+        "type": "event",
+        "pitch": 1.45,
+        "volume": 0.45
+      }
+    ]
+  },
+  "void_dragon_hurt": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.hurt",
+        "type": "event",
+        "pitch": 1.32,
+        "volume": 0.85
+      },
+      {
+        "name": "minecraft:entity.enderman.hurt",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.5
+      }
+    ]
+  },
+  "void_dragon_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.death",
+        "type": "event",
+        "pitch": 1.25,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:entity.enderman.scream",
+        "type": "event",
+        "pitch": 1.45,
+        "volume": 0.6
+      }
+    ]
+  },
+  "astral_wanderer_ambient": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.resonate",
+        "type": "event",
+        "pitch": 1.45,
+        "volume": 0.55
+      },
+      {
+        "name": "minecraft:entity.allay.ambient_without_item",
+        "type": "event",
+        "pitch": 0.62,
+        "volume": 0.5
+      }
+    ]
+  },
+  "astral_wanderer_hurt": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.hurt",
+        "type": "event",
+        "pitch": 0.65,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block.amethyst_cluster.hit",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 0.5
+      }
+    ]
+  },
+  "astral_wanderer_death": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:particle.soul_escape",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 0.85
+      },
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.65
+      }
+    ]
   }
 }

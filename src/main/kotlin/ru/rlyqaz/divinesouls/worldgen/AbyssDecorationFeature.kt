@@ -144,7 +144,7 @@ class AbyssDecorationFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<N
                                 level.setBlock(check, myceliumState, 2)
                                 myceliumSpots.add(check)
 
-                                if (random.nextFloat() < 0.24f) {
+                                if (random.nextFloat() < 0.08f) {
                                     level.setBlock(check.above(), smallMushroomState, 2)
                                 }
                                 break

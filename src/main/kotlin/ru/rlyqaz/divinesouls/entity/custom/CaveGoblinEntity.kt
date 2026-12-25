@@ -55,7 +55,7 @@ class CaveGoblinEntity(
             // 2. В Тёмных глубинах никто лишний не спавнится (сохраняем ванильную тишину для Вардена и ползунов)
             if (level.getBiome(pos).`is`(net.minecraft.world.level.biome.Biomes.DEEP_DARK)) return false
 
-            // 3. Не спавним толпами: максимум 2 гоблина в радиусе 36 блоков
+            // 3. Не спавним толпами: максимум 3 гоблина в радиусе 36 блоков
             val nearby = level.getEntitiesOfClass(
                 CaveGoblinEntity::class.java,
                 net.minecraft.world.phys.AABB(pos).inflate(36.0)

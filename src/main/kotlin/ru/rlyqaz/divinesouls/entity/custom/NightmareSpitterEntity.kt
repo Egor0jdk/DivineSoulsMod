@@ -121,9 +121,9 @@ class NightmareSpitterEntity(
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
     override fun checkFallDamage(y: Double, onGround: Boolean, state: BlockState, pos: BlockPos) {}
 
-    override fun getAmbientSound(): SoundEvent = SoundEvents.PHANTOM_AMBIENT
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.STRAY_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.PHANTOM_DEATH
+    override fun getAmbientSound(): SoundEvent = SoundEvents.SHULKER_AMBIENT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.SHULKER_HURT
+    override fun getDeathSound(): SoundEvent = SoundEvents.SHULKER_DEATH
     override fun getVoicePitch(): Float = 0.68f
 
     private class SpitterRangedGoal(private val spitter: NightmareSpitterEntity) : Goal() {
@@ -184,8 +184,8 @@ class NightmareSpitterEntity(
                 serverLevel.addFreshEntity(glob)
                 serverLevel.playSound(
                     null, sx, sy, sz,
-                    SoundEvents.LLAMA_SPIT, SoundSource.HOSTILE,
-                    1.15f, 0.55f
+                    SoundEvents.SHULKER_SHOOT, SoundSource.HOSTILE,
+                    1.15f, 0.75f
                 )
             }
         }

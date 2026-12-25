@@ -2,5 +2,6 @@
   "parent": "block/cross",
   "textures": {
     "cross": "divinesouls:block/end_bush_grass"
-  }
+  },
+  "render_type": "minecraft:cutout"
 }

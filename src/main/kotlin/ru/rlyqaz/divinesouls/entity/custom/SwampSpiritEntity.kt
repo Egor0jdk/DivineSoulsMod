@@ -71,7 +71,7 @@ class SwampSpiritEntity(
                 return false
             }
 
-            // Ограничиваем до 2 духов в радиусе 28 блоков
+            // Ограничиваем до 3 духов в радиусе 24 блоков
             val nearbySpirits = level.getEntitiesOfClass(
                 SwampSpiritEntity::class.java,
                 net.minecraft.world.phys.AABB(pos).inflate(24.0)

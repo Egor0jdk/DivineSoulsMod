@@ -204,9 +204,9 @@ class TwilightTwinAxeEntity(
 
     override fun fireImmune(): Boolean = true
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false
-    override fun getAmbientSound(): SoundEvent = SoundEvents.WITHER_SKELETON_AMBIENT
-    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.IRON_GOLEM_HURT
-    override fun getDeathSound(): SoundEvent = SoundEvents.WITHER_SKELETON_DEATH
+    override fun getAmbientSound(): SoundEvent = SoundEvents.RAVAGER_AMBIENT
+    override fun getHurtSound(damageSource: DamageSource): SoundEvent = SoundEvents.ZOMBIE_ATTACK_IRON_DOOR
+    override fun getDeathSound(): SoundEvent = SoundEvents.RESPAWN_ANCHOR_DEPLETE.value()
     override fun getVoicePitch(): Float = 0.65f
 
     private class AxeTwinCombatGoal(private val twin: TwilightTwinAxeEntity) : Goal() {
@@ -309,7 +309,7 @@ class TwilightTwinAxeEntity(
                 slamCooldown = if (p2) 90 else 120
                 windupTicks = 14
                 twin.setSlamWindup(windupTicks)
-                twin.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2f, 0.6f)
+                twin.playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 1.2f, 0.65f)
             }
         }
         private fun performEarthShatter(level: ServerLevel, target: LivingEntity, p2: Boolean) {
