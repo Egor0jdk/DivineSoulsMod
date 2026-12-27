@@ -1,3 +1,5 @@
+> 🇷🇺 **[Читать описание на русском (README.ru.md)](README.ru.md)**
+
 # Divine Souls
 
 **Divine Souls** is a large-scale RPG & progression overhaul mod for **Minecraft 1.21.1 (NeoForge)** inspired by Terraria and classic dark-fantasy adventures. It transforms vanilla progression into a multi-stage journey across shattered dimensions, forgotten gods, custom boss encounters, and celestial trials—without spoiling the mystery of discovery.
