@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "divinesouls:abyssal_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:abyssal_stone_stairs"
+  }
+}

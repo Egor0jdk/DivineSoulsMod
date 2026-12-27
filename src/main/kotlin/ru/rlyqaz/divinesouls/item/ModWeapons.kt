@@ -127,7 +127,7 @@ object ModWeapons {
 
     val POISON_THROWING_DAGGER: Supplier<Item> = registerWeapon("poison_throwing_dagger") {
         ru.rlyqaz.divinesouls.item.custom.PoisonThrowingDaggerItem(
-            Item.Properties().stacksTo(32)
+            Item.Properties().stacksTo(32).attributes(ru.rlyqaz.divinesouls.item.custom.PoisonThrowingDaggerItem.createAttributes())
         )
     }
 
@@ -225,7 +225,7 @@ object ModWeapons {
 
     val FLORABYSS_THROWING_KNIFE: Supplier<Item> = registerWeapon("florabyss_throwing_knife") {
         ru.rlyqaz.divinesouls.item.custom.FlorabyssThrowingKnifeItem(
-            Item.Properties().fireResistant().stacksTo(64).rarity(Rarity.EPIC)
+            Item.Properties().fireResistant().stacksTo(64).rarity(Rarity.EPIC).attributes(ru.rlyqaz.divinesouls.item.custom.FlorabyssThrowingKnifeItem.createAttributes())
         )
     }
 

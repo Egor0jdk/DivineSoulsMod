@@ -200,7 +200,19 @@ class DivineSoulsJeiPlugin : IModPlugin {
                 smithing
             )
         }
-        registration.addRecipes(RecipeTypes.SMITHING, recipes)
+        val clubDamaged = ItemStack(ModWeapons.SPIKED_STONE_CLUB.get()).apply { damageValue = maxDamage / 2 }
+        val clubRepaired = ItemStack(ModWeapons.SPIKED_STONE_CLUB.get()).apply { damageValue = maxDamage / 4 }
+        val clubSmithing: SmithingRecipe = SmithingTransformRecipe(
+            Ingredient.of(net.minecraft.tags.ItemTags.PLANKS),
+            net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, clubDamaged),
+            Ingredient.of(net.neoforged.neoforge.common.Tags.Items.COBBLESTONES),
+            clubRepaired
+        )
+        val allSmithing = recipes + RecipeHolder<SmithingRecipe>(
+            ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_smithing_repair_spiked_club"),
+            clubSmithing
+        )
+        registration.addRecipes(RecipeTypes.SMITHING, allSmithing)
     }
 
     // 5. Рецепты зельеварения в JEI

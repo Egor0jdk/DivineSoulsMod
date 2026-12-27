@@ -68,7 +68,7 @@ object ModItems {
 
     // Осколок Души Дракона (из Яйца)
     val DRAGON_SOUL_SHARD: Supplier<Item> = registerItem("dragon_soul_shard") {
-        Item(Item.Properties().fireResistant().stacksTo(4).rarity(net.minecraft.world.item.Rarity.EPIC))
+        Item(Item.Properties().fireResistant().stacksTo(16).rarity(net.minecraft.world.item.Rarity.EPIC))
     }
 
     val BURNING_SOUL: Supplier<Item> = registerItem("burning_soul") {

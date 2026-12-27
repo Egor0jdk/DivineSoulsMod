@@ -59,7 +59,7 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
             val baseArrow = ammoList.first()
             val arrowCount = if (hasMultishot(level, stack)) 3 else 2
             val volley = List(arrowCount) { baseArrow.copy() }
-            shoot(level, entity, entity.usedItemHand, stack, volley, power * 5.4f, 0.25f, power == 1.0f, null)
+            shoot(level, entity, entity.usedItemHand, stack, volley, power * 5.4f, 0.0f, power == 1.0f, null)
         }
         level.playSound(
             null, entity.x, entity.y, entity.z,
@@ -82,27 +82,19 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
             if (index % 2 == 0) -1.8f else 1.8f
         }
 
-        // Центрируем точку вылета по оси глаз игрока, чтобы убрать боковой параллакс от ведущей руки
+        // Спавним стрелу строго на линии взгляда перед глазами, чтобы визуальная траектория на клиенте совпадала с прицелом под любым углом
         val eye = shooter.eyePosition
         val look = shooter.getViewVector(1.0f).normalize()
-        val spawnPos = eye.add(look.scale(0.35)).subtract(0.0, 0.05, 0.0)
+        val spawnPos = eye.add(look.scale(0.6))
         projectile.setPos(spawnPos.x, spawnPos.y, spawnPos.z)
         projectile.xo = spawnPos.x
         projectile.yo = spawnPos.y
         projectile.zo = spawnPos.z
 
-        val endReach = eye.add(look.scale(64.0))
-        val hit = level.clip(ClipContext(eye, endReach, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, shooter))
-        val aimPoint = if (hit.type != HitResult.Type.MISS) hit.location else endReach
-
-        val toAim = aimPoint.subtract(spawnPos).normalize()
-        val pitchRad = Math.toRadians(pitchOffset.toDouble())
-        val worldUp = Vec3(0.0, 1.0, 0.0)
-        val right = toAim.cross(worldUp).let { if (it.lengthSqr() > 1e-6) it.normalize() else Vec3(1.0, 0.0, 0.0) }
-        val localUp = right.cross(toAim).normalize()
-        val finalDir = toAim.scale(cos(pitchRad)).add(localUp.scale(sin(pitchRad))).normalize()
-
-        projectile.shoot(finalDir.x, finalDir.y, finalDir.z, velocity, inaccuracy)
+        val finalDir = Vec3.directionFromRotation((shooter.xRot + pitchOffset).coerceIn(-89.9f, 89.9f), shooter.yRot).normalize()
+        projectile.shoot(finalDir.x, finalDir.y, finalDir.z, velocity, 0.0f)
+        val dm = projectile.deltaMovement
+        projectile.lerpMotion(dm.x, dm.y, dm.z)
         projectile.yRotO = projectile.yRot
         projectile.xRotO = projectile.xRot
         projectile.hasImpulse = true

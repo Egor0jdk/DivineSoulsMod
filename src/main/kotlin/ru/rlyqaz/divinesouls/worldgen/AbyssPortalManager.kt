@@ -203,9 +203,6 @@ object AbyssPortalManager {
 
         AncientCityPedestalSavedData.get(level).setLastPortalPos(frame.bottomCenter.above())
 
-        if (!event.entity.isCreative) {
-            stack.shrink(1)
-        }
 
         event.isCanceled = true
         event.cancellationResult = InteractionResult.SUCCESS

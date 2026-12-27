@@ -90,13 +90,9 @@ object ModCommonEvents {
         if (event.from == net.minecraft.world.level.Level.END || event.to == net.minecraft.world.level.Level.END) {
             player.seenCredits = true
         }
-        val pData = player.persistentData
         if (event.from == ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock.THE_ALLEY_KEY &&
-            pData.getBoolean("divinesouls_pending_final_credits") &&
-            !pData.getBoolean("divinesouls_final_credits_shown")
+            FinalCreditsSavedData.consumePendingAndMarkShown(player.serverLevel(), player.uuid)
         ) {
-            pData.remove("divinesouls_pending_final_credits")
-            pData.putBoolean("divinesouls_final_credits_shown", true)
             player.seenCredits = true
             player.connection.send(
                 net.minecraft.network.protocol.game.ClientboundGameEventPacket(
@@ -394,5 +390,116 @@ object ModCommonEvents {
         event.output = out
         event.cost = used * 2L
         event.materialCost = used
+    }
+
+
+    // 12. УМНОЕ ПЕРЕАГРИВАНИЕ БОССОВ И МИНИ-БОССОВ В МУЛЬТИПЛЕЕРЕ
+    @SubscribeEvent
+    fun onBossMultiplayerRetarget(event: net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post) {
+        if (event.newDamage <= 0.0f) return
+        val mob = event.entity as? net.minecraft.world.entity.Mob ?: return
+        if (mob.level().isClientSide || !mob.isAlive) return
+
+        val isBoss = mob is ru.rlyqaz.divinesouls.entity.custom.TwinWitherSkeletonEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.DreamerEntity ||
+            mob is ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity
+        if (!isBoss) return
+
+        val attacker = event.source.entity as? net.minecraft.world.entity.player.Player ?: return
+        if (!attacker.isAlive || attacker.isCreative || attacker.isSpectator) return
+
+        val cur = mob.target
+        if (cur === attacker) return
+
+        val shouldSwitch = if (cur == null || !cur.isAlive || cur.isRemoved) {
+            true
+        } else if (cur is net.minecraft.world.entity.player.Player && (cur.isCreative || cur.isSpectator)) {
+            true
+        } else {
+            val distCurSq = mob.distanceToSqr(cur)
+            val distAttackerSq = mob.distanceToSqr(attacker)
+            val curHidden = !mob.sensing.hasLineOfSight(cur)
+            (curHidden && mob.sensing.hasLineOfSight(attacker)) ||
+                (distAttackerSq <= 36.0 && distCurSq > 64.0) ||
+                (distAttackerSq < distCurSq * 0.45)
+        }
+
+        if (shouldSwitch) {
+            mob.target = attacker
+            val sl = mob.level() as? ServerLevel
+            if (sl != null) {
+                if (mob is ru.rlyqaz.divinesouls.entity.custom.TwilightTwinAxeEntity) {
+                    mob.partnerUuid?.let { (sl.getEntity(it) as? net.minecraft.world.entity.Mob)?.target = attacker }
+                } else if (mob is ru.rlyqaz.divinesouls.entity.custom.TwilightTwinBowEntity) {
+                    mob.partnerUuid?.let { (sl.getEntity(it) as? net.minecraft.world.entity.Mob)?.target = attacker }
+                }
+            }
+        }
+    }
+
+    object FinalCreditsSavedData {
+        private const val DATA_NAME = "divinesouls_final_credits"
+
+        private class Storage : net.minecraft.world.level.saveddata.SavedData() {
+            val pending = HashSet<java.util.UUID>()
+            val shown = HashSet<java.util.UUID>()
+
+            override fun save(tag: net.minecraft.nbt.CompoundTag, registries: net.minecraft.core.HolderLookup.Provider): net.minecraft.nbt.CompoundTag {
+                val pList = net.minecraft.nbt.ListTag()
+                for (id in pending) pList.add(net.minecraft.nbt.StringTag.valueOf(id.toString()))
+                tag.put("Pending", pList)
+
+                val sList = net.minecraft.nbt.ListTag()
+                for (id in shown) sList.add(net.minecraft.nbt.StringTag.valueOf(id.toString()))
+                tag.put("Shown", sList)
+                return tag
+            }
+        }
+
+        private fun get(level: ServerLevel): Storage {
+            return level.server.overworld().dataStorage.computeIfAbsent(
+                net.minecraft.world.level.saveddata.SavedData.Factory(
+                    { Storage() },
+                    { tag, _ ->
+                        val st = Storage()
+                        val pList = tag.getList("Pending", net.minecraft.nbt.Tag.TAG_STRING.toInt())
+                        for (i in 0 until pList.size) {
+                            runCatching { java.util.UUID.fromString(pList.getString(i)) }.getOrNull()?.let { st.pending.add(it) }
+                        }
+                        val sList = tag.getList("Shown", net.minecraft.nbt.Tag.TAG_STRING.toInt())
+                        for (i in 0 until sList.size) {
+                            runCatching { java.util.UUID.fromString(sList.getString(i)) }.getOrNull()?.let { st.shown.add(it) }
+                        }
+                        st
+                    }
+                ),
+                DATA_NAME
+            )
+        }
+
+        fun markPendingIfNeverShown(level: ServerLevel, uuid: java.util.UUID): Boolean {
+            val st = get(level)
+            if (uuid in st.shown) return false
+            if (st.pending.add(uuid)) st.setDirty()
+            return true
+        }
+
+        fun consumePendingAndMarkShown(level: ServerLevel, uuid: java.util.UUID): Boolean {
+            val st = get(level)
+            if (uuid in st.shown) {
+                if (st.pending.remove(uuid)) st.setDirty()
+                return false
+            }
+            if (st.pending.remove(uuid)) {
+                st.shown.add(uuid)
+                st.setDirty()
+                return true
+            }
+            return false
+        }
     }
 }

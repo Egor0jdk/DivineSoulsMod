@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:midnight_stone"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "divinesouls:midnight_stone_stairs"
+  }
+}

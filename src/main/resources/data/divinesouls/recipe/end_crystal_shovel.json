@@ -1,16 +1,20 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "equipment",
-  "pattern": [
-    "G",
-    "S",
-    "R"
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_shovel"
+    },
+    {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    {
+      "item": "divinesouls:end_wood_stick"
+    },
+    {
+      "item": "divinesouls:end_wood_stick"
+    }
   ],
-  "key": {
-    "G": { "item": "divinesouls:end_crystal_gem" },
-    "S": { "item": "minecraft:netherite_shovel" },
-    "R": { "item": "divinesouls:end_wood_stick" }
-  },
   "result": {
     "count": 1,
     "id": "divinesouls:end_crystal_shovel"

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "divinesouls:block/polished_midnight_slate",
+    "top": "divinesouls:block/polished_midnight_slate",
+    "side": "divinesouls:block/polished_midnight_slate"
+  }
+}

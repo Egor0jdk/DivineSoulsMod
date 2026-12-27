@@ -56,10 +56,10 @@ class ForestEntEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 55.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.23)
-                .add(Attributes.ATTACK_DAMAGE, 7.0)
-                .add(Attributes.ARMOR, 6.0)
+                .add(Attributes.MAX_HEALTH, 64.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ATTACK_DAMAGE, 8.0)
+                .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.75)
                 .add(Attributes.FOLLOW_RANGE, 20.0)
         }
@@ -187,14 +187,29 @@ class ForestEntEntity(
                 yBodyRot = 0.0f
                 yHeadRot = 0.0f
             } else {
+                if (tickCount % 5 == 0) breakBlockingLeaves()
                 val currentTarget = this.target
                 if (currentTarget != null && currentTarget.isAlive && slamAnimTicks == 0) {
                     if (rootSlamCooldown != 0) {
                         rootSlamCooldown--
-                    } else if (distanceToSqr(currentTarget) < 22.0) {
-                        // Запускаем замах (20 тиков) и сразу уводим атаку на перезарядку (90 тиков)
+                    } else if (distanceToSqr(currentTarget) < 26.0) {
                         slamAnimTicks = 20
-                        rootSlamCooldown = 90
+                        rootSlamCooldown = 75
+                    }
+                }
+            }
+        }
+    }
+
+    private fun breakBlockingLeaves() {
+        val box = boundingBox.inflate(0.35, 0.2, 0.35)
+        val pos = BlockPos.MutableBlockPos()
+        for (bx in kotlin.math.floor(box.minX).toInt()..kotlin.math.floor(box.maxX).toInt()) {
+            for (by in kotlin.math.floor(box.minY).toInt()..kotlin.math.floor(box.maxY).toInt()) {
+                for (bz in kotlin.math.floor(box.minZ).toInt()..kotlin.math.floor(box.maxZ).toInt()) {
+                    pos.set(bx, by, bz)
+                    if (level().getBlockState(pos).`is`(net.minecraft.tags.BlockTags.LEAVES)) {
+                        level().destroyBlock(pos, false, this)
                     }
                 }
             }
@@ -210,12 +225,12 @@ class ForestEntEntity(
             30, 1.8, 0.2, 1.8, 0.12
         )
 
-        val area = boundingBox.inflate(3.5, 1.0, 3.5)
+        val area = boundingBox.inflate(4.5, 1.0, 4.5)
         val enemies = serverLevel.getEntitiesOfClass(LivingEntity::class.java, area) { entity ->
             entity != this && entity !is ForestEntEntity && entity.isAlive
         }
         for (enemy in enemies) {
-            enemy.hurt(damageSources().mobAttack(this), 4.5f)
+            enemy.hurt(damageSources().mobAttack(this), 5.5f)
             enemy.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1), this)
             enemy.push(0.0, 0.28, 0.0)
         }

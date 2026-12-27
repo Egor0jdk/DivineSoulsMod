@@ -3,6 +3,8 @@
   "values": [
     "divinesouls:end_wood_button",
     "divinesouls:sculk_button",
-    "divinesouls:midnight_button"
+    "divinesouls:midnight_button",
+    "divinesouls:abyssal_stone_button",
+    "divinesouls:midnight_stone_button"
   ]
 }

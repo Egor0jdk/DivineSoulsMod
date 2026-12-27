@@ -1,16 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "equipment",
-  "pattern": [
-    "GH",
-    " R",
-    " R"
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_hoe"
+    },
+    {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    {
+      "item": "divinesouls:end_wood_stick"
+    },
+    {
+      "item": "divinesouls:end_wood_stick"
+    }
   ],
-  "key": {
-    "G": { "item": "divinesouls:end_crystal_gem" },
-    "H": { "item": "minecraft:netherite_hoe" },
-    "R": { "item": "divinesouls:end_wood_stick" }
-  },
   "result": {
     "count": 1,
     "id": "divinesouls:end_crystal_hoe"

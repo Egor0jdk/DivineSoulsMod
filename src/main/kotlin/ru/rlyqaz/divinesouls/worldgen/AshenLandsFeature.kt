@@ -91,6 +91,147 @@ class AshenLandsFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
             }
         }
 
+        val stoneState = ModBlocks.ABYSSAL_STONE.get().defaultBlockState()
+        val tuffState = ModBlocks.ABYSSAL_TUFF.get().defaultBlockState()
+        val oreState = ModBlocks.ABYSSAL_ORE.get().defaultBlockState()
+        val rawBlockState = ModBlocks.RAW_ABYSSAL_BLOCK.get().defaultBlockState()
+
+        // 3. Выветренные выходы Туфа Бездны сквозь пепел на поверхности (3-4 пятна на чанк)
+        if (surfaceSpots.isNotEmpty()) {
+            val tuffPatches = 3 + random.nextInt(2)
+            repeat(tuffPatches) {
+                val center = surfaceSpots[random.nextInt(surfaceSpots.size)]
+                val r = 2 + random.nextInt(2)
+                for (dx in -r..r) {
+                    for (dz in -r..r) {
+                        if (dx * dx + dz * dz > r * r + random.nextInt(3)) continue
+                        for (dy in -2..2) {
+                            val check = center.offset(dx, dy, dz)
+                            if (level.getBlockState(check).`is`(ModBlocks.ASHEN_TURF.get())) {
+                                level.setBlock(check, tuffState, 2)
+                                if (random.nextFloat() < 0.45f && level.getBlockState(check.below()).`is`(ModBlocks.ABYSSAL_STONE.get())) {
+                                    level.setBlock(check.below(), tuffState, 2)
+                                }
+                                break
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 4. Подземные вкрапления Туфа Бездны (4 жилы на чанк)
+        repeat(4) {
+            val vx = chunkStartX + 2 + random.nextInt(12)
+            val vy = 20 + random.nextInt(215)
+            val vz = chunkStartZ + 2 + random.nextInt(12)
+            val rx = 2 + random.nextInt(3)
+            val ry = 2 + random.nextInt(2)
+            val rz = 2 + random.nextInt(3)
+            for (dx in -rx..rx) {
+                for (dy in -ry..ry) {
+                    for (dz in -rz..rz) {
+                        val norm = (dx.toDouble() / rx) * (dx.toDouble() / rx) +
+                            (dy.toDouble() / ry) * (dy.toDouble() / ry) +
+                            (dz.toDouble() / rz) * (dz.toDouble() / rz)
+                        if (norm <= 1.0) {
+                            val pos = BlockPos(vx + dx, vy + dy, vz + dz)
+                            if (level.getBlockState(pos).`is`(ModBlocks.ABYSSAL_STONE.get())) {
+                                level.setBlock(pos, tuffState, 2)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 5. Жилы Руды Абиссалита (11 жил по 4-7 блоков на чанк)
+        repeat(11) {
+            var ox = chunkStartX + 2 + random.nextInt(12)
+            var oy = 25 + random.nextInt(215)
+            var oz = chunkStartZ + 2 + random.nextInt(12)
+            val veinSize = 4 + random.nextInt(4)
+            repeat(veinSize) {
+                val pos = BlockPos(ox, oy, oz)
+                val targetState = level.getBlockState(pos)
+                if (targetState.`is`(ModBlocks.ABYSSAL_STONE.get()) || targetState.`is`(ModBlocks.ABYSSAL_TUFF.get())) {
+                    level.setBlock(pos, oreState, 2)
+                }
+                ox += random.nextInt(3) - 1
+                oy += random.nextInt(3) - 1
+                oz += random.nextInt(3) - 1
+            }
+        }
+
+        // 6. Редкая гигантская рудная жила Абиссалита (1 на 28 чанков)
+        if (random.nextInt(28) == 0) {
+            var vx = chunkStartX + 4 + random.nextInt(8)
+            var vy = 45 + random.nextInt(175)
+            var vz = chunkStartZ + 4 + random.nextInt(8)
+            val steps = 22 + random.nextInt(12)
+            val maxRawBlocks = if (random.nextInt(4) == 0) 2 else 1
+            var rawBlocksPlaced = 0
+            repeat(steps) {
+                for (dx in -1..1) {
+                    for (dy in -1..1) {
+                        for (dz in -1..1) {
+                            if (dx * dx + dy * dy + dz * dz > 2) continue
+                            val pos = BlockPos(vx + dx, vy + dy, vz + dz)
+                            val st = level.getBlockState(pos)
+                            if (st.`is`(ModBlocks.ABYSSAL_STONE.get()) || st.`is`(ModBlocks.ABYSSAL_TUFF.get())) {
+                                val roll = random.nextFloat()
+                                val blockToSet = when {
+                                    roll < 0.02f && rawBlocksPlaced < maxRawBlocks -> {
+                                        rawBlocksPlaced++
+                                        rawBlockState
+                                    }
+                                    roll < 0.36f -> oreState
+                                    else -> tuffState
+                                }
+                                level.setBlock(pos, blockToSet, 2)
+                            }
+                        }
+                    }
+                }
+                vx += random.nextInt(3) - 1
+                vy += random.nextInt(3) - 1
+                vz += random.nextInt(3) - 1
+            }
+        }
+
+        // 7. Блочные сталактиты на потолке и нижних гранях островов (4 на чанк)
+        repeat(4) {
+            val sx = chunkStartX + 3 + random.nextInt(10)
+            val sz = chunkStartZ + 3 + random.nextInt(10)
+            val startY = 70 + random.nextInt(175)
+            for (y in startY downTo 35) {
+                val ceilingPos = BlockPos(sx, y, sz)
+                if (level.getBlockState(ceilingPos).`is`(ModBlocks.ABYSSAL_STONE.get()) &&
+                    level.isEmptyBlock(ceilingPos.below())
+                ) {
+                    val length = 6 + random.nextInt(9)
+                    for (dy in 1..length) {
+                        val tipPos = ceilingPos.below(dy)
+                        if (!level.isEmptyBlock(tipPos)) break
+                        val progress = dy.toDouble() / length.toDouble()
+                        val blockToUse = if (random.nextFloat() < 0.30f) tuffState else stoneState
+                        level.setBlock(tipPos, blockToUse, 2)
+
+                        if (progress < 0.45) {
+                            val arms = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1)
+                            for ((ox, oz) in arms) {
+                                val sidePos = tipPos.offset(ox, 0, oz)
+                                if (level.isEmptyBlock(sidePos) && random.nextFloat() < 0.75f) {
+                                    level.setBlock(sidePos, blockToUse, 2)
+                                }
+                            }
+                        }
+                    }
+                    break
+                }
+            }
+        }
+
         return true
     }
 

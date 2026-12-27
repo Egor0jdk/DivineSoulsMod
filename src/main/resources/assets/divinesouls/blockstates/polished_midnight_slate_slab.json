@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "divinesouls:block/polished_midnight_slate_slab"
+    },
+    "type=double": {
+      "model": "divinesouls:block/polished_midnight_slate"
+    },
+    "type=top": {
+      "model": "divinesouls:block/polished_midnight_slate_slab_top"
+    }
+  }
+}

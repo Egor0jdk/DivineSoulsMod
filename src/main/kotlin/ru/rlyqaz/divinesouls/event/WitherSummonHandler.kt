@@ -161,6 +161,11 @@ object WitherSummonHandler {
 
     // 3. Проверка новой конструкции с Блоком Печати и выдача достижения игрокам рядом
     private fun trySpawnCustomWither(level: Level, sealPos: BlockPos): Boolean {
+        val dim = level.dimension()
+        if (dim == ru.rlyqaz.divinesouls.block.custom.AbyssPortalBlock.THE_ABYSS_KEY ||
+            dim == ru.rlyqaz.divinesouls.block.custom.InsomniaPortalBlock.INSOMNIA_KEY ||
+            dim == ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock.THE_ALLEY_KEY
+        ) return false
         if (!level.getBlockState(sealPos).`is`(ModBlocks.WITHER_SEAL_BLOCK.get())) return false
 
         val midBase = sealPos.below()

@@ -1,16 +1,26 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "equipment",
-  "pattern": [
-    "GPG",
-    " R ",
-    " R "
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_pickaxe"
+    },
+    {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    {
+      "item": "divinesouls:end_wood_stick"
+    },
+    {
+      "item": "divinesouls:end_wood_stick"
+    }
   ],
-  "key": {
-    "G": { "item": "divinesouls:end_crystal_gem" },
-    "P": { "item": "minecraft:netherite_pickaxe" },
-    "R": { "item": "divinesouls:end_wood_stick" }
-  },
   "result": {
     "count": 1,
     "id": "divinesouls:end_crystal_pickaxe"

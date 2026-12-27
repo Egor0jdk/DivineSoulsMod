@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:abyssal_cobblestone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "divinesouls:abyssal_cobblestone_wall"
+  }
+}

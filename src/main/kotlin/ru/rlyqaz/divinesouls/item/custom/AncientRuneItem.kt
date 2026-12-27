@@ -43,10 +43,6 @@ class AncientRuneItem(properties: Properties) : Item(properties) {
                             1.0f
                         )
 
-                        val player = context.player
-                        if (player != null && !player.isCreative) {
-                            context.itemInHand.shrink(1)
-                        }
                         return InteractionResult.SUCCESS
                     }
                 }

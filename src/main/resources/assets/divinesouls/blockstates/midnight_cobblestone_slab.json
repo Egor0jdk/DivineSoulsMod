@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "divinesouls:block/midnight_cobblestone_slab"
+    },
+    "type=double": {
+      "model": "divinesouls:block/midnight_cobblestone"
+    },
+    "type=top": {
+      "model": "divinesouls:block/midnight_cobblestone_slab_top"
+    }
+  }
+}

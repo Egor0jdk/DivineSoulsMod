@@ -259,9 +259,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
         serverLevel.playSound(null, x, y, z, ModSounds.OPHANIM_ASCENSION.get(), SoundSource.HOSTILE, 2.4f, 1.0f)
         if (serverLevel.dimension() == ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock.THE_ALLEY_KEY) {
             for (pl in serverLevel.players()) {
-                val pData = pl.persistentData
-                if (!pData.getBoolean("divinesouls_final_credits_shown")) {
-                    pData.putBoolean("divinesouls_pending_final_credits", true)
+                if (ru.rlyqaz.divinesouls.event.ModCommonEvents.FinalCreditsSavedData.markPendingIfNeverShown(serverLevel, pl.uuid)) {
                     pl.seenCredits = false
                 }
             }

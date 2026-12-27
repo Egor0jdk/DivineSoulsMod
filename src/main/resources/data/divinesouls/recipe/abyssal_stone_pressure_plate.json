@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:abyssal_stone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "divinesouls:abyssal_stone_pressure_plate"
+  }
+}

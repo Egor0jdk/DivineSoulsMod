@@ -78,4 +78,17 @@ class FireBowItem(properties: Properties) : BowItem(properties) {
             return InteractionResultHolder.consume(stack)
         }
     }
+
+    override fun appendHoverText(
+        stack: ItemStack,
+        context: TooltipContext,
+        tooltipComponents: MutableList<net.minecraft.network.chat.Component>,
+        tooltipFlag: net.minecraft.world.item.TooltipFlag
+    ) {
+        tooltipComponents.add(
+            net.minecraft.network.chat.Component.translatable("tooltip.divinesouls.fire_bow")
+                .withStyle(net.minecraft.ChatFormatting.GOLD)
+        )
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
+    }
 }

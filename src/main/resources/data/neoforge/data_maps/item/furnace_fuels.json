@@ -1,0 +1,13 @@
+{
+  "values": {
+    "divinesouls:wither_end_bush": {
+      "burn_time": 100
+    },
+    "divinesouls:charred_bush": {
+      "burn_time": 1600
+    },
+    "divinesouls:charred_log": {
+      "burn_time": 6400
+    }
+  }
+}

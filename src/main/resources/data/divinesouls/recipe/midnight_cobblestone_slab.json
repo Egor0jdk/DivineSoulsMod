@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "divinesouls:midnight_cobblestone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "divinesouls:midnight_cobblestone_slab"
+  }
+}

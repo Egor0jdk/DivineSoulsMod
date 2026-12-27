@@ -1305,6 +1305,88 @@ object ModBlocks {
     val MIDNIGHT_BUTTON: Supplier<Block> = registerBlock("midnight_button") { ButtonBlock(net.minecraft.world.level.block.state.properties.BlockSetType.CHERRY, 30, buttonProps(false)) }
 
     // ====================================================================
+    // СТРОИТЕЛЬНЫЕ НАБОРЫ КАМНЯ И БУЛЫЖНИКА (БЕЗДНА И ИНСОМНИЯ)
+    // ====================================================================
+    val ABYSSAL_STONE_STAIRS: Supplier<Block> = registerBlock("abyssal_stone_stairs") {
+        StairBlock(ABYSSAL_STONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(ABYSSAL_STONE.get()))
+    }
+    val ABYSSAL_STONE_SLAB: Supplier<Block> = registerBlock("abyssal_stone_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(ABYSSAL_STONE.get()))
+    }
+    val ABYSSAL_STONE_PRESSURE_PLATE: Supplier<Block> = registerBlock("abyssal_stone_pressure_plate") {
+        PressurePlateBlock(net.minecraft.world.level.block.state.properties.BlockSetType.STONE, BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLUE).forceSolidOn().instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM).noCollission().strength(0.5f).requiresCorrectToolForDrops())
+    }
+    val ABYSSAL_STONE_BUTTON: Supplier<Block> = registerBlock("abyssal_stone_button") {
+        ButtonBlock(net.minecraft.world.level.block.state.properties.BlockSetType.STONE, 20, BlockBehaviour.Properties.of().noCollission().strength(0.5f).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
+    }
+
+    val ABYSSAL_COBBLESTONE_STAIRS: Supplier<Block> = registerBlock("abyssal_cobblestone_stairs") {
+        StairBlock(ABYSSAL_COBBLESTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(ABYSSAL_COBBLESTONE.get()))
+    }
+    val ABYSSAL_COBBLESTONE_SLAB: Supplier<Block> = registerBlock("abyssal_cobblestone_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(ABYSSAL_COBBLESTONE.get()))
+    }
+    val ABYSSAL_COBBLESTONE_WALL: Supplier<Block> = registerBlock("abyssal_cobblestone_wall") {
+        WallBlock(BlockBehaviour.Properties.ofFullCopy(ABYSSAL_COBBLESTONE.get()))
+    }
+
+    val MIDNIGHT_STONE_STAIRS: Supplier<Block> = registerBlock("midnight_stone_stairs") {
+        StairBlock(MIDNIGHT_STONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_STONE.get()))
+    }
+    val MIDNIGHT_STONE_SLAB: Supplier<Block> = registerBlock("midnight_stone_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_STONE.get()))
+    }
+    val MIDNIGHT_STONE_PRESSURE_PLATE: Supplier<Block> = registerBlock("midnight_stone_pressure_plate") {
+        PressurePlateBlock(net.minecraft.world.level.block.state.properties.BlockSetType.STONE, BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE).forceSolidOn().instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM).noCollission().strength(0.5f).requiresCorrectToolForDrops())
+    }
+    val MIDNIGHT_STONE_BUTTON: Supplier<Block> = registerBlock("midnight_stone_button") {
+        ButtonBlock(net.minecraft.world.level.block.state.properties.BlockSetType.STONE, 20, BlockBehaviour.Properties.of().noCollission().strength(0.5f).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
+    }
+
+    val MIDNIGHT_COBBLESTONE_STAIRS: Supplier<Block> = registerBlock("midnight_cobblestone_stairs") {
+        StairBlock(MIDNIGHT_COBBLESTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_COBBLESTONE.get()))
+    }
+    val MIDNIGHT_COBBLESTONE_SLAB: Supplier<Block> = registerBlock("midnight_cobblestone_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_COBBLESTONE.get()))
+    }
+    val MIDNIGHT_COBBLESTONE_WALL: Supplier<Block> = registerBlock("midnight_cobblestone_wall") {
+        WallBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_COBBLESTONE.get()))
+    }
+
+    // ====================================================================
+    // СТРОИТЕЛЬНЫЕ НАБОРЫ ТУФА БЕЗДНЫ И ПОЛУНОЧНОГО / ПОЛИРОВАННОГО СЛАНЦА
+    // ====================================================================
+    val ABYSSAL_TUFF_STAIRS: Supplier<Block> = registerBlock("abyssal_tuff_stairs") {
+        StairBlock(ABYSSAL_TUFF.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(ABYSSAL_TUFF.get()))
+    }
+    val ABYSSAL_TUFF_SLAB: Supplier<Block> = registerBlock("abyssal_tuff_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(ABYSSAL_TUFF.get()))
+    }
+    val ABYSSAL_TUFF_WALL: Supplier<Block> = registerBlock("abyssal_tuff_wall") {
+        WallBlock(BlockBehaviour.Properties.ofFullCopy(ABYSSAL_TUFF.get()))
+    }
+
+    val MIDNIGHT_SLATE_STAIRS: Supplier<Block> = registerBlock("midnight_slate_stairs") {
+        StairBlock(MIDNIGHT_SLATE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_SLATE.get()))
+    }
+    val MIDNIGHT_SLATE_SLAB: Supplier<Block> = registerBlock("midnight_slate_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_SLATE.get()))
+    }
+    val MIDNIGHT_SLATE_WALL: Supplier<Block> = registerBlock("midnight_slate_wall") {
+        WallBlock(BlockBehaviour.Properties.ofFullCopy(MIDNIGHT_SLATE.get()))
+    }
+
+    val POLISHED_MIDNIGHT_SLATE_STAIRS: Supplier<Block> = registerBlock("polished_midnight_slate_stairs") {
+        StairBlock(POLISHED_MIDNIGHT_SLATE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_MIDNIGHT_SLATE.get()))
+    }
+    val POLISHED_MIDNIGHT_SLATE_SLAB: Supplier<Block> = registerBlock("polished_midnight_slate_slab") {
+        SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_MIDNIGHT_SLATE.get()))
+    }
+    val POLISHED_MIDNIGHT_SLATE_WALL: Supplier<Block> = registerBlock("polished_midnight_slate_wall") {
+        WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_MIDNIGHT_SLATE.get()))
+    }
+
+    // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)
     // ====================================================================
     private fun <T : Block> registerBlock(name: String, blockSupplier: () -> T): Supplier<T> {

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "SGS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    "S": {
+      "item": "divinesouls:dragon_soul_shard"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "divinesouls:dragon_soul_shard"
+  }
+}

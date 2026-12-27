@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "divinesouls:block/abyssal_cobblestone_slab"
+    },
+    "type=double": {
+      "model": "divinesouls:block/abyssal_cobblestone"
+    },
+    "type=top": {
+      "model": "divinesouls:block/abyssal_cobblestone_slab_top"
+    }
+  }
+}

@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:midnight_brick_wall"
+    "divinesouls:midnight_brick_wall",
+    "divinesouls:abyssal_cobblestone_wall",
+    "divinesouls:midnight_cobblestone_wall",
+    "divinesouls:abyssal_tuff_wall",
+    "divinesouls:midnight_slate_wall",
+    "divinesouls:polished_midnight_slate_wall"
   ]
 }
