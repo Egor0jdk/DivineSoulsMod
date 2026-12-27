@@ -55,6 +55,8 @@ class TwilightTwinAxeEntity(
             SynchedEntityData.defineId(TwilightTwinAxeEntity::class.java, EntityDataSerializers.BOOLEAN)
         private val SLAM_WINDUP: EntityDataAccessor<Int> =
             SynchedEntityData.defineId(TwilightTwinAxeEntity::class.java, EntityDataSerializers.INT)
+        private val ENRAGED: EntityDataAccessor<Boolean> =
+            SynchedEntityData.defineId(TwilightTwinAxeEntity::class.java, EntityDataSerializers.BOOLEAN)
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
@@ -77,9 +79,22 @@ class TwilightTwinAxeEntity(
         super.defineSynchedData(builder)
         builder.define(PHASE_TWO, false)
         builder.define(SLAM_WINDUP, 0)
+        builder.define(ENRAGED, false)
     }
 
     fun isPhaseTwo(): Boolean = entityData.get(PHASE_TWO)
+    fun isEnraged(): Boolean = entityData.get(ENRAGED)
+
+    fun enterEnraged(serverLevel: ServerLevel) {
+        if (isEnraged()) return
+        entityData.set(ENRAGED, true)
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.48
+        getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 26.0
+        getAttribute(Attributes.ARMOR)?.baseValue = 20.0
+        getAttribute(Attributes.ARMOR_TOUGHNESS)?.baseValue = 10.0
+        serverLevel.playSound(null, x, y, z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.8f, 0.75f)
+        serverLevel.sendParticles(ParticleTypes.CRIMSON_SPORE, x, y + 1.5, z, 70, 1.0, 1.4, 1.0, 0.15)
+    }
     fun getSlamWindup(): Int = entityData.get(SLAM_WINDUP)
     fun setSlamWindup(v: Int) = entityData.set(SLAM_WINDUP, v)
 
@@ -136,7 +151,7 @@ class TwilightTwinAxeEntity(
             TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, this, partnerUuid, target)
         }
         val anchor = arenaCenter
-        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5) > 34.0 * 34.0) {
+        if (!isEnraged() && anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5) > 52.0 * 52.0) {
             teleportTo(anchor.x - 3.5, (anchor.y + 1).toDouble(), anchor.z + 0.5)
         }
     }
@@ -236,7 +251,8 @@ class TwilightTwinAxeEntity(
                 return
             }
             val level = twin.level() as? ServerLevel ?: return
-            val p2 = twin.isPhaseTwo()
+            val p2 = twin.isPhaseTwo() || twin.isEnraged()
+            val enr = twin.isEnraged()
             if (dashCooldown != 0) dashCooldown--
             if (slamCooldown != 0) slamCooldown--
             if (meleeCooldown != 0) meleeCooldown--
@@ -252,7 +268,8 @@ class TwilightTwinAxeEntity(
             }
             if (dashTicks != 0) {
                 dashTicks--
-                val speed = if (p2) 1.38 else 1.15
+                val speed = if (enr) 1.62 else if (p2) 1.38 else 1.15
+                TwilightTwinsCoordinator.breakObstaclesAboveFloor(level, twin, 1.2)
                 twin.deltaMovement = Vec3(dashDir.x * speed, twin.deltaMovement.y, dashDir.z * speed)
                 val yaw = (Mth.atan2(dashDir.z, dashDir.x) * (180.0 / Math.PI)).toFloat() - 90.0f
                 twin.yRot = yaw
@@ -263,7 +280,7 @@ class TwilightTwinAxeEntity(
                     hitInDash = true
                     twin.swing(InteractionHand.MAIN_HAND, true)
                     target.invulnerableTime = 0
-                    target.hurt(twin.damageSources().mobAttack(twin), if (p2) 18.5f else 14.5f)
+                    target.hurt(twin.damageSources().mobAttack(twin), if (enr) 26.0f else if (p2) 18.5f else 14.5f)
                     target.push(dashDir.x * 1.45, 0.45, dashDir.z * 1.45)
                     target.hurtMarked = true
                     level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.3f, 0.7f)
@@ -305,7 +322,7 @@ class TwilightTwinAxeEntity(
                 slamCooldown--
             }
             val maxSlamDistSq = if (targetElevated) 400.0 else 256.0
-            if (slamCooldown == 0 && distSq <= maxSlamDistSq && twin.onGround()) {
+            if (slamCooldown == 0 && distSq <= maxSlamDistSq && (twin.onGround() || enr)) {
                 slamCooldown = if (p2) 90 else 120
                 windupTicks = 14
                 twin.setSlamWindup(windupTicks)
@@ -375,7 +392,7 @@ class TwilightTwinAxeEntity(
             }
 
             for (h in hitTargets) {
-                h.hurt(twin.damageSources().indirectMagic(twin, twin), if (p2) 14.0f else 10.5f)
+                h.hurt(twin.damageSources().indirectMagic(twin, twin), if (twin.isEnraged()) 21.0f else if (p2) 14.0f else 10.5f)
                 val push = Vec3(h.x - twin.x, 0.0, h.z - twin.z).let {
                     if (it.lengthSqr() > 0.01) it.normalize() else baseDir
                 }

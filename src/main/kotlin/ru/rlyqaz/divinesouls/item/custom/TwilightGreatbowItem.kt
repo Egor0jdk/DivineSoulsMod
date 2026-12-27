@@ -8,19 +8,16 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.stats.Stats
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.projectile.AbstractArrow
 import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.item.BowItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.enchantment.Enchantment
 import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
-import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
-import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.item.ModItems
-import kotlin.math.cos
-import kotlin.math.sin
 
 /** TwilightGreatbowItem — Сумеречный великий лук с вертикальным залпом строго по перекрестию прицела */
 class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
@@ -34,6 +31,8 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
             return f
         }
     }
+
+    private var activeShotMultishot: Boolean = false
 
     private fun hasMultishot(level: Level, stack: ItemStack): Boolean {
         val reg = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
@@ -57,9 +56,11 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
         val ammoList = draw(stack, projectileStack, entity)
         if (level is ServerLevel && ammoList.isNotEmpty()) {
             val baseArrow = ammoList.first()
-            val arrowCount = if (hasMultishot(level, stack)) 3 else 2
+            val multi = hasMultishot(level, stack)
+            activeShotMultishot = multi
+            val arrowCount = if (multi) 3 else 2
             val volley = List(arrowCount) { baseArrow.copy() }
-            shoot(level, entity, entity.usedItemHand, stack, volley, power * 5.4f, 0.0f, power == 1.0f, null)
+            shoot(level, entity, entity.usedItemHand, stack, volley, power * 3.85f, 0.0f, power == 1.0f, null)
         }
         level.playSound(
             null, entity.x, entity.y, entity.z,
@@ -70,9 +71,7 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
     }
 
     override fun shootProjectile(shooter: LivingEntity, projectile: Projectile, index: Int, velocity: Float, inaccuracy: Float, angle: Float, target: LivingEntity?) {
-        val level = shooter.level()
-        val multi = hasMultishot(level, shooter.useItem)
-        val pitchOffset = if (multi) {
+        val pitchOffset = if (activeShotMultishot) {
             when (index % 3) {
                 0 -> -3.4f
                 1 -> 0.0f
@@ -82,7 +81,6 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
             if (index % 2 == 0) -1.8f else 1.8f
         }
 
-        // Спавним стрелу строго на линии взгляда перед глазами, чтобы визуальная траектория на клиенте совпадала с прицелом под любым углом
         val eye = shooter.eyePosition
         val look = shooter.getViewVector(1.0f).normalize()
         val spawnPos = eye.add(look.scale(0.6))
@@ -90,6 +88,10 @@ class TwilightGreatbowItem(properties: Properties) : BowItem(properties) {
         projectile.xo = spawnPos.x
         projectile.yo = spawnPos.y
         projectile.zo = spawnPos.z
+
+        if (projectile is AbstractArrow) {
+            projectile.baseDamage = projectile.baseDamage * 1.4
+        }
 
         val finalDir = Vec3.directionFromRotation((shooter.xRot + pitchOffset).coerceIn(-89.9f, 89.9f), shooter.yRot).normalize()
         projectile.shoot(finalDir.x, finalDir.y, finalDir.z, velocity, 0.0f)

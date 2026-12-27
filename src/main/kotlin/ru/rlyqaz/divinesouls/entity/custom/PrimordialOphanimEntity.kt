@@ -336,9 +336,10 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
                 return
             }
 
-            // Активный рывок сквозь игрока со вспышкой света
+            // Активный рывок сквозь игрока и любые стены со вспышкой света (как Vex)
             if (dashTicks != 0) {
                 dashTicks--
+                boss.noPhysics = true
                 val desiredDir = prey.position().add(0.0, 0.6, 0.0).subtract(boss.position()).let {
                     if (it.lengthSqr() > 0.01) it.normalize() else dashVec.normalize()
                 }
@@ -360,10 +361,12 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
                         level.playSound(null, boss.x, boss.y, boss.z, ModSounds.OPHANIM_DASH_HIT.get(), SoundSource.HOSTILE, 1.25f, 1.0f)
                     }
                 }
+                if (dashTicks == 0) {
+                    boss.noPhysics = false
+                }
                 return
             }
-
-            // Тактическое преследование: держит оптимальную дистанцию 8..13 блоков и парит над игроком
+            boss.noPhysics = !boss.sensing.hasLineOfSight(prey)
             val desiredY = prey.y + 3.0 + sin(boss.tickCount * 0.08) * 0.4
             val dx = prey.x - boss.x
             val dz = prey.z - boss.z

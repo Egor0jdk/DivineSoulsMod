@@ -104,7 +104,6 @@ object OneiriteEquipmentHandler {
     @SubscribeEvent
     fun onPlayerTickSmithingRepair(event: PlayerTickEvent.Post) {
         val player = event.entity
-        if (player.level().isClientSide) return
         val menu = player.containerMenu as? SmithingMenu ?: return
         updateSmithingRepairSlot(menu, player)
     }

@@ -65,7 +65,7 @@ object SpikedClubSmithingHandler {
 
     fun updateSmithingRepairSlot(menu: SmithingMenu, player: Player) {
         val resultSlot = menu.getSlot(3)
-        val isPlankSlot = menu.getSlot(0).item.`is`(ItemTags.PLANKS)
+        val isClubRecipeContext = menu.getSlot(0).item.`is`(ItemTags.PLANKS) || menu.getSlot(1).item.`is`(ModWeapons.SPIKED_STONE_CLUB.get())
         if (isSmithingRepairRecipe(menu)) {
             val base = menu.getSlot(1).item
             val pairs = getRepairPairsUsed(menu, player)
@@ -77,7 +77,7 @@ object SpikedClubSmithingHandler {
             } else if (!resultSlot.item.isEmpty) {
                 resultSlot.set(ItemStack.EMPTY)
             }
-        } else if (isPlankSlot && !resultSlot.item.isEmpty) {
+        } else if (isClubRecipeContext && !resultSlot.item.isEmpty) {
             resultSlot.set(ItemStack.EMPTY)
         }
     }
@@ -85,9 +85,8 @@ object SpikedClubSmithingHandler {
     @SubscribeEvent
     fun onPlayerTickSmithingRepair(event: PlayerTickEvent.Post) {
         val player = event.entity
-        if (player.level().isClientSide) return
         val menu = player.containerMenu as? SmithingMenu ?: return
-        if (menu.getSlot(0).item.`is`(ItemTags.PLANKS)) {
+        if (menu.getSlot(0).item.`is`(ItemTags.PLANKS) || menu.getSlot(1).item.`is`(ModWeapons.SPIKED_STONE_CLUB.get())) {
             updateSmithingRepairSlot(menu, player)
         }
     }
@@ -102,6 +101,11 @@ object SpikedClubSmithingHandler {
         w0.index = s0.index
         menu.slots[0] = w0
 
+        val s1 = menu.getSlot(1)
+        val w1 = AllowTagSlot(s1) { it.`is`(ModWeapons.SPIKED_STONE_CLUB.get()) }
+        w1.index = s1.index
+        menu.slots[1] = w1
+
         val s2 = menu.getSlot(2)
         val w2 = AllowTagSlot(s2) { it.`is`(Tags.Items.COBBLESTONES) }
         w2.index = s2.index
@@ -114,7 +118,7 @@ object SpikedClubSmithingHandler {
             menu.slots[3] = wrapped
             menu.addSlotListener(object : net.minecraft.world.inventory.ContainerListener {
                 override fun slotChanged(containerToSend: net.minecraft.world.inventory.AbstractContainerMenu, dataSlotIndex: Int, stack: ItemStack) {
-                    if (dataSlotIndex in 0..2 && menu.getSlot(0).item.`is`(ItemTags.PLANKS)) {
+                    if (dataSlotIndex in 0..2 && (menu.getSlot(0).item.`is`(ItemTags.PLANKS) || menu.getSlot(1).item.`is`(ModWeapons.SPIKED_STONE_CLUB.get()))) {
                         updateSmithingRepairSlot(menu, player)
                     }
                 }

@@ -388,6 +388,7 @@ object ModCreativeModeTabs {
                 output.accept(ModBlocks.SOUL_ASH.get())
                 output.accept(ModBlocks.ALLEY_PORTAL_FRAME.get())
                 output.accept(ModBlocks.REINFORCED_DREAMSLATE.get())
+                output.accept(ModBlocks.SERAPH_BARRIER_BLOCK.get())
                 output.accept(ModBlocks.DREAM_SEAL_BARRIER.get())
             }
             .build()

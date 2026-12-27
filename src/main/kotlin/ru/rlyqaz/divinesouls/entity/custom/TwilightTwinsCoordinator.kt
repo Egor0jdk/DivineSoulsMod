@@ -135,7 +135,84 @@ object TwilightTwinsCoordinator {
         }
     }
 
+    fun breakObstaclesAboveFloor(level: ServerLevel, twin: Monster, inflateXZ: Double = 0.9) {
+        val anchor = when (twin) {
+            is TwilightTwinAxeEntity -> twin.arenaCenter
+            is TwilightTwinBowEntity -> twin.arenaCenter
+            else -> null
+        } ?: return
+        val floorY = anchor.y
+        val box = twin.boundingBox.inflate(inflateXZ, 0.35, inflateXZ)
+        val minX = kotlin.math.floor(box.minX).toInt()
+        val maxX = kotlin.math.floor(box.maxX).toInt()
+        val minY = maxOf(floorY + 1, kotlin.math.floor(box.minY).toInt())
+        val maxY = kotlin.math.floor(box.maxY).toInt()
+        val minZ = kotlin.math.floor(box.minZ).toInt()
+        val maxZ = kotlin.math.floor(box.maxZ).toInt()
+        if (minY > maxY) return
+
+        val pos = BlockPos.MutableBlockPos()
+        for (bx in minX..maxX) {
+            for (by in minY..maxY) {
+                for (bz in minZ..maxZ) {
+                    pos.set(bx, by, bz)
+                    val st = level.getBlockState(pos)
+                    if (st.isAir || !st.fluidState.isEmpty) continue
+                    if (st.`is`(ru.rlyqaz.divinesouls.block.ModBlocks.TWIN_ALTAR.get())) continue
+                    if (st.getDestroySpeed(level, pos) >= 0.0f) {
+                        level.destroyBlock(pos, false, twin)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun teleportEnragedToNearestBlockNearTarget(level: ServerLevel, twin: Monster, target: LivingEntity) {
+        val center = target.blockPosition()
+        var bestPos: BlockPos? = null
+        var bestDistSq = Double.MAX_VALUE
+        for (dx in -4..4) {
+            for (dz in -4..4) {
+                for (dy in -4..4) {
+                    val check = center.offset(dx, dy, dz)
+                    val below = check.below()
+                    if (!level.isEmptyBlock(below) && level.getBlockState(below).blocksMotion() &&
+                        level.isEmptyBlock(check) && level.isEmptyBlock(check.above())
+                    ) {
+                        val dSq = check.distSqr(center)
+                        if (dSq < bestDistSq) {
+                            bestDistSq = dSq
+                            bestPos = check
+                        }
+                    }
+                }
+            }
+        }
+        val dest = bestPos ?: center
+        twin.fallDistance = 0.0f
+        twin.deltaMovement = net.minecraft.world.phys.Vec3.ZERO
+        twin.teleportTo(dest.x + 0.5, dest.y + 0.1, dest.z + 0.5)
+        level.playSound(null, twin.x, twin.y, twin.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.3f, 0.7f)
+        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, twin.x, twin.y + 1.0, twin.z, 30, 0.5, 0.9, 0.5, 0.06)
+    }
+
     fun onTwinDamagedOrTick(level: ServerLevel, self: Monster, partnerUuid: UUID?) {
+        breakObstaclesAboveFloor(level, self, 0.9)
+
+        val enraged = (self as? TwilightTwinAxeEntity)?.isEnraged() == true || (self as? TwilightTwinBowEntity)?.isEnraged() == true
+        val anchor = when (self) {
+            is TwilightTwinAxeEntity -> self.arenaCenter
+            is TwilightTwinBowEntity -> self.arenaCenter
+            else -> null
+        }
+        val target = self.target
+        if (enraged && target != null && isValidTwinTarget(target)) {
+            val fellIntoVoid = self.y < 15.0 || (anchor != null && self.y < anchor.y - 22.0)
+            if (fellIntoVoid) {
+                teleportEnragedToNearestBlockNearTarget(level, self, target)
+            }
+        }
+
         val partnerDead = when (self) {
             is TwilightTwinAxeEntity -> self.partnerDead
             is TwilightTwinBowEntity -> self.partnerDead
@@ -260,6 +337,42 @@ object TwilightTwinsCoordinator {
             bar.progress = if (maxHp > 0.0f) (curHp / maxHp).coerceIn(0.0f, 1.0f) else 0.0f
             if (!bar.players.contains(player)) {
                 bar.addPlayer(player)
+            }
+
+            // Проверка выхода игрока за пределы острова Святилища (R = 54) -> Террариевская Ярость!
+            val firstTwin = cluster.values.first()
+            val anchor = when (firstTwin) {
+                is TwilightTwinAxeEntity -> firstTwin.arenaCenter
+                is TwilightTwinBowEntity -> firstTwin.arenaCenter
+                else -> null
+            }
+            if (anchor != null) {
+                val dx = player.x - (anchor.x + 0.5)
+                val dz = player.z - (anchor.z + 0.5)
+                val horizDist = kotlin.math.sqrt(dx * dx + dz * dz)
+                if (horizDist > 54.5 || player.y < anchor.y - 12.0) {
+                    var triggeredNow = false
+                    for (m in cluster.values) {
+                        if (m is TwilightTwinAxeEntity && !m.isEnraged()) {
+                            m.enterEnraged(level)
+                            triggeredNow = true
+                        } else if (m is TwilightTwinBowEntity && !m.isEnraged()) {
+                            m.enterEnraged(level)
+                            triggeredNow = true
+                        }
+                    }
+                    if (triggeredNow) {
+                        val bolt = LightningBolt(EntityType.LIGHTNING_BOLT, level)
+                        bolt.moveTo(player.x, player.y, player.z)
+                        bolt.setVisualOnly(true)
+                        level.addFreshEntity(bolt)
+                        player.displayClientMessage(
+                            Component.translatable("message.divinesouls.twins_enraged")
+                                .withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD),
+                            true
+                        )
+                    }
+                }
             }
         }
         val iter = playerBars.entries.iterator()

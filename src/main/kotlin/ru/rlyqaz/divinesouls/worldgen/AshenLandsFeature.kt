@@ -109,6 +109,10 @@ class AshenLandsFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                             val check = center.offset(dx, dy, dz)
                             if (level.getBlockState(check).`is`(ModBlocks.ASHEN_TURF.get())) {
                                 level.setBlock(check, tuffState, 2)
+                                val aboveState = level.getBlockState(check.above())
+                                if (aboveState.`is`(ModBlocks.CHARRED_BUSH.get()) || aboveState.`is`(Blocks.WITHER_ROSE)) {
+                                    level.setBlock(check.above(), Blocks.AIR.defaultBlockState(), 2)
+                                }
                                 if (random.nextFloat() < 0.45f && level.getBlockState(check.below()).`is`(ModBlocks.ABYSSAL_STONE.get())) {
                                     level.setBlock(check.below(), tuffState, 2)
                                 }
@@ -228,6 +232,24 @@ class AshenLandsFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
                         }
                     }
                     break
+                }
+            }
+        }
+
+        // 8. Финальная зачистка кустов и роз на туфе/камне по всему чанку (включая границы соседних чанков)
+        for (dx in -2..17) {
+            for (dz in -2..17) {
+                val wx = chunkStartX + dx
+                val wz = chunkStartZ + dz
+                for (y in 233 downTo 18) {
+                    val pCheck = BlockPos(wx, y, wz)
+                    val st = level.getBlockState(pCheck)
+                    if (st.`is`(ModBlocks.CHARRED_BUSH.get()) || st.`is`(Blocks.WITHER_ROSE)) {
+                        val below = level.getBlockState(pCheck.below())
+                        if (below.`is`(ModBlocks.ABYSSAL_TUFF.get()) || below.`is`(ModBlocks.ABYSSAL_STONE.get())) {
+                            level.setBlock(pCheck, Blocks.AIR.defaultBlockState(), 2)
+                        }
+                    }
                 }
             }
         }

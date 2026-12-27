@@ -58,6 +58,8 @@ class TwilightTwinBowEntity(
             SynchedEntityData.defineId(TwilightTwinBowEntity::class.java, EntityDataSerializers.BOOLEAN)
         private val DRAWING_BOW: EntityDataAccessor<Boolean> =
             SynchedEntityData.defineId(TwilightTwinBowEntity::class.java, EntityDataSerializers.BOOLEAN)
+        private val ENRAGED: EntityDataAccessor<Boolean> =
+            SynchedEntityData.defineId(TwilightTwinBowEntity::class.java, EntityDataSerializers.BOOLEAN)
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
@@ -80,9 +82,22 @@ class TwilightTwinBowEntity(
         super.defineSynchedData(builder)
         builder.define(PHASE_TWO, false)
         builder.define(DRAWING_BOW, false)
+        builder.define(ENRAGED, false)
     }
 
     fun isPhaseTwo(): Boolean = entityData.get(PHASE_TWO)
+    fun isEnraged(): Boolean = entityData.get(ENRAGED)
+
+    fun enterEnraged(serverLevel: ServerLevel) {
+        if (isEnraged()) return
+        entityData.set(ENRAGED, true)
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.48
+        getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 24.0
+        getAttribute(Attributes.ARMOR)?.baseValue = 18.0
+        getAttribute(Attributes.ARMOR_TOUGHNESS)?.baseValue = 10.0
+        serverLevel.playSound(null, x, y, z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.8f, 0.85f)
+        serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y + 1.5, z, 70, 1.0, 1.4, 1.0, 0.15)
+    }
     fun isDrawingBow(): Boolean = entityData.get(DRAWING_BOW)
     fun setDrawingBow(v: Boolean) = entityData.set(DRAWING_BOW, v)
     fun triggerCoordinatedShot() {
@@ -141,7 +156,7 @@ class TwilightTwinBowEntity(
             TwilightTwinsCoordinator.syncPartnerTarget(serverLevel, this, partnerUuid, target)
         }
         val anchor = arenaCenter
-        if (anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5) > 34.0 * 34.0) {
+        if (!isEnraged() && anchor != null && position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5) > 52.0 * 52.0) {
             teleportTo(anchor.x + 4.5, (anchor.y + 1).toDouble(), anchor.z + 0.5)
         }
     }
@@ -235,7 +250,7 @@ class TwilightTwinBowEntity(
                 return
             }
             val level = twin.level() as? ServerLevel ?: return
-            val p2 = twin.isPhaseTwo()
+            val p2 = twin.isPhaseTwo() || twin.isEnraged()
             if (shootCooldown != 0) shootCooldown--
             if (dodgeCooldown != 0) dodgeCooldown--
             if (twin.coordinatedShotRequested) {
@@ -278,7 +293,7 @@ class TwilightTwinBowEntity(
             } else {
                 0.0
             }
-            val nearEdge = anchor != null && distFromCenterSq > maxArenaRadius * maxArenaRadius
+            val nearEdge = !twin.isEnraged() && anchor != null && distFromCenterSq > maxArenaRadius * maxArenaRadius
             if (distSq < 49.0 && dodgeCooldown == 0 && twin.onGround() && !nearEdge) {
                 dodgeCooldown = if (p2) 45 else 65
                 strafeSign = -strafeSign
@@ -346,7 +361,7 @@ class TwilightTwinBowEntity(
             for (angleOffset in spreadAngles) {
                 val arrow = Arrow(level, twin, ItemStack(Items.ARROW), ItemStack(ModWeapons.TWILIGHT_GREATBOW.get()))
                 arrow.setPos(twin.x, twin.eyeY - 0.1, twin.z)
-                arrow.baseDamage = if (p2) 4.6 else 3.9
+                arrow.baseDamage = if (twin.isEnraged()) 7.2 else if (p2) 4.6 else 3.9
                 arrow.pickup = AbstractArrow.Pickup.DISALLOWED
                 arrow.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0))
                 arrow.shootFromRotation(twin, basePitch, baseYaw + angleOffset, 0.0f, 2.85f, 0.5f)

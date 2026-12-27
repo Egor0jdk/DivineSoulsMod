@@ -364,6 +364,9 @@ class DreamerEntity(
         private var shiftCooldown = 95
         private var repulseCooldown = 25
         private var shiftCastTicks = 0
+        private var phaseDashTicks = 0
+        private var phaseDashDir = Vec3.ZERO
+        private var phaseDashHit = false
         private var orbitAngle = 0.0
 
         init {
@@ -377,6 +380,8 @@ class DreamerEntity(
 
         override fun stop() {
             shiftCastTicks = 0
+            phaseDashTicks = 0
+            boss.noPhysics = false
             boss.entityData.set(CASTING_SHIFT, false)
         }
 
@@ -406,7 +411,37 @@ class DreamerEntity(
                 return
             }
 
+            if (phaseDashTicks != 0) {
+                phaseDashTicks--
+                boss.noPhysics = true
+                boss.deltaMovement = phaseDashDir.scale(if (p2) 1.45 else 1.25)
+                level.sendParticles(ParticleTypes.END_ROD, boss.x, boss.y + 1.4, boss.z, 8, 0.4, 0.6, 0.4, 0.04)
+                if (!phaseDashHit && boss.boundingBox.inflate(1.1).intersects(target.boundingBox)) {
+                    phaseDashHit = true
+                    target.invulnerableTime = 0
+                    target.hurt(boss.damageSources().indirectMagic(boss, boss), if (p2) 15.0f else 12.0f)
+                    target.push(phaseDashDir.x * 1.1, 0.38, phaseDashDir.z * 1.1)
+                    target.hurtMarked = true
+                }
+                if (phaseDashTicks == 0) {
+                    boss.noPhysics = false
+                    boss.deltaMovement = boss.deltaMovement.scale(0.2)
+                }
+                return
+            }
+
+            val noSight = !boss.sensing.hasLineOfSight(target)
+            boss.noPhysics = noSight
             val distSq = boss.distanceToSqr(target)
+
+            if (!illusion && noSight && distSq <= 900.0 && boss.tickCount % 35 == 0) {
+                val toPrey = Vec3(target.x - boss.x, (target.y + 0.5) - boss.y, target.z - boss.z)
+                phaseDashDir = if (toPrey.lengthSqr() > 0.01) toPrey.normalize() else boss.lookAngle
+                phaseDashTicks = 12
+                phaseDashHit = false
+                boss.playSound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.3f, 1.15f)
+                return
+            }
 
             if (!illusion && repulseCooldown == 0 && distSq <= 5.76) {
                 repulseCooldown = if (p2) 115 else 145

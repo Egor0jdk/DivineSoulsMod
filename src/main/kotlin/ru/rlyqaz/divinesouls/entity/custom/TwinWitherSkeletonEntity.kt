@@ -269,15 +269,26 @@ class TwinWitherSkeletonEntity(
         }
     }
 
-    // ИИ-цель: полный замах булавой (1.25 сек) -> удар по земле и пуск огненной волны
+    // ИИ-цель по логике Вардена: в обычном бою волна раз в 6 сек, при недосягаемости цели (столб/стена) — спам каждые 2 сек
     private class FireWaveSlamGoal(private val boss: TwinWitherSkeletonEntity) : Goal() {
         private var cooldown = 50
         private var windupTicks = 0
-        private val maxWindup = 15 // Быстрый и чёткий замах: 15 тиков (0.75 секунды)
+        private var unreachableTicks = 0
+        private val maxWindup = 15
 
         init {
-            // Блокируем движение и взгляд, чтобы ванильный ИИ не сбивал анимацию
             this.flags = EnumSet.of(Flag.MOVE, Flag.LOOK)
+        }
+
+        private fun isTargetUnreachable(target: LivingEntity): Boolean {
+            val distSq = boss.distanceToSqr(target)
+            if (distSq <= 12.25 && kotlin.math.abs(target.y - boss.y) < 2.0 && boss.sensing.hasLineOfSight(target)) {
+                return false
+            }
+            val heightDiff = kotlin.math.abs(target.y - boss.y)
+            val blockedSight = !boss.sensing.hasLineOfSight(target)
+            val navStuck = boss.navigation.isDone && distSq > 14.0
+            return heightDiff >= 2.2 || blockedSight || navStuck
         }
 
         override fun canUse(): Boolean {
@@ -285,11 +296,19 @@ class TwinWitherSkeletonEntity(
             val target = boss.target ?: return false
             if (!target.isAlive) return false
 
+            if (isTargetUnreachable(target)) {
+                unreachableTicks++
+                if (unreachableTicks >= 20 && cooldown > 40) {
+                    cooldown = 40
+                }
+            } else {
+                unreachableTicks = 0
+            }
+
             if (cooldown > 0) {
                 cooldown--
                 return false
             }
-            // Дальность до 16 блоков в любом направлении (включая высоту)
             return boss.distanceToSqr(target) <= 256.0
         }
 
@@ -305,9 +324,7 @@ class TwinWitherSkeletonEntity(
             )
         }
 
-        override fun canContinueToUse(): Boolean {
-            return windupTicks > 0
-        }
+        override fun canContinueToUse(): Boolean = windupTicks > 0
 
         override fun requiresUpdateEveryTick(): Boolean = true
 
@@ -324,8 +341,10 @@ class TwinWitherSkeletonEntity(
             if (windupTicks <= 0) {
                 if (target != null && target.isAlive) {
                     boss.launchFireWave(target)
+                    cooldown = if (isTargetUnreachable(target) || unreachableTicks >= 20) 40 else 120
+                } else {
+                    cooldown = 120
                 }
-                cooldown = 90 // Перезарядка 4.5 секунды
             }
         }
 

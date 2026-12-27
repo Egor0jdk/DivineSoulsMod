@@ -91,4 +91,7 @@ class FireBowItem(properties: Properties) : BowItem(properties) {
         )
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
     }
+
+    override fun isValidRepairItem(toRepair: ItemStack, repair: ItemStack): Boolean =
+        repair.`is`(ModItems.NETHER_ESSENCE.get())
 }

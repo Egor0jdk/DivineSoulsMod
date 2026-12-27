@@ -347,13 +347,14 @@ class FallenSeraphEntity(
 
             if (dashTicks != 0) {
                 dashTicks--
+                seraph.noPhysics = true
                 seraph.deltaMovement = dashDir.scale(if (p2) 1.55 else 1.32)
                 level.sendParticles(
                     if (p2) ParticleTypes.SOUL_FIRE_FLAME else ParticleTypes.FLAME,
                     seraph.x, seraph.y + 1.4, seraph.z, 8, 0.5, 0.5, 0.5, 0.04
                 )
 
-                if (!hitInDash && seraph.boundingBox.inflate(0.85).intersects(target.boundingBox)) {
+                if (!hitInDash && seraph.boundingBox.inflate(0.95).intersects(target.boundingBox)) {
                     hitInDash = true
                     target.invulnerableTime = 0
                     target.hurt(seraph.damageSources().mobAttack(seraph), if (p2) 17.0f else 13.5f)
@@ -362,8 +363,8 @@ class FallenSeraphEntity(
                     target.hurtMarked = true
                     level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.HOSTILE, 1.1f, 0.8f)
                 }
-                if (seraph.horizontalCollision || dashTicks == 0) {
-                    dashTicks = 0
+                if (dashTicks == 0) {
+                    seraph.noPhysics = false
                     seraph.deltaMovement = seraph.deltaMovement.scale(0.18)
                     dashesLeft--
                     if (dashesLeft != 0) {
@@ -372,6 +373,7 @@ class FallenSeraphEntity(
                 }
                 return
             }
+            seraph.noPhysics = !seraph.sensing.hasLineOfSight(target)
 
             seraph.lookControl.setLookAt(target, 45.0f, 45.0f)
             val distSq = seraph.distanceToSqr(target)
