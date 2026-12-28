@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "ingredient": {
+    "item": "divinesouls:oneirite_ore"
+  },
+  "result": {
+    "id": "divinesouls:oneirite"
+  }
+}
