@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "###",
+    "B#B",
     "#C#",
-    "###"
+    "B#B"
   ],
   "key": {
+    "B": {
+      "item": "minecraft:polished_blackstone_bricks"
+    },
     "#": {
       "item": "minecraft:netherite_scrap"
     },

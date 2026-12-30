@@ -1,0 +1,9 @@
+{
+  "asset_name": "oneirite",
+  "description": {
+    "color": "#E0F7FA",
+    "translate": "trim_material.divinesouls.oneirite"
+  },
+  "ingredient": "divinesouls:oneirite",
+  "item_model_index": 0.17
+}

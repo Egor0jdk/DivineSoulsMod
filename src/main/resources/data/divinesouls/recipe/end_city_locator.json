@@ -2,13 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "###",
-    "#C#",
-    "###"
+    "PGP",
+    "GCG",
+    "PGP"
   ],
   "key": {
-    "#": { "item": "divinesouls:end_crystal_gem" },
-    "C": { "item": "divinesouls:locator_core" }
+    "P": {
+      "item": "minecraft:purpur_block"
+    },
+    "G": {
+      "item": "divinesouls:end_crystal_gem"
+    },
+    "C": {
+      "item": "divinesouls:locator_core"
+    }
   },
   "result": {
     "count": 1,

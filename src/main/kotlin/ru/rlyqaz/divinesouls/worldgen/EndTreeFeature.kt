@@ -37,7 +37,7 @@ class EndTreeFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFeatu
         // БАГФИКС 2: Проверка на слипание деревьев
         // Сканируем квадрат 7х7 вокруг точки спавна на уровне земли и ствола.
         // Если рядом уже есть кастомные бревна — отменяем спавн, чтобы деревья не росли друг в друге!
-        val checkRadius = 3
+        val checkRadius = 4
         for (dx in -checkRadius..checkRadius) {
             for (dz in -checkRadius..checkRadius) {
                 for (dy in 0..5) {

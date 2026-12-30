@@ -119,6 +119,16 @@ class SculkCrawlerEntity(
         return true
     }
 
+
+    private fun isPreyMoving(e: LivingEntity): Boolean {
+        if (!e.onGround()) return true
+        if (e.walkDist - e.walkDistO in 0.0005f..10.0f) return true
+        val dx = e.x - e.xOld
+        val dz = e.z - e.zOld
+        if (dx * dx + dz * dz in 0.00005..100.0) return true
+        return e.deltaMovement.horizontalDistanceSqr() in 0.0005..100.0
+    }
+
     override fun customServerAiStep() {
         super.customServerAiStep()
         val serverLevel = level() as? ServerLevel ?: return
@@ -179,7 +189,7 @@ class SculkCrawlerEntity(
 
         val pulseRadius = 13.5
         val detected = level.getEntitiesOfClass(LivingEntity::class.java, boundingBox.inflate(pulseRadius)) { e ->
-            isValidSculkPrey(e) && hasLineOfSight(e) && distanceToSqr(e) <= pulseRadius * pulseRadius
+            isValidSculkPrey(e) && isPreyMoving(e) && hasLineOfSight(e) && distanceToSqr(e) in 0.0..(pulseRadius * pulseRadius)
         }.minByOrNull { distanceToSqr(it) }
 
         if (detected != null) {

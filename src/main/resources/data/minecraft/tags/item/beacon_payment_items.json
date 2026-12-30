@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:end_crystal_gem",
+    "divinesouls:abyssal_ingot",
+    "divinesouls:viridite_ingot",
+    "divinesouls:florabyss_alloy",
+    "divinesouls:somnite_ingot",
+    "divinesouls:enriched_abyssalite_ingot",
+    "divinesouls:oneirite",
+    "divinesouls:oneirite_cluster"
+  ]
+}

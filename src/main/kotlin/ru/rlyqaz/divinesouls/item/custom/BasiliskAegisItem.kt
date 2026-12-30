@@ -45,9 +45,6 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
         if (entity.hasEffect(MobEffects.POISON)) {
             entity.removeEffect(MobEffects.POISON)
         }
-        if (entity.hasEffect(MobEffects.WITHER)) {
-            entity.removeEffect(MobEffects.WITHER)
-        }
     }
 
     override fun appendHoverText(
@@ -99,7 +96,7 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
         fun onEffectApplicable(event: MobEffectEvent.Applicable) {
             val player = event.entity as? Player ?: return
             val effect = event.effectInstance?.effect ?: return
-            if ((effect == MobEffects.POISON || effect == MobEffects.WITHER) && hasAegis(player)) {
+            if (effect == MobEffects.POISON && hasAegis(player)) {
                 event.result = MobEffectEvent.Applicable.Result.DO_NOT_APPLY
             }
         }

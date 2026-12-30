@@ -1,0 +1,9 @@
+{
+  "asset_name": "enriched_abyssalite",
+  "description": {
+    "color": "#38BDF8",
+    "translate": "trim_material.divinesouls.enriched_abyssalite"
+  },
+  "ingredient": "divinesouls:enriched_abyssalite_ingot",
+  "item_model_index": 0.16
+}

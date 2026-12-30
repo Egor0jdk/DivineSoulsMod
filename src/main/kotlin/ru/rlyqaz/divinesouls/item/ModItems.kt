@@ -469,7 +469,7 @@ object ModItems {
         )
     }
 
-    // 4. Искатель Города Энда (8 Самоцветов Энда вокруг ядра) — стак до 16
+    // 4. Искатель Города Энда (4 Пурпурных блока по углам + 4 Самоцвета Энда крестом вокруг ядра) — стак до 16
     val END_CITY_LOCATOR: Supplier<Item> = registerItem("end_city_locator") {
         ru.rlyqaz.divinesouls.item.custom.SingleUseLocatorItem(
             properties = Item.Properties().stacksTo(16).rarity(Rarity.RARE),
@@ -790,6 +790,10 @@ object ModItems {
     // Адский осколок трезубца (редкий дроп с Демона Незера -> апгрейд и починка Адских вил)
     val INFERNAL_TRIDENT_SHARD: Supplier<Item> = registerItem("infernal_trident_shard") {
         Item(Item.Properties().fireResistant().rarity(Rarity.EPIC))
+    }
+
+    val NETHERITE_TEMPLATE_SHARD: Supplier<Item> = registerItem("netherite_template_shard") {
+        Item(Item.Properties().fireResistant())
     }
 
     // Осколок кошмара (дроп с Abyssal Lurker на нижних слоях пещер после Серафима -> крестом в Ключ полуночника)
@@ -1131,6 +1135,21 @@ object ModItems {
     }
     val PRIMORDIAL_OPHANIM_SPAWN_EGG: Supplier<Item> = registerItem("primordial_ophanim_spawn_egg") {
         net.neoforged.neoforge.common.DeferredSpawnEggItem(ModEntities.PRIMORDIAL_OPHANIM, 0xFDE047, 0x38BDF8, Item.Properties())
+    }
+
+    // Зачарованный мешочек с редкими сокровищными книгами чар (дроп в сокровищницах и данжах)
+    val ENCHANTED_POUCH: Supplier<Item> = registerItem("enchanted_pouch") {
+        ru.rlyqaz.divinesouls.item.custom.EnchantedPouchItem(
+            Item.Properties().stacksTo(16).rarity(Rarity.RARE)
+        )
+    }
+
+    // Ведро с вязкой Пепельной смолой
+    val ASHEN_TAR_BUCKET: Supplier<Item> = registerItem("ashen_tar_bucket") {
+        net.minecraft.world.item.BucketItem(
+            ru.rlyqaz.divinesouls.fluid.ModFluids.ASHEN_TAR_SOURCE.get(),
+            Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1).rarity(Rarity.UNCOMMON)
+        )
     }
 
     // Реестр сериализаторов кастомных рецептов (набивка Обоймы Флорабис)

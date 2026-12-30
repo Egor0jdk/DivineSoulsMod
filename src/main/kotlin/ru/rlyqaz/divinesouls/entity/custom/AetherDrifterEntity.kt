@@ -74,8 +74,9 @@ class AetherDrifterEntity(type: EntityType<out Monster>, level: Level) : Monster
     }
 
     override fun doHurtTarget(target: Entity): Boolean {
+        val blocked = target is LivingEntity && target.isDamageSourceBlocked(damageSources().mobAttack(this))
         val hit = super.doHurtTarget(target)
-        if (hit && target is LivingEntity && !level().isClientSide) {
+        if (hit && !blocked && target is LivingEntity && !level().isClientSide) {
             target.hurt(damageSources().indirectMagic(this, this), 3.5f)
             (level() as ServerLevel).sendParticles(ParticleTypes.END_ROD, target.x, target.getY(0.5), target.z, 10, 0.3, 0.3, 0.3, 0.05)
         }

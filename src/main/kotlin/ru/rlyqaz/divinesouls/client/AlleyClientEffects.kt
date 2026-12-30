@@ -35,6 +35,7 @@ object AlleyClientEffects {
     @Volatile private var curR = 0.46f
     @Volatile private var curG = 0.56f
     @Volatile private var curB = 0.78f
+    @Volatile var alleyTransitionActive = false
 
     @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = [Dist.CLIENT])
     object ModBusEvents {
@@ -51,7 +52,6 @@ object AlleyClientEffects {
 
     @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
     object GameBusEvents {
-        private var alleyTransitionActive = false
         private var portalIntensity = 0.0f
 
         @SubscribeEvent
@@ -68,8 +68,10 @@ object AlleyClientEffects {
             val player = mc.player ?: return
             val level = mc.level ?: return
             val inAlley = level.dimension() == AlleyPortalBlock.THE_ALLEY_KEY
-            val inPortal = level.getBlockState(player.blockPosition()).`is`(ModBlocks.ALLEY_PORTAL.get()) ||
-                level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.ALLEY_PORTAL.get())
+            val box = player.boundingBox.inflate(0.25)
+            val inPortal = net.minecraft.core.BlockPos.betweenClosedStream(box).anyMatch { pos ->
+                level.getBlockState(pos).`is`(ModBlocks.ALLEY_PORTAL.get())
+            }
             if (inAlley || inPortal) alleyTransitionActive = true
             else if (mc.screen == null) alleyTransitionActive = false
             portalIntensity = if (inPortal) (portalIntensity + 0.0125f).coerceAtMost(1.0f) else (portalIntensity - 0.05f).coerceAtLeast(0.0f)

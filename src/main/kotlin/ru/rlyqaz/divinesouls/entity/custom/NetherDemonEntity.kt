@@ -45,7 +45,22 @@ class NetherDemonEntity(
 ) : Monster(entityType, level) {
 
     init {
-        this.moveControl = FlyingMoveControl(this, 45, true)
+        this.moveControl = object : FlyingMoveControl(this, 45, true) {
+            override fun tick() {
+                super.tick()
+                val tgt = this@NetherDemonEntity.target
+                if (tgt != null && tgt.isAlive) {
+                    val dx = tgt.x - this@NetherDemonEntity.x
+                    val dz = tgt.z - this@NetherDemonEntity.z
+                    if (dx * dx + dz * dz > 0.0001) {
+                        val faceYaw = (Math.atan2(dz, dx) * (180.0 / Math.PI)).toFloat() - 90.0f
+                        this@NetherDemonEntity.yRot = faceYaw
+                        this@NetherDemonEntity.yBodyRot = faceYaw
+                        this@NetherDemonEntity.yHeadRot = faceYaw
+                    }
+                }
+            }
+        }
         this.isNoGravity = true
         this.xpReward = 26
     }
@@ -54,7 +69,7 @@ class NetherDemonEntity(
         fun createAttributes(): AttributeSupplier.Builder {
             return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 76.0)
-                .add(Attributes.FLYING_SPEED, 0.72)
+                .add(Attributes.FLYING_SPEED, 1.10)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
                 .add(Attributes.ATTACK_DAMAGE, 15.0)
                 .add(Attributes.ARMOR, 8.0)
@@ -157,8 +172,10 @@ class NetherDemonEntity(
     override fun getVoicePitch(): Float = 0.95f + random.nextFloat() * 0.1f
 
     private class DemonCombatGoal(private val demon: NetherDemonEntity) : Goal() {
-        private var fireballCooldown = 35
+        private var fireballCooldown = 28
         private var meleeCooldown = 0
+        private var strafeDir = 1.0
+        private var strafeTimer = 0
 
         init {
             flags = EnumSet.of(Flag.MOVE, Flag.LOOK)
@@ -176,19 +193,46 @@ class NetherDemonEntity(
             if (meleeCooldown > 0) meleeCooldown--
             if (fireballCooldown > 0) fireballCooldown--
 
-            demon.lookControl.setLookAt(target, 35.0f, 35.0f)
-            val distSq = demon.distanceToSqr(target)
+            strafeTimer++
+            if (strafeTimer >= 35 && demon.random.nextFloat() < 0.08f) {
+                strafeDir = -strafeDir
+                strafeTimer = 0
+            }
 
-            if (distSq > 121.0) {
-                demon.moveControl.setWantedPosition(target.x, target.y + 2.2, target.z, 1.35)
+            demon.lookControl.setLookAt(target, 45.0f, 45.0f)
+            val distSq = demon.distanceToSqr(target)
+            val toTarget = Vec3(target.x - demon.x, (target.y + 1.8) - demon.y, target.z - demon.z)
+
+            if (distSq > 81.0) {
+                demon.moveControl.setWantedPosition(target.x, target.y + 2.0, target.z, 1.75)
+                if (toTarget.lengthSqr() > 0.01) {
+                    val chase = toTarget.normalize().scale(0.42)
+                    demon.deltaMovement = demon.deltaMovement.scale(0.68).add(chase.scale(0.32))
+                }
             } else if (distSq < 25.0) {
                 val away = demon.position().subtract(target.position()).normalize()
                 demon.moveControl.setWantedPosition(
                     demon.x + away.x * 5.0,
-                    target.y + 2.5,
+                    target.y + 2.3,
                     demon.z + away.z * 5.0,
-                    1.25
+                    1.45
                 )
+            } else {
+                // Боковой стрейф в воздухе как у ванильного скелета
+                val flatDir = Vec3(toTarget.x, 0.0, toTarget.z)
+                if (flatDir.lengthSqr() > 0.001) {
+                    val sideVec = flatDir.normalize().cross(Vec3(0.0, 1.0, 0.0)).scale(strafeDir)
+                    val desiredY = target.y + 2.0
+                    val vy = ((desiredY - demon.y) * 0.12).coerceIn(-0.18, 0.18)
+                    val strafeVel = Vec3(sideVec.x * 0.28, vy, sideVec.z * 0.28)
+                    demon.deltaMovement = demon.deltaMovement.scale(0.72).add(strafeVel.scale(0.28))
+                    demon.moveControl.setWantedPosition(
+                        demon.x + sideVec.x * 4.0,
+                        desiredY,
+                        demon.z + sideVec.z * 4.0,
+                        1.4
+                    )
+                }
             }
 
             if (meleeCooldown == 0 && demon.boundingBox.inflate(0.45).intersects(target.boundingBox)) {
@@ -197,8 +241,8 @@ class NetherDemonEntity(
                 demon.doHurtTarget(target)
             }
 
-            if (fireballCooldown == 0 && distSq <= 484.0 && demon.sensing.hasLineOfSight(target)) {
-                fireballCooldown = 55
+            if (fireballCooldown == 0 && distSq <= 576.0 && demon.sensing.hasLineOfSight(target)) {
+                fireballCooldown = 45
                 castDemonVolley(serverLevel, target)
             }
         }
@@ -211,7 +255,7 @@ class NetherDemonEntity(
             val spreads = listOf(-0.16, 0.0, 0.16)
             for (s in spreads) {
                 val dir = toTarget.add(side.scale(s)).normalize()
-                val fireball = SmallFireball(level, demon, dir.scale(0.85))
+                val fireball = SmallFireball(level, demon, dir.scale(1.12))
                 fireball.setPos(start.x + dir.x * 0.7, start.y, start.z + dir.z * 0.7)
                 level.addFreshEntity(fireball)
             }

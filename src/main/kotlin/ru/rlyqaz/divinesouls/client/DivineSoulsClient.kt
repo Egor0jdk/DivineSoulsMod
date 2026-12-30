@@ -356,4 +356,150 @@ object DivineSoulsClient {
             }
         }
     }
+
+    @EventBusSubscriber(modid = DivineSoulsMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = [Dist.CLIENT])
+    object SpelunkerOutlineHandler {
+        private val cachedOres = ArrayList<net.minecraft.core.BlockPos>()
+        private var lastScanTick = -100L
+
+        @SubscribeEvent
+        fun onClientTick(event: net.neoforged.neoforge.client.event.ClientTickEvent.Post) {
+            val mc = net.minecraft.client.Minecraft.getInstance()
+            val player = mc.player ?: run {
+                cachedOres.clear()
+                return
+            }
+            val level = mc.level ?: return
+            val effect = player.getEffect(ru.rlyqaz.divinesouls.potion.ModPotions.SPELUNKER_EFFECT)
+            if (effect == null) {
+                if (cachedOres.isNotEmpty()) cachedOres.clear()
+                return
+            }
+
+            if (level.gameTime - lastScanTick >= 8L) {
+                lastScanTick = level.gameTime
+                cachedOres.clear()
+                val center = player.blockPosition()
+                val radius = 13
+                val pos = net.minecraft.core.BlockPos.MutableBlockPos()
+                for (dx in -radius..radius) {
+                    for (dy in -radius..radius) {
+                        for (dz in -radius..radius) {
+                            if (dx * dx + dy * dy + dz * dz > radius * radius) continue
+                            pos.set(center.x + dx, center.y + dy, center.z + dz)
+                            val state = level.getBlockState(pos)
+                            if (state.`is`(net.neoforged.neoforge.common.Tags.Blocks.ORES) ||
+                                state.`is`(net.neoforged.neoforge.common.Tags.Blocks.STORAGE_BLOCKS)
+                            ) {
+                                cachedOres.add(pos.immutable())
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        private fun addEdge(
+            bb: com.mojang.blaze3d.vertex.BufferBuilder,
+            mat: org.joml.Matrix4f,
+            x1: Float, y1: Float, z1: Float,
+            x2: Float, y2: Float, z2: Float,
+            r: Float, g: Float, b: Float, a: Float
+        ) {
+            bb.addVertex(mat, x1, y1, z1).setColor(r, g, b, a)
+            bb.addVertex(mat, x2, y2, z2).setColor(r, g, b, a)
+        }
+
+        @SubscribeEvent
+        fun onRenderLevelStage(event: net.neoforged.neoforge.client.event.RenderLevelStageEvent) {
+            if (event.stage != net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_LEVEL) return
+            if (cachedOres.isEmpty()) return
+
+            val mc = net.minecraft.client.Minecraft.getInstance()
+            val player = mc.player ?: return
+            val level = mc.level ?: return
+            val effect = player.getEffect(ru.rlyqaz.divinesouls.potion.ModPotions.SPELUNKER_EFFECT) ?: return
+
+            val dur = effect.duration
+            var timeFactor = 1.0f
+            if (dur in 1..200) {
+                val pt = event.partialTick.getGameTimeDeltaPartialTick(false)
+                val phase = (200.0f - dur + pt) * Math.PI.toFloat() * 0.2f
+                timeFactor = 0.55f + 0.45f * net.minecraft.util.Mth.sin(phase)
+            }
+
+            val camPos = event.camera.position
+            val poseStack = com.mojang.blaze3d.vertex.PoseStack()
+            poseStack.mulPose(event.modelViewMatrix)
+            poseStack.translate(-camPos.x, -camPos.y, -camPos.z)
+            val mat = poseStack.last().pose()
+
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend()
+            com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc()
+            com.mojang.blaze3d.systems.RenderSystem.disableDepthTest()
+            com.mojang.blaze3d.systems.RenderSystem.depthMask(false)
+            com.mojang.blaze3d.systems.RenderSystem.disableCull()
+            com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader)
+            com.mojang.blaze3d.systems.RenderSystem.lineWidth(1.6f)
+
+            val tesselator = com.mojang.blaze3d.vertex.Tesselator.getInstance()
+            val bb = tesselator.begin(
+                com.mojang.blaze3d.vertex.VertexFormat.Mode.DEBUG_LINES,
+                com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_COLOR
+            )
+
+            var hasVertices = false
+            val maxDist = 13.0
+            val r = 0.90f
+            val g = 0.60f
+            val b = 0.14f
+
+            for (orePos in cachedOres) {
+                val dx = (orePos.x + 0.5) - camPos.x
+                val dy = (orePos.y + 0.5) - camPos.y
+                val dz = (orePos.z + 0.5) - camPos.z
+                val dist = kotlin.math.sqrt(dx * dx + dy * dy + dz * dz)
+                if (dist > maxDist) continue
+
+                val distFactor = ((maxDist - dist) / (maxDist - 2.0)).toFloat().coerceIn(0.0f, 1.0f)
+                val alpha = (distFactor * distFactor * 0.48f * timeFactor).coerceIn(0.0f, 0.58f)
+                if (alpha <= 0.02f) continue
+
+                val x0 = orePos.x + 0.004f
+                val y0 = orePos.y + 0.004f
+                val z0 = orePos.z + 0.004f
+                val x1 = orePos.x + 0.996f
+                val y1 = orePos.y + 0.996f
+                val z1 = orePos.z + 0.996f
+
+                addEdge(bb, mat, x0, y0, z0, x1, y0, z0, r, g, b, alpha)
+                addEdge(bb, mat, x1, y0, z0, x1, y0, z1, r, g, b, alpha)
+                addEdge(bb, mat, x1, y0, z1, x0, y0, z1, r, g, b, alpha)
+                addEdge(bb, mat, x0, y0, z1, x0, y0, z0, r, g, b, alpha)
+
+                addEdge(bb, mat, x0, y1, z0, x1, y1, z0, r, g, b, alpha)
+                addEdge(bb, mat, x1, y1, z0, x1, y1, z1, r, g, b, alpha)
+                addEdge(bb, mat, x1, y1, z1, x0, y1, z1, r, g, b, alpha)
+                addEdge(bb, mat, x0, y1, z1, x0, y1, z0, r, g, b, alpha)
+
+                addEdge(bb, mat, x0, y0, z0, x0, y1, z0, r, g, b, alpha)
+                addEdge(bb, mat, x1, y0, z0, x1, y1, z0, r, g, b, alpha)
+                addEdge(bb, mat, x1, y0, z1, x1, y1, z1, r, g, b, alpha)
+                addEdge(bb, mat, x0, y0, z1, x0, y1, z1, r, g, b, alpha)
+                hasVertices = true
+            }
+
+            if (hasVertices) {
+                val meshData = bb.build()
+                if (meshData != null) {
+                    com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(meshData)
+                }
+            }
+
+            com.mojang.blaze3d.systems.RenderSystem.depthMask(true)
+            com.mojang.blaze3d.systems.RenderSystem.enableDepthTest()
+            com.mojang.blaze3d.systems.RenderSystem.enableCull()
+            com.mojang.blaze3d.systems.RenderSystem.disableBlend()
+        }
+    }
 }

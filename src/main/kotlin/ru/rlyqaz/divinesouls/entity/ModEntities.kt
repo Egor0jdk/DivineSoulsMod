@@ -480,7 +480,7 @@ object ModEntities {
 
     val PRIMORDIAL_OPHANIM: Supplier<EntityType<ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity>> = REGISTRY.register("primordial_ophanim", Supplier {
         EntityType.Builder.of({ type, level -> ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity(type, level) }, MobCategory.MONSTER)
-            .sized(1.4f, 3.1f).fireImmune().clientTrackingRange(16).build("primordial_ophanim")
+            .sized(1.4f, 3.1f).fireImmune().clientTrackingRange(24).build("primordial_ophanim")
     })
     val CREATION_CRYSTAL: Supplier<EntityType<ru.rlyqaz.divinesouls.entity.custom.CreationCrystalEntity>> = REGISTRY.register("creation_crystal", Supplier {
         EntityType.Builder.of({ type, level -> ru.rlyqaz.divinesouls.entity.custom.CreationCrystalEntity(type, level) }, MobCategory.MONSTER)

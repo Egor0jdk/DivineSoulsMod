@@ -90,7 +90,7 @@ class DeepslateArmadilloEntity(
 
             val nearby = level.getEntitiesOfClass(
                 DeepslateArmadilloEntity::class.java,
-                AABB(pos).inflate(40.0)
+                AABB(pos).inflate(32.0)
             )
             return nearby.size < 3
         }

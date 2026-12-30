@@ -12,9 +12,12 @@ import ru.rlyqaz.divinesouls.DivineSoulsMod
 object ModTags {
 
     object Blocks {
-        val END_LOGS: TagKey<Block> = createTag("end_logs")
         val SCULK_SURFACE_BLOCKS: TagKey<Block> = createTag("sculk_surface_blocks")
+        val NEEDS_END_CRYSTAL_TOOL: TagKey<Block> = createTag("needs_end_crystal_tool")
+        val NEEDS_ENRICHED_ABYSSALITE_TOOL: TagKey<Block> = createTag("needs_enriched_abyssalite_tool")
         val NEEDS_ONEIRITE_TOOL: TagKey<Block> = createTag("needs_oneirite_tool")
+        val INCORRECT_FOR_END_CRYSTAL_TOOL: TagKey<Block> = createTag("incorrect_for_end_crystal_tool")
+        val INCORRECT_FOR_ENRICHED_ABYSSALITE_TOOL: TagKey<Block> = createTag("incorrect_for_enriched_abyssalite_tool")
         val INCORRECT_FOR_ONEIRITE_TOOL: TagKey<Block> = createTag("incorrect_for_oneirite_tool")
 
         private fun createTag(name: String): TagKey<Block> {
@@ -26,6 +29,8 @@ object ModTags {
         val MAGIC_STAFFS: TagKey<Item> = createTag("magic_staffs")
         val SOULS: TagKey<Item> = createTag("souls")
         val STAT_UPGRADES: TagKey<Item> = createTag("stat_upgrades")
+        val ACCESSORIES: TagKey<Item> = createTag("accessories")
+        val THROWING_WEAPONS: TagKey<Item> = createTag("throwing_weapons")
 
         private fun createTag(name: String): TagKey<Item> {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, name))

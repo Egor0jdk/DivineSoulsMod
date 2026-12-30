@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:living_bark",
+    "divinesouls:sculk_shell",
+    "divinesouls:mycelial_bark",
+    "divinesouls:basilisk_aegis",
+    "divinesouls:soul_of_creation"
+  ]
+}

@@ -190,6 +190,7 @@ object InsomniaClientEffects {
             if (event.screen !is ReceivingLevelScreen) return
             val mc = Minecraft.getInstance()
             val level = mc.level
+            if (AlleyClientEffects.alleyTransitionActive || level?.dimension() == ru.rlyqaz.divinesouls.block.custom.AlleyPortalBlock.THE_ALLEY_KEY) return
             val isInsomniaScreen = insomniaTransitionActive || level?.dimension() == InsomniaPortalBlock.INSOMNIA_KEY
             if (!isInsomniaScreen) return
             val gui = event.guiGraphics

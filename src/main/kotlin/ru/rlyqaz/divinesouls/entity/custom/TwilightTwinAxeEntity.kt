@@ -85,6 +85,15 @@ class TwilightTwinAxeEntity(
     fun isPhaseTwo(): Boolean = entityData.get(PHASE_TWO)
     fun isEnraged(): Boolean = entityData.get(ENRAGED)
 
+    fun resetEnraged() {
+        if (!isEnraged()) return
+        entityData.set(ENRAGED, false)
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = if (isPhaseTwo()) 0.40 else 0.34
+        getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 16.5
+        getAttribute(Attributes.ARMOR)?.baseValue = 14.0
+        getAttribute(Attributes.ARMOR_TOUGHNESS)?.baseValue = 6.0
+    }
+
     fun enterEnraged(serverLevel: ServerLevel) {
         if (isEnraged()) return
         entityData.set(ENRAGED, true)
@@ -357,33 +366,51 @@ class TwilightTwinAxeEntity(
                     it.distanceToSqr(twin) <= ringRadius * ringRadius
             }.forEach { hitTargets.add(it) }
 
-            // Длинный тройной разлом вперёд с подъёмом по рельефу до +9 блоков вверх
+            // Длинный тройной разлом вперёд: стелется низко по земле (+2.4 блока), но умеет взбираться по любым стенам, столбам и огибать укрытия
             for (ang in spreadAngles) {
                 val cosA = kotlin.math.cos(ang)
                 val sinA = kotlin.math.sin(ang)
                 val rayX = baseDir.x * cosA - baseDir.z * sinA
                 val rayZ = baseDir.x * sinA + baseDir.z * cosA
+                var trackY = Mth.floor(twin.y)
+
                 for (step in 1..forwardLength) {
                     val wx = twin.x + rayX * step
                     val wz = twin.z + rayZ * step
+                    val bx = Mth.floor(wx)
+                    val bz = Mth.floor(wz)
 
-                    // Ищем поверхность земли в этой точке (от -2 до +9 блоков от высоты босса)
-                    var surfaceY = twin.y
-                    val baseBlockY = Mth.floor(twin.y)
-                    for (dy in 9 downTo -2) {
-                        val checkPos = BlockPos(Mth.floor(wx), baseBlockY + dy, Mth.floor(wz))
-                        if (!level.isEmptyBlock(checkPos) && level.isEmptyBlock(checkPos.above())) {
-                            surfaceY = (baseBlockY + dy + 1).toDouble()
-                            break
+                    // Если цель выше или ниже нас (на столбе, дереве или в коробке), волна активно карабкается по вертикали
+                    val targetY = Mth.floor(target.y)
+                    val searchTop = maxOf(trackY + 12, targetY + 3)
+                    val searchBottom = minOf(trackY - 8, targetY - 2)
+
+                    var foundSurfaceY: Int? = null
+                    for (cy in searchTop downTo searchBottom) {
+                        val checkPos = BlockPos(bx, cy, bz)
+                        val abovePos = checkPos.above()
+                        if (!level.isEmptyBlock(checkPos) && level.getBlockState(checkPos).blocksMotion() &&
+                            (level.isEmptyBlock(abovePos) || !level.getBlockState(abovePos).blocksMotion())
+                        ) {
+                            // Если их несколько по вертикали (например, пол внутри коробки и крыша), выбираем ближайший к высоте цели
+                            if (foundSurfaceY == null || kotlin.math.abs((cy + 1) - targetY) < kotlin.math.abs(foundSurfaceY - targetY)) {
+                                foundSurfaceY = cy + 1
+                            }
                         }
                     }
 
-                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, wx, surfaceY + 0.45, wz, 4, 0.3, 0.25, 0.3, 0.03)
-                    level.sendParticles(ParticleTypes.CRIMSON_SPORE, wx, surfaceY + 0.65, wz, 5, 0.35, 0.3, 0.35, 0.03)
+                    if (foundSurfaceY != null) {
+                        trackY = foundSurfaceY
+                    }
+                    val surfaceY = trackY.toDouble()
 
+                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, wx, surfaceY + 0.35, wz, 4, 0.28, 0.18, 0.28, 0.03)
+                    level.sendParticles(ParticleTypes.CRIMSON_SPORE, wx, surfaceY + 0.55, wz, 5, 0.32, 0.22, 0.32, 0.03)
+
+                    // Низкий хитбокс строго над поверхностью (+2.4 блока) — перепрыгивается на земле, но достаёт на любой высоте по блокам
                     val segBox = net.minecraft.world.phys.AABB(
-                        wx - 1.45, twin.y - 1.5, wz - 1.45,
-                        wx + 1.45, maxOf(surfaceY + 2.5, twin.y + 9.5), wz + 1.45
+                        wx - 1.4, surfaceY - 0.6, wz - 1.4,
+                        wx + 1.4, surfaceY + 2.4, wz + 1.4
                     )
                     level.getEntitiesOfClass(LivingEntity::class.java, segBox) {
                         TwilightTwinsCoordinator.isValidTwinTarget(it)

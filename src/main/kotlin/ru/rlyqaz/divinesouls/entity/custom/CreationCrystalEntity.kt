@@ -113,7 +113,6 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
             return
         }
         if (boss == null) {
-            if (tickCount > 400) discard()
             return
         }
         if (syncedBossEntityId != boss.id) syncedBossEntityId = boss.id
@@ -178,6 +177,26 @@ class CreationCrystalEntity(type: EntityType<out Monster>, level: Level) : Monst
             level.addFreshEntity(bolt)
         }
         playSound(SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.55f)
+    }
+
+    override fun hurt(source: DamageSource, amount: Float): Boolean {
+        val attacker = source.entity
+        if (attacker !is Player) return false
+        return super.hurt(source, amount)
+    }
+
+    override fun addAdditionalSaveData(compound: CompoundTag) {
+        super.addAdditionalSaveData(compound)
+        bossUuid?.let { compound.putUUID("BossUuid", it) }
+        compound.putInt("SlotIndex", slotIndex)
+        homePos?.let { compound.putLong("HomePos", it.asLong()) }
+    }
+
+    override fun readAdditionalSaveData(compound: CompoundTag) {
+        super.readAdditionalSaveData(compound)
+        if (compound.hasUUID("BossUuid")) bossUuid = compound.getUUID("BossUuid")
+        slotIndex = compound.getInt("SlotIndex")
+        if (compound.contains("HomePos")) homePos = BlockPos.of(compound.getLong("HomePos"))
     }
 
     override fun push(x: Double, y: Double, z: Double) {}

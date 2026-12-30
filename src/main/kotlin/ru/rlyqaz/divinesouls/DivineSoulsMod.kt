@@ -49,6 +49,10 @@ object DivineSoulsMod {
         ru.rlyqaz.divinesouls.worldgen.SpiderNestFeature(NoneFeatureConfiguration.CODEC)
     }) as Supplier<Feature<NoneFeatureConfiguration>>
 
+    val CAVE_SCULK_PATCH_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("cave_sculk_patch", Supplier<Feature<*>> {
+        ru.rlyqaz.divinesouls.worldgen.CaveSculkPatchFeature(NoneFeatureConfiguration.CODEC)
+    }) as Supplier<Feature<NoneFeatureConfiguration>>
+
     val LIFE_CRYSTAL_FEATURE: Supplier<Feature<NoneFeatureConfiguration>> = FEATURES.register("life_crystal_cluster", Supplier<Feature<*>> {
         ru.rlyqaz.divinesouls.worldgen.LifeCrystalFeature(NoneFeatureConfiguration.CODEC)
     }) as Supplier<Feature<NoneFeatureConfiguration>>
@@ -90,6 +94,7 @@ object DivineSoulsMod {
         // Прописываем регистрацию кастомных звуков перед предметами
         ru.rlyqaz.divinesouls.sound.ModSounds.register(modEventBus)
         ModWeapons.register(modEventBus)
+        ru.rlyqaz.divinesouls.fluid.ModFluids.register(modEventBus)
         ModBlocks.register(modEventBus)
         ru.rlyqaz.divinesouls.block.ModBlockEntities.register(modEventBus)
         ModItems.register(modEventBus)
@@ -114,6 +119,7 @@ object DivineSoulsMod {
         }
 
         NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.event.EndAuraHandler)
+        NeoForge.EVENT_BUS.register(ru.rlyqaz.divinesouls.event.AlleyAuraHandler)
         NeoForge.EVENT_BUS.register(this)
         ru.rlyqaz.divinesouls.worldgen.structure.ModStructures.register(modEventBus)
         ru.rlyqaz.divinesouls.worldgen.AlleyBiomeSource.register(modEventBus)
@@ -122,6 +128,11 @@ object DivineSoulsMod {
             modEventBus.addListener(ru.rlyqaz.divinesouls.mana.ManaHudOverlay::registerGuiLayer)
         }
 
+        modEventBus.addListener { event: net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent ->
+            event.enqueueWork {
+                net.minecraft.world.item.Item.BY_BLOCK[ModBlocks.LIFE_FRUIT_POD.get()] = ModItems.LIFE_FRUIT.get()
+            }
+        }
         modEventBus.addListener { event: net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent ->
             if (event.tabKey == net.minecraft.world.item.CreativeModeTabs.SPAWN_EGGS) {
                 event.accept(ModItems.ILLUSIONER_SPAWN_EGG.get())

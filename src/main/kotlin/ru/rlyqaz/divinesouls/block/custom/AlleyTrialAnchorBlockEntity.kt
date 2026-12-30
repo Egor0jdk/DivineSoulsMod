@@ -16,6 +16,7 @@ import net.minecraft.world.BossEvent
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -26,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.event.EventHooks
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 import net.neoforged.neoforge.event.level.BlockEvent
 import net.neoforged.neoforge.event.level.ExplosionEvent
@@ -91,6 +93,8 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
         val drifters = 2 + wave
         val weavers = 1 + wave
         val colossi = if (wave >= 3) wave - 2 else 0
+        val extraPlayers = (participants.size - 1).coerceAtLeast(0)
+        val hpMult = 1.0 + extraPlayers * 0.40
 
         fun spawnAtOffset(entity: LivingEntity?, index: Int, total: Int) {
             if (entity == null) return
@@ -103,6 +107,14 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
             if (entity is Mob) {
                 entity.setPersistenceRequired()
                 EventHooks.finalizeMobSpawn(entity, level, level.getCurrentDifficultyAt(BlockPos.containing(sx, sy, sz)), MobSpawnType.EVENT, null)
+            }
+            if (extraPlayers > 0) {
+                val maxHpAttr = entity.getAttribute(Attributes.MAX_HEALTH)
+                if (maxHpAttr != null) {
+                    val scaled = maxHpAttr.baseValue * hpMult
+                    maxHpAttr.baseValue = scaled
+                    entity.health = scaled.toFloat()
+                }
             }
             entity.persistentData.putBoolean("divinesouls_coliseum_mob", true)
             level.addFreshEntity(entity)
@@ -157,7 +169,7 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
         }
 
         fun isProtectedColiseumStructure(level: Level, pos: BlockPos): Boolean {
-            if (level.dimension().location().toString() != "divinesouls:the_final_alley") return false
+            if (level.dimension().location().toString() != "divinesouls:the_alley") return false
             val ax = abs(pos.x)
             val az = abs(pos.z - 142)
             return ax <= 20 && az <= 20 && (ax + az) <= 28 && pos.y in 94..117
@@ -185,7 +197,7 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
         @SubscribeEvent
         fun onColiseumExplosion(event: ExplosionEvent.Detonate) {
             val level = event.level
-            if (level.dimension().location().toString() != "divinesouls:the_final_alley") return
+            if (level.dimension().location().toString() != "divinesouls:the_alley") return
             event.affectedBlocks.removeIf { isProtectedColiseumStructure(level, it) }
         }
 
@@ -196,7 +208,7 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
             val attacker = event.source.entity as? Player ?: return
             if (attacker.isCreative) return
             val level = victim.level()
-            if (level.dimension().location().toString() != "divinesouls:the_final_alley") {
+            if (level.dimension().location().toString() != "divinesouls:the_alley") {
                 event.isCanceled = true
                 return
             }
@@ -204,6 +216,29 @@ class AlleyTrialAnchorBlockEntity(pos: BlockPos, state: BlockState) :
             val az = abs(attacker.blockZ - 142)
             val inside = ax <= 18 && az <= 18 && (ax + az) <= 26 && attacker.blockY in 96..114
             if (!inside) {
+                event.isCanceled = true
+                return
+            }
+            val be = level.getBlockEntity(BlockPos(0, 98, 142)) as? AlleyTrialAnchorBlockEntity
+            if (be != null && be.waveActive && be.participants.isNotEmpty() && attacker.uuid !in be.participants) {
+                event.isCanceled = true
+            }
+        }
+
+        @SubscribeEvent
+        fun onColiseumTeleport(event: EntityTeleportEvent) {
+            if (event is EntityTeleportEvent.TeleportCommand) return
+            val player = event.entity as? Player ?: return
+            if (player.isCreative || player.isSpectator) return
+            val level = player.level()
+            if (level.dimension().location().toString() != "divinesouls:the_alley") return
+            val be = level.getBlockEntity(BlockPos(0, 98, 142)) as? AlleyTrialAnchorBlockEntity ?: return
+            if (!be.waveActive) return
+
+            val anchor = BlockPos(0, 98, 142)
+            val fromInside = isInsideColiseum(anchor, BlockPos.containing(event.prevX, event.prevY, event.prevZ))
+            val toInside = isInsideColiseum(anchor, BlockPos.containing(event.targetX, event.targetY, event.targetZ))
+            if (fromInside != toInside) {
                 event.isCanceled = true
             }
         }

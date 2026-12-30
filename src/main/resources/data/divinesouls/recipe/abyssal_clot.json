@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "AEA",
     "EAE",
-    "AEA"
+    "ESE",
+    "EAE"
   ],
   "key": {
     "A": {
@@ -12,6 +12,9 @@
     },
     "E": {
       "item": "divinesouls:abyss_essence"
+    },
+    "S": {
+      "item": "minecraft:sculk"
     }
   },
   "result": {

@@ -142,11 +142,44 @@ class SculkLogBlock(properties: Properties) : RotatedPillarBlock(properties)
 
 class SculkLeavesBlock(properties: Properties) : LeavesBlock(properties)
 
-class SculkTallGrassBlock(properties: Properties) : BushBlock(properties) {
+class SculkTallGrassBlock(properties: Properties) : BushBlock(properties), net.minecraft.world.level.block.SimpleWaterloggedBlock {
 
     companion object {
         val CODEC: MapCodec<SculkTallGrassBlock> = simpleCodec(::SculkTallGrassBlock)
+        val WATERLOGGED: net.minecraft.world.level.block.state.properties.BooleanProperty = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED
         private val SHAPE: VoxelShape = box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0)
+    }
+
+    init {
+        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false))
+    }
+
+    override fun createBlockStateDefinition(builder: net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState>) {
+        builder.add(WATERLOGGED)
+    }
+
+    override fun getStateForPlacement(context: net.minecraft.world.item.context.BlockPlaceContext): BlockState? {
+        val fluidState = context.level.getFluidState(context.clickedPos)
+        val base = super.getStateForPlacement(context) ?: return null
+        return base.setValue(WATERLOGGED, fluidState.type == net.minecraft.world.level.material.Fluids.WATER)
+    }
+
+    override fun getFluidState(state: BlockState): net.minecraft.world.level.material.FluidState {
+        return if (state.getValue(WATERLOGGED)) net.minecraft.world.level.material.Fluids.WATER.getSource(false) else super.getFluidState(state)
+    }
+
+    override fun updateShape(
+        state: BlockState,
+        direction: net.minecraft.core.Direction,
+        neighborState: BlockState,
+        level: net.minecraft.world.level.LevelAccessor,
+        pos: BlockPos,
+        neighborPos: BlockPos
+    ): BlockState {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, net.minecraft.world.level.material.Fluids.WATER, net.minecraft.world.level.material.Fluids.WATER.getTickDelay(level))
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos)
     }
 
     override fun codec(): MapCodec<out BushBlock> = CODEC

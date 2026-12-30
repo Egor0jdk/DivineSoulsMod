@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:abyssal_ore",
+    "divinesouls:raw_abyssal_block",
+    "divinesouls:abyssal_block",
+    "divinesouls:viridite_ore",
+    "divinesouls:deepslate_viridite_ore",
+    "divinesouls:raw_viridite_block",
+    "divinesouls:viridite_block",
+    "divinesouls:florabyss_block",
+    "divinesouls:somnite_ore",
+    "divinesouls:raw_somnite_block",
+    "divinesouls:somnite_block"
+  ]
+}

@@ -19,7 +19,14 @@
         "copper": "minecraft:trims/color_palettes/copper",
         "emerald": "minecraft:trims/color_palettes/emerald",
         "lapis": "minecraft:trims/color_palettes/lapis",
-        "amethyst": "minecraft:trims/color_palettes/amethyst"
+        "amethyst": "minecraft:trims/color_palettes/amethyst",
+        "end_crystal": "divinesouls:trims/color_palettes/end_crystal",
+        "abyssal": "divinesouls:trims/color_palettes/abyssal",
+        "viridite": "divinesouls:trims/color_palettes/viridite",
+        "florabyss": "divinesouls:trims/color_palettes/florabyss",
+        "somnite": "divinesouls:trims/color_palettes/somnite",
+        "enriched_abyssalite": "divinesouls:trims/color_palettes/enriched_abyssalite",
+        "oneirite": "divinesouls:trims/color_palettes/oneirite"
       }
     }
   ]

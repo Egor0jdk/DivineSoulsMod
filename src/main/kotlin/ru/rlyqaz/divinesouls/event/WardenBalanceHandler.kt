@@ -26,6 +26,9 @@ import java.util.concurrent.ConcurrentHashMap
 object WardenBalanceHandler {
 
     private val activeBossEvents = ConcurrentHashMap<UUID, ServerBossEvent>()
+    private data class WardenCooldownEntry(val x: Double, val y: Double, val z: Double, val expiresAtTick: Long)
+    private val recentKillsByDim = ConcurrentHashMap<String, java.util.concurrent.CopyOnWriteArrayList<WardenCooldownEntry>>()
+    private const val WARDEN_RESPAWN_COOLDOWN_TICKS = 1200L
 
     private fun isHardmodeUnlocked(level: ServerLevel): Boolean {
         val endLevel = level.server.getLevel(Level.END)
@@ -155,6 +158,13 @@ object WardenBalanceHandler {
         if (!entity.level().isClientSide && entity is Warden) {
             val bossEvent = activeBossEvents.remove(entity.uuid)
             bossEvent?.removeAllPlayers()
+
+            val serverLevel = entity.level() as ServerLevel
+            val dimKey = serverLevel.dimension().location().toString()
+            val list = recentKillsByDim.computeIfAbsent(dimKey) { java.util.concurrent.CopyOnWriteArrayList() }
+            val now = serverLevel.gameTime
+            list.removeIf { it.expiresAtTick in 0..now }
+            list.add(WardenCooldownEntry(entity.x, entity.y, entity.z, now + WARDEN_RESPAWN_COOLDOWN_TICKS))
         }
     }
 
@@ -174,12 +184,28 @@ object WardenBalanceHandler {
 
         val level = event.level.level
         val box = net.minecraft.world.phys.AABB(
-            event.x - 64.0, event.y - 48.0, event.z - 64.0,
-            event.x + 64.0, event.y + 48.0, event.z + 64.0
+            event.x - 140.0, event.y - 64.0, event.z - 140.0,
+            event.x + 140.0, event.y + 64.0, event.z + 140.0
         )
         val hasActiveWarden = level.getEntitiesOfClass(Warden::class.java, box) { it.isAlive && !it.isRemoved }.isNotEmpty()
         if (hasActiveWarden) {
             event.result = net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL
+            return
+        }
+
+        val dimKey = level.dimension().location().toString()
+        val list = recentKillsByDim[dimKey]
+        if (list != null && list.isNotEmpty()) {
+            val now = level.gameTime
+            list.removeIf { it.expiresAtTick in 0..now }
+            for (entry in list) {
+                val dx = event.x - entry.x
+                val dz = event.z - entry.z
+                if (dx * dx + dz * dz in 0.0..(160.0 * 160.0)) {
+                    event.result = net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL
+                    return
+                }
+            }
         }
     }
 }

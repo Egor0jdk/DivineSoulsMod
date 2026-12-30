@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:abyssal_mushroom",
+    "divinesouls:abyssal_vine",
+    "divinesouls:midnight_thorn",
+    "divinesouls:life_fruit_pod",
+    "divinesouls:end_sapling",
+    "divinesouls:midnight_sapling",
+    "divinesouls:end_bush_grass",
+    "divinesouls:wither_end_bush",
+    "divinesouls:sculk_grass",
+    "divinesouls:sculk_flower",
+    "divinesouls:charred_bush",
+    "divinesouls:midnight_grass",
+    "divinesouls:midnight_flower"
+  ]
+}

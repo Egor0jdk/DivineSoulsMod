@@ -8,7 +8,12 @@
     "WitherSkullBlockMixin",
     "SlimeMixin",
     "AnvilMenuMixin",
-    "WardenMixin"
+    "WardenMixin",
+    "SculkSpreadMixin",
+    "SculkVeinSpreadMixin",
+    "SculkSpreaderMixin",
+    "EyeOfEnderMixin",
+    "EnchantmentMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -16,6 +21,9 @@
   "client": [
     "SplashManagerMixin",
     "WorldListEntryMixin",
-    "AnvilScreenMixin"
+    "AnvilScreenMixin",
+    "VoidHeartsMixin",
+    "EnchantmentScreenMixin",
+    "BiomeColorsMixin"
   ]
 }

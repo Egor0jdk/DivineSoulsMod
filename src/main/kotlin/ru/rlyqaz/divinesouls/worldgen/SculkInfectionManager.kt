@@ -46,29 +46,121 @@ object SculkInfectionManager {
         return isSculkBiomeAt(level, pos.x, pos.z)
     }
 
+    private fun isProtectedBiome(holder: net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>): Boolean {
+        return holder.`is`(net.minecraft.tags.BiomeTags.IS_JUNGLE) ||
+            holder.`is`(net.minecraft.world.level.biome.Biomes.PLAINS) ||
+            holder.`is`(net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS) ||
+            holder.`is`(net.minecraft.world.level.biome.Biomes.MEADOW)
+    }
+
     fun isSculkBiomeAt(level: ServerLevel, blockX: Int, blockZ: Int): Boolean {
+        // 1. Сначала быстрая математика (0 обращений к миру и биомам!)
+        if (!isSculkBiomeAt(level.seed, blockX, blockZ)) return false
+
         val spawn = level.sharedSpawnPos
         val dx = (blockX - spawn.x).toDouble()
         val dz = (blockZ - spawn.z).toDouble()
         if (dx * dx + dz * dz < SPAWN_SAFE_RADIUS_SQ) return false
 
-        return isSculkBiomeAt(level.seed, blockX, blockZ)
+        // 2. Быстрая проверка по 4x4 сетке биомов на уровне поверхности (без getHeight, чтобы не блокировать генерацию чанков!)
+        val qx = (blockX shr 2) shl 2
+        val qz = (blockZ shr 2) shl 2
+        return !isProtectedBiome(level.getBiome(BlockPos(qx, level.seaLevel + 24, qz)))
     }
 
     /**
      * Детерминированный 2D-шум: определяет, попадает ли колонка (blockX, blockZ) в скалк-биом.
      */
-    fun isSculkBiomeAt(seed: Long, blockX: Int, blockZ: Int): Boolean {
+    fun getSculkNoise(seed: Long, blockX: Int, blockZ: Int): Double {
         val seedOffset = ((seed xor 0x5DEECE66DL) % 100000L).toDouble() * 0.05
-        val x = blockX.toDouble() * 0.005 + seedOffset
-        val z = blockZ.toDouble() * 0.005 - seedOffset
+        val x = blockX.toDouble() * 0.0075 + seedOffset
+        val z = blockZ.toDouble() * 0.0075 - seedOffset
 
         val wave1 = sin(x) * cos(z)
         val wave2 = sin(x * 2.15 + 1.3) * sin(z * 1.95 - 0.8) * 0.45
         val wave3 = cos(x * 4.3 - z * 3.7) * 0.2
-        val combined = wave1 + wave2 + wave3
+        return wave1 + wave2 + wave3
+    }
 
-        return combined > 0.55
+    fun isSculkBiomeAt(seed: Long, blockX: Int, blockZ: Int): Boolean {
+        return getSculkNoise(seed, blockX, blockZ) in 0.68..10.0
+    }
+
+    private fun getBorderHash(seed: Long, x: Int, y: Int, z: Int): Double {
+        var h = (seed xor (x.toLong() * 341873128712L) xor (z.toLong() * 132897987541L) xor (y.toLong() * 42317861L)) and 0x7FFFFFFFL
+        h = ((h xor (h ushr 16)) * 73244475L) and 0x7FFFFFFFL
+        h = ((h xor (h ushr 15)) * 668265263L) and 0x7FFFFFFFL
+        return ((h xor (h ushr 16)) and 0xFFFFL).toDouble() / 65535.0
+    }
+
+    private fun distanceToSculkCore(level: ServerLevel, x: Int, z: Int): Int {
+        for (r in 1..4) {
+            val rSq = r * r
+            for (dx in -r..r) {
+                for (dz in -r..r) {
+                    val dSq = dx * dx + dz * dz
+                    if (dSq in 1..rSq && isSculkBiomeAt(level, x + dx, z + dz)) {
+                        return r
+                    }
+                }
+            }
+        }
+        return 0
+    }
+
+    private fun getLoadedBlockState(level: ServerLevel, chunk: LevelChunk, pos: BlockPos): BlockState? {
+        val cx = pos.x shr 4
+        val cz = pos.z shr 4
+        val targetChunk = if (cx == chunk.pos.x && cz == chunk.pos.z) chunk else level.chunkSource.getChunkNow(cx, cz)
+        return targetChunk?.getBlockState(pos)
+    }
+
+    private fun tryAttachMultifaceVein(
+        level: ServerLevel,
+        chunk: LevelChunk,
+        pos: BlockPos
+    ): Boolean {
+        val state = chunk.getBlockState(pos)
+        val isDoubleUpper = state.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF) &&
+            state.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
+        if (isDoubleUpper) return false
+
+        val canReplace = state.isAir || isReplaceableFoliage(state) || state.`is`(BlockTags.FLOWERS)
+        if (!canReplace) return false
+
+        var veinState = Blocks.SCULK_VEIN.defaultBlockState()
+        var attached = false
+
+        for (dir in net.minecraft.core.Direction.entries) {
+            val adjPos = pos.relative(dir)
+            val adjState = getLoadedBlockState(level, chunk, adjPos) ?: continue
+            if (adjState.`is`(ModBlocks.SCULK_GRASS_BLOCK.get()) ||
+                adjState.`is`(Blocks.SCULK) ||
+                adjState.`is`(Blocks.SCULK_VEIN) ||
+                adjState.`is`(Blocks.CACTUS)
+            ) continue
+
+            val sturdy = adjState.isFaceSturdy(level, adjPos, dir.opposite) || adjState.`is`(BlockTags.LEAVES)
+            if (sturdy) {
+                veinState = veinState.setValue(net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(dir), true)
+                attached = true
+            }
+        }
+
+        if (!attached) return false
+
+        if (state.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF)) {
+            val topPos = pos.above()
+            val topState = chunk.getBlockState(topPos)
+            if (topState.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF)) {
+                chunk.setBlockState(topPos, Blocks.AIR.defaultBlockState(), false)
+                level.chunkSource.blockChanged(topPos.immutable())
+            }
+        }
+
+        chunk.setBlockState(pos, veinState, false)
+        level.chunkSource.blockChanged(pos.immutable())
+        return true
     }
 
     @SubscribeEvent
@@ -80,10 +172,9 @@ object SculkInfectionManager {
         val chunk = event.chunk as? LevelChunk ?: return
         val attachment = ModAttachments.SCULK_CHECKED.get()
         if (chunk.getData(attachment)) return
-
-        chunk.setData(attachment, true)
-        chunk.isUnsaved = true
-        pendingChunks.addLast(chunk.pos)
+        if (!pendingChunks.contains(chunk.pos)) {
+            pendingChunks.addLast(chunk.pos)
+        }
     }
 
     @SubscribeEvent
@@ -91,19 +182,34 @@ object SculkInfectionManager {
         val level = event.level as? ServerLevel ?: return
         if (level.dimension() != Level.OVERWORLD) return
 
-        if (level.gameTime % 140L == 0L && isWorldHardmode(level)) {
-            trySpawnSurfaceSculkHunters(level)
+        if (isWorldHardmode(level)) {
+            if (level.gameTime % 40L == 0L) {
+                infectLoadedChunksAroundPlayers(level)
+            }
+            if (level.gameTime % 140L == 0L) {
+                trySpawnSurfaceSculkHunters(level)
+            }
         }
 
         if (pendingChunks.isEmpty()) return
 
         var processed = 0
-        while (pendingChunks.isNotEmpty() && processed < 3) {
+        var deferred = 0
+        val maxCheck = pendingChunks.size
+        val attachment = ModAttachments.SCULK_CHECKED.get()
+        while (pendingChunks.isNotEmpty() && processed in 0..2 && deferred in 0..maxCheck) {
             val pos = pendingChunks.removeFirst()
-            if (level.hasChunk(pos.x, pos.z)) {
-                val chunk = level.getChunk(pos.x, pos.z)
-                infectChunkSurface(level, chunk)
+            val chunk = level.chunkSource.getChunkNow(pos.x, pos.z)
+            if (chunk != null) {
+                if (!chunk.getData(attachment)) {
+                    infectChunkSurface(level, chunk)
+                    chunk.setData(attachment, true)
+                    chunk.isUnsaved = true
+                }
                 processed++
+            } else {
+                pendingChunks.addLast(pos)
+                deferred++
             }
         }
     }
@@ -125,17 +231,13 @@ object SculkInfectionManager {
 
         for (player in level.players()) {
             val centerChunk = player.chunkPosition()
-            for (dx in -6..6) {
-                for (dz in -6..6) {
+            for (dx in -12..12) {
+                for (dz in -12..12) {
                     val cx = centerChunk.x + dx
                     val cz = centerChunk.z + dz
-                    if (level.hasChunk(cx, cz)) {
-                        val chunk = level.getChunk(cx, cz)
-                        if (!chunk.getData(attachment)) {
-                            chunk.setData(attachment, true)
-                            chunk.isUnsaved = true
-                            pendingChunks.addLast(chunk.pos)
-                        }
+                    val chunk = level.chunkSource.getChunkNow(cx, cz) ?: continue
+                    if (!chunk.getData(attachment) && !pendingChunks.contains(chunk.pos)) {
+                        pendingChunks.addLast(chunk.pos)
                     }
                 }
             }
@@ -150,22 +252,60 @@ object SculkInfectionManager {
         val mutablePos = BlockPos.MutableBlockPos()
         var changedAny = false
 
+        val spawnPos = level.sharedSpawnPos
         for (localX in 0..15) {
             val worldX = startX + localX
             for (localZ in 0..15) {
                 val worldZ = startZ + localZ
-                if (!isSculkBiomeAt(level, worldX, worldZ)) continue
+                val sdx = (worldX - spawnPos.x).toDouble()
+                val sdz = (worldZ - spawnPos.z).toDouble()
+                if (sdx * sdx + sdz * sdz in 0.0..SPAWN_SAFE_RADIUS_SQ) continue
+
+                val noise = getSculkNoise(seed, worldX, worldZ)
+
+                val isCore = isSculkBiomeAt(level, worldX, worldZ)
+
+                // Равномерная кайма в 1-4 блока по реальной дистанции от края скалка (в том числе по опушке защищённых джунглей)
+                if (!isCore) {
+                    val dist = distanceToSculkCore(level, worldX, worldZ)
+                    if (dist in 1..4) {
+                        val chance = when (dist) {
+                            1 -> 0.78
+                            2 -> 0.54
+                            3 -> 0.30
+                            else -> 0.14
+                        }
+                        val groundY = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, localX, localZ) + 1
+                        val topWithLeaves = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, localX, localZ) + 1
+                        val minY = (groundY - 2).coerceAtLeast(level.minBuildHeight + 2)
+                        val maxY = (topWithLeaves + 1).coerceAtMost(level.maxBuildHeight - 2)
+                        for (vy in minY..maxY) {
+                            val h = getBorderHash(seed, worldX, vy, worldZ)
+                            if (h in 0.0..chance) {
+                                mutablePos.set(worldX, vy, worldZ)
+                                if (tryAttachMultifaceVein(level, chunk, mutablePos)) {
+                                    changedAny = true
+                                }
+                            }
+                        }
+                    }
+                    continue
+                }
+
+                if (!isCore) continue
 
                 val topY = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, localX, localZ)
                 val minScanY = (topY - 32).coerceAtLeast(level.minBuildHeight + 1)
                 val maxScanY = (topY + 32).coerceAtMost(level.maxBuildHeight - 1)
 
                 var dirtConvertedCount = 0
+                var barrenConvertedCount = 0
 
                 for (y in maxScanY downTo minScanY) {
                     mutablePos.set(worldX, y, worldZ)
                     val state = chunk.getBlockState(mutablePos)
                     if (state.isAir) continue
+
                     // 1. Листва деревьев -> Скалковая листва
                     if (state.`is`(BlockTags.LEAVES)) {
                         var newLeaves = ModBlocks.SCULK_LEAVES.get().defaultBlockState()
@@ -175,8 +315,7 @@ object SculkInfectionManager {
                         if (state.hasProperty(LeavesBlock.PERSISTENT) && newLeaves.hasProperty(LeavesBlock.PERSISTENT)) {
                             newLeaves = newLeaves.setValue(LeavesBlock.PERSISTENT, state.getValue(LeavesBlock.PERSISTENT))
                         }
-                        chunk.setBlockState(mutablePos, newLeaves, false)
-                        level.chunkSource.blockChanged(mutablePos.immutable())
+                        level.setBlock(mutablePos, newLeaves, 3)
                         changedAny = true
                         continue
                     }
@@ -210,30 +349,56 @@ object SculkInfectionManager {
                         continue
                     }
 
-                    // 2. Брёвна деревьев -> Скалковые брёвна
+                    // 2. Брёвна деревьев и кактусы -> Скалковые брёвна / столбы скалка
                     if (state.`is`(BlockTags.LOGS)) {
                         var newLog = ModBlocks.SCULK_LOG.get().defaultBlockState()
                         if (state.hasProperty(RotatedPillarBlock.AXIS) && newLog.hasProperty(RotatedPillarBlock.AXIS)) {
                             newLog = newLog.setValue(RotatedPillarBlock.AXIS, state.getValue(RotatedPillarBlock.AXIS))
                         }
-                        chunk.setBlockState(mutablePos, newLog, false)
-                        level.chunkSource.blockChanged(mutablePos.immutable())
+                        level.setBlock(mutablePos, newLog, 3)
                         changedAny = true
                         continue
                     }
 
-                    // 3. Цветы -> Скалковый цветок (верхнюю половинку высоких цветов убираем в воздух)
+                    // 3. Цветы -> Скалковый цветок
                     if (state.`is`(BlockTags.FLOWERS)) {
                         val isUpperHalf = state.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF) &&
                                 state.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
                         val replacement = if (isUpperHalf) Blocks.AIR.defaultBlockState() else ModBlocks.SCULK_FLOWER.get().defaultBlockState()
+                        level.setBlock(mutablePos, replacement, 3)
+                        changedAny = true
+                        continue
+                    }
+
+                    // 4. Трава, папоротники, кусты и подводная растительность -> Скалковая трава
+                    if (state.`is`(Blocks.SEAGRASS)) {
+                        val waterGrass = ModBlocks.SCULK_GRASS.get().defaultBlockState()
+                            .setValue(ru.rlyqaz.divinesouls.block.custom.SculkTallGrassBlock.WATERLOGGED, true)
+                        chunk.setBlockState(mutablePos, waterGrass, false)
+                        level.chunkSource.blockChanged(mutablePos.immutable())
+                        changedAny = true
+                        continue
+                    }
+                    if (state.`is`(Blocks.TALL_SEAGRASS)) {
+                        val isUpperHalf = state.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF) &&
+                                state.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
+                        val replacement = if (isUpperHalf) Blocks.WATER.defaultBlockState() else ModBlocks.SCULK_GRASS.get().defaultBlockState()
+                            .setValue(ru.rlyqaz.divinesouls.block.custom.SculkTallGrassBlock.WATERLOGGED, true)
                         chunk.setBlockState(mutablePos, replacement, false)
                         level.chunkSource.blockChanged(mutablePos.immutable())
                         changedAny = true
                         continue
                     }
-
-                    // 4. Трава, папоротники и кусты -> Скалковая трава (верхнюю половинку высокой травы/папоротника убираем в воздух)
+                    if (state.`is`(Blocks.KELP) || state.`is`(Blocks.KELP_PLANT)) {
+                        val belowState = chunk.getBlockState(mutablePos.below())
+                        val isBottom = !belowState.`is`(Blocks.KELP) && !belowState.`is`(Blocks.KELP_PLANT)
+                        val replacement = if (isBottom) ModBlocks.SCULK_GRASS.get().defaultBlockState()
+                            .setValue(ru.rlyqaz.divinesouls.block.custom.SculkTallGrassBlock.WATERLOGGED, true) else Blocks.WATER.defaultBlockState()
+                        chunk.setBlockState(mutablePos, replacement, false)
+                        level.chunkSource.blockChanged(mutablePos.immutable())
+                        changedAny = true
+                        continue
+                    }
                     if (isReplaceableFoliage(state)) {
                         val isUpperHalf = state.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF) &&
                                 state.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
@@ -246,8 +411,7 @@ object SculkInfectionManager {
 
                     // 5. Верхний дёрн -> Скалковый дёрн
                     if (state.`is`(Blocks.GRASS_BLOCK) || state.`is`(Blocks.PODZOL) || state.`is`(Blocks.MYCELIUM)) {
-                        chunk.setBlockState(mutablePos, ModBlocks.SCULK_GRASS_BLOCK.get().defaultBlockState(), false)
-                        level.chunkSource.blockChanged(mutablePos.immutable())
+                        level.setBlock(mutablePos, ModBlocks.SCULK_GRASS_BLOCK.get().defaultBlockState(), 3)
                         dirtConvertedCount = 0
                         changedAny = true
                         continue
@@ -255,9 +419,8 @@ object SculkInfectionManager {
 
                     // 6. До 3 блоков земли под дёрном -> Ванильный блок скалка (minecraft:sculk)
                     if (state.`is`(Blocks.DIRT) || state.`is`(Blocks.COARSE_DIRT) || state.`is`(Blocks.ROOTED_DIRT)) {
-                        if (dirtConvertedCount < 3) {
-                            chunk.setBlockState(mutablePos, Blocks.SCULK.defaultBlockState(), false)
-                            level.chunkSource.blockChanged(mutablePos.immutable())
+                        if (dirtConvertedCount in 0..2) {
+                            level.setBlock(mutablePos, Blocks.SCULK.defaultBlockState(), 3)
                             dirtConvertedCount++
                             changedAny = true
                         } else {
@@ -266,16 +429,36 @@ object SculkInfectionManager {
                         continue
                     }
 
+                    // 7. Пустыни, пустоши и голые скалы (песок, песчаник, терракота, камень, гравий) -> Ванильный блок скалка до 3 блоков вглубь
+                    if (isBarrenSurfaceBlock(state)) {
+                        if (barrenConvertedCount in 0..2) {
+                            level.setBlock(mutablePos, Blocks.SCULK.defaultBlockState(), 3)
+                            barrenConvertedCount++
+                            changedAny = true
+                        } else {
+                            break
+                        }
+                        continue
+                    }
                     if (state.isSolidRender(chunk, mutablePos)) {
                         break
                     }
                 }
             }
         }
-
         if (changedAny) {
             chunk.isUnsaved = true
         }
+    }
+
+    private fun isBarrenSurfaceBlock(state: BlockState): Boolean {
+        return state.`is`(BlockTags.SAND) ||
+                state.`is`(BlockTags.TERRACOTTA) ||
+                state.`is`(BlockTags.BASE_STONE_OVERWORLD) ||
+                state.`is`(Blocks.SANDSTONE) ||
+                state.`is`(Blocks.RED_SANDSTONE) ||
+                state.`is`(Blocks.GRAVEL) ||
+                state.`is`(Blocks.CLAY)
     }
 
     private fun isReplaceableFoliage(state: BlockState): Boolean {
@@ -355,6 +538,7 @@ object SculkInfectionManager {
                     1
                 }
         )
+
     }
 
     @SubscribeEvent

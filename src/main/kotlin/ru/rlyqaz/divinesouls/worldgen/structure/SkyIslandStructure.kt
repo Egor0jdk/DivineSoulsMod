@@ -170,6 +170,60 @@ class SkyIslandStructure(settings: StructureSettings) : Structure(settings) {
                     }
                 }
             }
+
+            // На верхних парящих островах в биоме dead_gloom формируем герметичный водоём Пепельной смолы в центре острова
+            val inDeadGloom = level.getBiome(center).unwrapKey().map { it.location().toString() == "divinesouls:dead_gloom" }.orElse(false)
+            if (inDeadGloom && random.nextFloat() < 0.70f) {
+                val tarState = ModBlocks.ASHEN_TAR_BLOCK.get().defaultBlockState()
+                val airState = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()
+                val poolR = (radius - 3).coerceIn(2, 4)
+                val poolDepth = 2
+                val rimY = center.y
+
+                for (wx in maxOf(box.minX(), center.x - poolR - 1)..minOf(box.maxX(), center.x + poolR + 1)) {
+                    for (wz in maxOf(box.minZ(), center.z - poolR - 1)..minOf(box.maxZ(), center.z + poolR + 1)) {
+                        val dx = wx - center.x
+                        val dz = wz - center.z
+                        val dSq = dx * dx + dz * dz
+                        if (dSq <= poolR * poolR) {
+                            // Расчищаем воздух над поверхностью смолы
+                            for (dy in 1..4) {
+                                val up = BlockPos(wx, rimY + dy, wz)
+                                if (!level.isEmptyBlock(up)) level.setBlock(up, airState, 2)
+                            }
+                            // Заливаем вязкую смолу строго внутри острова
+                            for (d in 0 until poolDepth) {
+                                val tarPos = BlockPos(wx, rimY - d, wz)
+                                level.setBlock(tarPos, tarState, 2)
+                                for (dir in net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                                    val wall = tarPos.relative(dir)
+                                    val wallSt = level.getBlockState(wall)
+                                    if (!wallSt.`is`(ModBlocks.ASHEN_TAR_BLOCK.get()) && !wallSt.blocksMotion()) {
+                                        level.setBlock(wall, slateState, 2)
+                                    }
+                                }
+                            }
+                            // Герметичное дно под смолой, чтобы она не протекала сквозь конус острова
+                            val bed = BlockPos(wx, rimY - poolDepth, wz)
+                            if (!level.getBlockState(bed).blocksMotion()) {
+                                level.setBlock(bed, slateState, 2)
+                            }
+                        } else if (dSq <= (poolR + 1) * (poolR + 1)) {
+                            // Укрепляем берег водоёма сланцем
+                            val rimPos = BlockPos(wx, rimY, wz)
+                            if (!level.getBlockState(rimPos).blocksMotion()) {
+                                level.setBlock(rimPos, slateState, 2)
+                            }
+                            for (ry in 1..4) {
+                                val aboveRim = rimPos.above(ry)
+                                if (!level.getBlockState(aboveRim).blocksMotion()) {
+                                    level.setBlock(aboveRim, airState, 2)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

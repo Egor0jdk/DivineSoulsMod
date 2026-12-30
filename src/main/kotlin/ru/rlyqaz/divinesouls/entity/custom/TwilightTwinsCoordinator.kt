@@ -141,11 +141,11 @@ object TwilightTwinsCoordinator {
             is TwilightTwinBowEntity -> twin.arenaCenter
             else -> null
         } ?: return
-        val floorY = anchor.y
+        val currentFloorY = maxOf(anchor.y, kotlin.math.floor(twin.y - 0.15).toInt())
         val box = twin.boundingBox.inflate(inflateXZ, 0.35, inflateXZ)
         val minX = kotlin.math.floor(box.minX).toInt()
         val maxX = kotlin.math.floor(box.maxX).toInt()
-        val minY = maxOf(floorY + 1, kotlin.math.floor(box.minY).toInt())
+        val minY = maxOf(currentFloorY + 1, kotlin.math.floor(box.minY + 0.25).toInt())
         val maxY = kotlin.math.floor(box.maxY).toInt()
         val minZ = kotlin.math.floor(box.minZ).toInt()
         val maxZ = kotlin.math.floor(box.maxZ).toInt()
@@ -167,28 +167,36 @@ object TwilightTwinsCoordinator {
         }
     }
 
-    private fun teleportEnragedToNearestBlockNearTarget(level: ServerLevel, twin: Monster, target: LivingEntity) {
-        val center = target.blockPosition()
+    private fun teleportEnragedToNearestBlockNearTarget(level: ServerLevel, twin: Monster, target: LivingEntity, sideOffset: Int = 0) {
+        val origin = target.blockPosition().offset(sideOffset, 0, -sideOffset)
         var bestPos: BlockPos? = null
         var bestDistSq = Double.MAX_VALUE
-        for (dx in -4..4) {
-            for (dz in -4..4) {
-                for (dy in -4..4) {
-                    val check = center.offset(dx, dy, dz)
-                    val below = check.below()
-                    if (!level.isEmptyBlock(below) && level.getBlockState(below).blocksMotion() &&
-                        level.isEmptyBlock(check) && level.isEmptyBlock(check.above())
-                    ) {
-                        val dSq = check.distSqr(center)
-                        if (dSq < bestDistSq) {
-                            bestDistSq = dSq
-                            bestPos = check
+
+        // Поиск ближайшей твёрдой площадки расширяющимися кольцами до R = 32 (на случай, если игрок висит над пропастью)
+        ringSearch@ for (r in 0..32 step 2) {
+            for (dx in -r..r) {
+                for (dz in -r..r) {
+                    if (kotlin.math.abs(dx) < r - 1 && kotlin.math.abs(dz) < r - 1) continue
+                    for (dy in 12 downTo -20) {
+                        val check = origin.offset(dx, dy, dz)
+                        val below = check.below()
+                        if (!level.isEmptyBlock(below) && level.getBlockState(below).blocksMotion() &&
+                            level.isEmptyBlock(check) && level.isEmptyBlock(check.above()) && level.isEmptyBlock(check.above(2))
+                        ) {
+                            val dSq = check.distSqr(origin)
+                            if (dSq < bestDistSq) {
+                                bestDistSq = dSq
+                                bestPos = check
+                            }
                         }
                     }
                 }
             }
+            if (bestPos != null) break@ringSearch
         }
-        val dest = bestPos ?: center
+
+        val anchor = (twin as? TwilightTwinAxeEntity)?.arenaCenter ?: (twin as? TwilightTwinBowEntity)?.arenaCenter
+        val dest = bestPos ?: anchor?.above() ?: origin
         twin.fallDistance = 0.0f
         twin.deltaMovement = net.minecraft.world.phys.Vec3.ZERO
         twin.teleportTo(dest.x + 0.5, dest.y + 0.1, dest.z + 0.5)
@@ -206,10 +214,28 @@ object TwilightTwinsCoordinator {
             else -> null
         }
         val target = self.target
-        if (enraged && target != null && isValidTwinTarget(target)) {
-            val fellIntoVoid = self.y < 15.0 || (anchor != null && self.y < anchor.y - 22.0)
-            if (fellIntoVoid) {
-                teleportEnragedToNearestBlockNearTarget(level, self, target)
+        if (enraged) {
+            if (target != null && isValidTwinTarget(target)) {
+                val fellIntoVoid = self.y < 15.0 || (anchor != null && self.y < anchor.y - 22.0)
+                val tooFarFromTarget = self.tickCount % 48 == 0 && self.distanceToSqr(target) > 28.0 * 28.0
+                if (fellIntoVoid || tooFarFromTarget) {
+                    val offset = if (self is TwilightTwinAxeEntity) -2 else 2
+                    teleportEnragedToNearestBlockNearTarget(level, self, target, offset)
+                }
+            } else {
+                val anyValidPlayerNearby = level.getEntitiesOfClass(Player::class.java, self.boundingBox.inflate(128.0)) {
+                    isValidTwinTarget(it)
+                }.isNotEmpty()
+                if (!anyValidPlayerNearby) {
+                    (self as? TwilightTwinAxeEntity)?.resetEnraged()
+                    (self as? TwilightTwinBowEntity)?.resetEnraged()
+                    if (anchor != null) {
+                        val ox = if (self is TwilightTwinAxeEntity) -3.5 else 4.5
+                        self.fallDistance = 0.0f
+                        self.deltaMovement = net.minecraft.world.phys.Vec3.ZERO
+                        self.teleportTo(anchor.x + ox, (anchor.y + 1).toDouble(), anchor.z + 0.5)
+                    }
+                }
             }
         }
 
@@ -346,7 +372,7 @@ object TwilightTwinsCoordinator {
                 is TwilightTwinBowEntity -> firstTwin.arenaCenter
                 else -> null
             }
-            if (anchor != null) {
+            if (anchor != null && !player.isCreative && !player.isSpectator) {
                 val dx = player.x - (anchor.x + 0.5)
                 val dz = player.z - (anchor.z + 0.5)
                 val horizDist = kotlin.math.sqrt(dx * dx + dz * dz)
@@ -362,6 +388,11 @@ object TwilightTwinsCoordinator {
                         }
                     }
                     if (triggeredNow) {
+                        for (m in cluster.values) {
+                            m.target = player
+                            val offset = if (m is TwilightTwinAxeEntity) -2 else 2
+                            teleportEnragedToNearestBlockNearTarget(level, m, player, offset)
+                        }
                         val bolt = LightningBolt(EntityType.LIGHTNING_BOLT, level)
                         bolt.moveTo(player.x, player.y, player.z)
                         bolt.setVisualOnly(true)
@@ -371,6 +402,21 @@ object TwilightTwinsCoordinator {
                                 .withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD),
                             true
                         )
+                    }
+                } else if (horizDist <= 52.0 && player.y >= anchor.y - 8.0) {
+                    for (m in cluster.values) {
+                        val wasEnraged = (m as? TwilightTwinAxeEntity)?.isEnraged() == true || (m as? TwilightTwinBowEntity)?.isEnraged() == true
+                        if (wasEnraged) {
+                            (m as? TwilightTwinAxeEntity)?.resetEnraged()
+                            (m as? TwilightTwinBowEntity)?.resetEnraged()
+                            val distFromIslandSq = m.position().distanceToSqr(anchor.x + 0.5, anchor.y + 1.0, anchor.z + 0.5)
+                            if (distFromIslandSq > 54.0 * 54.0) {
+                                val ox = if (m is TwilightTwinAxeEntity) -3.5 else 4.5
+                                m.fallDistance = 0.0f
+                                m.deltaMovement = net.minecraft.world.phys.Vec3.ZERO
+                                m.teleportTo(anchor.x + ox, (anchor.y + 1).toDouble(), anchor.z + 0.5)
+                            }
+                        }
                     }
                 }
             }

@@ -1,0 +1,9 @@
+{
+  "asset_name": "florabyss",
+  "description": {
+    "color": "#26A69A",
+    "translate": "trim_material.divinesouls.florabyss"
+  },
+  "ingredient": "divinesouls:florabyss_alloy",
+  "item_model_index": 0.14
+}

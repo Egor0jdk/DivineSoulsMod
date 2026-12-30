@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:end_crystal_ore",
+    "divinesouls:abyssal_ore",
+    "divinesouls:viridite_ore",
+    "divinesouls:deepslate_viridite_ore",
+    "divinesouls:somnite_ore",
+    "divinesouls:oneirite_ore"
+  ]
+}

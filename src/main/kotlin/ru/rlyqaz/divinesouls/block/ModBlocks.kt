@@ -27,7 +27,8 @@ object ModBlocks {
 
     // 1. Кристальная руда Энда
     val END_CRYSTAL_ORE: Supplier<Block> = registerBlock("end_crystal_ore") {
-        Block(
+        DropExperienceBlock(
+            net.minecraft.util.valueproviders.UniformInt.of(3, 7),
             BlockBehaviour.Properties.of()
                 .destroyTime(12.0f)
                 .explosionResistance(6.0f)
@@ -475,7 +476,8 @@ object ModBlocks {
 
     // Руда Абиссалита (генерируется в массивах Камня Бездны, требует кирку из Самоцвета Энда)
     val ABYSSAL_ORE: Supplier<Block> = registerBlock("abyssal_ore") {
-        Block(
+        DropExperienceBlock(
+            net.minecraft.util.valueproviders.UniformInt.of(3, 6),
             BlockBehaviour.Properties.of()
                 .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLUE)
                 .strength(8.0f, 12.0f)
@@ -614,7 +616,8 @@ object ModBlocks {
 
     // Виридитовая руда (появляется в недрах джунглей после победы над Мех-Визером)
     val VIRIDITE_ORE: Supplier<Block> = registerBlock("viridite_ore") {
-        Block(
+        DropExperienceBlock(
+            net.minecraft.util.valueproviders.UniformInt.of(3, 6),
             BlockBehaviour.Properties.of()
                 .mapColor(net.minecraft.world.level.material.MapColor.EMERALD)
                 .strength(8.0f, 12.0f)
@@ -626,7 +629,8 @@ object ModBlocks {
 
     // Глубинносланцевая виридитовая руда
     val DEEPSLATE_VIRIDITE_ORE: Supplier<Block> = registerBlock("deepslate_viridite_ore") {
-        Block(
+        DropExperienceBlock(
+            net.minecraft.util.valueproviders.UniformInt.of(4, 7),
             BlockBehaviour.Properties.of()
                 .mapColor(net.minecraft.world.level.material.MapColor.EMERALD)
                 .strength(9.5f, 12.0f)
@@ -940,7 +944,8 @@ object ModBlocks {
     // РУДА И БЛОКИ СОМНИТА И ОБОГАЩЁННОГО АБИССАЛИТА
     // ====================================================================
     val SOMNITE_ORE: Supplier<Block> = registerBlock("somnite_ore") {
-        Block(
+        DropExperienceBlock(
+            net.minecraft.util.valueproviders.UniformInt.of(4, 8),
             BlockBehaviour.Properties.of()
                 .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA)
                 .strength(8.5f, 12.0f)
@@ -1385,6 +1390,30 @@ object ModBlocks {
     val POLISHED_MIDNIGHT_SLATE_WALL: Supplier<Block> = registerBlock("polished_midnight_slate_wall") {
         WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_MIDNIGHT_SLATE.get()))
     }
+
+    // Вязкая Пепельная смола (жидкость Усопших земель и Dead Gloom)
+    val ASHEN_TAR_BLOCK: Supplier<LiquidBlock> = REGISTRY.register("ashen_tar_block", Supplier {
+        object : LiquidBlock(
+            ru.rlyqaz.divinesouls.fluid.ModFluids.ASHEN_TAR_SOURCE.get(),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .noLootTable()
+        ) {
+            override fun entityInside(
+                state: BlockState,
+                level: net.minecraft.world.level.Level,
+                pos: BlockPos,
+                entity: net.minecraft.world.entity.Entity
+            ) {
+                val dm = entity.deltaMovement
+                entity.deltaMovement = net.minecraft.world.phys.Vec3(dm.x * 0.56, dm.y, dm.z * 0.56)
+                if (!level.isClientSide && entity is net.minecraft.world.entity.LivingEntity && entity.tickCount % 20 == 0) {
+                    entity.addEffect(net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 50, 0, false, true))
+                }
+                super.entityInside(state, level, pos, entity)
+            }
+        }
+    })
 
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)

@@ -88,6 +88,15 @@ class TwilightTwinBowEntity(
     fun isPhaseTwo(): Boolean = entityData.get(PHASE_TWO)
     fun isEnraged(): Boolean = entityData.get(ENRAGED)
 
+    fun resetEnraged() {
+        if (!isEnraged()) return
+        entityData.set(ENRAGED, false)
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = if (isPhaseTwo()) 0.41 else 0.35
+        getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 16.0
+        getAttribute(Attributes.ARMOR)?.baseValue = 12.0
+        getAttribute(Attributes.ARMOR_TOUGHNESS)?.baseValue = 6.0
+    }
+
     fun enterEnraged(serverLevel: ServerLevel) {
         if (isEnraged()) return
         entityData.set(ENRAGED, true)

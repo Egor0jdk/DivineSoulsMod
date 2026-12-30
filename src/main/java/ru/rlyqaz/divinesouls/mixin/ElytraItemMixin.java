@@ -42,6 +42,13 @@ public abstract class ElytraItemMixin extends Item {
         }
     }
 
+    @Inject(method = "isFlyEnabled", at = @At("HEAD"), cancellable = true)
+    private static void divinesouls$alwaysFlyEnabled(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (stack.is(Items.ELYTRA)) {
+            cir.setReturnValue(true);
+        }
+    }
+
     @Inject(method = "isValidRepairItem", at = @At("HEAD"), cancellable = true)
     private void divinesouls$blockAnvilRepair(ItemStack toRepair, ItemStack repair, CallbackInfoReturnable<Boolean> cir) {
         if (toRepair.is(Items.ELYTRA)) {

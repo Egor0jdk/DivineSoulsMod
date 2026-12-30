@@ -236,6 +236,72 @@ class AshenLandsFeature(codec: Codec<NoneFeatureConfiguration>) : Feature<NoneFe
             }
         }
 
+        // 7.5. Небольшие озёра вязкой Пепельной смолы с каменным бордюром и защитой от висячих краёв
+        if (surfaceSpots.isNotEmpty() && random.nextFloat() < 0.45f) {
+            val tarState = ModBlocks.ASHEN_TAR_BLOCK.get().defaultBlockState()
+            val candidate = surfaceSpots[random.nextInt(surfaceSpots.size)]
+            val lx = candidate.x and 15
+            val lz = candidate.z and 15
+            if (lx in 4..11 && lz in 4..11) {
+                val rx = 3 + random.nextInt(2)
+                val rz = 3 + random.nextInt(2)
+                val maxDepth = 2 + random.nextInt(2)
+                // Лёгкая проверка: центр и 4 кардинальные точки должны иметь опору под собой, чтобы озеро не висело в пустоте
+                val hasGroundSupport = level.getBlockState(candidate.below(2)).blocksMotion() &&
+                    level.getBlockState(candidate.offset(rx, -1, 0)).blocksMotion() &&
+                    level.getBlockState(candidate.offset(-rx, -1, 0)).blocksMotion() &&
+                    level.getBlockState(candidate.offset(0, -1, rz)).blocksMotion() &&
+                    level.getBlockState(candidate.offset(0, -1, -rz)).blocksMotion()
+
+                if (hasGroundSupport) {
+                    for (dx in -(rx + 1)..(rx + 1)) {
+                        for (dz in -(rz + 1)..(rz + 1)) {
+                            val norm = (dx.toDouble() / rx) * (dx.toDouble() / rx) +
+                                (dz.toDouble() / rz) * (dz.toDouble() / rz)
+                            val jitter = (random.nextDouble() - 0.5) * 0.25
+                            if (norm + jitter <= 1.0) {
+                                val depth = ((1.0 - norm) * maxDepth + 1.0).toInt().coerceIn(1, maxDepth)
+                                for (dy in 1..5) {
+                                    val airAbove = BlockPos(candidate.x + dx, candidate.y + dy, candidate.z + dz)
+                                    if (!level.isEmptyBlock(airAbove)) level.setBlock(airAbove, Blocks.AIR.defaultBlockState(), 2)
+                                }
+                                for (d in 0 until depth) {
+                                    val tarPos = BlockPos(candidate.x + dx, candidate.y - d, candidate.z + dz)
+                                    level.setBlock(tarPos, tarState, 2)
+                                    for (dir in Direction.Plane.HORIZONTAL) {
+                                        val wallPos = tarPos.relative(dir)
+                                        val wallSt = level.getBlockState(wallPos)
+                                        if (!wallSt.`is`(ModBlocks.ASHEN_TAR_BLOCK.get()) && !wallSt.blocksMotion()) {
+                                            level.setBlock(wallPos, tuffState, 2)
+                                            for (wy in 1..4) {
+                                                val aboveWall = wallPos.above(wy)
+                                                if (!level.getBlockState(aboveWall).blocksMotion()) {
+                                                    level.setBlock(aboveWall, Blocks.AIR.defaultBlockState(), 2)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                val bedPos = BlockPos(candidate.x + dx, candidate.y - depth, candidate.z + dz)
+                                if (!level.getBlockState(bedPos).blocksMotion()) level.setBlock(bedPos, tuffState, 2)
+                            } else if (norm <= 1.45) {
+                                val bankPos = BlockPos(candidate.x + dx, candidate.y, candidate.z + dz)
+                                if (level.getBlockState(bankPos).`is`(ModBlocks.ASHEN_TURF.get()) && random.nextFloat() < 0.55f) {
+                                    level.setBlock(bankPos, tuffState, 2)
+                                    for (by in 1..4) {
+                                        val aboveBank = bankPos.above(by)
+                                        if (!level.getBlockState(aboveBank).blocksMotion()) {
+                                            level.setBlock(aboveBank, Blocks.AIR.defaultBlockState(), 2)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // 8. Финальная зачистка кустов и роз на туфе/камне по всему чанку (включая границы соседних чанков)
         for (dx in -2..17) {
             for (dz in -2..17) {

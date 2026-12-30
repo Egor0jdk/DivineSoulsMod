@@ -56,7 +56,7 @@ class FallenApostleEntity(
         fun createAttributes(): AttributeSupplier.Builder {
             return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 88.0)
-                .add(Attributes.FLYING_SPEED, 0.72)
+                .add(Attributes.FLYING_SPEED, 1.15)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
                 .add(Attributes.ATTACK_DAMAGE, 16.0)
                 .add(Attributes.ARMOR, 8.0)
@@ -108,6 +108,11 @@ class FallenApostleEntity(
         this.targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Player::class.java, true))
     }
 
+    override fun canBeAffected(effectInstance: net.minecraft.world.effect.MobEffectInstance): Boolean {
+        if (effectInstance.`is`(net.minecraft.world.effect.MobEffects.WITHER)) return false
+        return super.canBeAffected(effectInstance)
+    }
+
     override fun aiStep() {
         super.aiStep()
         if (level().isClientSide && random.nextInt(2) == 0) {
@@ -142,7 +147,7 @@ class FallenApostleEntity(
     override fun getVoicePitch(): Float = 0.72f
 
     private class ApostleCombatGoal(private val apostle: FallenApostleEntity) : Goal() {
-        private var volleyCooldown = 40
+        private var volleyCooldown = 25
         private var dashCooldown = 95
         private var dashTicks = 0
         private var dashDir = Vec3.ZERO
@@ -185,8 +190,13 @@ class FallenApostleEntity(
             apostle.lookControl.setLookAt(target, 35.0f, 35.0f)
             val distSq = apostle.distanceToSqr(target)
 
-            if (distSq > 100.0) {
-                apostle.moveControl.setWantedPosition(target.x, target.y + 1.8, target.z, 1.35)
+            if (distSq > 64.0) {
+                apostle.moveControl.setWantedPosition(target.x, target.y + 1.8, target.z, 1.85)
+                val chaseVec = Vec3(target.x - apostle.x, (target.y + 1.6) - apostle.y, target.z - apostle.z)
+                if (chaseVec.lengthSqr() > 0.01) {
+                    val desired = chaseVec.normalize().scale(0.46)
+                    apostle.deltaMovement = apostle.deltaMovement.scale(0.65).add(desired.scale(0.35))
+                }
             } else if (distSq < 20.0) {
                 val away = apostle.position().subtract(target.position()).normalize()
                 apostle.moveControl.setWantedPosition(apostle.x + away.x * 5.0, target.y + 2.0, apostle.z + away.z * 5.0, 1.25)
@@ -208,7 +218,7 @@ class FallenApostleEntity(
             }
 
             if (volleyCooldown == 0 && distSq <= 576.0 && apostle.sensing.hasLineOfSight(target)) {
-                volleyCooldown = 60
+                volleyCooldown = 50
                 castSoulTwinVolley(serverLevel, target)
             }
         }
@@ -217,9 +227,10 @@ class FallenApostleEntity(
             val start = Vec3(apostle.x, apostle.eyeY - 0.2, apostle.z)
             val toTarget = Vec3(target.x - start.x, target.getY(0.5) - start.y, target.z - start.z).normalize()
             val side = toTarget.cross(Vec3(0.0, 1.0, 0.0)).normalize()
+            val upAxis = if (side.lengthSqr() > 0.001) side.cross(toTarget).normalize() else Vec3(0.0, 1.0, 0.0)
 
-            for (spread in listOf(-0.12, 0.12)) {
-                val dir = toTarget.add(side.scale(spread)).normalize()
+            for (vSpread in listOf(0.0, 0.13)) {
+                val dir = toTarget.add(upAxis.scale(vSpread)).normalize()
                 val fireball = object : SmallFireball(level, apostle, dir.scale(1.05)) {
                     override fun onHitEntity(result: net.minecraft.world.phys.EntityHitResult) {
                         super.onHitEntity(result)

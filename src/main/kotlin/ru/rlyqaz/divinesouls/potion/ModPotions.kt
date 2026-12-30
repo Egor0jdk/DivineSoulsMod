@@ -58,6 +58,19 @@ object ModPotions {
     val POTIONS: DeferredRegister<Potion> =
         DeferredRegister.create(Registries.POTION, DivineSoulsMod.MOD_ID)
 
+    class SpelunkerEffect : MobEffect(MobEffectCategory.BENEFICIAL, 0x26D9E5)
+
+    val SPELUNKER_EFFECT: Holder<MobEffect> =
+        MOB_EFFECTS.register("spelunker", java.util.function.Supplier { SpelunkerEffect() })
+
+    val SPELUNKER_POTION: Holder<Potion> = POTIONS.register("spelunker_potion", java.util.function.Supplier {
+        Potion(MobEffectInstance(SPELUNKER_EFFECT, 2400, 0))
+    })
+
+    val LONG_SPELUNKER_POTION: Holder<Potion> = POTIONS.register("long_spelunker_potion", java.util.function.Supplier {
+        Potion("spelunker_potion", MobEffectInstance(SPELUNKER_EFFECT, 5400, 0))
+    })
+
     val INSTANT_MANA_EFFECT: Holder<MobEffect> =
         MOB_EFFECTS.register("instant_mana", java.util.function.Supplier { InstantManaEffect() })
 
@@ -113,5 +126,8 @@ object ModPotions {
         builder.addMix(Potions.AWKWARD, ru.rlyqaz.divinesouls.item.ModItems.DREAM_PAW.get(), DREAMER_POTION)
         builder.addMix(DREAMER_POTION, Items.REDSTONE, LONG_DREAMER_POTION)
         builder.addMix(DREAMER_POTION, Items.GLOWSTONE_DUST, STRONG_DREAMER_POTION)
+
+        builder.addMix(Potions.AWKWARD, ru.rlyqaz.divinesouls.item.ModItems.BURNING_SOUL.get(), SPELUNKER_POTION)
+        builder.addMix(SPELUNKER_POTION, Items.REDSTONE, LONG_SPELUNKER_POTION)
     }
 }

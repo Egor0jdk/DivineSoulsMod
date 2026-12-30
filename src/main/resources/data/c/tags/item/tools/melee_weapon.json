@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:end_crystal_sword",
+    "divinesouls:end_crystal_axe",
+    "divinesouls:enriched_abyssalite_sword",
+    "divinesouls:enriched_abyssalite_axe",
+    "divinesouls:oneirite_sword",
+    "divinesouls:oneirite_axe",
+    "divinesouls:eternity_greatsword",
+    "divinesouls:viridite_battleaxe",
+    "divinesouls:wither_mace",
+    "divinesouls:spiked_stone_club",
+    "divinesouls:light_spear",
+    "divinesouls:infernal_pitchfork",
+    "divinesouls:poison_throwing_dagger",
+    "divinesouls:florabyss_throwing_knife"
+  ]
+}

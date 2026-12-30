@@ -4,9 +4,9 @@
   "spawners": [
     {
       "type": "divinesouls:sorrow_wraith",
-      "weight": 80,
+      "weight": 75,
       "minCount": 2,
-      "maxCount": 4
+      "maxCount": 3
     }
   ]
 }

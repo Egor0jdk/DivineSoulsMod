@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/leather_chestplate",
+    "layer1": "minecraft:item/leather_chestplate_overlay"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "trim_type": 0.1
+      },
+      "model": "minecraft:item/leather_chestplate_quartz_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.11
+      },
+      "model": "minecraft:item/leather_chestplate_end_crystal_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.12
+      },
+      "model": "minecraft:item/leather_chestplate_abyssal_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.13
+      },
+      "model": "minecraft:item/leather_chestplate_viridite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.14
+      },
+      "model": "minecraft:item/leather_chestplate_florabyss_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.15
+      },
+      "model": "minecraft:item/leather_chestplate_somnite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.16
+      },
+      "model": "minecraft:item/leather_chestplate_enriched_abyssalite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.17
+      },
+      "model": "minecraft:item/leather_chestplate_oneirite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.2
+      },
+      "model": "minecraft:item/leather_chestplate_iron_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.3
+      },
+      "model": "minecraft:item/leather_chestplate_netherite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.4
+      },
+      "model": "minecraft:item/leather_chestplate_redstone_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.5
+      },
+      "model": "minecraft:item/leather_chestplate_copper_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.6
+      },
+      "model": "minecraft:item/leather_chestplate_gold_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.7
+      },
+      "model": "minecraft:item/leather_chestplate_emerald_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.8
+      },
+      "model": "minecraft:item/leather_chestplate_diamond_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.9
+      },
+      "model": "minecraft:item/leather_chestplate_lapis_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 1.0
+      },
+      "model": "minecraft:item/leather_chestplate_amethyst_trim"
+    }
+  ]
+}

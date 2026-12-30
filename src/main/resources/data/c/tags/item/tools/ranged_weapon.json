@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:fire_bow",
+    "divinesouls:twilight_greatbow",
+    "divinesouls:florabyss_crossbow",
+    "divinesouls:oneirite_crossbow",
+    "divinesouls:infernal_pitchfork",
+    "divinesouls:poison_throwing_dagger",
+    "divinesouls:florabyss_throwing_knife"
+  ]
+}

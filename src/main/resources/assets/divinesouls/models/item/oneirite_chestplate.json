@@ -12,6 +12,48 @@
     },
     {
       "predicate": {
+        "trim_type": 0.11
+      },
+      "model": "divinesouls:item/oneirite_chestplate_end_crystal_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.12
+      },
+      "model": "divinesouls:item/oneirite_chestplate_abyssal_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.13
+      },
+      "model": "divinesouls:item/oneirite_chestplate_viridite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.14
+      },
+      "model": "divinesouls:item/oneirite_chestplate_florabyss_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.15
+      },
+      "model": "divinesouls:item/oneirite_chestplate_somnite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.16
+      },
+      "model": "divinesouls:item/oneirite_chestplate_enriched_abyssalite_trim"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.17
+      },
+      "model": "divinesouls:item/oneirite_chestplate_oneirite_trim"
+    },
+    {
+      "predicate": {
         "trim_type": 0.2
       },
       "model": "divinesouls:item/oneirite_chestplate_iron_trim"

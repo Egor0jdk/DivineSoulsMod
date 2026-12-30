@@ -33,9 +33,9 @@ object WingsFlightHandler {
         val hasBackDash: Boolean
     ) {
         NONE(0, 0.0, false, false),
-        WIND(40, 0.22, false, false),
-        ELYTRA(100, 0.28, true, false),
-        PHANTOM(180, 0.36, true, true)
+        WIND(34, 0.22, false, false),
+        ELYTRA(92, 0.28, true, false),
+        PHANTOM(170, 0.36, true, true)
     }
 
     fun getEquippedWingTier(player: Player): WingTier {
@@ -156,15 +156,21 @@ object WingsFlightHandler {
             }
 
             val uuid = player.uuid
+            if (player.abilities.flying) {
+                flightTicksMap[uuid] = tier.maxTicks
+                return
+            }
             if (player.onGround() || player.isInWater || player.isInLava) {
                 flightTicksMap[uuid] = tier.maxTicks
             } else if (options.keyJump.isDown) {
                 val remaining = flightTicksMap.getOrDefault(uuid, 0)
                 val motion = player.deltaMovement
                 if (remaining != 0) {
-                    player.deltaMovement = Vec3(motion.x, tier.liftSpeed, motion.z)
-                    flightTicksMap[uuid] = remaining - 1
-                } else if (motion.y < -0.08) {
+                    if (motion.y in -10.0..tier.liftSpeed) {
+                        player.deltaMovement = Vec3(motion.x, tier.liftSpeed, motion.z)
+                        flightTicksMap[uuid] = remaining - 1
+                    }
+                } else if (motion.y in -10.0..-0.08) {
                     player.deltaMovement = Vec3(motion.x, -0.08, motion.z)
                 }
             }

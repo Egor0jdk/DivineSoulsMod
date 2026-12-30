@@ -6,5 +6,6 @@
     "top": "divinesouls:block/midnight_grass_block_top",
     "side": "divinesouls:block/midnight_dirt",
     "overlay": "divinesouls:block/midnight_grass_block_side"
-  }
+  },
+  "render_type": "minecraft:cutout_mipped"
 }

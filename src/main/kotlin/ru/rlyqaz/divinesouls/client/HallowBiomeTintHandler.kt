@@ -84,6 +84,26 @@ object HallowBiomeTintHandler {
         }
     }
 
+    @JvmStatic
+    fun modifyWaterColor(pos: BlockPos, baseWaterColor: Int): Int {
+        if (!clientHardmode) return baseWaterColor
+        // Сэмплируем с широким сглаживанием по горизонтали, чтобы исключить ступеньки на границах чанков и рек
+        val w0 = getHallowWeight(pos.x, pos.y, pos.z)
+        val w1 = getHallowWeight(pos.x + 6, pos.y, pos.z)
+        val w2 = getHallowWeight(pos.x - 6, pos.y, pos.z)
+        val w3 = getHallowWeight(pos.x, pos.y, pos.z + 6)
+        val w4 = getHallowWeight(pos.x, pos.y, pos.z - 6)
+        val smoothWeight = (w0 * 2.0f + w1 + w2 + w3 + w4) / 6.0f
+        if (smoothWeight <= 0.005f) return baseWaterColor
+
+        val wave = (pos.x * 0.0075 + pos.z * 0.0065) +
+            kotlin.math.sin(pos.x * 0.016) * 0.25 +
+            kotlin.math.cos(pos.z * 0.016) * 0.25
+        val hue = (((wave % 1.0) + 1.0) % 1.0).toFloat()
+        val rainbowRgb = java.awt.Color.HSBtoRGB(hue, 0.54f, 0.98f) and 0x00FFFFFF
+        return lerpColor(baseWaterColor, rainbowRgb, smoothWeight)
+    }
+
     private fun getHallowWeight(x: Int, y: Int, z: Int): Float {
         val mc = Minecraft.getInstance()
         val clientLevel = mc.level ?: return 0.0f

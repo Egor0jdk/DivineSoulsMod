@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:trident",
+    "divinesouls:infernal_pitchfork",
+    "divinesouls:poison_throwing_dagger",
+    "divinesouls:florabyss_throwing_knife"
+  ]
+}

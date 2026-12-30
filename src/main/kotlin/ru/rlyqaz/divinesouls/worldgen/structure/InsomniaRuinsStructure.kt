@@ -136,6 +136,35 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
             val charredLog = ModBlocks.CHARRED_LOG.get().defaultBlockState()
             val leaves = ModBlocks.MIDNIGHT_LEAVES.get().defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)
             val air = Blocks.AIR.defaultBlockState()
+            fun isProtectedStructureBlock(st: net.minecraft.world.level.block.state.BlockState): Boolean {
+                return st.`is`(ModBlocks.DREAMER_ALTAR.get()) ||
+                    st.`is`(ModBlocks.TWIN_ALTAR.get()) ||
+                    st.`is`(ModBlocks.DREAM_CHEST.get()) ||
+                    st.`is`(ModBlocks.DREAM_SEAL_BARRIER.get()) ||
+                    st.`is`(ModBlocks.ALLEY_PORTAL_FRAME.get()) ||
+                    st.`is`(ModBlocks.REINFORCED_DREAMSLATE.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICKS.get()) ||
+                    st.`is`(ModBlocks.CRACKED_MIDNIGHT_BRICKS.get()) ||
+                    st.`is`(ModBlocks.CHISELED_MIDNIGHT_BRICKS.get()) ||
+                    st.`is`(ModBlocks.POLISHED_MIDNIGHT_SLATE.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_PILLAR.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICK_STAIRS.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICK_SLAB.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICK_WALL.get()) ||
+                    st.`is`(Blocks.SOUL_LANTERN) ||
+                    st.`is`(Blocks.SHROOMLIGHT)
+            }
+            for (px in listOf(-6, 0, 6)) {
+                for (pz in listOf(-6, 0, 6)) {
+                    for (py in -3..4) {
+                        val probe = center.offset(px, py, pz)
+                        if (box.isInside(probe) && isProtectedStructureBlock(level.getBlockState(probe))) {
+                            return
+                        }
+                    }
+                }
+            }
+
 
             fun toWorld(lx: Int, ly: Int, lz: Int): BlockPos {
                 val (rx, rz) = when (rot and 3) {
@@ -168,7 +197,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                 ) {
                     return
                 }
-                level.setBlock(p, state, 2)
+                if (!isProtectedStructureBlock(level.getBlockState(p))) level.setBlock(p, state, 2)
             }
 
             fun anchorFoundation(lx: Int, lz: Int, topLocalY: Int) {
@@ -176,15 +205,15 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                     val p = toWorld(lx, dy, lz)
                     if (!box.isInside(p)) return
                     if (dy != topLocalY && level.getBlockState(p).isSolidRender(level, p)) break
-                    level.setBlock(p, pickStone(random), 2)
+                    if (!isProtectedStructureBlock(level.getBlockState(p))) level.setBlock(p, pickStone(random), 2)
                 }
             }
 
             fun placeLootChest(lx: Int, ly: Int, lz: Int, facing: Direction) {
                 val p = toWorld(lx, ly, lz)
                 if (!box.isInside(p)) return
-                level.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 2)
-                level.setBlock(p.above(), air, 2)
+                if (!isProtectedStructureBlock(level.getBlockState(p))) level.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 2)
+                if (!isProtectedStructureBlock(level.getBlockState(p.above()))) level.setBlock(p.above(), air, 2)
                 (level.getBlockEntity(p) as? RandomizableContainerBlockEntity)?.setLootTable(RUINS_LOOT, random.nextLong())
             }
 
@@ -297,7 +326,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                         if (random.nextFloat() < 0.45f) level.setBlock(above, leaves, 2)
                         else level.setBlock(above, slabBot, 2)
                     } else {
-                        level.setBlock(above, slabBot, 2)
+                        if (!isProtectedStructureBlock(level.getBlockState(above))) level.setBlock(above, slabBot, 2)
                     }
                 }
             }
@@ -314,7 +343,7 @@ class InsomniaRuinsStructure(settings: StructureSettings) : Structure(settings) 
                                 val neighborPos = wPos.relative(dir)
                                 updated = updated.updateShape(dir, level.getBlockState(neighborPos), level, wPos, neighborPos)
                             }
-                            level.setBlock(wPos, updated, 2)
+                            if (!isProtectedStructureBlock(level.getBlockState(wPos))) level.setBlock(wPos, updated, 2)
                         }
                     }
                 }

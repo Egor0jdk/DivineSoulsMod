@@ -9,7 +9,7 @@ object ModItemTier {
 
     // Твой оригинальный Кристальный Тир Энда (Сильнее и быстрее Незерита!)
     val END_CRYSTAL: SimpleTier = SimpleTier(
-        BlockTags.INCORRECT_FOR_NETHERITE_TOOL, // Уровень добычи 4 (копает абсолютно всё в игре)
+        ru.rlyqaz.divinesouls.util.ModTags.Blocks.INCORRECT_FOR_END_CRYSTAL_TOOL, // Уровень добычи 4 (копает абсолютно всё в игре)
         3000,        // Прочность (maxUses)
         12.0f,       // Скорость копания (efficiency) — у ванильного незерита всего 9.0!
         7.0f,        // Бонус урона материала (attackDamage)
@@ -18,7 +18,7 @@ object ModItemTier {
     )
 
     val ENRICHED_ABYSSALITE: SimpleTier = SimpleTier(
-        BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+        ru.rlyqaz.divinesouls.util.ModTags.Blocks.INCORRECT_FOR_ENRICHED_ABYSSALITE_TOOL,
         5200,
         18.0f,
         11.5f,

@@ -25,6 +25,7 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.ICE_CORE.get())
                 output.accept(ModItems.ANCIENT_EYE.get())
                 output.accept(ModItems.ANCIENT_EYE_SHARD.get())
+                output.accept(ModItems.NETHERITE_TEMPLATE_SHARD.get())
                 output.accept(ModItems.WITHER_BONE.get())
                 output.accept(ModItems.WITHER_SEAL.get())
                 output.accept(ModItems.DEEPSLATE_PLATE.get())
@@ -88,6 +89,8 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.END_CRYSTAL_UPGRADE_SMITHING_TEMPLATE.get())
                 output.accept(ModItems.ENRICHED_ABYSSALITE_UPGRADE_SMITHING_TEMPLATE.get())
                 output.accept(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get())
+                output.accept(ModItems.ENCHANTED_POUCH.get())
+                output.accept(ModItems.ASHEN_TAR_BUCKET.get())
                 output.accept(ModItems.CREATION_FRAGMENT.get())
                 output.accept(ModItems.WARDEN_SOUL.get())
                 output.accept(ModItems.SOUL_OF_FLIGHT.get())
@@ -160,6 +163,14 @@ object ModCreativeModeTabs {
                 ))
 
                 // Стрелы Сновидца (I и II)
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.TIPPED_ARROW,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.SPELUNKER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.TIPPED_ARROW,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_SPELUNKER_POTION
+                ))
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
                     net.minecraft.world.item.Items.TIPPED_ARROW,
                     ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION
@@ -443,6 +454,14 @@ object ModCreativeModeTabs {
                 // Обычные зелья Сновидца (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
                     net.minecraft.world.item.Items.POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.SPELUNKER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_SPELUNKER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.POTION,
                     ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION
                 ))
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
@@ -467,6 +486,14 @@ object ModCreativeModeTabs {
                 // Взрывные зелья Сновидца (I и II)
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
                     net.minecraft.world.item.Items.SPLASH_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.SPELUNKER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.SPLASH_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_SPELUNKER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.SPLASH_POTION,
                     ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION
                 ))
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
@@ -489,6 +516,14 @@ object ModCreativeModeTabs {
                 ))
 
                 // Туманные зелья Сновидца (I и II)
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.LINGERING_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.SPELUNKER_POTION
+                ))
+                output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                    net.minecraft.world.item.Items.LINGERING_POTION,
+                    ru.rlyqaz.divinesouls.potion.ModPotions.LONG_SPELUNKER_POTION
+                ))
                 output.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(
                     net.minecraft.world.item.Items.LINGERING_POTION,
                     ru.rlyqaz.divinesouls.potion.ModPotions.DREAMER_POTION

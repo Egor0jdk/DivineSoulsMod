@@ -1,0 +1,9 @@
+{
+  "asset_name": "end_crystal",
+  "description": {
+    "color": "#E056FD",
+    "translate": "trim_material.divinesouls.end_crystal"
+  },
+  "ingredient": "divinesouls:end_crystal_gem",
+  "item_model_index": 0.11
+}

@@ -30,6 +30,96 @@ object ModCommonEvents {
         }
     }
 
+    // Анти-лава для Гастов: не даём им нырять в лаву и подтягиваем ближе при сильном удалении
+    @SubscribeEvent
+    fun onGhastTick(event: net.neoforged.neoforge.event.tick.EntityTickEvent.Post) {
+        val ghast = event.entity as? Ghast ?: return
+        if (ghast.level().isClientSide) return
+
+        val belowPos = ghast.blockPosition().below()
+        val nearLava = ghast.isInLava || !ghast.level().getFluidState(ghast.blockPosition()).isEmpty ||
+            !ghast.level().getFluidState(belowPos).isEmpty || !ghast.level().getFluidState(belowPos.below()).isEmpty
+        if (nearLava) {
+            val cur = ghast.deltaMovement
+            ghast.deltaMovement = net.minecraft.world.phys.Vec3(cur.x, maxOf(cur.y, 0.34), cur.z)
+            ghast.hasImpulse = true
+            val rnd = ghast.random
+            val wx = ghast.x + (rnd.nextDouble() - 0.5) * 16.0
+            val wy = ghast.y + 7.0 + rnd.nextDouble() * 5.0
+            val wz = ghast.z + (rnd.nextDouble() - 0.5) * 16.0
+            ghast.moveControl.setWantedPosition(wx, wy, wz, 1.0)
+        }
+
+        val target = ghast.target
+        if (target != null && target.isAlive && ghast.tickCount % 15 == 0) {
+            val distSq = ghast.distanceToSqr(target)
+            if (distSq in 676.0..4096.0) {
+                val toPlayer = net.minecraft.world.phys.Vec3(
+                    target.x - ghast.x,
+                    (target.y + 4.5) - ghast.y,
+                    target.z - ghast.z
+                ).normalize()
+                ghast.deltaMovement = ghast.deltaMovement.add(toPlayer.scale(0.22))
+                ghast.hasImpulse = true
+            }
+        }
+    }
+
+    // Помечаем Слезу гаста при выпадении именно с убитого Гаста
+    @SubscribeEvent
+    fun onGhastDropsMarkTear(event: net.neoforged.neoforge.event.entity.living.LivingDropsEvent) {
+        if (event.entity.level().isClientSide || event.entity !is Ghast) return
+        for (drop in event.drops) {
+            if (drop.item.`is`(net.minecraft.world.item.Items.GHAST_TEAR)) {
+                drop.persistentData.putBoolean("ds_ghast_drop", true)
+            }
+        }
+    }
+
+    private fun isFireproofLavaFloatingDrop(itemEntity: net.minecraft.world.entity.item.ItemEntity): Boolean {
+        val stack = itemEntity.item
+        if (stack.`is`(ModItems.DEMONIC_ASH.get())) return true
+        return stack.`is`(net.minecraft.world.item.Items.GHAST_TEAR) && itemEntity.persistentData.getBoolean("ds_ghast_drop")
+    }
+
+    // Несгораемость в огне/лаве для Слезы гаста (выпавшей с Гаста) и Демонического пепла
+    @SubscribeEvent
+    fun onNetherDropFireImmunity(event: net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent) {
+        val itemEntity = event.entity as? net.minecraft.world.entity.item.ItemEntity ?: return
+        if (isFireproofLavaFloatingDrop(itemEntity)) {
+            if (event.source.`is`(net.minecraft.tags.DamageTypeTags.IS_FIRE)) {
+                event.isInvulnerable = true
+            }
+        }
+    }
+
+    // Плавное всплытие и удержание на глади лавы без дёрганья для Слезы гаста (выпавшей с Гаста) и Демонического пепла
+    @SubscribeEvent
+    fun onNetherDropLavaFloat(event: net.neoforged.neoforge.event.tick.EntityTickEvent.Post) {
+        val itemEntity = event.entity as? net.minecraft.world.entity.item.ItemEntity ?: return
+        if (!isFireproofLavaFloatingDrop(itemEntity)) return
+
+        val level = itemEntity.level()
+        val pos = itemEntity.blockPosition()
+        val fluidHere = level.getFluidState(pos)
+        val fluidBelow = level.getFluidState(pos.below())
+
+        if (itemEntity.isInLava || !fluidHere.isEmpty || (!fluidBelow.isEmpty && itemEntity.y - pos.y <= 0.18)) {
+            itemEntity.isNoGravity = true
+            val fluidAbove = level.getFluidState(pos.above())
+            val cur = itemEntity.deltaMovement
+            if (!fluidAbove.isEmpty || (!fluidHere.isEmpty && fluidHere.getHeight(level, pos) - (itemEntity.y - pos.y) > 0.12)) {
+                itemEntity.setDeltaMovement(cur.x * 0.8, 0.09, cur.z * 0.8)
+            } else {
+                val targetY = if (!fluidHere.isEmpty) pos.y + fluidHere.getHeight(level, pos) - 0.06 else pos.y - 0.06
+                val dy = (targetY - itemEntity.y) * 0.35
+                itemEntity.setDeltaMovement(cur.x * 0.78, dy, cur.z * 0.78)
+            }
+        } else if (itemEntity.isNoGravity) {
+            itemEntity.isNoGravity = false
+        }
+    }
+
     // 2. ХАРДКОРНОЕ РАЗРУШЕНИЕ ПЛАЧУЩЕГО ОБСИДИАНА АЛМАЗНОЙ КИРКОЙ
     @SubscribeEvent
     fun onCryingObsidianBreak(event: BlockEvent.BreakEvent) {
@@ -318,6 +408,41 @@ object ModCommonEvents {
                     1
                 }
         )
+        event.dispatcher.register(
+            net.minecraft.commands.Commands.literal("resetupgrades")
+                .requires { it.hasPermission(2) }
+                .executes { ctx ->
+                    resetPlayerUpgrades(ctx.source, listOf(ctx.source.playerOrException))
+                }
+                .then(
+                    net.minecraft.commands.Commands.argument("targets", net.minecraft.commands.arguments.EntityArgument.players())
+                        .executes { ctx ->
+                            resetPlayerUpgrades(ctx.source, net.minecraft.commands.arguments.EntityArgument.getPlayers(ctx, "targets"))
+                        }
+                )
+        )
+    }
+
+    private fun resetPlayerUpgrades(
+        source: net.minecraft.commands.CommandSourceStack,
+        targets: Collection<net.minecraft.server.level.ServerPlayer>
+    ): Int {
+        val attachment = ru.rlyqaz.divinesouls.mana.ModAttachments.MANA.get()
+        for (target in targets) {
+            val data = target.getData(attachment)
+            target.setData(attachment, data.copy(bonusHealth = 0.0f, mana = 100, maxMana = 100))
+            ru.rlyqaz.divinesouls.mana.ManaManager.applyBonusHealth(target)
+            if (target.health > target.maxHealth) {
+                target.health = target.maxHealth
+            }
+            ru.rlyqaz.divinesouls.mana.ManaManager.syncToClient(target)
+        }
+        val label = if (targets.size == 1) targets.first().name.string else "${targets.size} players"
+        source.sendSuccess(
+            { net.minecraft.network.chat.Component.literal("Reset permanent HP & Mana upgrades for $label!").withStyle(net.minecraft.ChatFormatting.GREEN) },
+            true
+        )
+        return targets.size
     }
 
     // 9. МУЛЬТИПЛЕЕРНЫЙ СКЕЙЛИНГ HP ВСЕХ БОССОВ И МИНИ-БОССОВ (+45% ЗА КАЖДОГО ДОП. ИГРОКА В РАДИУСЕ 128 БЛОКОВ)
@@ -441,6 +566,71 @@ object ModCommonEvents {
         }
     }
 
+    // 13. ГРУППОВОЙ ЗАЧЁТ ДОСТИЖЕНИЙ ЗА УБИЙСТВО БОССОВ ВСЕМ ИГРОКАМ, НАНЁСШИМ УРОН
+    private fun getBossAdvancementInfo(entity: net.minecraft.world.entity.Entity) = when (entity) {
+        is net.minecraft.world.entity.monster.warden.Warden -> "kill_warden_gatekeeper" to "killed_warden_gatekeeper"
+        is ru.rlyqaz.divinesouls.entity.custom.TwinWitherSkeletonEntity -> "nether_twins" to "c"
+        is net.minecraft.world.entity.boss.wither.WitherBoss -> "kill_wither" to "killed_wither"
+        is ru.rlyqaz.divinesouls.entity.custom.MechaWitherEntity -> "kill_mecha_wither" to "c"
+        is ru.rlyqaz.divinesouls.entity.custom.FallenSeraphEntity -> "kill_fallen_seraph" to "c"
+        is ru.rlyqaz.divinesouls.entity.custom.DreamerEntity -> "kill_dreamer" to "c"
+        is ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity -> "kill_ophanim" to "c"
+        else -> null
+    }
+
+    @SubscribeEvent
+    fun onBossDamagedTrackAttacker(event: net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post) {
+        if (event.newDamage == 0.0f) return
+        val mob = event.entity
+        if (mob.level().isClientSide || getBossAdvancementInfo(mob) == null) return
+
+        val attacker = (event.source.entity as? net.minecraft.server.level.ServerPlayer)
+            ?: (event.source.directEntity as? net.minecraft.server.level.ServerPlayer)
+            ?: return
+
+        val tag = mob.persistentData
+        val list = tag.getList("ds_boss_attackers", net.minecraft.nbt.Tag.TAG_STRING.toInt())
+        val uuidStr = attacker.uuid.toString()
+        var exists = false
+        for (i in 0 until list.size) {
+            if (list.getString(i) == uuidStr) {
+                exists = true
+                break
+            }
+        }
+        if (!exists) {
+            list.add(net.minecraft.nbt.StringTag.valueOf(uuidStr))
+            tag.put("ds_boss_attackers", list)
+        }
+    }
+
+    @SubscribeEvent
+    fun onBossDeathAwardAttackers(event: LivingDeathEvent) {
+        val mob = event.entity
+        val serverLevel = mob.level() as? ServerLevel ?: return
+        val info = getBossAdvancementInfo(mob) ?: return
+
+        val advId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("divinesouls", info.first)
+        val advHolder = serverLevel.server.advancements.get(advId) ?: return
+
+        val recipients = linkedSetOf(java.util.UUID(0L, 0L))
+        recipients.clear()
+        val list = mob.persistentData.getList("ds_boss_attackers", net.minecraft.nbt.Tag.TAG_STRING.toInt())
+        for (i in 0 until list.size) {
+            runCatching { java.util.UUID.fromString(list.getString(i)) }.getOrNull()?.let { recipients.add(it) }
+        }
+        ((event.source.entity as? net.minecraft.server.level.ServerPlayer)
+            ?: (event.source.directEntity as? net.minecraft.server.level.ServerPlayer))?.let {
+            recipients.add(it.uuid)
+        }
+
+        val playerList = serverLevel.server.playerList
+        for (uuid in recipients) {
+            val player = playerList.getPlayer(uuid) ?: continue
+            player.advancements.award(advHolder, info.second)
+        }
+    }
+
     object FinalCreditsSavedData {
         private const val DATA_NAME = "divinesouls_final_credits"
 
@@ -500,6 +690,36 @@ object ModCommonEvents {
                 return true
             }
             return false
+        }
+    }
+
+    // 14. БЛОКИРОВКА ЩИТОМ АСТРАЛЬНЫХ СНАРЯДОВ (ПО ВАНИЛЬНОЙ ЛОГИКЕ СНАРЯДОВ)
+    @SubscribeEvent
+    fun onShieldBlockCustomMagicProjectiles(event: net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent) {
+        val player = event.entity as? net.minecraft.world.entity.player.Player ?: return
+        if (player.level().isClientSide || !player.isBlocking) return
+
+        val src = event.source
+        val direct = src.directEntity
+        val attacker = src.entity
+
+        val isBlockableCustom =
+            (direct is ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity && attacker is net.minecraft.world.entity.monster.Enemy)
+
+        if (!isBlockableCustom) return
+
+        val sourcePos = src.sourcePosition ?: direct?.position() ?: attacker?.position() ?: return
+        val look = player.getViewVector(1.0f)
+        val flatLook = net.minecraft.world.phys.Vec3(look.x, 0.0, look.z).normalize()
+        val toSource = net.minecraft.world.phys.Vec3(sourcePos.x - player.x, 0.0, sourcePos.z - player.z)
+        if (toSource.lengthSqr() > 0.0001 && flatLook.dot(toSource.normalize()) > 0.0) {
+            event.isCanceled = true
+            val shield = player.useItem
+            if (shield.isDamageableItem) {
+                val dmg = (1 + event.amount.toInt() / 3).coerceAtLeast(1)
+                shield.hurtAndBreak(dmg, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(player.usedItemHand))
+            }
+            player.level().playSound(null, player.x, player.y, player.z, net.minecraft.sounds.SoundEvents.SHIELD_BLOCK, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 0.9f + player.random.nextFloat() * 0.2f)
         }
     }
 }

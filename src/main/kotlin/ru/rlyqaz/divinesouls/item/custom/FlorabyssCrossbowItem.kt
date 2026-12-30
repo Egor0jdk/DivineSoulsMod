@@ -93,7 +93,14 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
     }
 
     @Suppress("OVERRIDE_DEPRECATION")
-    override fun getAllSupportedProjectiles(): Predicate<ItemStack> = ARROW_OR_FIREWORK
+    override fun getAllSupportedProjectiles(): Predicate<ItemStack> = Predicate { stack ->
+        if (ARROW_ONLY.test(stack)) return@Predicate true
+        if (stack.`is`(net.minecraft.world.item.Items.FIREWORK_ROCKET)) {
+            val fw = stack.get(DataComponents.FIREWORKS)
+            return@Predicate fw != null && fw.explosions.isNotEmpty()
+        }
+        false
+    }
 
     override fun getDefaultProjectileRange(): Int = 8
 
@@ -215,13 +222,20 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
     private fun fireProjectiles(level: Level, player: Player, hand: InteractionHand, weapon: ItemStack, ammo: List<ItemStack>) {
         if (level is ServerLevel) {
             shoot(level, player, hand, weapon, ammo, 3.85f, 0.8f, player.abilities.instabuild, null)
+            val dmg = if (ammo.any { it.`is`(net.minecraft.world.item.Items.FIREWORK_ROCKET) }) 3 else 1
+            weapon.hurtAndBreak(dmg, player, LivingEntity.getSlotForHand(hand))
+            if (player is net.minecraft.server.level.ServerPlayer) {
+                net.minecraft.advancements.CriteriaTriggers.SHOT_CROSSBOW.trigger(player, weapon)
+            }
         }
+        player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this))
+        level.gameEvent(net.minecraft.world.level.gameevent.GameEvent.PROJECTILE_SHOOT, player.position(), net.minecraft.world.level.gameevent.GameEvent.Context.of(player))
         level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.0f, 1.15f)
     }
 
     override fun createProjectile(level: Level, shooter: LivingEntity, weapon: ItemStack, ammo: ItemStack, isCrit: Boolean): Projectile {
         val proj = super.createProjectile(level, shooter, weapon, ammo, isCrit)
-        if (proj is net.minecraft.world.entity.projectile.AbstractArrow && FlorabyssCrossbowItem.hasInfinity(level, weapon)) {
+        if (proj is net.minecraft.world.entity.projectile.AbstractArrow && (FlorabyssCrossbowItem.hasInfinity(level, weapon) || (shooter is Player && shooter.abilities.instabuild))) {
             proj.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY
         }
         return proj

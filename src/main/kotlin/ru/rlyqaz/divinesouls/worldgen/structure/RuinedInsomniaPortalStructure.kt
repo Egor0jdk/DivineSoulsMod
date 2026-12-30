@@ -128,6 +128,34 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
             val slabState = ModBlocks.MIDNIGHT_BRICK_SLAB.get().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM)
             val magmaState = ModBlocks.MIDNIGHT_COBBLESTONE.get().defaultBlockState()
 
+            fun isProtectedStructureBlock(st: net.minecraft.world.level.block.state.BlockState): Boolean {
+                return st.`is`(ModBlocks.DREAMER_ALTAR.get()) ||
+                    st.`is`(ModBlocks.TWIN_ALTAR.get()) ||
+                    st.`is`(ModBlocks.DREAM_CHEST.get()) ||
+                    st.`is`(ModBlocks.DREAM_SEAL_BARRIER.get()) ||
+                    st.`is`(ModBlocks.ALLEY_PORTAL_FRAME.get()) ||
+                    st.`is`(ModBlocks.REINFORCED_DREAMSLATE.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICKS.get()) ||
+                    st.`is`(ModBlocks.CRACKED_MIDNIGHT_BRICKS.get()) ||
+                    st.`is`(ModBlocks.CHISELED_MIDNIGHT_BRICKS.get()) ||
+                    st.`is`(ModBlocks.POLISHED_MIDNIGHT_SLATE.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_PILLAR.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICK_STAIRS.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICK_SLAB.get()) ||
+                    st.`is`(ModBlocks.MIDNIGHT_BRICK_WALL.get()) ||
+                    st.`is`(Blocks.SOUL_LANTERN) ||
+                    st.`is`(Blocks.SHROOMLIGHT)
+            }
+            for (px in listOf(-6, 0, 6)) {
+                for (pz in listOf(-6, 0, 6)) {
+                    for (py in -3..4) {
+                        val probe = center.offset(px, py, pz)
+                        if (box.isInside(probe) && isProtectedStructureBlock(level.getBlockState(probe))) {
+                            return
+                        }
+                    }
+                }
+            }
             val side = facing.clockWise
             val radius = if (giant) 7 else 5
 
@@ -160,17 +188,18 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
                         roll < 0.92f -> magmaState
                         else -> midnightBricks
                     }
-                    level.setBlock(floorPos, floorBlock, 2)
+                    if (!isProtectedStructureBlock(level.getBlockState(floorPos))) level.setBlock(floorPos, floorBlock, 2)
 
                     if (abs(dx) <= 2 && abs(dz) <= 2 && surfY < center.y) {
                         for (fy in (surfY + 1)..center.y) {
-                            level.setBlock(BlockPos(wx, fy, wz), midnightBricks, 2)
+                            val fillPos = BlockPos(wx, fy, wz)
+                            if (!isProtectedStructureBlock(level.getBlockState(fillPos))) level.setBlock(fillPos, midnightBricks, 2)
                         }
                     }
                     for (ay in 1..6) {
                         val airPos = BlockPos(wx, surfY + ay, wz)
                         if (!level.getBlockState(airPos).isAir) {
-                            level.setBlock(airPos, Blocks.AIR.defaultBlockState(), 2)
+                            if (!isProtectedStructureBlock(level.getBlockState(airPos))) level.setBlock(airPos, Blocks.AIR.defaultBlockState(), 2)
                         }
                     }
 
@@ -185,7 +214,7 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
                                     .setValue(StairBlock.HALF, Half.BOTTOM)
                                 else -> ashState
                             }
-                            level.setBlock(decorPos, decor, 2)
+                            if (!isProtectedStructureBlock(level.getBlockState(decorPos))) level.setBlock(decorPos, decor, 2)
                         }
                     }
                 }
@@ -215,7 +244,7 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
 
                     val pPos = center.relative(side, w).above(h)
                     if (box.isInside(pPos)) {
-                        level.setBlock(pPos, pickPortalFrameBlock(), 2)
+                        if (!isProtectedStructureBlock(level.getBlockState(pPos))) level.setBlock(pPos, pickPortalFrameBlock(), 2)
                     }
                 }
             }
@@ -225,7 +254,7 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
                 val fd = if (random.nextBoolean()) 1 else -1
                 val fallPos = center.relative(side, fw).relative(facing, fd).above(1)
                 if (box.isInside(fallPos) && level.isEmptyBlock(fallPos)) {
-                    level.setBlock(fallPos, pickPortalFrameBlock(), 2)
+                    if (!isProtectedStructureBlock(level.getBlockState(fallPos))) level.setBlock(fallPos, pickPortalFrameBlock(), 2)
                 }
             }
 
@@ -233,7 +262,7 @@ class RuinedInsomniaPortalStructure(settings: StructureSettings) : Structure(set
             if (box.isInside(chestPos)) {
                 val underChest = chestPos.below()
                 if (!level.getBlockState(underChest).isSolidRender(level, underChest)) {
-                    level.setBlock(underChest, midnightBricks, 2)
+                    if (!isProtectedStructureBlock(level.getBlockState(underChest))) level.setBlock(underChest, midnightBricks, 2)
                 }
                 level.setBlock(
                     chestPos,
