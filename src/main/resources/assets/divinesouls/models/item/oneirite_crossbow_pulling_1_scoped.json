@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "parent": "divinesouls:item/oneirite_crossbow_pulling_1"
+    },
+    "scope": {
+      "parent": "divinesouls:item/crossbow_scope_attachment"
+    }
+  },
+  "item_render_order": [
+    "base",
+    "scope"
+  ]
+}

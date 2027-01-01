@@ -58,7 +58,7 @@ class FallenApostleEntity(
                 .add(Attributes.MAX_HEALTH, 88.0)
                 .add(Attributes.FLYING_SPEED, 1.15)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.ATTACK_DAMAGE, 22.4)
                 .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.65)
                 .add(Attributes.FOLLOW_RANGE, 38.0)
@@ -170,7 +170,7 @@ class FallenApostleEntity(
 
             if (dashTicks != 0) {
                 dashTicks--
-                apostle.deltaMovement = dashDir.scale(1.18)
+                apostle.deltaMovement = Vec3(dashDir.x * 1.18, dashDir.y.coerceIn(-0.45, 0.35), dashDir.z * 1.18)
                 serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, apostle.x, apostle.y + 1.1, apostle.z, 5, 0.35, 0.45, 0.35, 0.02)
 
                 if (!hitInDash && apostle.boundingBox.inflate(0.6).intersects(target.boundingBox)) {
@@ -231,15 +231,7 @@ class FallenApostleEntity(
 
             for (vSpread in listOf(0.0, 0.13)) {
                 val dir = toTarget.add(upAxis.scale(vSpread)).normalize()
-                val fireball = object : SmallFireball(level, apostle, dir.scale(1.05)) {
-                    override fun onHitEntity(result: net.minecraft.world.phys.EntityHitResult) {
-                        super.onHitEntity(result)
-                        val hit = result.entity
-                        if (hit != apostle && hit is LivingEntity) {
-                            hit.hurt(apostle.damageSources().indirectMagic(apostle, apostle), 5.0f)
-                        }
-                    }
-                }
+                val fireball = SmallFireball(level, apostle, dir.scale(1.05))
                 fireball.setPos(start.x + dir.x * 0.8, start.y, start.z + dir.z * 0.8)
                 level.addFreshEntity(fireball)
             }

@@ -79,6 +79,17 @@ object ManaManager {
     }
 
     @SubscribeEvent
+    fun onPlayerChangedDimension(event: PlayerEvent.PlayerChangedDimensionEvent) {
+        val player = event.entity as? ServerPlayer ?: return
+        val prevHp = player.health
+        applyBonusHealth(player)
+        if (prevHp > 0.0f) {
+            player.health = prevHp.coerceAtMost(player.maxHealth)
+        }
+        syncToClient(player)
+    }
+
+    @SubscribeEvent
     fun onPlayerRespawn(event: PlayerEvent.PlayerRespawnEvent) {
         val player = event.entity as? ServerPlayer ?: return
         applyBonusHealth(player)

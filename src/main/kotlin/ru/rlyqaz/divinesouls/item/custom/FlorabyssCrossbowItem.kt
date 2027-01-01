@@ -59,6 +59,7 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         }
 
         fun shootCrossbowAimed(shooter: LivingEntity, projectile: Projectile, velocity: Float, inaccuracy: Float, angle: Float) {
+            val finalVelocity = if (shooter is Player && CrossbowScopeHelper.isPlayerScoping(shooter)) velocity * 1.35f else velocity
             val level = shooter.level()
             val eye = shooter.eyePosition
             val look = shooter.getViewVector(1.0f).normalize()
@@ -68,7 +69,7 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             projectile.yo = spawnPos.y
             projectile.zo = spawnPos.z
 
-            val endReach = eye.add(look.scale(64.0))
+            val endReach = eye.add(look.scale(160.0))
             val hit = level.clip(net.minecraft.world.level.ClipContext(eye, endReach, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, shooter))
             val aimPoint = if (hit.type != net.minecraft.world.phys.HitResult.Type.MISS) hit.location else endReach
 
@@ -78,10 +79,14 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             val right = toAim.cross(worldUp).let { if (it.lengthSqr() > 1e-6) it.normalize() else net.minecraft.world.phys.Vec3(1.0, 0.0, 0.0) }
             val finalDir = toAim.scale(kotlin.math.cos(yawRad)).add(right.scale(kotlin.math.sin(yawRad))).normalize()
 
-            projectile.shoot(finalDir.x, finalDir.y, finalDir.z, velocity, inaccuracy)
+            val finalInaccuracy = if (shooter is Player && CrossbowScopeHelper.isPlayerScoping(shooter)) 0.0f else inaccuracy
+            projectile.shoot(finalDir.x, finalDir.y, finalDir.z, finalVelocity, finalInaccuracy)
+            val dm = projectile.deltaMovement
+            projectile.lerpMotion(dm.x, dm.y, dm.z)
             projectile.yRotO = projectile.yRot
             projectile.xRotO = projectile.xRot
             projectile.hasImpulse = true
+            CrossbowScopeHelper.syncExactVelocity(projectile)
         }
 
         fun expandWithMultishot(level: Level, shooter: LivingEntity, weapon: ItemStack, baseArrow: ItemStack): List<ItemStack> {
@@ -138,10 +143,14 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
             val toFire = charged.items.map { it.copy() }
             stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
             fireProjectiles(level, player, hand, stack, toFire)
-            val hasNextAmmo = !findPreferredLoadedMagazine(player).isEmpty || !player.getProjectile(stack).isEmpty
-            if (hasNextAmmo) {
-                setMagazineFlag(stack, !findPreferredLoadedMagazine(player).isEmpty)
+            val hasMagAfter = !findPreferredLoadedMagazine(player).isEmpty
+            if (hasMagAfter) {
+                setMagazineFlag(stack, true)
+                setShotDelay(stack, 0)
                 player.startUsingItem(hand)
+            } else {
+                setMagazineFlag(stack, false)
+                setShotDelay(stack, 0)
             }
             return InteractionResultHolder.consume(stack)
         }
@@ -185,13 +194,16 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         }
 
         if (isCharged(stack)) return
+        val delay = getShotDelay(stack)
+        if (usedTicks <= delay) return
+        val effectiveTicks = usedTicks - delay
         val chargeTicks = getSingleChargeTicks(player, stack)
         val midTick = (chargeTicks * 0.55f).toInt().coerceAtLeast(2)
-        if (usedTicks == 1) {
+        if (effectiveTicks == 1) {
             level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_LOADING_START.value(), SoundSource.PLAYERS, 1.0f, 0.85f)
-        } else if (usedTicks == midTick) {
+        } else if (effectiveTicks == midTick) {
             level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), SoundSource.PLAYERS, 1.0f, 0.85f)
-        } else if (usedTicks >= chargeTicks) {
+        } else if (effectiveTicks >= chargeTicks) {
             val ammoStack = player.getProjectile(stack)
             if (!ammoStack.isEmpty) {
                 val singleShot = ammoStack.copyWithCount(1)
@@ -211,6 +223,17 @@ class FlorabyssCrossbowItem(properties: Properties) : ProjectileWeaponItem(prope
         if (isUsingMagazine(stack)) {
             setMagazineFlag(stack, false)
         }
+        setShotDelay(stack, 0)
+    }
+
+    private fun getShotDelay(stack: ItemStack): Int {
+        return stack.get(DataComponents.CUSTOM_DATA)?.copyTag()?.getInt("ShotDelay") ?: 0
+    }
+
+    private fun setShotDelay(stack: ItemStack, ticks: Int) {
+        val tag = stack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: CompoundTag()
+        if (ticks > 0) tag.putInt("ShotDelay", ticks) else tag.remove("ShotDelay")
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag))
     }
 
     private fun setMagazineFlag(stack: ItemStack, active: Boolean) {

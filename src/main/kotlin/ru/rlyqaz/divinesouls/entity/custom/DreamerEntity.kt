@@ -78,7 +78,7 @@ class DreamerEntity(
                 .add(Attributes.MAX_HEALTH, 650.0)
                 .add(Attributes.FLYING_SPEED, 0.78)
                 .add(Attributes.MOVEMENT_SPEED, 0.36)
-                .add(Attributes.ATTACK_DAMAGE, 14.0)
+                .add(Attributes.ATTACK_DAMAGE, 19.3)
                 .add(Attributes.ARMOR, 17.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 9.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.92)
@@ -359,10 +359,12 @@ class DreamerEntity(
     override fun getDeathSound(): SoundEvent = ru.rlyqaz.divinesouls.sound.ModSounds.DREAMER_DEATH.get()
     override fun getVoicePitch(): Float = 1.0f
     private class DreamerCombatGoal(private val boss: DreamerEntity) : Goal() {
-        private var orbitalCooldown = 35
-        private var mirageCooldown = 120
-        private var shiftCooldown = 95
-        private var repulseCooldown = 25
+        private var orbitalCooldown = 45
+        private var mirageCooldown = 140
+        private var shiftCooldown = 110
+        private var repulseCooldown = 50
+        private var swoopCooldown = 95
+        private var repulseWindup = 0
         private var shiftCastTicks = 0
         private var phaseDashTicks = 0
         private var phaseDashDir = Vec3.ZERO
@@ -381,6 +383,7 @@ class DreamerEntity(
         override fun stop() {
             shiftCastTicks = 0
             phaseDashTicks = 0
+            repulseWindup = 0
             boss.noPhysics = false
             boss.entityData.set(CASTING_SHIFT, false)
         }
@@ -399,6 +402,18 @@ class DreamerEntity(
             if (mirageCooldown != 0) mirageCooldown--
             if (shiftCooldown != 0) shiftCooldown--
             if (repulseCooldown != 0) repulseCooldown--
+            if (swoopCooldown != 0) swoopCooldown--
+
+            if (repulseWindup != 0) {
+                repulseWindup--
+                boss.deltaMovement = Vec3(0.0, 0.04, 0.0)
+                boss.lookControl.setLookAt(target, 45.0f, 45.0f)
+                level.sendParticles(ParticleTypes.END_ROD, boss.x, boss.y + 1.4, boss.z, 6, 1.2, 0.6, 1.2, -0.08)
+                if (repulseWindup == 0) {
+                    performAstralRepulse(level, target, p2)
+                }
+                return
+            }
 
             if (shiftCastTicks != 0) {
                 shiftCastTicks--
@@ -414,18 +429,22 @@ class DreamerEntity(
             if (phaseDashTicks != 0) {
                 phaseDashTicks--
                 boss.noPhysics = true
-                boss.deltaMovement = phaseDashDir.scale(if (p2) 1.45 else 1.25)
+                boss.deltaMovement = phaseDashDir.scale(if (p2) 1.32 else 1.15)
                 level.sendParticles(ParticleTypes.END_ROD, boss.x, boss.y + 1.4, boss.z, 8, 0.4, 0.6, 0.4, 0.04)
                 if (!phaseDashHit && boss.boundingBox.inflate(1.1).intersects(target.boundingBox)) {
                     phaseDashHit = true
                     target.invulnerableTime = 0
-                    target.hurt(boss.damageSources().indirectMagic(boss, boss), if (p2) 15.0f else 12.0f)
-                    target.push(phaseDashDir.x * 1.1, 0.38, phaseDashDir.z * 1.1)
+                    target.hurt(boss.damageSources().indirectMagic(boss, boss), if (p2) 10.5f else 8.5f)
+                    target.addEffect(MobEffectInstance(MobEffects.DARKNESS, 40, 0), boss)
+                    target.push(phaseDashDir.x * 0.90, 0.30, phaseDashDir.z * 0.90)
                     target.hurtMarked = true
                 }
                 if (phaseDashTicks == 0) {
                     boss.noPhysics = false
                     boss.deltaMovement = boss.deltaMovement.scale(0.2)
+                    if (!illusion) {
+                        spawnDreamOrbitals(level, target, 2, 8.0f)
+                    }
                 }
                 return
             }
@@ -434,18 +453,20 @@ class DreamerEntity(
             boss.noPhysics = noSight
             val distSq = boss.distanceToSqr(target)
 
-            if (!illusion && noSight && distSq <= 900.0 && boss.tickCount % 35 == 0) {
-                val toPrey = Vec3(target.x - boss.x, (target.y + 0.5) - boss.y, target.z - boss.z)
+            if (!illusion && swoopCooldown == 0 && distSq in 36.0..256.0) {
+                swoopCooldown = if (p2) 115 else 145
+                val toPrey = Vec3(target.x - boss.x, (target.y + 0.4) - boss.y, target.z - boss.z)
                 phaseDashDir = if (toPrey.lengthSqr() > 0.01) toPrey.normalize() else boss.lookAngle
-                phaseDashTicks = 12
+                phaseDashTicks = 11
                 phaseDashHit = false
                 boss.playSound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.3f, 1.15f)
                 return
             }
 
-            if (!illusion && repulseCooldown == 0 && distSq <= 5.76) {
-                repulseCooldown = if (p2) 115 else 145
-                performAstralRepulse(level, target, p2)
+            if (!illusion && repulseCooldown == 0 && distSq in 0.0..6.25) {
+                repulseCooldown = if (p2) 135 else 165
+                repulseWindup = 14
+                boss.playSound(SoundEvents.BEACON_POWER_SELECT, 1.3f, 1.4f)
                 return
             }
 
@@ -455,8 +476,8 @@ class DreamerEntity(
             boss.yBodyRot = faceYaw
             boss.yHeadRot = faceYaw
 
-            orbitAngle += if (illusion) -0.05 else if (p2) 0.075 else 0.055
-            val desiredR = if (illusion) 10.5 else 8.5
+            orbitAngle += if (illusion) -0.055 else if (p2) 0.072 else 0.055
+            val desiredR = if (illusion) 8.5 else 5.2
             var destX = target.x + cos(orbitAngle) * desiredR
             var destZ = target.z + sin(orbitAngle) * desiredR
             val anchor = boss.arenaCenter
@@ -468,16 +489,16 @@ class DreamerEntity(
                     destZ = anchor.z + 0.5 + clamped.z
                 }
             }
-            val destY = target.y + 2.4 + Mth.sin(boss.tickCount * 0.10f) * 0.5
-            boss.moveControl.setWantedPosition(destX, destY, destZ, if (p2) 1.45 else 1.25)
+            val destY = target.y + 1.55 + Mth.sin(boss.tickCount * 0.12f) * 0.35
+            boss.moveControl.setWantedPosition(destX, destY, destZ, if (p2) 1.32 else 1.18)
 
-            if (!illusion && mirageCooldown == 0 && distSq <= 1024.0) {
+            if (!illusion && mirageCooldown == 0 && distSq in 0.0..1024.0) {
                 mirageCooldown = if (p2) 250 else 310
                 summonMirageCircle(level, target, if (p2) 3 else 2)
                 return
             }
 
-            if (!illusion && p2 && shiftCooldown == 0 && distSq <= 784.0) {
+            if (!illusion && p2 && shiftCooldown == 0 && distSq in 0.0..784.0) {
                 shiftCooldown = 175
                 shiftCastTicks = 14
                 boss.entityData.set(CASTING_SHIFT, true)
@@ -485,13 +506,13 @@ class DreamerEntity(
                 return
             }
 
-            if (orbitalCooldown == 0 && distSq <= 1024.0) {
+            if (orbitalCooldown == 0 && distSq in 0.0..1024.0) {
                 if (illusion) {
-                    orbitalCooldown = 55
-                    spawnDreamOrbitals(level, target, 1, 7.5f)
+                    orbitalCooldown = 60
+                    spawnDreamOrbitals(level, target, 1, 7.0f)
                 } else {
-                    orbitalCooldown = if (p2) 64 else 82
-                    spawnDreamOrbitals(level, target, if (p2) 5 else 4, if (p2) 14.0f else 11.5f)
+                    orbitalCooldown = if (p2) 105 else 115
+                    spawnDreamOrbitals(level, target, if (p2) 4 else 3, if (p2) 10.0f else 8.0f)
                 }
             }
         }
@@ -506,7 +527,7 @@ class DreamerEntity(
             val nearby = level.getEntitiesOfClass(LivingEntity::class.java, blastBox) {
                 isValidDreamerTarget(it)
             }
-            val dmg = if (p2) 13.0f else 10.0f
+            val dmg = if (p2) 9.0f else 7.0f
             for (victim in nearby) {
                 val pushDir = Vec3(victim.x - boss.x, 0.0, victim.z - boss.z).let {
                     if (it.lengthSqr() > 0.001) it.normalize() else Vec3(0.0, 0.0, 1.0)
@@ -526,9 +547,9 @@ class DreamerEntity(
         private fun summonMirageCircle(level: ServerLevel, target: LivingEntity, cloneCount: Int) {
             boss.dispelAllIllusions(level)
             val totalSlots = cloneCount + 1
-            val center = boss.arenaCenter?.let { Vec3(it.x + 0.5, (it.y + 2.6).toDouble(), it.z + 0.5) }
-                ?: Vec3(target.x, target.y + 2.6, target.z)
-            val radius = 11.0
+            val center = boss.arenaCenter?.let { Vec3(it.x + 0.5, (it.y + 2.2).toDouble(), it.z + 0.5) }
+                ?: Vec3(target.x, target.y + 2.2, target.z)
+            val radius = 10.0
             val baseAngle = boss.random.nextDouble() * Math.PI * 2.0
             val realSlot = boss.random.nextInt(totalSlots)
 
@@ -576,8 +597,8 @@ class DreamerEntity(
 
         private fun performDreamShift(level: ServerLevel, target: LivingEntity) {
             level.playSound(null, target.x, target.y, target.z, SoundEvents.SHULKER_SHOOT, SoundSource.HOSTILE, 1.5f, 0.72f)
-            target.addEffect(MobEffectInstance(MobEffects.LEVITATION, 32, 1), boss)
-            target.push(0.0, 0.55, 0.0)
+            target.addEffect(MobEffectInstance(MobEffects.LEVITATION, 20, 0), boss)
+            target.push(0.0, 0.50, 0.0)
             target.hurtMarked = true
 
             val cx = target.x + target.deltaMovement.x * 5.0
@@ -585,7 +606,7 @@ class DreamerEntity(
             val surfY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(cx), Mth.floor(cz)).toDouble()
             val groundY = if (surfY > 20.0) surfY else (boss.arenaCenter?.y?.plus(1)?.toDouble() ?: target.y)
 
-            DreamBeamEntity.spawnAt(level, boss, cx, groundY, cz, delayTicks = 24, damage = 14.5f)
+            DreamBeamEntity.spawnAt(level, boss, cx, groundY, cz, delayTicks = 28, damage = 10.5f)
 
             val baseAngle = boss.random.nextDouble() * Math.PI * 2.0
             val spinDir = if (boss.random.nextBoolean()) 1.0 else -1.0
@@ -599,10 +620,25 @@ class DreamerEntity(
                     centerZ = cz,
                     radius = 3.6,
                     startAngle = angle,
-                            angularSpeed = 0.095 * spinDir,
-                    delayTicks = 26 + i * 2,
-                    damage = 14.5f
+                    angularSpeed = 0.095 * spinDir,
+                    delayTicks = 30 + i * 2,
+                    damage = 10.5f
                 )
+            }
+        }
+    }
+
+    @net.neoforged.fml.common.EventBusSubscriber(modid = ru.rlyqaz.divinesouls.DivineSoulsMod.MOD_ID)
+    object DreamerAuraSpawnBlocker {
+        @net.neoforged.bus.api.SubscribeEvent
+        fun onNaturalSpawn(event: net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck) {
+            if (event.spawnType != net.minecraft.world.entity.MobSpawnType.NATURAL &&
+                event.spawnType != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION
+            ) return
+            val level = event.level.level
+            val box = net.minecraft.world.phys.AABB(event.x - 56.0, event.y - 40.0, event.z - 56.0, event.x + 56.0, event.y + 40.0, event.z + 56.0)
+            if (level.getEntitiesOfClass(DreamerEntity::class.java, box) { it.isAlive }.isNotEmpty()) {
+                event.result = net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL
             }
         }
     }

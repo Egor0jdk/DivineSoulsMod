@@ -110,7 +110,7 @@ class SoulOfCreationItem(properties: Properties) : Item(properties) {
         @SubscribeEvent
         fun onPlayerDamaged(event: LivingDamageEvent.Pre) {
             val player = event.entity as? ServerPlayer ?: return
-            val incoming = event.originalDamage
+            val incoming = event.newDamage
             if (incoming <= 0.5f || !hasSoulOfCreation(player)) return
 
             val src = event.source

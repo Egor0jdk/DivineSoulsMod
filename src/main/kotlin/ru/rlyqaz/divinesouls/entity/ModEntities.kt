@@ -57,6 +57,7 @@ import ru.rlyqaz.divinesouls.entity.custom.AetherDrifterEntity
 import ru.rlyqaz.divinesouls.entity.custom.AetherFinchEntity
 import ru.rlyqaz.divinesouls.entity.custom.StarlightWeaverEntity
 import ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity
+import ru.rlyqaz.divinesouls.entity.custom.MimicEntity
 
 import java.util.function.Supplier
 
@@ -454,6 +455,13 @@ object ModEntities {
             .clientTrackingRange(10)
             .build("aether_finch")
     })
+    val MIMIC: Supplier<EntityType<MimicEntity>> = REGISTRY.register("mimic", Supplier {
+        EntityType.Builder.of(::MimicEntity, MobCategory.MONSTER)
+            .sized(0.875f, 0.875f)
+            .clientTrackingRange(8)
+            .build("mimic")
+    })
+
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)
     }

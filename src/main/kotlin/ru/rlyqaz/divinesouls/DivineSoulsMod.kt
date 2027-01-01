@@ -99,6 +99,7 @@ object DivineSoulsMod {
         ru.rlyqaz.divinesouls.block.ModBlockEntities.register(modEventBus)
         ModItems.register(modEventBus)
         ModEntities.register(modEventBus)
+        ru.rlyqaz.divinesouls.recipe.ModShieldBannerRecipe.Reg.SERIALIZERS.register(modEventBus)
         ru.rlyqaz.divinesouls.entity.ModEntityEvents.register(modEventBus)
         ModCreativeModeTabs.register(modEventBus)
         ModArmorMaterials.register(modEventBus) // РЕГИСТРИРУЕМ МАТЕРИАЛЫ СТРОГО ДО КЛАССА БРОНИ!
@@ -131,6 +132,15 @@ object DivineSoulsMod {
         modEventBus.addListener { event: net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent ->
             event.enqueueWork {
                 net.minecraft.world.item.Item.BY_BLOCK[ModBlocks.LIFE_FRUIT_POD.get()] = ModItems.LIFE_FRUIT.get()
+                val pot = Blocks.FLOWER_POT as net.minecraft.world.level.block.FlowerPotBlock
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.END_SAPLING.get()), ModBlocks.POTTED_END_SAPLING)
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.END_BUSH_GRASS.get()), ModBlocks.POTTED_END_BUSH_GRASS)
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.WITHERED_END_BUSH.get()), ModBlocks.POTTED_WITHER_END_BUSH)
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.SCULK_FLOWER.get()), ModBlocks.POTTED_SCULK_FLOWER)
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.ABYSSAL_MUSHROOM.get()), ModBlocks.POTTED_ABYSSAL_MUSHROOM)
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.CHARRED_BUSH.get()), ModBlocks.POTTED_CHARRED_BUSH)
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.MIDNIGHT_SAPLING.get()), ModBlocks.POTTED_MIDNIGHT_SAPLING)
+                pot.addPlant(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ModBlocks.MIDNIGHT_FLOWER.get()), ModBlocks.POTTED_MIDNIGHT_FLOWER)
             }
         }
         modEventBus.addListener { event: net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent ->

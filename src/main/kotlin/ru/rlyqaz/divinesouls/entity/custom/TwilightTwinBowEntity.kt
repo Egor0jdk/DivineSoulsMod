@@ -63,10 +63,10 @@ class TwilightTwinBowEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 240.0)
+                .add(Attributes.MAX_HEALTH, 300.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.35)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)
-                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ATTACK_DAMAGE, 22.1)
+                .add(Attributes.ARMOR, 15.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.85)
                 .add(Attributes.STEP_HEIGHT, 1.5)
@@ -91,7 +91,7 @@ class TwilightTwinBowEntity(
     fun resetEnraged() {
         if (!isEnraged()) return
         entityData.set(ENRAGED, false)
-        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = if (isPhaseTwo()) 0.41 else 0.35
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = if (isPhaseTwo()) 0.38 else 0.35
         getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 16.0
         getAttribute(Attributes.ARMOR)?.baseValue = 12.0
         getAttribute(Attributes.ARMOR_TOUGHNESS)?.baseValue = 6.0
@@ -116,7 +116,7 @@ class TwilightTwinBowEntity(
     fun enterPhaseTwo(serverLevel: ServerLevel) {
         if (isPhaseTwo()) return
         entityData.set(PHASE_TWO, true)
-        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.41
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.38
         serverLevel.playSound(null, x, y, z, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 1.4f, 1.25f)
         serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y + 1.4, z, 45, 0.8, 1.2, 0.8, 0.1)
     }
@@ -217,7 +217,7 @@ class TwilightTwinBowEntity(
         if (compound.contains("ArenaCenter")) arenaCenter = BlockPos.of(compound.getLong("ArenaCenter"))
         if (compound.getBoolean("PhaseTwo")) {
             entityData.set(PHASE_TWO, true)
-            getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.41
+            getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.38
         }
         partnerDead = compound.getBoolean("PartnerDead")
     }
@@ -290,7 +290,7 @@ class TwilightTwinBowEntity(
                 if (drawTicks == 0) {
                     twin.setDrawingBow(false)
                     fireGreatbowVolley(level, target, p2)
-                    shootCooldown = if (p2) 38 else 54
+                    shootCooldown = if (twin.partnerDead) 26 else if (p2) 36 else 52
                 }
                 return
             }
@@ -304,7 +304,7 @@ class TwilightTwinBowEntity(
             }
             val nearEdge = !twin.isEnraged() && anchor != null && distFromCenterSq > maxArenaRadius * maxArenaRadius
             if (distSq < 49.0 && dodgeCooldown == 0 && twin.onGround() && !nearEdge) {
-                dodgeCooldown = if (p2) 45 else 65
+                dodgeCooldown = if (p2) 58 else 65
                 strafeSign = -strafeSign
                 val away = twin.position().subtract(target.position())
                 val horiz = Vec3(away.x, 0.0, away.z).let {
@@ -336,13 +336,13 @@ class TwilightTwinBowEntity(
                     strafeSign = -strafeSign
                     val altDest = twin.position().add(Vec3(away.z * strafeSign, 0.0, -away.x * strafeSign).scale(5.5))
                     if (hasSafeGroundAt(level, altDest.x, altDest.z)) {
-                        twin.navigation.moveTo(altDest.x, twin.y, altDest.z, if (p2) 1.3 else 1.15)
+                        twin.navigation.moveTo(altDest.x, twin.y, altDest.z, if (p2) 1.2 else 1.15)
                     }
                 } else {
-                    twin.navigation.moveTo(dest.x, twin.y, dest.z, if (p2) 1.3 else 1.15)
+                    twin.navigation.moveTo(dest.x, twin.y, dest.z, if (p2) 1.2 else 1.15)
                 }
             } else if (distSq > 484.0) {
-                twin.navigation.moveTo(target, if (p2) 1.3 else 1.15)
+                twin.navigation.moveTo(target, if (p2) 1.2 else 1.15)
             } else {
                 val toTarget = Vec3(target.x - twin.x, 0.0, target.z - twin.z).normalize()
                 val side = Vec3(-toTarget.z * strafeSign, 0.0, toTarget.x * strafeSign)
@@ -353,8 +353,8 @@ class TwilightTwinBowEntity(
                     twin.navigation.moveTo(dest.x, twin.y, dest.z, if (p2) 1.2 else 1.05)
                 }
             }
-            if (shootCooldown == 0 && distSq <= 1225.0 && twin.sensing.hasLineOfSight(target)) {
-                drawTicks = if (p2) 13 else 17
+            if (shootCooldown == 0 && distSq <= 1225.0 && (twin.sensing.hasLineOfSight(target) || twin.partnerDead)) {
+                drawTicks = if (p2 || twin.partnerDead) 13 else 17
                 twin.setDrawingBow(true)
                 twin.playSound(SoundEvents.CROSSBOW_LOADING_START.value(), 1.1f, 0.8f)
             }
@@ -375,6 +375,18 @@ class TwilightTwinBowEntity(
                 arrow.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0))
                 arrow.shootFromRotation(twin, basePitch, baseYaw + angleOffset, 0.0f, 2.85f, 0.5f)
                 level.addFreshEntity(arrow)
+            }
+            if (twin.partnerDead) {
+                for (i in 0..2) {
+                    val ox = (twin.random.nextDouble() - 0.5) * 4.5
+                    val oz = (twin.random.nextDouble() - 0.5) * 4.5
+                    val skyArrow = Arrow(level, twin, ItemStack(Items.ARROW), ItemStack(ModWeapons.TWILIGHT_GREATBOW.get()))
+                    skyArrow.setPos(target.x + ox, target.y + 11.0 + i * 1.5, target.z + oz)
+                    skyArrow.baseDamage = 4.8
+                    skyArrow.pickup = AbstractArrow.Pickup.DISALLOWED
+                    skyArrow.shoot(0.0, -1.0, 0.0, 2.4f, 1.5f)
+                    level.addFreshEntity(skyArrow)
+                }
             }
             level.playSound(null, twin.x, twin.y, twin.z, SoundEvents.ARROW_SHOOT, SoundSource.HOSTILE, 1.35f, 0.72f)
         }

@@ -73,10 +73,14 @@ class OneiriteCrossbowItem(properties: Properties) : ProjectileWeaponItem(proper
             val toFire = charged.items.map { it.copy() }
             stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
             fireProjectiles(level, player, hand, stack, toFire)
-            val hasNextAmmo = !FlorabyssCrossbowItem.findPreferredLoadedMagazine(player).isEmpty || !player.getProjectile(stack).isEmpty
-            if (hasNextAmmo) {
-                setMagazineFlag(stack, !FlorabyssCrossbowItem.findPreferredLoadedMagazine(player).isEmpty)
+            val hasMagAfter = !FlorabyssCrossbowItem.findPreferredLoadedMagazine(player).isEmpty
+            if (hasMagAfter) {
+                setMagazineFlag(stack, true)
+                setShotDelay(stack, 0)
                 player.startUsingItem(hand)
+            } else {
+                setMagazineFlag(stack, false)
+                setShotDelay(stack, 0)
             }
             return InteractionResultHolder.consume(stack)
         }
@@ -116,13 +120,16 @@ class OneiriteCrossbowItem(properties: Properties) : ProjectileWeaponItem(proper
         }
 
         if (FlorabyssCrossbowItem.isCharged(stack)) return
+        val delay = getShotDelay(stack)
+        if (usedTicks <= delay) return
+        val effectiveTicks = usedTicks - delay
         val chargeTicks = getSingleChargeTicks(player, stack)
         val midTick = (chargeTicks * 0.55f).toInt().coerceAtLeast(2)
-        if (usedTicks == 1) {
+        if (effectiveTicks == 1) {
             level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_LOADING_START.value(), SoundSource.PLAYERS, 1.0f, 1.15f)
-        } else if (usedTicks == midTick) {
+        } else if (effectiveTicks == midTick) {
             level.playSound(null, player.x, player.y, player.z, SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), SoundSource.PLAYERS, 1.0f, 1.15f)
-        } else if (usedTicks >= chargeTicks) {
+        } else if (effectiveTicks >= chargeTicks) {
             val ammoStack = player.getProjectile(stack)
             if (!ammoStack.isEmpty) {
                 val singleShot = ammoStack.copyWithCount(1)
@@ -140,6 +147,17 @@ class OneiriteCrossbowItem(properties: Properties) : ProjectileWeaponItem(proper
 
     override fun releaseUsing(stack: ItemStack, level: Level, entity: LivingEntity, timeLeft: Int) {
         if (FlorabyssCrossbowItem.isUsingMagazine(stack)) setMagazineFlag(stack, false)
+        setShotDelay(stack, 0)
+    }
+
+    private fun getShotDelay(stack: ItemStack): Int {
+        return stack.get(DataComponents.CUSTOM_DATA)?.copyTag()?.getInt("ShotDelay") ?: 0
+    }
+
+    private fun setShotDelay(stack: ItemStack, ticks: Int) {
+        val tag = stack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: CompoundTag()
+        if (ticks > 0) tag.putInt("ShotDelay", ticks) else tag.remove("ShotDelay")
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag))
     }
 
     private fun setMagazineFlag(stack: ItemStack, active: Boolean) {

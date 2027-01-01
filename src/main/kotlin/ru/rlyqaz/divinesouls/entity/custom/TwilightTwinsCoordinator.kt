@@ -34,6 +34,59 @@ import java.util.concurrent.ConcurrentHashMap
 object TwilightTwinsCoordinator {
     private val playerBars = ConcurrentHashMap<UUID, ServerBossEvent>()
 
+    private var swapCooldown = 0
+
+    @SubscribeEvent
+    fun onTwinIncomingDamage(event: net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent) {
+        val victim = event.entity as? Monster ?: return
+        if (victim.level().isClientSide) return
+        if (victim !is TwilightTwinAxeEntity && victim !is TwilightTwinBowEntity) return
+        val level = victim.level() as ServerLevel
+
+        val partnerUuid = when (victim) {
+            is TwilightTwinAxeEntity -> victim.partnerUuid
+            is TwilightTwinBowEntity -> victim.partnerUuid
+            else -> null
+        } ?: return
+        val partner = level.getEntity(partnerUuid) as? Monster ?: return
+        if (!partner.isAlive || partner.isRemoved) return
+
+        // 1. Узы Сумерек: если разница HP между братьями > 60, лидер по урону получает броню душ (-55% урона),
+        // а 35% урона перетекает в напарника с визуальным лучом связи!
+        val hpGap = partner.health - victim.health
+        if (hpGap > 60.0f && event.amount > 1.0f) {
+            val shared = event.amount * 0.35f
+            event.amount = event.amount * 0.45f
+            partner.hurt(level.damageSources().magic(), shared)
+            val steps = 8
+            for (i in 1 until steps) {
+                val t = i.toDouble() / steps.toDouble()
+                level.sendParticles(
+                    ParticleTypes.SOUL_FIRE_FLAME,
+                    victim.x + (partner.x - victim.x) * t,
+                    victim.y + 1.2 + (partner.y - victim.y) * t,
+                    victim.z + (partner.z - victim.z) * t,
+                    2, 0.1, 0.1, 0.1, 0.01
+                )
+            }
+        }
+
+        // 2. Спасительная рокировка: если игрока зажал Лазурного лучника вблизи, Багровый с секирой меняет его местами!
+        if (victim is TwilightTwinBowEntity && partner is TwilightTwinAxeEntity && swapCooldown == 0) {
+            val attacker = event.source.entity as? LivingEntity
+            if (attacker != null && victim.distanceToSqr(attacker) < 36.0) {
+                swapCooldown = 260
+                val bowPos = victim.position()
+                val axePos = partner.position()
+                victim.teleportTo(axePos.x, axePos.y, axePos.z)
+                partner.teleportTo(bowPos.x, bowPos.y, bowPos.z)
+                level.playSound(null, bowPos.x, bowPos.y, bowPos.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.4f, 0.75f)
+                level.sendParticles(ParticleTypes.CRIMSON_SPORE, bowPos.x, bowPos.y + 1.1, bowPos.z, 35, 0.5, 0.8, 0.5, 0.08)
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, axePos.x, axePos.y + 1.1, axePos.z, 35, 0.5, 0.8, 0.5, 0.08)
+            }
+        }
+    }
+
     fun isValidTwinTarget(target: LivingEntity?): Boolean {
         if (target == null || !target.isAlive || target.isRemoved) return false
         if (target is TwilightTwinAxeEntity || target is TwilightTwinBowEntity) return false
@@ -254,7 +307,9 @@ object TwilightTwinsCoordinator {
         val totalCur = self.health.coerceAtLeast(0.0f) + partnerCurHp
         val ratio = (totalCur / totalMax).coerceIn(0.0f, 1.0f)
 
-        if (ratio <= 0.5f) {
+        val anyBelowHalf = self.health <= self.maxHealth * 0.5f ||
+            (!partnerDead && partner != null && partner.isAlive && partner.health <= partner.maxHealth * 0.5f)
+        if (ratio <= 0.55f || anyBelowHalf) {
             if (self is TwilightTwinAxeEntity && !self.isPhaseTwo()) self.enterPhaseTwo(level)
             if (self is TwilightTwinBowEntity && !self.isPhaseTwo()) self.enterPhaseTwo(level)
             if (partner is TwilightTwinAxeEntity && !partner.isPhaseTwo()) partner.enterPhaseTwo(level)
@@ -305,6 +360,7 @@ object TwilightTwinsCoordinator {
     @SubscribeEvent
     fun onServerTick(event: ServerTickEvent.Post) {
         val server = event.server
+        if (swapCooldown > 0) swapCooldown = (swapCooldown - 1).coerceAtLeast(0)
         if (server.tickCount % 5 != 0) return
         val onlineIds = HashSet<UUID>()
         for (player: ServerPlayer in server.playerList.players) {
@@ -350,7 +406,7 @@ object TwilightTwinsCoordinator {
                     else -> false
                 }
                 if (hadPartner) {
-                    maxHp += 240.0f
+                    maxHp += 300.0f
                 }
             }
             val title = Component.translatable("bossbar.divinesouls.twilight_twins")

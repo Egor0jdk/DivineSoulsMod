@@ -104,7 +104,7 @@ class BasiliskAegisItem(properties: Properties) : Item(properties) {
         @SubscribeEvent
         fun onPlayerDamaged(event: LivingDamageEvent.Pre) {
             val player = event.entity as? ServerPlayer ?: return
-            val incomingDamage = event.originalDamage
+            val incomingDamage = event.newDamage
             if (incomingDamage <= 0.5f) return
             if (!hasAegis(player)) return
 

@@ -261,7 +261,12 @@ class UnicornEntity(
                         }
                         for (victim in victims) {
                             hitDuringCharge = true
+                            val wasBlocking = victim.isBlocking
                             victim.hurt(unicorn.damageSources().mobAttack(unicorn), 11.5f)
+                            if (wasBlocking) {
+                                victim.invulnerableTime = 0
+                                victim.hurt(unicorn.damageSources().indirectMagic(unicorn, unicorn), 3.5f)
+                            }
                             victim.push(chargeDir.x * 1.15, 0.45, chargeDir.z * 1.15)
                             victim.hurtMarked = true
                             serverLevel.playSound(

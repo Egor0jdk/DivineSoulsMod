@@ -263,7 +263,6 @@ public final class SculkCatalystHelper {
 
                     if (st.is(Blocks.VINE)) {
                         convertVineColumn(level, pos, 3);
-                    } else if (st.is(BlockTags.LOGS)) {
                     } else if (st.is(BlockTags.FLOWERS)) {
                         infectDirtBelow(level, pos.below(), 3);
                         replacePlantWithSingle(level, pos, st, ModBlocks.INSTANCE.getSCULK_FLOWER().get().defaultBlockState(), 3);

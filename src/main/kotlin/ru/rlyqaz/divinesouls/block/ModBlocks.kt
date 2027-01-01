@@ -127,7 +127,6 @@ object ModBlocks {
         object : SaplingBlock(null, BlockBehaviour.Properties.of().randomTicks().instabreak().sound(SoundType.GRASS)), BonemealableBlock {
             override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SAPLING_SHAPE
             override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = Shapes.empty()
-            override fun canBeReplaced(state: BlockState, context: net.minecraft.world.item.context.BlockPlaceContext): Boolean = true
 
             // Разрешаем саженцу расти строго на твоем дёрне Ксена
             override fun mayPlaceOn(state: BlockState, level: BlockGetter, pos: BlockPos): Boolean {
@@ -373,6 +372,7 @@ object ModBlocks {
         object : Block(
             BlockBehaviour.Properties.of()
                 .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PURPLE)
+                .replaceable()
                 .instabreak()
                 .noCollission()
                 .lightLevel { 11 }
@@ -736,6 +736,7 @@ object ModBlocks {
         object : Block(
             BlockBehaviour.Properties.of()
                 .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK)
+                .replaceable()
                 .instabreak()
                 .noCollission()
                 .sound(SoundType.GRASS)
@@ -1414,6 +1415,28 @@ object ModBlocks {
             }
         }
     })
+
+    // ====================================================================
+    // ЦВЕТОЧНЫЕ ГОРШКИ ДЛЯ САЖЕНЦЕВ, ЦВЕТОВ И ГРИБОВ МОДА
+    // ====================================================================
+    private fun registerPottedPlant(name: String, plant: Supplier<out Block>): Supplier<FlowerPotBlock> {
+        return REGISTRY.register(name, Supplier {
+            FlowerPotBlock(
+                { Blocks.FLOWER_POT as FlowerPotBlock },
+                plant,
+                BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY).noOcclusion()
+            )
+        })
+    }
+
+    val POTTED_END_SAPLING = registerPottedPlant("potted_end_sapling", END_SAPLING)
+    val POTTED_END_BUSH_GRASS = registerPottedPlant("potted_end_bush_grass", END_BUSH_GRASS)
+    val POTTED_WITHER_END_BUSH = registerPottedPlant("potted_wither_end_bush", WITHERED_END_BUSH)
+    val POTTED_SCULK_FLOWER = registerPottedPlant("potted_sculk_flower", SCULK_FLOWER)
+    val POTTED_ABYSSAL_MUSHROOM = registerPottedPlant("potted_abyssal_mushroom", ABYSSAL_MUSHROOM)
+    val POTTED_CHARRED_BUSH = registerPottedPlant("potted_charred_bush", CHARRED_BUSH)
+    val POTTED_MIDNIGHT_SAPLING = registerPottedPlant("potted_midnight_sapling", MIDNIGHT_SAPLING)
+    val POTTED_MIDNIGHT_FLOWER = registerPottedPlant("potted_midnight_flower", MIDNIGHT_FLOWER)
 
     // ====================================================================
     // АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ БЛОКОВ И ИХ ПРЕДМЕТОВ (BLOCK ITEMS)

@@ -61,6 +61,11 @@ class SwampSpiritEntity(
                 return false
             }
 
+            // Только на поверхности под открытым небом (без спавна в подземных пещерах)
+            if (!level.canSeeSky(pos) || pos.y < level.seaLevel - 2) {
+                return false
+            }
+
             // Не спавнимся прямо внутри воды/блока — только в воздухе (включая воздух над болотной водой)
             if (!level.getBlockState(pos).isAir || !level.getBlockState(pos.above()).isAir) {
                 return false

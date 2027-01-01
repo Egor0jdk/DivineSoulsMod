@@ -76,9 +76,9 @@ class VoidDragonEntity(
 
             val nearby = level.getEntitiesOfClass(
                 VoidDragonEntity::class.java,
-                AABB(pos).inflate(48.0)
+                AABB(pos).inflate(120.0)
             )
-            return nearby.size < 2
+            return nearby.isEmpty()
         }
     }
 

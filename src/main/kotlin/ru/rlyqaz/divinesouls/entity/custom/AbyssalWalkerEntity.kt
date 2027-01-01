@@ -2,6 +2,8 @@ package ru.rlyqaz.divinesouls.entity.custom
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.network.syncher.EntityDataSerializers
+import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
@@ -29,9 +31,10 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import ru.rlyqaz.divinesouls.block.ModBlocks
 
-/** AbyssalWalkerEntity — Логика и ИИ сущности — Грибной скиталец (мицелиевый моб Бездны) */
+/** AbyssalWalkerEntity — Грибной скиталец (мицелиевый моб Бездны) */
 class AbyssalWalkerEntity(
     entityType: EntityType<AbyssalWalkerEntity>,
     level: Level
@@ -44,6 +47,15 @@ class AbyssalWalkerEntity(
     }
 
     companion object {
+        private val DATA_TENDRIL_TARGET_ID = SynchedEntityData.defineId(
+            AbyssalWalkerEntity::class.java,
+            EntityDataSerializers.INT
+        )
+        private val DATA_TENDRIL_TICKS = SynchedEntityData.defineId(
+            AbyssalWalkerEntity::class.java,
+            EntityDataSerializers.INT
+        )
+
         fun createAttributes(): AttributeSupplier.Builder {
             return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 56.0)
@@ -63,7 +75,7 @@ class AbyssalWalkerEntity(
             random: RandomSource
         ): Boolean {
             if (level.difficulty == Difficulty.PEACEFUL) return false
-            if (pos.y < 75 || pos.y > 235) return false
+            if (pos.y !in 75..235) return false
             if (!level.getBlockState(pos).isAir ||
                 !level.getBlockState(pos.above()).isAir ||
                 !level.getBlockState(pos.above(2)).isAir
@@ -80,9 +92,18 @@ class AbyssalWalkerEntity(
                 AbyssalWalkerEntity::class.java,
                 AABB(pos).inflate(44.0)
             )
-            return nearby.size < 2
+            return nearby.size in 0..1
         }
     }
+
+    override fun defineSynchedData(builder: SynchedEntityData.Builder) {
+        super.defineSynchedData(builder)
+        builder.define(DATA_TENDRIL_TARGET_ID, -1)
+        builder.define(DATA_TENDRIL_TICKS, 0)
+    }
+
+    fun getTendrilTargetId(): Int = entityData.get(DATA_TENDRIL_TARGET_ID)
+    fun getTendrilTicks(): Int = entityData.get(DATA_TENDRIL_TICKS)
 
     override fun registerGoals() {
         this.goalSelector.addGoal(0, FloatGoal(this))
@@ -99,6 +120,32 @@ class AbyssalWalkerEntity(
         super.customServerAiStep()
         val serverLevel = level() as? ServerLevel ?: return
 
+        val activeTicks = getTendrilTicks()
+        if (activeTicks > 0) {
+            val prey = serverLevel.getEntity(getTendrilTargetId()) as? LivingEntity
+            val distSq = if (prey != null) distanceToSqr(prey) else 999.0
+            if (prey == null || !prey.isAlive || distSq > 196.0 || !(distSq > 2.25)) {
+                entityData.set(DATA_TENDRIL_TICKS, 0)
+                entityData.set(DATA_TENDRIL_TARGET_ID, -1)
+            } else {
+                entityData.set(DATA_TENDRIL_TICKS, activeTicks - 1)
+                val dx = x - prey.x
+                val dz = z - prey.z
+                val dist = kotlin.math.sqrt(dx * dx + dz * dz).coerceAtLeast(0.01)
+                val pullSpeed = if (prey.isBlocking) 0.14 else 0.28
+                val liftY = if (prey.onGround()) 0.14 else prey.deltaMovement.y.coerceAtLeast(0.02)
+                prey.deltaMovement = Vec3((dx / dist) * pullSpeed, liftY, (dz / dist) * pullSpeed)
+                prey.hurtMarked = true
+                if (activeTicks % 4 == 0) {
+                    serverLevel.sendParticles(
+                        ParticleTypes.MYCELIUM,
+                        prey.x, prey.getY(0.5), prey.z,
+                        4, 0.25, 0.25, 0.25, 0.02
+                    )
+                }
+            }
+        }
+
         if (rootSnareCooldown > 0) {
             rootSnareCooldown--
             return
@@ -107,8 +154,8 @@ class AbyssalWalkerEntity(
         val currentTarget = target
         if (currentTarget != null && currentTarget.isAlive) {
             val distSq = distanceToSqr(currentTarget)
-            if (distSq in 9.0..64.0 && hasLineOfSight(currentTarget)) {
-                rootSnareCooldown = 95
+            if (distSq in 9.0..81.0 && hasLineOfSight(currentTarget)) {
+                rootSnareCooldown = 100
                 castMyceliumTendrils(serverLevel, currentTarget)
             }
         }
@@ -120,24 +167,9 @@ class AbyssalWalkerEntity(
             SoundEvents.NYLIUM_BREAK, SoundSource.HOSTILE,
             1.2f, 0.65f
         )
-
-        // Линия мицелиевых корней по земле от скитальца к цели
-        val steps = 10
-        for (i in 1..steps) {
-            val t = i.toDouble() / steps.toDouble()
-            val px = x + (prey.x - x) * t
-            val py = y + (prey.y - y) * t + 0.15
-            val pz = z + (prey.z - z) * t
-            level.sendParticles(ParticleTypes.MYCELIUM, px, py, pz, 6, 0.25, 0.1, 0.25, 0.02)
-            level.sendParticles(ParticleTypes.WITCH, px, py + 0.2, pz, 3, 0.15, 0.1, 0.15, 0.01)
-        }
-
-        prey.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this)
-        // Лёгкий рывок корнями в сторону скитальца
-        val pullX = (x - prey.x) * 0.12
-        val pullZ = (z - prey.z) * 0.12
-        prey.push(pullX, 0.15, pullZ)
-        prey.hurtMarked = true
+        entityData.set(DATA_TENDRIL_TARGET_ID, prey.id)
+        entityData.set(DATA_TENDRIL_TICKS, 22)
+        prey.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 55, 1), this)
     }
 
     override fun aiStep() {

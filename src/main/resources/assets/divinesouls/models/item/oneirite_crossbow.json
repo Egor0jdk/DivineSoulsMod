@@ -36,6 +36,50 @@
         "firework": 1
       },
       "model": "divinesouls:item/oneirite_crossbow_firework"
+    },
+    {
+      "predicate": {
+        "divinesouls:scoped": 1
+      },
+      "model": "divinesouls:item/oneirite_crossbow_standby_scoped"
+    },
+    {
+      "predicate": {
+        "divinesouls:scoped": 1,
+        "pulling": 1
+      },
+      "model": "divinesouls:item/oneirite_crossbow_pulling_0_scoped"
+    },
+    {
+      "predicate": {
+        "divinesouls:scoped": 1,
+        "pulling": 1,
+        "pull": 0.58
+      },
+      "model": "divinesouls:item/oneirite_crossbow_pulling_1_scoped"
+    },
+    {
+      "predicate": {
+        "divinesouls:scoped": 1,
+        "pulling": 1,
+        "pull": 1.0
+      },
+      "model": "divinesouls:item/oneirite_crossbow_pulling_2_scoped"
+    },
+    {
+      "predicate": {
+        "divinesouls:scoped": 1,
+        "charged": 1
+      },
+      "model": "divinesouls:item/oneirite_crossbow_arrow_scoped"
+    },
+    {
+      "predicate": {
+        "divinesouls:scoped": 1,
+        "charged": 1,
+        "firework": 1
+      },
+      "model": "divinesouls:item/oneirite_crossbow_firework_scoped"
     }
   ]
 }

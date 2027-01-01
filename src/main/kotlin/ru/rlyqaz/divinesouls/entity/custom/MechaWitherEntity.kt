@@ -76,7 +76,7 @@ class MechaWitherEntity(
                 .add(Attributes.MAX_HEALTH, 360.0)
                 .add(Attributes.FLYING_SPEED, 0.55)
                 .add(Attributes.MOVEMENT_SPEED, 0.28)
-                .add(Attributes.ATTACK_DAMAGE, 13.0)
+                .add(Attributes.ATTACK_DAMAGE, 17.9)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
@@ -218,6 +218,17 @@ class MechaWitherEntity(
     override fun setCustomName(name: Component?) {
         super.setCustomName(name)
         bossEvent.name = displayName
+    }
+
+    override fun canBeAffected(effectInstance: net.minecraft.world.effect.MobEffectInstance): Boolean {
+        val eff = effectInstance.effect
+        if (eff == net.minecraft.world.effect.MobEffects.POISON ||
+            eff == net.minecraft.world.effect.MobEffects.WITHER ||
+            eff == net.minecraft.world.effect.MobEffects.HUNGER
+        ) {
+            return false
+        }
+        return super.canBeAffected(effectInstance)
     }
 
     override fun causeFallDamage(fallDistance: Float, multiplier: Float, source: DamageSource): Boolean = false

@@ -50,7 +50,10 @@ object SculkInfectionManager {
         return holder.`is`(net.minecraft.tags.BiomeTags.IS_JUNGLE) ||
             holder.`is`(net.minecraft.world.level.biome.Biomes.PLAINS) ||
             holder.`is`(net.minecraft.world.level.biome.Biomes.SUNFLOWER_PLAINS) ||
-            holder.`is`(net.minecraft.world.level.biome.Biomes.MEADOW)
+            holder.`is`(net.minecraft.world.level.biome.Biomes.MEADOW) ||
+            holder.`is`(net.minecraft.world.level.biome.Biomes.SWAMP) ||
+            holder.`is`(net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP) ||
+            holder.`is`(net.minecraft.world.level.biome.Biomes.DARK_FOREST)
     }
 
     fun isSculkBiomeAt(level: ServerLevel, blockX: Int, blockZ: Int): Boolean {

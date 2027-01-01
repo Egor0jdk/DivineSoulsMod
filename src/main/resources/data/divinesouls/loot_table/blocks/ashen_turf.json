@@ -30,15 +30,23 @@
             },
             {
               "type": "minecraft:item",
-              "name": "minecraft:charcoal",
-              "functions": [
+              "name": "divinesouls:abyssal_cobblestone",
+              "conditions": [
                 {
-                  "function": "minecraft:set_count",
-                  "count": {
-                    "type": "minecraft:uniform",
-                    "min": 1.0,
-                    "max": 2.0
-                  }
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.3
+                },
+                {
+                  "condition": "minecraft:survives_explosion"
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "divinesouls:ashen_turf",
+              "conditions": [
+                {
+                  "condition": "minecraft:survives_explosion"
                 }
               ]
             }

@@ -67,7 +67,7 @@ class PrimordialOphanimEntity(type: EntityType<out Monster>, level: Level) : Mon
         fun createAttributes(): AttributeSupplier.Builder = createMonsterAttributes()
             .add(Attributes.MAX_HEALTH, 850.0)
             .add(Attributes.MOVEMENT_SPEED, 0.34)
-            .add(Attributes.ATTACK_DAMAGE, 18.0)
+            .add(Attributes.ATTACK_DAMAGE, 24.8)
             .add(Attributes.ARMOR, 14.0)
             .add(Attributes.ARMOR_TOUGHNESS, 6.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

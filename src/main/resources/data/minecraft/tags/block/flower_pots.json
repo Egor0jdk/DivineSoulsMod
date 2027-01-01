@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "divinesouls:potted_end_sapling",
+    "divinesouls:potted_end_bush_grass",
+    "divinesouls:potted_wither_end_bush",
+    "divinesouls:potted_sculk_flower",
+    "divinesouls:potted_abyssal_mushroom",
+    "divinesouls:potted_charred_bush",
+    "divinesouls:potted_midnight_sapling",
+    "divinesouls:potted_midnight_flower"
+  ]
+}

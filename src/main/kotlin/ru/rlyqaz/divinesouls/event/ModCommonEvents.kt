@@ -206,6 +206,27 @@ object ModCommonEvents {
         val dragon = event.entity as? net.minecraft.world.entity.boss.enderdragon.EnderDragon ?: return
         val serverLevel = dragon.level() as? ServerLevel ?: return
 
+        // Динамический мультиплеерный скейлинг HP Эндер-дракона при заходе дополнительных игроков в Энд
+        if (!serverLevel.isClientSide && dragon.isAlive && dragon.dragonDeathTime == 0 && dragon.tickCount % 20 == 0) {
+            val playersInEnd = serverLevel.players().count { pl ->
+                pl.isAlive && !pl.isCreative && !pl.isSpectator &&
+                    (pl.x * pl.x + pl.z * pl.z <= 220.0 * 220.0 || pl.distanceToSqr(dragon) <= 180.0 * 180.0)
+            }.coerceAtLeast(1)
+            val prevCount = dragon.persistentData.getInt("ds_dragon_mp_count").coerceAtLeast(1)
+            if (playersInEnd > prevCount) {
+                dragon.persistentData.putInt("ds_dragon_mp_count", playersInEnd)
+                val maxHpAttr = dragon.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH)
+                if (maxHpAttr != null) {
+                    val hpRatio = (dragon.health / maxHpAttr.baseValue.toFloat()).coerceIn(0.01f, 1.0f)
+                    val newMax = 200.0 * (1.0 + (playersInEnd - 1) * 0.45)
+                    maxHpAttr.baseValue = newMax
+                    dragon.health = (newMax.toFloat() * hpRatio).coerceAtMost(newMax.toFloat())
+                }
+            } else if (!dragon.persistentData.contains("ds_dragon_mp_count")) {
+                dragon.persistentData.putInt("ds_dragon_mp_count", 1)
+            }
+        }
+
         // Анимация смерти дракона длится 200 тиков; на 199 тике он окончательно распадается в опыт
         if (dragon.dragonDeathTime != 199) return
 
@@ -693,33 +714,59 @@ object ModCommonEvents {
         }
     }
 
-    // 14. БЛОКИРОВКА ЩИТОМ АСТРАЛЬНЫХ СНАРЯДОВ (ПО ВАНИЛЬНОЙ ЛОГИКЕ СНАРЯДОВ)
+    // 15. БОНУС УРОНА МАГИЧЕСКИХ ПОСОХОВ ОТ ЧАРА «ЧАРОДЕЙСКАЯ СИЛА» (+6% ЗА УРОВЕНЬ)
     @SubscribeEvent
-    fun onShieldBlockCustomMagicProjectiles(event: net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent) {
-        val player = event.entity as? net.minecraft.world.entity.player.Player ?: return
-        if (player.level().isClientSide || !player.isBlocking) return
-
+    fun onStaffArcanePowerDamage(event: net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent) {
         val src = event.source
+        val player = src.entity as? net.minecraft.world.entity.player.Player ?: return
         val direct = src.directEntity
-        val attacker = src.entity
+        val isStaffHit = direct is ru.rlyqaz.divinesouls.entity.custom.IceShardEntity ||
+            direct is ru.rlyqaz.divinesouls.entity.custom.NightmareOrbEntity ||
+            direct is ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity ||
+            src.`is`(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC) ||
+            src.`is`(net.minecraft.world.damagesource.DamageTypes.MAGIC)
+        if (!isStaffHit) return
 
-        val isBlockableCustom =
-            (direct is ru.rlyqaz.divinesouls.entity.custom.OneiriteBoltEntity && attacker is net.minecraft.world.entity.monster.Enemy)
+        val main = player.mainHandItem
+        val off = player.offhandItem
+        val staffStack = when {
+            main.item is ru.rlyqaz.divinesouls.item.custom.BaseMagicStaffItem -> main
+            off.item is ru.rlyqaz.divinesouls.item.custom.BaseMagicStaffItem -> off
+            else -> return
+        }
 
-        if (!isBlockableCustom) return
-
-        val sourcePos = src.sourcePosition ?: direct?.position() ?: attacker?.position() ?: return
-        val look = player.getViewVector(1.0f)
-        val flatLook = net.minecraft.world.phys.Vec3(look.x, 0.0, look.z).normalize()
-        val toSource = net.minecraft.world.phys.Vec3(sourcePos.x - player.x, 0.0, sourcePos.z - player.z)
-        if (toSource.lengthSqr() > 0.0001 && flatLook.dot(toSource.normalize()) > 0.0) {
-            event.isCanceled = true
-            val shield = player.useItem
-            if (shield.isDamageableItem) {
-                val dmg = (1 + event.amount.toInt() / 3).coerceAtLeast(1)
-                shield.hurtAndBreak(dmg, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(player.usedItemHand))
-            }
-            player.level().playSound(null, player.x, player.y, player.z, net.minecraft.sounds.SoundEvents.SHIELD_BLOCK, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 0.9f + player.random.nextFloat() * 0.2f)
+        val reg = player.level().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+        val key = net.minecraft.resources.ResourceKey.create(
+            net.minecraft.core.registries.Registries.ENCHANTMENT,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("divinesouls", "arcane_power")
+        )
+        val powerLvl = reg.get(key).map { staffStack.getEnchantmentLevel(it) }.orElse(0)
+        if (powerLvl > 0) {
+            event.amount = event.amount * (1.0f + powerLvl * 0.06f)
         }
     }
+
+    // 16. УСКОРЕНИЕ БОЛТА ВАНИЛЬНОГО АРБАЛЕТА (+35%) ПРИ СТРЕЛЬБЕ ЧЕРЕЗ ОПТИЧЕСКИЙ ПРИЦЕЛ (БЕЗ ИЗМЕНЕНИЯ УРОНА)
+    @SubscribeEvent
+    fun onVanillaScopedCrossbowArrowSpawn(event: net.neoforged.neoforge.event.entity.EntityJoinLevelEvent) {
+        if (event.level.isClientSide) return
+        val arrow = event.entity as? net.minecraft.world.entity.projectile.AbstractArrow ?: return
+        if (!arrow.shotFromCrossbow() || arrow.persistentData.getBoolean("divinesouls_scope_boosted")) return
+        val player = arrow.owner as? net.minecraft.world.entity.player.Player ?: return
+        val used = if (ru.rlyqaz.divinesouls.item.custom.CrossbowScopeHelper.isScoped(player.mainHandItem)) player.mainHandItem
+            else if (ru.rlyqaz.divinesouls.item.custom.CrossbowScopeHelper.isScoped(player.offhandItem)) player.offhandItem
+            else return
+        if (used.item is ru.rlyqaz.divinesouls.item.custom.FlorabyssCrossbowItem ||
+            used.item is ru.rlyqaz.divinesouls.item.custom.OneiriteCrossbowItem) return
+        if (!ru.rlyqaz.divinesouls.item.custom.CrossbowScopeHelper.isPlayerScoping(player)) return
+
+        arrow.persistentData.putBoolean("divinesouls_scope_boosted", true)
+        val speed = arrow.deltaMovement.length() * 1.35
+        val look = player.getViewVector(1.0f).normalize()
+        arrow.shoot(look.x, look.y, look.z, speed.toFloat(), 0.0f)
+        val dm = arrow.deltaMovement
+        arrow.lerpMotion(dm.x, dm.y, dm.z)
+        ru.rlyqaz.divinesouls.item.custom.CrossbowScopeHelper.syncExactVelocity(arrow)
+    }
+
 }

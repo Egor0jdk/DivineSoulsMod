@@ -53,7 +53,12 @@
     "water_ambient": [],
     "misc": []
   },
-  "spawn_costs": {},
+  "spawn_costs": {
+    "divinesouls:spectral_knight": {
+      "energy_budget": 0.14,
+      "charge": 1.0
+    }
+  },
   "carvers": {},
   "features": [
     [],

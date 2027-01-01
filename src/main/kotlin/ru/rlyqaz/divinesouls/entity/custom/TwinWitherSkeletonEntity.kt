@@ -67,9 +67,9 @@ class TwinWitherSkeletonEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return WitherSkeleton.createAttributes()
-                .add(Attributes.MAX_HEALTH, 140.0)
+                .add(Attributes.MAX_HEALTH, 125.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.26)
-                .add(Attributes.ATTACK_DAMAGE, 10.0)
+                .add(Attributes.ATTACK_DAMAGE, 9.5)
                 .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 32.0)
@@ -155,7 +155,7 @@ class TwinWitherSkeletonEntity(
             for (target in targets) {
                 hitEntitiesInWave.add(target.uuid)
                 // Чистый огненный урон (3.5f = 1.75 сердца) + поджог на 3 секунды, без Иссушения
-                target.hurt(this.damageSources().magic(), 3.5f)
+                target.hurt(this.damageSources().indirectMagic(this, this), 3.5f)
                 if (target.remainingFireTicks < 60) {
                     target.remainingFireTicks = 60
                 }
@@ -230,11 +230,11 @@ class TwinWitherSkeletonEntity(
             ) { pl -> pl.isAlive && !pl.isCreative && !pl.isSpectator && distanceToSqr(pl) <= 18.0 * 18.0 }
             for (pl in players) {
                 val cur = pl.getEffect(MobEffects.DIG_SLOWDOWN)
-                if (cur == null || cur.amplifier < 2 || cur.duration < 60) {
+                if (cur == null || cur.amplifier < 1 || cur.duration < 60) {
                     if (cur == null) {
                         serverLevel.playSound(null, pl.x, pl.y, pl.z, SoundEvents.WITHER_AMBIENT, SoundSource.HOSTILE, 0.65f, 0.55f)
                     }
-                    pl.addEffect(MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 2, false, false, true))
+                    pl.addEffect(MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 1, false, false, true))
                 }
             }
         }
@@ -299,7 +299,7 @@ class TwinWitherSkeletonEntity(
             if (isTargetUnreachable(target)) {
                 unreachableTicks++
                 if (unreachableTicks >= 20 && cooldown > 40) {
-                    cooldown = 40
+                    cooldown = 55
                 }
             } else {
                 unreachableTicks = 0

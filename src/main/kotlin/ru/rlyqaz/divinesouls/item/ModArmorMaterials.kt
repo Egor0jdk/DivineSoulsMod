@@ -79,6 +79,24 @@ object ModArmorMaterials {
         )
     })
 
+    val DEEPSLATE_WOLF: Holder<ArmorMaterial> = REGISTRY.register("deepslate_wolf", Supplier<ArmorMaterial> {
+        val defenseMap = EnumMap<ArmorItem.Type, Int>(ArmorItem.Type::class.java).apply {
+            put(ArmorItem.Type.BODY, 16)
+        }
+        val layers = listOf(
+            ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "deepslate_wolf"), "", true)
+        )
+        ArmorMaterial(
+            defenseMap,
+            0,
+            SoundEvents.ARMOR_EQUIP_WOLF,
+            Supplier<Ingredient> { Ingredient.of(ModItems.DEEPSLATE_PLATE.get()) },
+            layers,
+            3.5f,
+            0.50f
+        )
+    })
+
     fun register(eventBus: IEventBus) {
         REGISTRY.register(eventBus)
     }

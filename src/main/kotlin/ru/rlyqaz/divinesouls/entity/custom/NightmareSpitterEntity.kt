@@ -49,12 +49,13 @@ class NightmareSpitterEntity(
     companion object {
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 52.0)
-                .add(Attributes.FLYING_SPEED, 0.56)
-                .add(Attributes.MOVEMENT_SPEED, 0.30)
-                .add(Attributes.ATTACK_DAMAGE, 11.0)
-                .add(Attributes.ARMOR, 3.0)
-                .add(Attributes.FOLLOW_RANGE, 30.0)
+                .add(Attributes.MAX_HEALTH, 58.0)
+                .add(Attributes.FLYING_SPEED, 0.92)
+                .add(Attributes.MOVEMENT_SPEED, 0.31)
+                .add(Attributes.ATTACK_DAMAGE, 15.4)
+                .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.35)
+                .add(Attributes.FOLLOW_RANGE, 32.0)
         }
 
         fun checkNightmareSpitterSpawnRules(
@@ -78,11 +79,12 @@ class NightmareSpitterEntity(
                 }
             }
             if (!hasGroundBelow) return false
+            if (random.nextInt(3) != 0) return false
             val nearby = level.getEntitiesOfClass(
                 NightmareSpitterEntity::class.java,
-                AABB(pos).inflate(44.0)
+                AABB(pos).inflate(56.0)
             )
-            return nearby.size < 3
+            return nearby.size < 2
         }
     }
 
@@ -127,7 +129,11 @@ class NightmareSpitterEntity(
     override fun getVoicePitch(): Float = 0.68f
 
     private class SpitterRangedGoal(private val spitter: NightmareSpitterEntity) : Goal() {
-        private var spitCooldown = 20
+        private var spitCooldown = 24
+        private var burstRemaining = 0
+        private var burstDelay = 0
+        private var strafeDir = 1.0
+        private var strafeTimer = 0
 
         init {
             flags = EnumSet.of(Flag.MOVE, Flag.LOOK)
@@ -141,53 +147,100 @@ class NightmareSpitterEntity(
         override fun tick() {
             val target: LivingEntity = spitter.target ?: return
             val serverLevel = spitter.level() as? ServerLevel ?: return
-            spitter.lookControl.setLookAt(target, 40.0f, 40.0f)
+            spitter.lookControl.setLookAt(target, 42.0f, 42.0f)
+
+            strafeTimer++
+            if (strafeTimer >= 36 && spitter.random.nextFloat() < 0.08f) {
+                strafeDir = -strafeDir
+                strafeTimer = 0
+            }
 
             val distSq = spitter.distanceToSqr(target)
-            // Кайтинг как у лучника: если игрок подходит ближе 8 блоков (64.0) — отлетает назад, не отворачиваясь!
-            if (distSq < 64.0) {
+            val toTarget = Vec3(target.x - spitter.x, (target.y + 2.0) - spitter.y, target.z - spitter.z)
+
+            if (distSq > 225.0) {
+                spitter.moveControl.setWantedPosition(target.x, target.y + 2.0, target.z, 1.45)
+                if (toTarget.lengthSqr() > 0.01) {
+                    val chase = toTarget.normalize().scale(0.30)
+                    spitter.deltaMovement = spitter.deltaMovement.scale(0.74).add(chase.scale(0.26))
+                }
+            } else if (distSq < 56.0) {
                 val away = spitter.position().subtract(target.position())
                 val horiz = Vec3(away.x, 0.0, away.z)
                 val norm = if (horiz.lengthSqr() > 0.01) horiz.normalize() else spitter.lookAngle.scale(-1.0)
+                val retreatVel = Vec3(norm.x * 0.28, 0.06, norm.z * 0.28)
+                spitter.deltaMovement = spitter.deltaMovement.scale(0.74).add(retreatVel.scale(0.26))
                 spitter.moveControl.setWantedPosition(
-                    spitter.x + norm.x * 8.5,
+                    spitter.x + norm.x * 7.5,
                     target.y + 2.3,
-                    spitter.z + norm.z * 8.5,
-                    1.55
+                    spitter.z + norm.z * 7.5,
+                    1.45
                 )
-            } else if (distSq > 225.0) {
-                spitter.moveControl.setWantedPosition(target.x, target.y + 1.8, target.z, 1.35)
+            } else {
+                // Плавный воздушный стрейф из стороны в сторону
+                val flatDir = Vec3(toTarget.x, 0.0, toTarget.z)
+                if (flatDir.lengthSqr() > 0.001) {
+                    val sideVec = flatDir.normalize().cross(Vec3(0.0, 1.0, 0.0)).scale(strafeDir)
+                    val desiredY = target.y + 2.0
+                    val vy = ((desiredY - spitter.y) * 0.12).coerceIn(-0.16, 0.16)
+                    val strafeVel = Vec3(sideVec.x * 0.22, vy, sideVec.z * 0.22)
+                    spitter.deltaMovement = spitter.deltaMovement.scale(0.75).add(strafeVel.scale(0.25))
+                    spitter.moveControl.setWantedPosition(
+                        spitter.x + sideVec.x * 4.2,
+                        desiredY,
+                        spitter.z + sideVec.z * 4.2,
+                        1.3
+                    )
+                }
             }
 
-            // Принудительно держим лицо и корпус повёрнутыми на игрока, даже при отступлении спиной назад!
             val faceYaw = (net.minecraft.util.Mth.atan2(target.z - spitter.z, target.x - spitter.x) * (180.0 / Math.PI)).toFloat() - 90.0f
             spitter.yRot = faceYaw
             spitter.yBodyRot = faceYaw
             spitter.yHeadRot = faceYaw
 
-            if (spitCooldown != 0) {
+            // Очередь из 2 сфер с задержкой 6 тиков (0.3 сек) между ними
+            if (burstRemaining > 0) {
+                if (burstDelay > 0) {
+                    burstDelay--
+                } else {
+                    fireSingleSpit(serverLevel, target)
+                    burstRemaining--
+                    burstDelay = 6
+                }
+                return
+            }
+
+            if (spitCooldown > 0) {
                 spitCooldown--
                 return
             }
 
             if (distSq <= 625.0 && spitter.sensing.hasLineOfSight(target)) {
-                spitCooldown = 38
-                val glob = NightmareSpitEntity(serverLevel, spitter, 13.0f)
-                val sx = spitter.x
-                val sy = spitter.eyeY - 0.15
-                val sz = spitter.z
-                glob.setPos(sx, sy, sz)
-                val dx = target.x + target.deltaMovement.x * 2.5 - sx
-                val dy = target.getY(0.5) - sy
-                val dz = target.z + target.deltaMovement.z * 2.5 - sz
-                glob.shoot(dx, dy, dz, 1.30f, 1.0f)
-                serverLevel.addFreshEntity(glob)
-                serverLevel.playSound(
-                    null, sx, sy, sz,
-                    SoundEvents.SHULKER_SHOOT, SoundSource.HOSTILE,
-                    1.15f, 0.75f
-                )
+                spitCooldown = 44
+                burstRemaining = 1
+                burstDelay = 6
+                fireSingleSpit(serverLevel, target)
             }
+        }
+
+        private fun fireSingleSpit(serverLevel: ServerLevel, target: LivingEntity) {
+            val sx = spitter.x
+            val sy = spitter.eyeY - 0.15
+            val sz = spitter.z
+            val glob = NightmareSpitEntity(serverLevel, spitter, 16.0f)
+            glob.setPos(sx, sy, sz)
+            val dx = target.x + target.deltaMovement.x * 2.5 - sx
+            val dy = target.getY(0.5) - sy
+            val dz = target.z + target.deltaMovement.z * 2.5 - sz
+            glob.shoot(dx, dy, dz, 1.32f, 1.1f)
+            serverLevel.addFreshEntity(glob)
+            serverLevel.sendParticles(ParticleTypes.ASH, sx, sy, sz, 6, 0.2, 0.2, 0.2, 0.03)
+            serverLevel.playSound(
+                null, sx, sy, sz,
+                SoundEvents.SHULKER_SHOOT, SoundSource.HOSTILE,
+                1.15f, 0.74f
+            )
         }
     }
 }

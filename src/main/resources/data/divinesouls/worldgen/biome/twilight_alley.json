@@ -26,7 +26,7 @@
     "monster": [
       {
         "type": "divinesouls:spectral_knight",
-        "weight": 25,
+        "weight": 14,
         "minCount": 1,
         "maxCount": 1
       }
@@ -46,7 +46,12 @@
     "water_ambient": [],
     "misc": []
   },
-  "spawn_costs": {},
+  "spawn_costs": {
+    "divinesouls:spectral_knight": {
+      "energy_budget": 0.14,
+      "charge": 1.0
+    }
+  },
   "carvers": {},
   "features": [
     [],

@@ -36,7 +36,7 @@ class AstralColossusEntity(type: EntityType<out Monster>, level: Level) : Monste
         fun createAttributes(): AttributeSupplier.Builder = createMonsterAttributes()
             .add(Attributes.MAX_HEALTH, 130.0)
             .add(Attributes.MOVEMENT_SPEED, 0.24)
-            .add(Attributes.ATTACK_DAMAGE, 16.0)
+            .add(Attributes.ATTACK_DAMAGE, 22.4)
             .add(Attributes.ARMOR, 14.0)
             .add(Attributes.FOLLOW_RANGE, 36.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)

@@ -29,7 +29,7 @@ class StarlightWeaverEntity(type: EntityType<out Monster>, level: Level) : Monst
         fun createAttributes(): AttributeSupplier.Builder = createMonsterAttributes()
             .add(Attributes.MAX_HEALTH, 46.0)
             .add(Attributes.MOVEMENT_SPEED, 0.28)
-            .add(Attributes.ATTACK_DAMAGE, 8.0)
+            .add(Attributes.ATTACK_DAMAGE, 11.3)
             .add(Attributes.ARMOR, 4.0)
             .add(Attributes.FOLLOW_RANGE, 40.0)
     }

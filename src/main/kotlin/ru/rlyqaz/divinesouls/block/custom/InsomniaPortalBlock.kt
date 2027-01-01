@@ -97,10 +97,27 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
         if (entity is net.minecraft.world.entity.player.Player && entity.abilities.instabuild) 1 else 80
 
     override fun getPortalDestination(serverLevel: ServerLevel, entity: Entity, pos: BlockPos): DimensionTransition? {
-        val targetKey = if (serverLevel.dimension() == INSOMNIA_KEY) Level.OVERWORLD else INSOMNIA_KEY
+        val enteringInsomnia = serverLevel.dimension() != INSOMNIA_KEY
+        val targetKey = if (enteringInsomnia) INSOMNIA_KEY else Level.OVERWORLD
         val destLevel = serverLevel.server.getLevel(targetKey) ?: return null
 
-        val destPos = findOrCreateReturnPortal(destLevel, pos)
+        val tag = entity.persistentData
+        val searchOrigin = if (enteringInsomnia) {
+            tag.putDouble("InsomniaReturnX", entity.x)
+            tag.putDouble("InsomniaReturnY", entity.y)
+            tag.putDouble("InsomniaReturnZ", entity.z)
+            pos
+        } else if (tag.contains("InsomniaReturnX")) {
+            BlockPos.containing(
+                tag.getDouble("InsomniaReturnX"),
+                tag.getDouble("InsomniaReturnY"),
+                tag.getDouble("InsomniaReturnZ")
+            )
+        } else {
+            pos
+        }
+
+        val destPos = findOrCreateReturnPortal(destLevel, searchOrigin)
         val destState = destLevel.getBlockState(destPos)
         val exitYaw = if (destState.`is`(ModBlocks.INSOMNIA_PORTAL.get())) computePortalExitYaw(destState.getValue(AXIS), entity.yRot) else entity.yRot
         return DimensionTransition(
@@ -124,7 +141,7 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
 
     private fun findOrCreateReturnPortal(destLevel: ServerLevel, sourcePos: BlockPos): BlockPos {
         val portalBlock = ModBlocks.INSOMNIA_PORTAL.get()
-        val searchRadius = 64
+        val searchRadius = 128
         val baseX = sourcePos.x.coerceIn(-29999000, 29999000)
         val baseZ = sourcePos.z.coerceIn(-29999000, 29999000)
 
@@ -139,7 +156,7 @@ class InsomniaPortalBlock(properties: Properties) : Block(properties), Portal {
                 val topY = destLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, cx, cz)
                 val minY = (topY - 24).coerceAtLeast(destLevel.minBuildHeight)
                 val maxY = (topY + 16).coerceAtMost(destLevel.maxBuildHeight - 1)
-                for (y in minY..maxY step 3) {
+                for (y in minY..maxY) {
                     mutable.set(cx, y, cz)
                     if (destLevel.getBlockState(mutable).`is`(portalBlock)) {
                         val dSq = (dx * dx + dz * dz).toDouble()

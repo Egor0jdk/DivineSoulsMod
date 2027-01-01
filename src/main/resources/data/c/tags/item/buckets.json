@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:ashen_tar_bucket"
+    "#c:buckets/ashen_tar"
   ]
 }

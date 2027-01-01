@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "divinesouls:ashen_turf"
+    "divinesouls:ashen_turf",
+    "divinesouls:soul_ash"
   ]
 }

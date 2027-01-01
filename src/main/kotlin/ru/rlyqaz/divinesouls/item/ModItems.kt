@@ -1167,6 +1167,14 @@ object ModItems {
             Item.Properties()
         )
     })
+    val MIMIC_SPAWN_EGG: Supplier<Item> = REGISTRY.register("mimic_spawn_egg", Supplier {
+        net.neoforged.neoforge.common.DeferredSpawnEggItem(
+            ru.rlyqaz.divinesouls.entity.ModEntities.MIMIC,
+            0x8A5A2B,
+            0xD93848,
+            Item.Properties()
+        )
+    })
     fun register(eventBus: IEventBus) {
         RECIPE_SERIALIZERS.register(eventBus)
     }

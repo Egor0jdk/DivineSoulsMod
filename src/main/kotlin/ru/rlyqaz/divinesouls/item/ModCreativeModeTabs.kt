@@ -20,7 +20,7 @@ object ModCreativeModeTabs {
         CreativeModeTab.builder()
             .icon { ItemStack(ModItems.END_CRYSTAL_GEM.get()) }
             .title(Component.translatable("itemGroup.divinesouls.items"))
-            .displayItems { _, output ->
+            .displayItems { params, output ->
                 output.accept(ModItems.WASP_STINGER.get())
                 output.accept(ModItems.ICE_CORE.get())
                 output.accept(ModItems.ANCIENT_EYE.get())
@@ -89,6 +89,18 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.END_CRYSTAL_UPGRADE_SMITHING_TEMPLATE.get())
                 output.accept(ModItems.ENRICHED_ABYSSALITE_UPGRADE_SMITHING_TEMPLATE.get())
                 output.accept(ModItems.ONEIRITE_UPGRADE_SMITHING_TEMPLATE.get())
+                val enchReg = params.holders().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                for ((id, lvl) in listOf("arcane_power" to 5, "mana_flow" to 3)) {
+                    val key = net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.core.registries.Registries.ENCHANTMENT,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("divinesouls", id)
+                    )
+                    enchReg.get(key).ifPresent { holder ->
+                        output.accept(net.minecraft.world.item.EnchantedBookItem.createForEnchantment(
+                            net.minecraft.world.item.enchantment.EnchantmentInstance(holder, lvl)
+                        ))
+                    }
+                }
                 output.accept(ModItems.ENCHANTED_POUCH.get())
                 output.accept(ModItems.ASHEN_TAR_BUCKET.get())
                 output.accept(ModItems.CREATION_FRAGMENT.get())
@@ -204,6 +216,7 @@ object ModCreativeModeTabs {
                 output.accept(ModArmor.ONEIRITE_CHESTPLATE.get())
                 output.accept(ModArmor.ONEIRITE_LEGGINGS.get())
                 output.accept(ModArmor.ONEIRITE_BOOTS.get())
+                output.accept(ModArmor.DEEPSLATE_WOLF_ARMOR.get())
                 output.accept(ModItems.WINGS_OF_WIND.get())
                 output.accept(ModItems.PHANTOM_WINGS.get())
             }
@@ -219,6 +232,7 @@ object ModCreativeModeTabs {
                 output.accept(ModItems.MEADOW_SLIME_SPAWN_EGG.get())
                 output.accept(ModItems.SANDY_CRAB_SPAWN_EGG.get())
                 output.accept(ModItems.CAVE_GOBLIN_SPAWN_EGG.get())
+                output.accept(ModItems.MIMIC_SPAWN_EGG.get())
                 output.accept(ModItems.GIANT_WASP_SPAWN_EGG.get())
                 output.accept(ModItems.JUNGLE_SPIDER_SPAWN_EGG.get())
                 output.accept(ModItems.ICE_ELEMENTAL_SPAWN_EGG.get())

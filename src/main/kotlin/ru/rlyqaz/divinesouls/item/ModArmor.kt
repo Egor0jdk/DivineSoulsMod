@@ -104,6 +104,15 @@ object ModArmor {
         )
     }
 
+    val DEEPSLATE_WOLF_ARMOR: Supplier<Item> = registerArmor("deepslate_wolf_armor") {
+        net.minecraft.world.item.AnimalArmorItem(
+            ModArmorMaterials.DEEPSLATE_WOLF,
+            net.minecraft.world.item.AnimalArmorItem.BodyType.CANINE,
+            true,
+            Item.Properties().durability(160).rarity(net.minecraft.world.item.Rarity.UNCOMMON)
+        )
+    }
+
     private fun <T : Item> registerArmor(name: String, itemSupplier: () -> T): Supplier<T> {
         return REGISTRY.register(name, itemSupplier)
     }

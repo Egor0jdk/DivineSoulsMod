@@ -50,6 +50,8 @@ class SpectralKnightEntity(
 ) : Monster(entityType, level) {
 
     private var blinkCooldown = 0
+    private var postBlinkGraceTicks = 0
+    private var pendingPostBlinkDash = false
 
     init {
         this.xpReward = 24
@@ -58,13 +60,13 @@ class SpectralKnightEntity(
     companion object {
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 92.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.35)
-                .add(Attributes.ATTACK_DAMAGE, 17.5)
-                .add(Attributes.ARMOR, 10.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.65)
+                .add(Attributes.MAX_HEALTH, 76.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.33)
+                .add(Attributes.ATTACK_DAMAGE, 0.5)
+                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.55)
                 .add(Attributes.STEP_HEIGHT, 1.3)
-                .add(Attributes.FOLLOW_RANGE, 34.0)
+                .add(Attributes.FOLLOW_RANGE, 32.0)
         }
 
         fun checkSpectralKnightSpawnRules(
@@ -86,12 +88,12 @@ class SpectralKnightEntity(
             ) {
                 return false
             }
-            if (random.nextInt(4) != 0) return false
+            if (random.nextInt(3) != 0) return false
             val nearby = level.getEntitiesOfClass(
                 SpectralKnightEntity::class.java,
-                AABB(pos).inflate(52.0)
+                AABB(pos).inflate(48.0)
             )
-            return nearby.size < 2
+            return nearby.isEmpty()
         }
     }
 
@@ -125,6 +127,7 @@ class SpectralKnightEntity(
     override fun customServerAiStep() {
         super.customServerAiStep()
         if (blinkCooldown != 0) blinkCooldown--
+        if (postBlinkGraceTicks != 0) postBlinkGraceTicks--
     }
 
     override fun aiStep() {
@@ -164,6 +167,8 @@ class SpectralKnightEntity(
         level.playSound(null, x, y, z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.9f, 1.3f)
         teleportTo(destX, attacker.y, destZ)
         blinkCooldown = 55
+        postBlinkGraceTicks = 8
+        pendingPostBlinkDash = true
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y + 1.0, z, 18, 0.35, 0.6, 0.35, 0.06)
     }
 
@@ -183,11 +188,12 @@ class SpectralKnightEntity(
     override fun getVoicePitch(): Float = 1.0f
 
     private class SpectralDashCombatGoal(private val knight: SpectralKnightEntity) : Goal() {
-        private var dashCooldown = 45
+        private var dashCooldown = 50
         private var dashTicks = 0
         private var dashDir = Vec3.ZERO
         private var hitInDash = false
         private var meleeCooldown = 0
+        private var swingWindup = 0
 
         init {
             flags = EnumSet.of(Flag.MOVE, Flag.LOOK)
@@ -198,24 +204,28 @@ class SpectralKnightEntity(
         override fun tick() {
             val target = knight.target ?: return
             val level = knight.level() as? ServerLevel ?: return
-
             if (dashCooldown != 0) dashCooldown--
             if (meleeCooldown != 0) meleeCooldown--
 
             if (dashTicks != 0) {
                 dashTicks--
-                knight.deltaMovement = Vec3(dashDir.x * 1.18, knight.deltaMovement.y, dashDir.z * 1.18)
+                knight.deltaMovement = Vec3(dashDir.x * 1.15, knight.deltaMovement.y, dashDir.z * 1.15)
                 val yaw = (Mth.atan2(dashDir.z, dashDir.x) * (180.0 / Math.PI)).toFloat() - 90.0f
                 knight.yRot = yaw
                 knight.yBodyRot = yaw
                 knight.yHeadRot = yaw
                 level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, knight.x, knight.y + 1.0, knight.z, 5, 0.3, 0.4, 0.3, 0.03)
-
-                if (!hitInDash && knight.boundingBox.inflate(0.75).intersects(target.boundingBox)) {
+                if (!hitInDash && knight.boundingBox.inflate(0.35).intersects(target.boundingBox)) {
                     hitInDash = true
+                    meleeCooldown = 16
                     knight.swing(InteractionHand.MAIN_HAND, true)
+                    val wasBlocking = target.isBlocking
                     knight.doHurtTarget(target)
-                    target.push(dashDir.x * 0.9, 0.32, dashDir.z * 0.9)
+                    if (wasBlocking) {
+                        target.hurt(level.damageSources().indirectMagic(knight, knight), 3.5f)
+                        target.addEffect(MobEffectInstance(MobEffects.DARKNESS, 40, 0), knight)
+                    }
+                    target.push(dashDir.x * 0.6, 0.22, dashDir.z * 0.6)
                     target.hurtMarked = true
                 }
                 if (knight.horizontalCollision || dashTicks == 0) {
@@ -228,24 +238,40 @@ class SpectralKnightEntity(
             knight.lookControl.setLookAt(target, 35.0f, 35.0f)
             val distSq = knight.distanceToSqr(target)
 
-            if (distSq <= 9.0) {
+            if (swingWindup > 0) {
                 knight.navigation.stop()
-                if (meleeCooldown == 0) {
-                    meleeCooldown = 18
-                    knight.swing(InteractionHand.MAIN_HAND, true)
+                swingWindup--
+                if (swingWindup == 0 && distSq <= 6.25) {
+                    meleeCooldown = 13
                     knight.doHurtTarget(target)
                 }
-            } else {
-                knight.navigation.moveTo(target, 1.24)
+                return
             }
-            if (dashCooldown == 0 && distSq >= 20.0 && distSq <= 225.0 && knight.sensing.hasLineOfSight(target)) {
+
+            if (distSq <= 5.76) {
+                knight.navigation.stop()
+                if (meleeCooldown == 0 && knight.postBlinkGraceTicks == 0) {
+                    knight.swing(InteractionHand.MAIN_HAND, true)
+                    swingWindup = 2
+                }
+            } else {
+                knight.navigation.moveTo(target, 1.20)
+            }
+
+            val postBlinkTrigger = knight.pendingPostBlinkDash && knight.postBlinkGraceTicks == 0
+            if (postBlinkTrigger) {
+                knight.pendingPostBlinkDash = false
+            }
+
+            if ((postBlinkTrigger || (dashCooldown == 0 && distSq >= 12.0)) && distSq <= 225.0 && knight.sensing.hasLineOfSight(target)) {
                 val toTarget = Vec3(target.x - knight.x, 0.0, target.z - knight.z)
                 if (toTarget.lengthSqr() > 0.01) {
                     dashDir = toTarget.normalize()
                     dashTicks = 8
                     hitInDash = false
-                    dashCooldown = 70
-                    knight.playSound(SoundEvents.PHANTOM_SWOOP, 1.1f, 0.8f)
+                    dashCooldown = 65
+                    swingWindup = 0
+                    knight.playSound(SoundEvents.PHANTOM_SWOOP, 1.15f, 0.85f)
                 }
             }
         }

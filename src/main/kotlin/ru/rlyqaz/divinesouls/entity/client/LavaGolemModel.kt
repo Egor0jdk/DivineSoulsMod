@@ -131,7 +131,14 @@ class LavaGolemModel(root: ModelPart) : EntityModel<LavaGolemEntity>() {
             leftArm.xRot = slamAngle
             rightArm.xRot = slamAngle
         } else if (attackTime > 0.0f) {
-            val swing = -2.0f + 1.5f * Mth.triangleWave(attackTime, 10.0f)
+            // Резкий взрывной подброс руками вверх (0..0.25) и плавный возврат в стойку (0.25..1.0)
+            val swing = if (attackTime < 0.25f) {
+                val up = attackTime / 0.25f
+                -2.15f * Mth.sin(up * (Math.PI.toFloat() / 2.0f))
+            } else {
+                val down = (attackTime - 0.25f) / 0.75f
+                -2.15f * Mth.cos(down * (Math.PI.toFloat() / 2.0f))
+            }
             leftArm.xRot = swing
             rightArm.xRot = swing
         } else {

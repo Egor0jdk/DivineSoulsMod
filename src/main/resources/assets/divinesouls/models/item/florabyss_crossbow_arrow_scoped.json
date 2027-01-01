@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "loader": "neoforge:composite",
+  "children": {
+    "base": {
+      "parent": "divinesouls:item/florabyss_crossbow_arrow"
+    },
+    "scope": {
+      "parent": "divinesouls:item/crossbow_scope_attachment"
+    }
+  },
+  "item_render_order": [
+    "base",
+    "scope"
+  ]
+}

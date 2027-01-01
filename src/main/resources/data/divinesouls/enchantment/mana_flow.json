@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.divinesouls.mana_flow"
+  },
+  "supported_items": "#divinesouls:magic_staffs",
+  "weight": 6,
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 25,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 2,
+  "slots": [
+    "mainhand",
+    "offhand"
+  ]
+}

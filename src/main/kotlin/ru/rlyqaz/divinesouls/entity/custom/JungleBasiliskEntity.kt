@@ -51,7 +51,7 @@ class JungleBasiliskEntity(
             return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 68.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)
-                .add(Attributes.ATTACK_DAMAGE, 13.0)
+                .add(Attributes.ATTACK_DAMAGE, 18.3)
                 .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
                 .add(Attributes.STEP_HEIGHT, 1.1)

@@ -60,10 +60,10 @@ class TwilightTwinAxeEntity(
 
         fun createAttributes(): AttributeSupplier.Builder {
             return createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 240.0)
+                .add(Attributes.MAX_HEALTH, 300.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
-                .add(Attributes.ATTACK_DAMAGE, 16.5)
-                .add(Attributes.ARMOR, 14.0)
+                .add(Attributes.ATTACK_DAMAGE, 22.8)
+                .add(Attributes.ARMOR, 17.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
                 .add(Attributes.STEP_HEIGHT, 1.5)
@@ -88,7 +88,7 @@ class TwilightTwinAxeEntity(
     fun resetEnraged() {
         if (!isEnraged()) return
         entityData.set(ENRAGED, false)
-        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = if (isPhaseTwo()) 0.40 else 0.34
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = if (isPhaseTwo()) 0.37 else 0.34
         getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 16.5
         getAttribute(Attributes.ARMOR)?.baseValue = 14.0
         getAttribute(Attributes.ARMOR_TOUGHNESS)?.baseValue = 6.0
@@ -110,7 +110,7 @@ class TwilightTwinAxeEntity(
     fun enterPhaseTwo(serverLevel: ServerLevel) {
         if (isPhaseTwo()) return
         entityData.set(PHASE_TWO, true)
-        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.40
+        getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.37
         serverLevel.playSound(null, x, y, z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.4f, 1.15f)
         serverLevel.sendParticles(ParticleTypes.CRIMSON_SPORE, x, y + 1.4, z, 45, 0.8, 1.2, 0.8, 0.1)
     }
@@ -221,7 +221,7 @@ class TwilightTwinAxeEntity(
         if (compound.contains("ArenaCenter")) arenaCenter = BlockPos.of(compound.getLong("ArenaCenter"))
         if (compound.getBoolean("PhaseTwo")) {
             entityData.set(PHASE_TWO, true)
-            getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.40
+            getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.37
         }
         partnerDead = compound.getBoolean("PartnerDead")
     }
@@ -277,7 +277,7 @@ class TwilightTwinAxeEntity(
             }
             if (dashTicks != 0) {
                 dashTicks--
-                val speed = if (enr) 1.62 else if (p2) 1.38 else 1.15
+                val speed = if (enr) 1.62 else if (p2) 1.26 else 1.15
                 TwilightTwinsCoordinator.breakObstaclesAboveFloor(level, twin, 1.2)
                 twin.deltaMovement = Vec3(dashDir.x * speed, twin.deltaMovement.y, dashDir.z * speed)
                 val yaw = (Mth.atan2(dashDir.z, dashDir.x) * (180.0 / Math.PI)).toFloat() - 90.0f
@@ -305,12 +305,12 @@ class TwilightTwinAxeEntity(
             if (distSq <= 11.5) {
                 twin.navigation.stop()
                 if (meleeCooldown == 0) {
-                    meleeCooldown = if (p2) 15 else 20
+                    meleeCooldown = if (p2) 17 else 20
                     twin.swing(InteractionHand.MAIN_HAND, true)
                     twin.doHurtTarget(target)
                 }
             } else {
-                twin.navigation.moveTo(target, if (p2) 1.35 else 1.18)
+                twin.navigation.moveTo(target, if (p2) 1.25 else 1.18)
             }
             if (dashCooldown == 0 && distSq >= 25.0 && distSq <= 324.0 && twin.sensing.hasLineOfSight(target)) {
                 dashCooldown = if (p2) 65 else 95
@@ -336,6 +336,10 @@ class TwilightTwinAxeEntity(
                 windupTicks = 14
                 twin.setSlamWindup(windupTicks)
                 twin.playSound(SoundEvents.WARDEN_ATTACK_IMPACT, 1.2f, 0.65f)
+                val partnerBow = twin.partnerUuid?.let { level.getEntity(it) as? TwilightTwinBowEntity }
+                if (partnerBow != null && partnerBow.isAlive) {
+                    partnerBow.triggerCoordinatedShot()
+                }
             }
         }
         private fun performEarthShatter(level: ServerLevel, target: LivingEntity, p2: Boolean) {

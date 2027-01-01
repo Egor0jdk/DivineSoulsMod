@@ -71,7 +71,7 @@ class NetherDemonEntity(
                 .add(Attributes.MAX_HEALTH, 76.0)
                 .add(Attributes.FLYING_SPEED, 1.10)
                 .add(Attributes.MOVEMENT_SPEED, 0.34)
-                .add(Attributes.ATTACK_DAMAGE, 15.0)
+                .add(Attributes.ATTACK_DAMAGE, 21.0)
                 .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.55)
                 .add(Attributes.FOLLOW_RANGE, 36.0)

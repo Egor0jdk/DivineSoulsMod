@@ -68,9 +68,12 @@ object AlleyClientEffects {
             val player = mc.player ?: return
             val level = mc.level ?: return
             val inAlley = level.dimension() == AlleyPortalBlock.THE_ALLEY_KEY
-            val box = player.boundingBox.inflate(0.25)
+            val box = player.boundingBox.deflate(0.001)
             val inPortal = net.minecraft.core.BlockPos.betweenClosedStream(box).anyMatch { pos ->
                 level.getBlockState(pos).`is`(ModBlocks.ALLEY_PORTAL.get())
+            }
+            if (inPortal && mc.screen != null && mc.screen !is net.minecraft.client.gui.screens.PauseScreen && mc.screen !is ReceivingLevelScreen) {
+                mc.setScreen(null)
             }
             if (inAlley || inPortal) alleyTransitionActive = true
             else if (mc.screen == null) alleyTransitionActive = false
@@ -105,6 +108,21 @@ object AlleyClientEffects {
             event.red = curR
             event.green = curG
             event.blue = curB
+        }
+
+        @SubscribeEvent
+        fun onScreenOpeningInAlleyPortal(event: ScreenEvent.Opening) {
+            val screen = event.newScreen ?: return
+            if (screen is net.minecraft.client.gui.screens.PauseScreen || screen is ReceivingLevelScreen) return
+            val mc = Minecraft.getInstance()
+            val player = mc.player ?: return
+            val level = mc.level ?: return
+            val inPortal = net.minecraft.core.BlockPos.betweenClosedStream(player.boundingBox.deflate(0.001)).anyMatch { pos ->
+                level.getBlockState(pos).`is`(ModBlocks.ALLEY_PORTAL.get())
+            }
+            if (inPortal) {
+                event.isCanceled = true
+            }
         }
 
         @SubscribeEvent

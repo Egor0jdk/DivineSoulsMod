@@ -8,6 +8,7 @@ import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.ArrowItem
+import net.minecraft.world.item.BannerItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -19,6 +20,7 @@ import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeHolder
 import net.minecraft.world.item.crafting.ShapedRecipe
 import net.minecraft.world.item.crafting.ShapedRecipePattern
+import net.minecraft.world.item.crafting.ShapelessRecipe
 import net.minecraft.world.item.crafting.SmithingRecipe
 import net.minecraft.world.item.crafting.SmithingTransformRecipe
 import ru.rlyqaz.divinesouls.DivineSoulsMod
@@ -26,10 +28,11 @@ import ru.rlyqaz.divinesouls.block.ModBlocks
 import ru.rlyqaz.divinesouls.item.ModArmor
 import ru.rlyqaz.divinesouls.item.ModItems
 import ru.rlyqaz.divinesouls.item.ModWeapons
+import ru.rlyqaz.divinesouls.item.custom.CrossbowScopeHelper
 import ru.rlyqaz.divinesouls.item.custom.FlorabyssMagazineItem
 import ru.rlyqaz.divinesouls.potion.ModPotions
 
-/** DivineSoulsJeiPlugin — Интеграция кастомных рецептов наковальни, кузнеца, обойм и зелий в JEI */
+/** DivineSoulsJeiPlugin — Интеграция кастомных рецептов наковальни, кузнеца, обойм, щитов и зелий в JEI */
 @JeiPlugin
 class DivineSoulsJeiPlugin : IModPlugin {
 
@@ -40,21 +43,17 @@ class DivineSoulsJeiPlugin : IModPlugin {
         registerFlorabyssAlloyAnvilRecipe(registration)
         registerAnvilRepairs(registration)
         registerMagazineReloadRecipe(registration)
+        registerShieldBannerJeiRecipes(registration)
         registerOneiriteSmithingRepairs(registration)
         registerBrewingJeiRecipes(registration)
     }
 
-    // 1. Ковка Сплава Флорабис на Наковальне
     private fun registerFlorabyssAlloyAnvilRecipe(registration: IRecipeRegistration) {
         val anvilFactory = registration.vanillaRecipeFactory
-        val leftInput = listOf(ItemStack(ModItems.ABYSSAL_INGOT.get()))
-        val rightInput = listOf(ItemStack(ModItems.VIRIDITE_INGOT.get()))
-        val output = listOf(ItemStack(ModItems.FLORABYSS_ALLOY.get()))
-
         val anvilRecipe = anvilFactory.createAnvilRecipe(
-            leftInput,
-            rightInput,
-            output,
+            listOf(ItemStack(ModItems.ABYSSAL_INGOT.get())),
+            listOf(ItemStack(ModItems.VIRIDITE_INGOT.get())),
+            listOf(ItemStack(ModItems.FLORABYSS_ALLOY.get())),
             ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_florabyss_alloy_anvil")
         )
         val templateDupRecipe = anvilFactory.createAnvilRecipe(
@@ -69,10 +68,23 @@ class DivineSoulsJeiPlugin : IModPlugin {
             listOf(ItemStack(ModWeapons.ONEIRITE_CROSSBOW.get())),
             ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_oneirite_crossbow_anvil")
         )
-        registration.addRecipes(RecipeTypes.ANVIL, listOf(anvilRecipe, templateDupRecipe, oneiriteCrossbowRecipe))
+        val scopeRecipes = listOf(
+            "vanilla" to Items.CROSSBOW,
+            "florabyss" to ModWeapons.FLORABYSS_CROSSBOW.get(),
+            "oneirite" to ModWeapons.ONEIRITE_CROSSBOW.get()
+        ).map { (tag, cbItem) ->
+            val out = ItemStack(cbItem)
+            CrossbowScopeHelper.setScoped(out, true)
+            anvilFactory.createAnvilRecipe(
+                listOf(ItemStack(cbItem)),
+                listOf(ItemStack(Items.SPYGLASS)),
+                listOf(out),
+                ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_scope_crossbow_$tag")
+            )
+        }
+        registration.addRecipes(RecipeTypes.ANVIL, listOf(anvilRecipe, templateDupRecipe, oneiriteCrossbowRecipe) + scopeRecipes)
     }
 
-    // 2. Рецепты ремонта на Наковальне для всех кастомных оружий, посохов и щитов
     private fun registerAnvilRepairs(registration: IRecipeRegistration) {
         val anvilFactory = registration.vanillaRecipeFactory
         val materialRepairs: List<Triple<String, Item, Item>> = listOf(
@@ -85,6 +97,14 @@ class DivineSoulsJeiPlugin : IModPlugin {
             Triple("jei_repair_end_crystal_axe", ModWeapons.END_CRYSTAL_AXE.get(), ModItems.END_CRYSTAL_GEM.get()),
             Triple("jei_repair_end_crystal_shovel", ModWeapons.END_CRYSTAL_SHOVEL.get(), ModItems.END_CRYSTAL_GEM.get()),
             Triple("jei_repair_end_crystal_hoe", ModWeapons.END_CRYSTAL_HOE.get(), ModItems.END_CRYSTAL_GEM.get()),
+            Triple("jei_repair_end_crystal_helmet", ModArmor.END_CRYSTAL_HELMET.get(), ModItems.END_CRYSTAL_GEM.get()),
+            Triple("jei_repair_end_crystal_chestplate", ModArmor.END_CRYSTAL_CHESTPLATE.get(), ModItems.END_CRYSTAL_GEM.get()),
+            Triple("jei_repair_end_crystal_leggings", ModArmor.END_CRYSTAL_LEGGINGS.get(), ModItems.END_CRYSTAL_GEM.get()),
+            Triple("jei_repair_end_crystal_boots", ModArmor.END_CRYSTAL_BOOTS.get(), ModItems.END_CRYSTAL_GEM.get()),
+            Triple("jei_repair_enriched_abyssalite_helmet", ModArmor.ENRICHED_ABYSSALITE_HELMET.get(), ModItems.ENRICHED_ABYSSALITE_INGOT.get()),
+            Triple("jei_repair_enriched_abyssalite_chestplate", ModArmor.ENRICHED_ABYSSALITE_CHESTPLATE.get(), ModItems.ENRICHED_ABYSSALITE_INGOT.get()),
+            Triple("jei_repair_enriched_abyssalite_leggings", ModArmor.ENRICHED_ABYSSALITE_LEGGINGS.get(), ModItems.ENRICHED_ABYSSALITE_INGOT.get()),
+            Triple("jei_repair_enriched_abyssalite_boots", ModArmor.ENRICHED_ABYSSALITE_BOOTS.get(), ModItems.ENRICHED_ABYSSALITE_INGOT.get()),
             Triple("jei_repair_enriched_abyssalite_sword", ModWeapons.ENRICHED_ABYSSALITE_SWORD.get(), ModItems.ENRICHED_ABYSSALITE_INGOT.get()),
             Triple("jei_repair_enriched_abyssalite_pickaxe", ModWeapons.ENRICHED_ABYSSALITE_PICKAXE.get(), ModItems.ENRICHED_ABYSSALITE_INGOT.get()),
             Triple("jei_repair_enriched_abyssalite_axe", ModWeapons.ENRICHED_ABYSSALITE_AXE.get(), ModItems.ENRICHED_ABYSSALITE_INGOT.get()),
@@ -106,39 +126,19 @@ class DivineSoulsJeiPlugin : IModPlugin {
             Triple("jei_repair_oneirite_shield", ModWeapons.ONEIRITE_SHIELD.get(), ModItems.ONEIRITE.get()),
             Triple("jei_repair_infernal_pitchfork", ModWeapons.INFERNAL_PITCHFORK.get(), ModItems.INFERNAL_TRIDENT_SHARD.get())
         )
-
         val recipes = mutableListOf<mezz.jei.api.recipe.vanilla.IJeiAnvilRecipe>()
         for ((id, gear, material) in materialRepairs) {
             val damaged = ItemStack(gear).apply { damageValue = maxDamage / 2 }
             val repaired = ItemStack(gear).apply { damageValue = maxDamage / 4 }
-            recipes.add(
-                anvilFactory.createAnvilRecipe(
-                    listOf(damaged),
-                    listOf(ItemStack(material)),
-                    listOf(repaired),
-                    ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, id)
-                )
-            )
+            recipes.add(anvilFactory.createAnvilRecipe(listOf(damaged), listOf(ItemStack(material)), listOf(repaired), ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, id)))
         }
-
-        val selfRepairs = listOf(
-            Pair("jei_repair_wither_mace", ModWeapons.WITHER_MACE.get()),
-            Pair("jei_repair_spiked_club", ModWeapons.SPIKED_STONE_CLUB.get())
-        )
+        val selfRepairs = listOf(Pair("jei_repair_wither_mace", ModWeapons.WITHER_MACE.get()), Pair("jei_repair_spiked_club", ModWeapons.SPIKED_STONE_CLUB.get()))
         for ((id, gear) in selfRepairs) {
             val damagedA = ItemStack(gear).apply { damageValue = (maxDamage * 0.75).toInt() }
             val damagedB = ItemStack(gear).apply { damageValue = (maxDamage * 0.75).toInt() }
             val repaired = ItemStack(gear).apply { damageValue = (maxDamage * 0.38).toInt() }
-            recipes.add(
-                anvilFactory.createAnvilRecipe(
-                    listOf(damagedA),
-                    listOf(damagedB),
-                    listOf(repaired),
-                    ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, id)
-                )
-            )
+            recipes.add(anvilFactory.createAnvilRecipe(listOf(damagedA), listOf(damagedB), listOf(repaired), ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, id)))
         }
-
         val summonRecharges: List<Triple<String, Item, Item>> = listOf(
             Triple("jei_recharge_twins_sigil", ModItems.TWINS_SIGIL.get(), ModItems.NIGHTMARE_GLOB.get()),
             Triple("jei_recharge_dreamer_call", ModItems.DREAMER_CALL.get(), ModItems.PHANTOM_PLASMA.get()),
@@ -147,20 +147,11 @@ class DivineSoulsJeiPlugin : IModPlugin {
         for ((id, relic, mat) in summonRecharges) {
             val depleted = ItemStack(relic).apply { damageValue = 1 }
             val recharged = ItemStack(relic).apply { damageValue = 0 }
-            recipes.add(
-                anvilFactory.createAnvilRecipe(
-                    listOf(depleted),
-                    listOf(ItemStack(mat)),
-                    listOf(recharged),
-                    ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, id)
-                )
-            )
+            recipes.add(anvilFactory.createAnvilRecipe(listOf(depleted), listOf(ItemStack(mat)), listOf(recharged), ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, id)))
         }
-
         registration.addRecipes(RecipeTypes.ANVIL, recipes)
     }
 
-    // 3. Набивка пустой Обоймы Флорабис на верстаке
     private fun registerMagazineReloadRecipe(registration: IRecipeRegistration) {
         val allArrows = BuiltInRegistries.ITEM
             .filterIsInstance<ArrowItem>()
@@ -174,17 +165,10 @@ class DivineSoulsJeiPlugin : IModPlugin {
         ingredients[4] = emptyMagazineIngredient
 
         val pattern = ShapedRecipePattern(3, 3, ingredients, java.util.Optional.empty())
-
         val loadedPreview = ItemStack(ModItems.FLORABYSS_MAGAZINE.get())
         FlorabyssMagazineItem.setContents(loadedPreview, ItemStack(ModItems.VIRIDITE_ARROW.get()), 8)
 
-        val shapedRecipe = ShapedRecipe(
-            "florabyss_magazine_reload",
-            CraftingBookCategory.EQUIPMENT,
-            pattern,
-            loadedPreview
-        )
-
+        val shapedRecipe = ShapedRecipe("florabyss_magazine_reload", CraftingBookCategory.EQUIPMENT, pattern, loadedPreview)
         val holder = RecipeHolder<CraftingRecipe>(
             ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_florabyss_magazine_reload"),
             shapedRecipe
@@ -192,7 +176,43 @@ class DivineSoulsJeiPlugin : IModPlugin {
         registration.addRecipes(RecipeTypes.CRAFTING, listOf(holder))
     }
 
-    // 4. Починка Онейритовой брони на столе кузнеца
+    private fun registerShieldBannerJeiRecipes(registration: IRecipeRegistration) {
+        val banners = BuiltInRegistries.ITEM.filterIsInstance<BannerItem>()
+        if (banners.isEmpty()) return
+
+        val shields = listOf(
+            "end_crystal_shield" to ModWeapons.END_CRYSTAL_SHIELD.get(),
+            "enriched_abyssalite_shield" to ModWeapons.ENRICHED_ABYSSALITE_SHIELD.get(),
+            "oneirite_shield" to ModWeapons.ONEIRITE_SHIELD.get()
+        )
+        val holders = mutableListOf<RecipeHolder<CraftingRecipe>>()
+        for ((id, shieldItem) in shields) {
+            for (banner in banners) {
+                val preview = ItemStack(shieldItem).apply {
+                    set(net.minecraft.core.component.DataComponents.BASE_COLOR, banner.color)
+                }
+                val inputs = NonNullList.of(
+                    Ingredient.EMPTY,
+                    Ingredient.of(ItemStack(shieldItem)),
+                    Ingredient.of(ItemStack(banner))
+                )
+                val shapeless = ShapelessRecipe(
+                    "",
+                    CraftingBookCategory.EQUIPMENT,
+                    preview,
+                    inputs
+                )
+                holders.add(
+                    RecipeHolder<CraftingRecipe>(
+                        ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_banner_${id}_${banner.color.getName()}"),
+                        shapeless
+                    )
+                )
+            }
+        }
+        registration.addRecipes(RecipeTypes.CRAFTING, holders)
+    }
+
     private fun registerOneiriteSmithingRepairs(registration: IRecipeRegistration) {
         val pieces = listOf(
             "helmet" to ModArmor.ONEIRITE_HELMET.get(),
@@ -222,14 +242,15 @@ class DivineSoulsJeiPlugin : IModPlugin {
             Ingredient.of(net.neoforged.neoforge.common.Tags.Items.COBBLESTONES),
             clubRepaired
         )
-        val allSmithing = recipes + RecipeHolder<SmithingRecipe>(
-            ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_smithing_repair_spiked_club"),
-            clubSmithing
+        registration.addRecipes(
+            RecipeTypes.SMITHING,
+            recipes + RecipeHolder<SmithingRecipe>(
+                ResourceLocation.fromNamespaceAndPath(DivineSoulsMod.MOD_ID, "jei_smithing_repair_spiked_club"),
+                clubSmithing
+            )
         )
-        registration.addRecipes(RecipeTypes.SMITHING, allSmithing)
     }
 
-    // 5. Рецепты зельеварения в JEI
     private fun registerBrewingJeiRecipes(registration: IRecipeRegistration) {
         val factory = registration.vanillaRecipeFactory
         val awkward = PotionContents.createItemStack(Items.POTION, Potions.AWKWARD)

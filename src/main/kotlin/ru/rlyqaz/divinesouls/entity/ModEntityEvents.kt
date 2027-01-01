@@ -91,6 +91,8 @@ import ru.rlyqaz.divinesouls.entity.client.PrimordialOphanimRenderer
 import ru.rlyqaz.divinesouls.entity.client.CreationCrystalRenderer
 import ru.rlyqaz.divinesouls.entity.client.CelestialPillarRenderer
 import ru.rlyqaz.divinesouls.entity.client.InfernalPitchforkRenderer
+import ru.rlyqaz.divinesouls.entity.client.MimicModel
+import ru.rlyqaz.divinesouls.entity.client.MimicRenderer
 import ru.rlyqaz.divinesouls.entity.custom.MeadowSlimeEntity
 import ru.rlyqaz.divinesouls.entity.custom.SandyCrabEntity
 import ru.rlyqaz.divinesouls.entity.custom.SorrowWraithEntity
@@ -125,6 +127,7 @@ import ru.rlyqaz.divinesouls.entity.custom.FiendEntity
 import ru.rlyqaz.divinesouls.entity.custom.NightmareSpitterEntity
 import ru.rlyqaz.divinesouls.entity.custom.SpectralKnightEntity
 import ru.rlyqaz.divinesouls.entity.custom.DreamerEntity
+import ru.rlyqaz.divinesouls.entity.custom.MimicEntity
 
 
 /** ModEntityEvents — Регистрация атрибутов, моделей, рендереров и правил спавна сущностей */
@@ -175,6 +178,7 @@ object ModEntityEvents {
             event.put(ModEntities.ASTRAL_COLOSSUS.get(), ru.rlyqaz.divinesouls.entity.custom.AstralColossusEntity.createAttributes().build())
             event.put(ModEntities.PRIMORDIAL_OPHANIM.get(), ru.rlyqaz.divinesouls.entity.custom.PrimordialOphanimEntity.createAttributes().build())
             event.put(ModEntities.CREATION_CRYSTAL.get(), ru.rlyqaz.divinesouls.entity.custom.CreationCrystalEntity.createAttributes().build())
+            event.put(ModEntities.MIMIC.get(), MimicEntity.createAttributes().build())
 
         }
 
@@ -259,6 +263,7 @@ object ModEntityEvents {
             event.registerEntityRenderer(ModEntities.CREATION_CRYSTAL.get(), ::CreationCrystalRenderer)
             event.registerEntityRenderer(ModEntities.CELESTIAL_PILLAR.get(), ::CelestialPillarRenderer)
             event.registerEntityRenderer(ModEntities.INFERNAL_PITCHFORK.get(), ::InfernalPitchforkRenderer)
+            event.registerEntityRenderer(ModEntities.MIMIC.get(), ::MimicRenderer)
         }
 
         // 3. 3D-слои моделей
@@ -373,6 +378,9 @@ object ModEntityEvents {
             }
             event.registerLayerDefinition(DreamerModel.LAYER_LOCATION) {
                 DreamerModel.createBodyLayer()
+            }
+            event.registerLayerDefinition(MimicModel.LAYER_LOCATION) {
+                MimicModel.createBodyLayer()
             }
         }
 
@@ -586,6 +594,13 @@ object ModEntityEvents {
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 SpectralKnightEntity::checkSpectralKnightSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE
+            )
+            event.register(
+                ModEntities.MIMIC.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MimicEntity::checkMimicSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE
             )
         }

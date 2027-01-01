@@ -13,7 +13,8 @@
     "SculkVeinSpreadMixin",
     "SculkSpreaderMixin",
     "EyeOfEnderMixin",
-    "EnchantmentMenuMixin"
+    "EnchantmentMenuMixin",
+    "WolfMixin"
   ],
   "injectors": {
     "defaultRequire": 1

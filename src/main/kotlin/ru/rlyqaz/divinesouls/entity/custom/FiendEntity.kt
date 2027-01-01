@@ -49,7 +49,7 @@ class FiendEntity(
             return createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 48.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)
-                .add(Attributes.ATTACK_DAMAGE, 13.0)
+                .add(Attributes.ATTACK_DAMAGE, 18.3)
                 .add(Attributes.ARMOR, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 28.0)
                 .add(Attributes.STEP_HEIGHT, 1.2)
@@ -65,13 +65,16 @@ class FiendEntity(
             if (level.difficulty == Difficulty.PEACEFUL) return false
             if (pos.y < 60 || !level.getBlockState(pos).isAir) return false
             val below = level.getBlockState(pos.below())
-            if (!below.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) && !below.`is`(ModBlocks.MIDNIGHT_STONE.get())) {
+            if (!below.`is`(ModBlocks.MIDNIGHT_GRASS_BLOCK.get()) &&
+                !below.`is`(ModBlocks.MIDNIGHT_SLATE.get()) &&
+                !below.`is`(ModBlocks.MIDNIGHT_STONE.get())
+            ) {
                 return false
             }
-            if (random.nextInt(8) != 0) return false
+            if (random.nextInt(2) != 0) return false
             val nearby = level.getEntitiesOfClass(
                 FiendEntity::class.java,
-                AABB(pos).inflate(68.0)
+                AABB(pos).inflate(42.0)
             )
             return nearby.isEmpty()
         }
@@ -89,10 +92,12 @@ class FiendEntity(
         this.targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Player::class.java, true))
     }
 
+    var lungeTicks = 0
+
     override fun doHurtTarget(entity: Entity): Boolean {
         val hit = super.doHurtTarget(entity)
+        lungeTicks = 0
         if (hit && entity is LivingEntity && !level().isClientSide) {
-            // Короткая Тьма (3 сек) при ударе когтями
             entity.addEffect(MobEffectInstance(MobEffects.DARKNESS, 60, 0))
             (level() as ServerLevel).sendParticles(
                 ParticleTypes.DAMAGE_INDICATOR,
@@ -111,6 +116,7 @@ class FiendEntity(
 
     override fun aiStep() {
         super.aiStep()
+        if (lungeTicks > 0) lungeTicks--
         if (level().isClientSide && random.nextInt(4) == 0) {
             level().addParticle(
                 ParticleTypes.SMOKE,
@@ -130,13 +136,15 @@ class FiendEntity(
     override fun getVoicePitch(): Float = 0.72f
 
     private class ShadowLungeGoal(private val fiend: FiendEntity) : Goal() {
-        private var cooldown = 30
+        private var cooldown = 25
+        private var hitDuringLunge = false
 
         init {
             flags = EnumSet.of(Flag.JUMP, Flag.LOOK)
         }
 
         override fun canUse(): Boolean {
+            if (fiend.lungeTicks > 0) return true
             val t = fiend.target ?: return false
             if (!t.isAlive || !fiend.onGround()) return false
             if (cooldown != 0) {
@@ -144,17 +152,21 @@ class FiendEntity(
                 return false
             }
             val distSq = fiend.distanceToSqr(t)
-            return distSq >= 25.0 && distSq <= 225.0 && fiend.sensing.hasLineOfSight(t)
+            return distSq >= 12.25 && distSq <= 196.0 && fiend.sensing.hasLineOfSight(t)
         }
 
         override fun start() {
+            if (fiend.lungeTicks > 0) return
             val target: LivingEntity = fiend.target ?: return
-            val dx = target.x + target.deltaMovement.x * 4.0 - fiend.x
-            val dz = target.z + target.deltaMovement.z * 4.0 - fiend.z
+            val dx = target.x + target.deltaMovement.x * 3.0 - fiend.x
+            val dz = target.z + target.deltaMovement.z * 3.0 - fiend.z
             val horiz = Vec3(dx, 0.0, dz)
             if (horiz.lengthSqr() > 0.01) {
                 val dir = horiz.normalize()
-                fiend.deltaMovement = Vec3(dir.x * 0.95, 0.42, dir.z * 0.95)
+                val speed = (kotlin.math.sqrt(horiz.lengthSqr()) * 0.14).coerceIn(0.85, 1.25)
+                fiend.lungeTicks = 16
+                hitDuringLunge = false
+                fiend.deltaMovement = Vec3(dir.x * speed, 0.40, dir.z * speed)
                 val yaw = (Mth.atan2(dir.z, dir.x) * (180.0 / Math.PI)).toFloat() - 90.0f
                 fiend.yRot = yaw
                 fiend.yBodyRot = yaw
@@ -175,9 +187,20 @@ class FiendEntity(
                     )
                 }
             }
-            cooldown = 55
+            cooldown = 42
         }
 
-        override fun canContinueToUse(): Boolean = false
+        override fun canContinueToUse(): Boolean = fiend.lungeTicks > 0 && fiend.target?.isAlive == true
+
+        override fun tick() {
+            val target = fiend.target ?: return
+            if (!hitDuringLunge && fiend.boundingBox.inflate(0.45).intersects(target.boundingBox)) {
+                hitDuringLunge = true
+                fiend.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true)
+                fiend.doHurtTarget(target)
+                fiend.deltaMovement = fiend.deltaMovement.scale(0.25)
+                fiend.hurtMarked = true
+            }
+        }
     }
 }

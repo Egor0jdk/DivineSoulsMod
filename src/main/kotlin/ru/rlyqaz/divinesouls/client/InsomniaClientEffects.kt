@@ -92,8 +92,10 @@ object InsomniaClientEffects {
             val level = mc.level
             if (player != null && level != null) {
                 val inInsomnia = level.dimension() == InsomniaPortalBlock.INSOMNIA_KEY
-                val insidePortal = level.getBlockState(player.blockPosition()).`is`(ModBlocks.INSOMNIA_PORTAL.get()) ||
-                    level.getBlockState(player.blockPosition().above()).`is`(ModBlocks.INSOMNIA_PORTAL.get())
+                val insidePortal = net.minecraft.core.BlockPos.betweenClosedStream(player.boundingBox.deflate(0.001)).anyMatch { level.getBlockState(it).`is`(ModBlocks.INSOMNIA_PORTAL.get()) }
+                if (insidePortal && mc.screen != null && mc.screen !is net.minecraft.client.gui.screens.PauseScreen && mc.screen !is ReceivingLevelScreen) {
+                    mc.setScreen(null)
+                }
                 if (inInsomnia || insidePortal) {
                     insomniaTransitionActive = true
                 } else if (mc.screen == null) {
@@ -160,6 +162,19 @@ object InsomniaClientEffects {
             event.red = curR
             event.green = curG
             event.blue = curB
+        }
+
+        @SubscribeEvent
+        fun onScreenOpeningInInsomniaPortal(event: ScreenEvent.Opening) {
+            val screen = event.newScreen ?: return
+            if (screen is net.minecraft.client.gui.screens.PauseScreen || screen is ReceivingLevelScreen) return
+            val mc = Minecraft.getInstance()
+            val player = mc.player ?: return
+            val level = mc.level ?: return
+            val insidePortal = net.minecraft.core.BlockPos.betweenClosedStream(player.boundingBox.deflate(0.001)).anyMatch { level.getBlockState(it).`is`(ModBlocks.INSOMNIA_PORTAL.get()) }
+            if (insidePortal) {
+                event.isCanceled = true
+            }
         }
 
         @SubscribeEvent

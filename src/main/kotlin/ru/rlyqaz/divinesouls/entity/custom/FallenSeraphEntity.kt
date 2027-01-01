@@ -62,7 +62,7 @@ class FallenSeraphEntity(
                 .add(Attributes.MAX_HEALTH, 480.0)
                 .add(Attributes.FLYING_SPEED, 0.85)
                 .add(Attributes.MOVEMENT_SPEED, 0.38)
-                .add(Attributes.ATTACK_DAMAGE, 18.0)
+                .add(Attributes.ATTACK_DAMAGE, 21.0)
                 .add(Attributes.ARMOR, 14.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
@@ -189,8 +189,8 @@ class FallenSeraphEntity(
                     }
                     for (victim in victims) {
                         victim.hurt(damageSources().indirectMagic(this, this), 10.5f)
-                        victim.igniteForSeconds(5.0f)
-                        victim.addEffect(MobEffectInstance(MobEffects.WITHER, 80, 1))
+                        victim.igniteForSeconds(2.0f)
+                        victim.addEffect(MobEffectInstance(MobEffects.WITHER, 40, 0))
                     }
                 }
             }
@@ -213,7 +213,7 @@ class FallenSeraphEntity(
             val push = entity.position().subtract(position()).normalize()
             entity.push(push.x * 1.9, 0.7, push.z * 1.9)
             entity.hurtMarked = true
-            entity.igniteForSeconds(5.0f)
+            entity.igniteForSeconds(2.0f)
         }
     }
 
@@ -299,9 +299,9 @@ class FallenSeraphEntity(
 
     override fun doHurtTarget(entity:Entity): Boolean {
         if (super.doHurtTarget(entity)) {
-            entity.igniteForSeconds(5.0f)
+            entity.igniteForSeconds(2.0f)
             if (entity is LivingEntity) {
-                entity.addEffect(MobEffectInstance(MobEffects.WITHER, 100, 1), this)
+                entity.addEffect(MobEffectInstance(MobEffects.WITHER, 40, 0), this)
             }
             return true
         }
@@ -358,7 +358,7 @@ class FallenSeraphEntity(
                     hitInDash = true
                     target.invulnerableTime = 0
                     target.hurt(seraph.damageSources().mobAttack(seraph), if (p2) 17.0f else 13.5f)
-                    target.igniteForSeconds(5.0f)
+                    target.igniteForSeconds(2.0f)
                     target.push(dashDir.x * 1.55, 0.48, dashDir.z * 1.55)
                     target.hurtMarked = true
                     level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.HOSTILE, 1.1f, 0.8f)
@@ -441,6 +441,7 @@ class FallenSeraphEntity(
                         super.onHitEntity(result)
                         val hit = result.entity
                         if (hit != seraph && hit is LivingEntity) {
+                            hit.remainingFireTicks = hit.remainingFireTicks.coerceAtMost(40)
                             hit.hurt(seraph.damageSources().indirectMagic(seraph, seraph), if (p2) 6.5f else 5.0f)
                         }
                     }
@@ -462,6 +463,7 @@ class FallenSeraphEntity(
                         super.onHitEntity(result)
                         val hit = result.entity
                         if (hit != seraph && hit is LivingEntity) {
+                            hit.remainingFireTicks = hit.remainingFireTicks.coerceAtMost(40)
                             hit.hurt(seraph.damageSources().indirectMagic(seraph, seraph), if (p2) 5.5f else 4.5f)
                         }
                     }
